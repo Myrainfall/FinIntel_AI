@@ -3,8 +3,10 @@ const $ = (s) => document.querySelector(s);
 const main = $("#main");
 let USER = localStorage.getItem("fi_user") || "ana.analyst";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const pct = (v, d = 1) => (v == null ? "n/a" : (100 * v).toFixed(d) + "%");
-const num = (v, d = 3) => (v == null ? "n/a" : Number(v).toFixed(d));
+// Formatters are also passed directly to table(), which calls fmt(value, row): ignore a non-numeric 2nd argument.
+// (Bug found by screenshot review: AUCs rendered as "1"/"0" because the row object was used as the digit count.)
+const pct = (v, d) => (v == null ? "n/a" : (100 * v).toFixed(typeof d === "number" ? d : 1) + "%");
+const num = (v, d) => (v == null ? "n/a" : Number(v).toFixed(typeof d === "number" ? d : 3));
 const st = (s) => `<span class="st ${esc(s)}">${esc(s)}</span>`;
 
 async function api(path, opts = {}) {
@@ -84,19 +86,28 @@ async function portfolio() {
 
 // ------------------------------------------------------------------ 3. Quant
 async function quant() {
-  loading("model metrics");
-  const d = await api("/api/quant/metrics"); const m = d.metrics;
-  const rows = Object.entries(m.models).map(([k, v]) => ({ model: k, ...{ tauc: v.test.roc_auc, tpr: v.test.pr_auc, tb: v.test.brier, tks: v.test.ks, oauc: v.oot.roc_auc, opr: v.oot.pr_auc, ratio: v.oot.mean_predicted / v.oot.event_rate } }));
-  const ch = m.models[d.champion];
-  main.innerHTML = `<h2>Quantitative Model Development — corporate distress-proxy model</h2><div class="sub">Public SEC XBRL financials, ${Object.values(m.splits).reduce((a, s) => a + s.n, 0).toLocaleString()} firm-years. Target: transition into an accounting distress proxy within one year — <b>not a probability of default</b>. Champion: <b>${esc(d.champion)}</b>.</div>
-  <div class="card">${table(Object.entries(m.splits).map(([k, v]) => ({ k, y: v.years.join("–"), n: v.n, e: v.event_rate })), [["k", "Split"], ["y", "Fiscal years"], ["n", "n", null, "n"], ["e", "Event rate", (v) => pct(v, 2), "n"]])}</div>
-  <h3>Baseline vs benchmark vs challenger (calibrated)</h3><div class="card">${table(rows, [["model", "Model"], ["tauc", "Test AUC", num, "n"], ["tpr", "Test PR-AUC", num, "n"], ["tb", "Test Brier", (v) => num(v, 4), "n"], ["tks", "Test KS", num, "n"], ["oauc", "OOT AUC", num, "n"], ["opr", "OOT PR-AUC", num, "n"], ["ratio", "OOT pred/obs", (v) => num(v, 2), "n"]])}</div>
-  <div class="two"><div class="card"><h3>Threshold trade-offs (champion, test)</h3>${table(ch.threshold_tradeoffs_test, [["flag_top_pct", "Flag top %", null, "n"], ["threshold", "Threshold", num, "n"], ["flagged", "Flagged", null, "n"], ["precision", "Precision", num, "n"], ["recall", "Recall", num, "n"]])}
-  <p class="muted">Confusion at policy threshold ${num(ch.test.threshold)}: TP ${ch.test.confusion.tp}, FP ${ch.test.confusion.fp}, FN ${ch.test.confusion.fn}, TN ${ch.test.confusion.tn}</p></div>
-  <div class="card"><h3>Calibration curve (champion, test)</h3>${table(ch.test.calibration_curve.mean_predicted.map((p, i) => ({ p, o: ch.test.calibration_curve.observed[i] })), [["p", "Mean predicted", (v) => num(v, 4), "n"], ["o", "Observed", (v) => num(v, 4), "n"]])}</div></div>
-  <div class="two"><div class="card"><h3>Global SHAP importance (XGBoost, test)</h3>${table(m.shap_global_test.slice(0, 10), [["feature", "Feature"], ["mean_abs_shap", "Mean |SHAP|", num, "n"]])}</div>
-  <div class="card"><h3>Back-test by fiscal year (champion)</h3>${table(ch.backtest_by_year, [["fiscal_year", "FY"], ["n", "n", null, "n"], ["event_rate", "Observed", (v) => pct(v, 2), "n"], ["mean_predicted", "Predicted", (v) => pct(v, 2), "n"], ["roc_auc", "AUC", num, "n"]])}</div></div>
-  <div class="card"><h3>XGBoost tuning (expanding-window yearly CV, PR-AUC)</h3><p>Selected: ${esc(JSON.stringify(m.xgb_tuning.best))}</p></div>`;
+  loading("model development v2");
+  const d = await api("/api/quant/v2"); const v = d.validation || {}; const cr = d.champion_rule || {};
+  const cand = Object.entries(d.candidates || {}).map(([k, r]) => ({ k, tauc: r.test.roc_auc, ci: r.test.roc_auc_ci95, tpr: r.test.pr_auc, ks: r.test.ks, br: r.test.brier, ece: r.test.ece, oauc: r.oot.roc_auc, ratio: r.oot.pred_to_obs }));
+  const lk = d.leakage || {}; const t1 = lk.T1_permutation_distribution || {};
+  main.innerHTML = `<h2>Quantitative Model Development — DM-001 v2 corporate distress-proxy model</h2>
+  <div class="sub">Logistic baseline vs XGBoost challenger on <b>real</b> SEC XBRL financials with a <b>derived proxy label</b> (not observed default). Scores are relative rankings, <b>not probabilities of default</b>. Developer and validator roles are <b>simulated</b> by the same author.</div>
+  <h3>Data provenance</h3><div class="card">${table(d.provenance || [], [["item", "Item"], ["type", "Type", (x) => `<b>${esc(x)}</b>`], ["source", "Source"], ["note", "Note"]])}</div>
+  <h3>Champion selection (rule declared before results)</h3><div class="card"><code>${esc(cr.rule)}</code><br>XGBoost test PR-AUC ${num(cr.xgb_test_pr_auc)} vs logistic ${num(cr.lr_test_pr_auc)}; OOT AUC ${num(cr.xgb_oot_auc)} vs ${num(cr.lr_oot_auc)} → <b>${esc(cr.champion)}</b></div>
+  <h3>Candidates (pit = point-in-time Platt, ttc = through-the-cycle)</h3><div class="card">${table(cand, [["k", "Model"], ["tauc", "Test AUC", num, "n"], ["ci", "95% CI", (x) => x ? `${num(x[0])}–${num(x[1])}` : "", "n"], ["tpr", "Test PR-AUC", num, "n"], ["ks", "KS", num, "n"], ["br", "Brier", (x) => num(x, 4), "n"], ["ece", "ECE", (x) => num(x, 4), "n"], ["oauc", "OOT AUC", num, "n"], ["ratio", "OOT pred/obs", (x) => num(x, 2), "n"]])}</div>
+  ${(d.figures || []).map((f) => `<div class="card"><img src="/figures/${esc(f.split("/").pop())}" style="max-width:100%"></div>`).join("")}
+  <div class="two"><div class="card"><h3>Leakage tests</h3><table>
+    <tr><td>Permutation distribution (20)</td><td>mean ${num(t1.mean_auc)} [${num(t1.min)}–${num(t1.max)}] vs real ${num(lk.baseline_lr_test_auc)}</td><td>${st(t1.pass ? "pass" : "fail")}</td></tr>
+    <tr><td>Positive control (t+1 feature)</td><td>${num(lk.T2_positive_control_leaked_feature_auc?.value)}</td><td>${st(lk.T2_positive_control_leaked_feature_auc?.detects_leakage ? "pass" : "fail")}</td></tr>
+    <tr><td>Temporal ordering</td><td></td><td>${st(lk.T3_temporal_ordering?.pass ? "pass" : "fail")}</td></tr>
+    <tr><td>Max univariate AUC</td><td>${esc(lk.T5_max_univariate_auc?.feature)} ${num(lk.T5_max_univariate_auc?.value)}</td><td>${st(lk.T5_max_univariate_auc?.pass ? "pass" : "fail")}</td></tr>
+    <tr><td>Seen vs new firms AUC</td><td>${num(lk.T6_entity_overlap?.auc_seen_firms)} vs ${num(lk.T6_entity_overlap?.auc_new_firms)}</td><td></td></tr></table></div>
+  <div class="card"><h3>Multicollinearity (VIF, training)</h3>${table(Object.entries(d.vif || {}).sort((a, b) => b[1] - a[1]).map(([f, x]) => ({ f, x })), [["f", "Feature"], ["x", "VIF", (x) => num(x, 2), "n"]])}
+  <p class="muted">Highest Spearman pairs: ${(d.high_correlation_pairs || []).slice(0, 4).map((p) => `${esc(p.a)}/${esc(p.b)} ${num(p.spearman, 2)}`).join("; ")}</p></div></div>
+  <h3>Validation v2 (simulated validator) — yearly back-test</h3><div class="card">${table(v.V4_outcomes?.yearly_backtest || [], [["fiscal_year", "FY"], ["n", "n", null, "n"], ["observed_events", "Observed", null, "n"], ["expected_events", "Expected", null, "n"], ["binomial_95_range", "95% range", (x) => x.join("–")], ["traffic_light", "Light", (x) => `<span class="st ${x === "green" ? "OK" : x === "amber" ? "WARNING" : "BREACH"}">${esc(x)}</span>`], ["auc", "AUC", num, "n"]])}
+  <p class="muted">Censoring (share of firms that stop filing next year) by score decile 1→10: ${Object.values(v.V8_data_quality?.censoring_rate_by_score_decile_2021_2023 || {}).map((x) => pct(x, 1)).join(", ")}</p>
+  <p><b>Recommendation:</b> ${esc(v.conclusion?.recommendation)} — ${esc(v.conclusion?.independence_note)}</p>
+  ${table(v.findings || [], [["id", "ID"], ["severity", "Severity", st], ["title", "Finding"], ["detail", "Detail"]])}</div>`;
 }
 
 // ------------------------------------------------------------------ 4. Fine-tuning
@@ -121,7 +132,7 @@ async function mrm() {
   ${kpis([["Inventory records", dash.models], ["Tier 1", dash.by_tier[1]], ["Tier 2", dash.by_tier[2]], ["Tier 3", dash.by_tier[3]], ["Open findings", dash.findings.filter((f) => f.status === "open").reduce((a, f) => a + f.n, 0)], ["Overdue", dash.overdue_findings.length]])}
   <h3>Model inventory</h3><div class="card">${table(models, [["model_id", "ID", (v) => `<a href="#" data-m="${esc(v)}">${esc(v)}</a>`], ["name", "Name"], ["model_class", "Class"], ["sr26_2_scope", "SR 26-2 scope"], ["materiality", "Materiality"], ["tier", "Tier", null, "n"], ["status", "Status"], ["owner", "Owner"], ["last_validated", "Validated"]])}</div>
   <div id="mdetail"></div>
-  <h3>SR 26-2 mapping (official section → implementation → gaps)</h3><div class="card">${table(map.mappings, [["id", "ID"], ["section", "Section"], ["quote", "Guidance text", (v) => `<i>“${esc(v)}”</i>`], ["implementation", "Implementation"], ["evidence", "Evidence", (v) => esc(v.join(", "))], ["gaps", "Gaps"]])}</div>`;
+  <h3>SR 26-2 mapping (official section → implementation → gaps)</h3><div class="card">${table(map.mappings, [["id", "ID"], ["area", "Area"], ["quote", "Official text", (v) => `<i>“${esc(v)}”</i>`], ["regulatory_expectation", "Regulatory expectation"], ["implementation_choice", "Our choice (firm policy)"], ["app_functionality", "Where in the app"], ["gaps", "Gaps"]])}</div>`;
   main.querySelector("table").closest(".card").onclick = async (e) => {
     if (!e.target.dataset.m) return; e.preventDefault();
     const m = await api(`/api/mrm/models/${e.target.dataset.m}`);
@@ -130,7 +141,8 @@ async function mrm() {
     <h3>Findings</h3>${table(m.findings, [["finding_id", "ID"], ["severity", "Sev", st], ["title", "Title"], ["owner", "Owner"], ["due_date", "Due"], ["status", "Status"], ["remediation", "Remediation"]])}
     <h3>Effective challenge</h3>${table(m.challenges, [["raised_by", "By"], ["topic", "Topic"], ["challenge", "Challenge"], ["response", "Response"], ["outcome", "Outcome"]])}
     <h3>Validations / approvals / changes</h3>${table(m.validations, [["validator", "Validator"], ["scope", "Scope"], ["conclusion", "Conclusion"], ["report_path", "Report"]])}${table(m.approvals, [["decision", "Decision"], ["approver", "Approver"], ["restrictions", "Restrictions"]])}${table(m.changes, [["from_version", "From"], ["to_version", "To"], ["change_type", "Type"], ["materiality", "Materiality"], ["revalidation_required", "Revalidate"], ["status", "Status"]])}
-    ${m.model_id === "DM-001" || m.model_id === "PA-001" ? `<div class="row"><button class="sec" data-doc="MDD_${m.model_id}.md">Model development document</button><button class="sec" data-doc="VR_${m.model_id}.md">Validation report</button></div><div id="docview"></div>` : ""}</div>`;
+    ${m.model_id === "DM-001" ? `<div class="row"><button class="sec" data-doc="MDD_DM-001_v2.md">MDD v2</button><button class="sec" data-doc="VR_DM-001_v2.md">Validation report v2</button><button class="sec" data-doc="MDD_DM-001.md">MDD v1</button><button class="sec" data-doc="VR_DM-001.md">VR v1</button></div><div id="docview"></div>` : ""}
+    ${m.model_id === "PA-001" ? `<div class="row"><button class="sec" data-doc="MDD_PA-001.md">Model development document</button><button class="sec" data-doc="VR_PA-001.md">Validation report</button></div><div id="docview"></div>` : ""}</div>`;
     $("#mdetail").onclick = async (ev) => { if (ev.target.dataset.doc) $("#docview").innerHTML = `<pre>${esc(await api("/api/mrm/documents/" + ev.target.dataset.doc))}</pre>`; };
   };
 }

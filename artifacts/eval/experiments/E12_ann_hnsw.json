@@ -1,0 +1,256 @@
+{
+  "corpus": {
+    "exact": {
+      "recall@5": 0.8023,
+      "precision@5": 0.2093,
+      "mrr@10": 0.6566,
+      "ndcg@5": 0.683,
+      "doc_recall@5": 0.8953,
+      "n": 43,
+      "latency_p50_s": 0.0438,
+      "latency_p95_s": 0.1523,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.5,
+        "numerical": 0.8235,
+        "single_doc": 0.8182,
+        "time_sensitive": 0.9375
+      },
+      "misses": [
+        "SD02",
+        "SD11",
+        "TS03",
+        "NU02",
+        "NU12",
+        "NU25",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ]
+    },
+    "hnsw-prefilter-ef16": {
+      "recall@5": 0.8023,
+      "precision@5": 0.2093,
+      "mrr@10": 0.6566,
+      "ndcg@5": 0.683,
+      "doc_recall@5": 0.8953,
+      "n": 43,
+      "latency_p50_s": 0.0098,
+      "latency_p95_s": 0.019,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.5,
+        "numerical": 0.8235,
+        "single_doc": 0.8182,
+        "time_sensitive": 0.9375
+      },
+      "misses": [
+        "SD02",
+        "SD11",
+        "TS03",
+        "NU02",
+        "NU12",
+        "NU25",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ]
+    },
+    "hnsw-prefilter-ef64": {
+      "recall@5": 0.8023,
+      "precision@5": 0.2093,
+      "mrr@10": 0.6566,
+      "ndcg@5": 0.683,
+      "doc_recall@5": 0.8953,
+      "n": 43,
+      "latency_p50_s": 0.0102,
+      "latency_p95_s": 0.0212,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.5,
+        "numerical": 0.8235,
+        "single_doc": 0.8182,
+        "time_sensitive": 0.9375
+      },
+      "misses": [
+        "SD02",
+        "SD11",
+        "TS03",
+        "NU02",
+        "NU12",
+        "NU25",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ]
+    },
+    "hnsw-prefilter-ef256": {
+      "recall@5": 0.8023,
+      "precision@5": 0.2093,
+      "mrr@10": 0.6566,
+      "ndcg@5": 0.683,
+      "doc_recall@5": 0.8953,
+      "n": 43,
+      "latency_p50_s": 0.0104,
+      "latency_p95_s": 0.0207,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.5,
+        "numerical": 0.8235,
+        "single_doc": 0.8182,
+        "time_sensitive": 0.9375
+      },
+      "misses": [
+        "SD02",
+        "SD11",
+        "TS03",
+        "NU02",
+        "NU12",
+        "NU25",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ]
+    },
+    "hnsw-postfilter-ef16": {
+      "recall@5": 0.8023,
+      "precision@5": 0.2093,
+      "mrr@10": 0.6566,
+      "ndcg@5": 0.683,
+      "doc_recall@5": 0.8953,
+      "n": 43,
+      "latency_p50_s": 0.0107,
+      "latency_p95_s": 0.0232,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.5,
+        "numerical": 0.8235,
+        "single_doc": 0.8182,
+        "time_sensitive": 0.9375
+      },
+      "misses": [
+        "SD02",
+        "SD11",
+        "TS03",
+        "NU02",
+        "NU12",
+        "NU25",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ]
+    },
+    "hnsw-postfilter-ef64": {
+      "recall@5": 0.8023,
+      "precision@5": 0.2093,
+      "mrr@10": 0.6566,
+      "ndcg@5": 0.683,
+      "doc_recall@5": 0.8953,
+      "n": 43,
+      "latency_p50_s": 0.0101,
+      "latency_p95_s": 0.0191,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.5,
+        "numerical": 0.8235,
+        "single_doc": 0.8182,
+        "time_sensitive": 0.9375
+      },
+      "misses": [
+        "SD02",
+        "SD11",
+        "TS03",
+        "NU02",
+        "NU12",
+        "NU25",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ]
+    },
+    "hnsw-postfilter-ef256": {
+      "recall@5": 0.8023,
+      "precision@5": 0.2093,
+      "mrr@10": 0.6566,
+      "ndcg@5": 0.683,
+      "doc_recall@5": 0.8953,
+      "n": 43,
+      "latency_p50_s": 0.0101,
+      "latency_p95_s": 0.0198,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.5,
+        "numerical": 0.8235,
+        "single_doc": 0.8182,
+        "time_sensitive": 0.9375
+      },
+      "misses": [
+        "SD02",
+        "SD11",
+        "TS03",
+        "NU02",
+        "NU12",
+        "NU25",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ]
+    }
+  },
+  "scale": {
+    "exact_ms_per_query": 1.7085,
+    "M=8,ef=16": {
+      "recall@10_vs_exact": 0.582,
+      "ms_per_query": 0.0266,
+      "build_s": 5.3553
+    },
+    "M=8,ef=64": {
+      "recall@10_vs_exact": 0.844,
+      "ms_per_query": 0.0774,
+      "build_s": 5.3553
+    },
+    "M=8,ef=256": {
+      "recall@10_vs_exact": 0.9775,
+      "ms_per_query": 0.2226,
+      "build_s": 5.3553
+    },
+    "M=16,ef=16": {
+      "recall@10_vs_exact": 0.8995,
+      "ms_per_query": 0.0485,
+      "build_s": 9.3287
+    },
+    "M=16,ef=64": {
+      "recall@10_vs_exact": 0.9835,
+      "ms_per_query": 0.1151,
+      "build_s": 9.3287
+    },
+    "M=16,ef=256": {
+      "recall@10_vs_exact": 0.9955,
+      "ms_per_query": 0.3405,
+      "build_s": 9.3287
+    },
+    "M=32,ef=16": {
+      "recall@10_vs_exact": 0.9625,
+      "ms_per_query": 0.0556,
+      "build_s": 13.5982
+    },
+    "M=32,ef=64": {
+      "recall@10_vs_exact": 0.995,
+      "ms_per_query": 0.1476,
+      "build_s": 13.5982
+    },
+    "M=32,ef=256": {
+      "recall@10_vs_exact": 0.9995,
+      "ms_per_query": 0.4626,
+      "build_s": 13.5982
+    },
+    "note": "100,000 synthetic vectors = real chunk embeddings + Gaussian noise; 200 noisy queries; single-thread query timing."
+  }
+}

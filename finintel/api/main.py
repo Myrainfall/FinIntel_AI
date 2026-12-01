@@ -171,6 +171,24 @@ def quant_metrics(user: User = Depends(current_user)):
     return {"metrics": m, "champion": registry.champion(), "registry_history": registry.history()}
 
 
+@app.get("/api/quant/v2")
+def quant_v2(user: User = Depends(current_user)):
+    """DM-001 v2 development analysis, candidate metrics and the (simulated) independent validation."""
+    a = _json(ROOT / "artifacts" / "quant" / "v2" / "analysis.json") or {}
+    m = _json(ROOT / "artifacts" / "quant" / "v2" / "metrics.json") or {}
+    v = _json(ROOT / "artifacts" / "validation" / "v2" / "validation_results.json") or {}
+    slim = {k: {s: {x: r[s][x] for x in ("roc_auc", "roc_auc_ci95", "pr_auc", "ks", "brier", "ece", "pred_to_obs")} for s in ("validation", "test", "oot")}
+            for k, r in m.get("models", {}).items()}
+    return {"provenance": a.get("provenance"), "eda_by_year": a.get("eda", {}).get("by_year"), "leakage": a.get("leakage"),
+            "vif": a.get("correlation", {}).get("vif"), "high_correlation_pairs": a.get("correlation", {}).get("high_correlation_pairs"),
+            "imbalance": a.get("imbalance"), "missingness": a.get("missingness", {}).get("by_field"),
+            "champion_rule": m.get("champion_rule"), "candidates": slim, "tuning_best": {k: v_["best"] for k, v_ in m.get("tuning", {}).items()},
+            "shap": m.get("shap", {}).get("global"), "figures": m.get("figures", []), "validation": v}
+
+
+app.mount("/figures", StaticFiles(directory=ROOT / "docs" / "models" / "figures", check_dir=False), name="figures")
+
+
 @app.get("/api/quant/score/{ticker}")
 def quant_score(ticker: str, user: User = Depends(require(*READ_PORTFOLIO))):
     from finintel.quant.predict import score_issuer
