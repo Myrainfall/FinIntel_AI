@@ -11,3 +11,4 @@ artifacts/*.log
 artifacts/finetune/lora_adapter/checkpoint-*/
 .env
 *.env
+artifacts/**/*.log
