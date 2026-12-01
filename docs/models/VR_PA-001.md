@@ -6,9 +6,9 @@ Independent numerical checks against brute-force repricing:
 
 | Check | Result | Tolerance | Pass |
 |---|---|---|---|
-| Price ↔ yield round trip (max abs error, price points) | 2.08e-10 | 1e-6 | True |
+| Price ↔ yield round trip (max abs error, price points) | 2.13e-10 | 1e-6 | True |
 | Modified duration vs central finite difference (max abs, years) | 6.71e-06 | 1e-3 | True |
-| Convexity vs finite difference (max relative error) | 3.39e-07 | 1e-2 | True |
+| Convexity vs finite difference (max relative error) | 3.34e-07 | 1e-2 | True |
 | Taylor P&L vs full repricing, +200bp (max abs, % of price) | 0.485% | 0.25% | False |
 
 Mean Taylor error at +200bp: 0.0340% of price.

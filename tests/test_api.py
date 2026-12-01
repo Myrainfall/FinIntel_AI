@@ -3,7 +3,18 @@ from fastapi.testclient import TestClient
 
 from finintel.api.main import app
 
-client = TestClient(app)
+import pytest as _pytest
+
+
+@_pytest.fixture(scope="module", autouse=True)
+def _client():
+    global client
+    with TestClient(app) as c:  # context manager runs the startup hook (seeds governance DB on a fresh checkout)
+        client = c
+        yield
+
+
+client = None
 H = lambda u: {"X-User": u}  # noqa: E731
 
 
