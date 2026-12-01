@@ -1,0 +1,444 @@
+{
+  "systems": {
+    "real_test": {
+      "base_engineered": {
+        "metrics": {
+          "n_docs": 42,
+          "n_gold_items": 42,
+          "n_pred_items": 63,
+          "json_valid_rate": 1.0,
+          "schema_valid_rate": 0.7857142857142857,
+          "issuer_accuracy": 0.5476190476190477,
+          "exact_match": 0.0,
+          "item": {
+            "precision": 0.031746031746031744,
+            "recall": 0.047619047619047616,
+            "f1": 0.03809523809523809
+          },
+          "item_span_only": {
+            "precision": 0.2222222222222222,
+            "recall": 0.3333333333333333,
+            "f1": 0.26666666666666666
+          },
+          "item_all_fields": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matched_direction_accuracy": 0.5,
+          "matched_severity_accuracy": 0.5,
+          "matched_driver_token_f1": 0.5555555555555556,
+          "matched_values_precision": 0.0,
+          "matched_values_recall": 0.0,
+          "groundedness": 0.6825396825396826,
+          "hallucinated_items": 20,
+          "hallucination_rate": 0.31746031746031744,
+          "negative_docs": 8,
+          "false_risk_rate_on_negative_docs": 0.375,
+          "extraction_accuracy": 0.0
+        },
+        "throughput": {
+          "wall_seconds": 571.6,
+          "seconds_per_doc_batched": 13.61,
+          "mean_input_tokens": 553.5,
+          "mean_output_tokens": 177.5,
+          "p95_seconds_per_doc_batched": 16.67
+        }
+      },
+      "base_fewshot": {
+        "metrics": {
+          "n_docs": 42,
+          "n_gold_items": 42,
+          "n_pred_items": 60,
+          "json_valid_rate": 0.9523809523809523,
+          "schema_valid_rate": 0.07142857142857142,
+          "issuer_accuracy": 0.5476190476190477,
+          "exact_match": 0.0,
+          "item": {
+            "precision": 0.06666666666666667,
+            "recall": 0.09523809523809523,
+            "f1": 0.0784313725490196
+          },
+          "item_span_only": {
+            "precision": 0.26666666666666666,
+            "recall": 0.38095238095238093,
+            "f1": 0.3137254901960784
+          },
+          "item_all_fields": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matched_direction_accuracy": 0.25,
+          "matched_severity_accuracy": 0.0,
+          "matched_driver_token_f1": 0.2875,
+          "matched_values_precision": 0.75,
+          "matched_values_recall": 0.625,
+          "groundedness": 0.3333333333333333,
+          "hallucinated_items": 40,
+          "hallucination_rate": 0.6666666666666666,
+          "negative_docs": 8,
+          "false_risk_rate_on_negative_docs": 0.875,
+          "extraction_accuracy": 0.0
+        },
+        "throughput": {
+          "wall_seconds": 432.9,
+          "seconds_per_doc_batched": 10.31,
+          "mean_input_tokens": 1025.5,
+          "mean_output_tokens": 118.4,
+          "p95_seconds_per_doc_batched": 12.88
+        }
+      },
+      "base_minimal": {
+        "metrics": {
+          "n_docs": 42,
+          "n_gold_items": 42,
+          "n_pred_items": 0,
+          "json_valid_rate": 1.0,
+          "schema_valid_rate": 0.0,
+          "issuer_accuracy": 0.0,
+          "exact_match": 0.0,
+          "item": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "item_span_only": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "item_all_fields": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matched_direction_accuracy": 0.0,
+          "matched_severity_accuracy": 0.0,
+          "matched_driver_token_f1": 0.0,
+          "matched_values_precision": 0.0,
+          "matched_values_recall": 0.0,
+          "groundedness": 1.0,
+          "hallucinated_items": 0,
+          "hallucination_rate": 0.0,
+          "negative_docs": 8,
+          "false_risk_rate_on_negative_docs": 0.0,
+          "extraction_accuracy": 0.0
+        },
+        "throughput": {
+          "wall_seconds": 214.2,
+          "seconds_per_doc_batched": 5.1,
+          "mean_input_tokens": 148.5,
+          "mean_output_tokens": 93.8,
+          "p95_seconds_per_doc_batched": 6.04
+        }
+      },
+      "ft_lora": {
+        "metrics": {
+          "n_docs": 42,
+          "n_gold_items": 42,
+          "n_pred_items": 49,
+          "json_valid_rate": 0.9761904761904762,
+          "schema_valid_rate": 0.9047619047619048,
+          "issuer_accuracy": 0.4523809523809524,
+          "exact_match": 0.14285714285714285,
+          "item": {
+            "precision": 0.3673469387755102,
+            "recall": 0.42857142857142855,
+            "f1": 0.39560439560439564
+          },
+          "item_span_only": {
+            "precision": 0.6326530612244898,
+            "recall": 0.7380952380952381,
+            "f1": 0.6813186813186813
+          },
+          "item_all_fields": {
+            "precision": 0.2857142857142857,
+            "recall": 0.3333333333333333,
+            "f1": 0.30769230769230765
+          },
+          "matched_direction_accuracy": 0.8888888888888888,
+          "matched_severity_accuracy": 0.7777777777777778,
+          "matched_driver_token_f1": 0.6440035273368606,
+          "matched_values_precision": 0.75,
+          "matched_values_recall": 0.6388888888888888,
+          "groundedness": 0.7959183673469388,
+          "hallucinated_items": 10,
+          "hallucination_rate": 0.20408163265306123,
+          "negative_docs": 8,
+          "false_risk_rate_on_negative_docs": 0.5,
+          "extraction_accuracy": 0.3333333333333333
+        },
+        "throughput": {
+          "wall_seconds": 313.3,
+          "seconds_per_doc_batched": 7.46,
+          "mean_input_tokens": 148.5,
+          "mean_output_tokens": 132.0,
+          "p95_seconds_per_doc_batched": 9.32
+        }
+      }
+    },
+    "test": {
+      "base_engineered": {
+        "metrics": {
+          "n_docs": 120,
+          "n_gold_items": 190,
+          "n_pred_items": 189,
+          "json_valid_rate": 1.0,
+          "schema_valid_rate": 0.75,
+          "issuer_accuracy": 0.9083333333333333,
+          "exact_match": 0.0,
+          "item": {
+            "precision": 0.07936507936507936,
+            "recall": 0.07894736842105263,
+            "f1": 0.079155672823219
+          },
+          "item_span_only": {
+            "precision": 0.47619047619047616,
+            "recall": 0.47368421052631576,
+            "f1": 0.47493403693931396
+          },
+          "item_all_fields": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matched_direction_accuracy": 0.4,
+          "matched_severity_accuracy": 0.2,
+          "matched_driver_token_f1": 0.4777777777777778,
+          "matched_values_precision": 0.0,
+          "matched_values_recall": 0.0,
+          "groundedness": 0.7354497354497355,
+          "hallucinated_items": 50,
+          "hallucination_rate": 0.26455026455026454,
+          "negative_docs": 18,
+          "false_risk_rate_on_negative_docs": 0.4444444444444444,
+          "extraction_accuracy": 0.0
+        },
+        "throughput": {
+          "wall_seconds": 1517.3,
+          "seconds_per_doc_batched": 12.64,
+          "mean_input_tokens": 513.6,
+          "mean_output_tokens": 156.2,
+          "p95_seconds_per_doc_batched": 17.29
+        }
+      },
+      "base_fewshot": {
+        "metrics": {
+          "n_docs": 120,
+          "n_gold_items": 190,
+          "n_pred_items": 213,
+          "json_valid_rate": 1.0,
+          "schema_valid_rate": 0.225,
+          "issuer_accuracy": 0.975,
+          "exact_match": 0.03333333333333333,
+          "item": {
+            "precision": 0.06103286384976526,
+            "recall": 0.06842105263157895,
+            "f1": 0.06451612903225806
+          },
+          "item_span_only": {
+            "precision": 0.49765258215962443,
+            "recall": 0.5578947368421052,
+            "f1": 0.5260545905707196
+          },
+          "item_all_fields": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matched_direction_accuracy": 0.15384615384615385,
+          "matched_severity_accuracy": 0.3076923076923077,
+          "matched_driver_token_f1": 0.6792540792540792,
+          "matched_values_precision": 0.9230769230769231,
+          "matched_values_recall": 0.8846153846153846,
+          "groundedness": 0.6807511737089202,
+          "hallucinated_items": 68,
+          "hallucination_rate": 0.3192488262910798,
+          "negative_docs": 18,
+          "false_risk_rate_on_negative_docs": 0.7777777777777778,
+          "extraction_accuracy": 0.0
+        },
+        "throughput": {
+          "wall_seconds": 1225.8,
+          "seconds_per_doc_batched": 10.21,
+          "mean_input_tokens": 985.6,
+          "mean_output_tokens": 137.6,
+          "p95_seconds_per_doc_batched": 14.39
+        }
+      },
+      "base_minimal": {
+        "metrics": {
+          "n_docs": 120,
+          "n_gold_items": 190,
+          "n_pred_items": 0,
+          "json_valid_rate": 0.9916666666666667,
+          "schema_valid_rate": 0.0,
+          "issuer_accuracy": 0.0,
+          "exact_match": 0.0,
+          "item": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "item_span_only": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "item_all_fields": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "matched_direction_accuracy": 0.0,
+          "matched_severity_accuracy": 0.0,
+          "matched_driver_token_f1": 0.0,
+          "matched_values_precision": 0.0,
+          "matched_values_recall": 0.0,
+          "groundedness": 1.0,
+          "hallucinated_items": 0,
+          "hallucination_rate": 0.0,
+          "negative_docs": 18,
+          "false_risk_rate_on_negative_docs": 0.0,
+          "extraction_accuracy": 0.0
+        },
+        "throughput": {
+          "wall_seconds": 692.4,
+          "seconds_per_doc_batched": 5.77,
+          "mean_input_tokens": 108.6,
+          "mean_output_tokens": 103.2,
+          "p95_seconds_per_doc_batched": 9.35
+        }
+      },
+      "ft_lora": {
+        "metrics": {
+          "n_docs": 120,
+          "n_gold_items": 190,
+          "n_pred_items": 187,
+          "json_valid_rate": 1.0,
+          "schema_valid_rate": 0.9916666666666667,
+          "issuer_accuracy": 1.0,
+          "exact_match": 0.475,
+          "item": {
+            "precision": 0.7379679144385026,
+            "recall": 0.7263157894736842,
+            "f1": 0.7320954907161804
+          },
+          "item_span_only": {
+            "precision": 0.9679144385026738,
+            "recall": 0.9526315789473684,
+            "f1": 0.9602122015915119
+          },
+          "item_all_fields": {
+            "precision": 0.5561497326203209,
+            "recall": 0.5473684210526316,
+            "f1": 0.5517241379310346
+          },
+          "matched_direction_accuracy": 0.9492753623188406,
+          "matched_severity_accuracy": 0.7681159420289855,
+          "matched_driver_token_f1": 0.4828272371750632,
+          "matched_values_precision": 0.9927536231884058,
+          "matched_values_recall": 0.9855072463768116,
+          "groundedness": 1.0,
+          "hallucinated_items": 0,
+          "hallucination_rate": 0.0,
+          "negative_docs": 18,
+          "false_risk_rate_on_negative_docs": 0.0,
+          "extraction_accuracy": 0.5473684210526316
+        },
+        "throughput": {
+          "wall_seconds": 1029.9,
+          "seconds_per_doc_batched": 8.58,
+          "mean_input_tokens": 108.6,
+          "mean_output_tokens": 142.8,
+          "p95_seconds_per_doc_batched": 10.76
+        }
+      }
+    },
+    "train_sample": {
+      "ft_lora": {
+        "metrics": {
+          "n_docs": 40,
+          "n_gold_items": 58,
+          "n_pred_items": 60,
+          "json_valid_rate": 1.0,
+          "schema_valid_rate": 0.975,
+          "issuer_accuracy": 1.0,
+          "exact_match": 0.725,
+          "item": {
+            "precision": 0.9166666666666666,
+            "recall": 0.9482758620689655,
+            "f1": 0.9322033898305084
+          },
+          "item_span_only": {
+            "precision": 0.95,
+            "recall": 0.9827586206896551,
+            "f1": 0.9661016949152542
+          },
+          "item_all_fields": {
+            "precision": 0.8,
+            "recall": 0.8275862068965517,
+            "f1": 0.8135593220338982
+          },
+          "matched_direction_accuracy": 1.0,
+          "matched_severity_accuracy": 0.8727272727272727,
+          "matched_driver_token_f1": 0.990909090909091,
+          "matched_values_precision": 0.9818181818181818,
+          "matched_values_recall": 0.9818181818181818,
+          "groundedness": 0.9833333333333333,
+          "hallucinated_items": 1,
+          "hallucination_rate": 0.016666666666666666,
+          "negative_docs": 6,
+          "false_risk_rate_on_negative_docs": 0.3333333333333333,
+          "extraction_accuracy": 0.8275862068965517
+        },
+        "throughput": {
+          "wall_seconds": 341.4,
+          "seconds_per_doc_batched": 8.54,
+          "mean_input_tokens": 106.6,
+          "mean_output_tokens": 137.6,
+          "p95_seconds_per_doc_batched": 8.96
+        }
+      }
+    }
+  },
+  "rag": null,
+  "bench": null,
+  "forgetting": null,
+  "training": {
+    "lora_r16": {
+      "version": "2.0.0",
+      "method": "lora",
+      "selected_checkpoint": "step-70",
+      "selected_val_loss": 0.10435713919705936,
+      "train_seconds": 3786.1,
+      "seconds_per_step": 27.04,
+      "optimizer_steps": 140,
+      "trainable_params": 8798208,
+      "trainable_pct": 1.75,
+      "peak_rss_mb": 9723.1
+    }
+  },
+  "costs": {
+    "train_lora_r16_usd": 0.21,
+    "inference_usd_per_1000_docs": {
+      "real_test": {
+        "base_engineered": 0.756,
+        "base_fewshot": 0.573,
+        "base_minimal": 0.283,
+        "ft_lora": 0.414
+      },
+      "test": {
+        "base_engineered": 0.702,
+        "base_fewshot": 0.567,
+        "base_minimal": 0.321,
+        "ft_lora": 0.477
+      },
+      "train_sample": {
+        "ft_lora": 0.474
+      }
+    },
+    "assumption": "CPU time priced at an illustrative $0.2/hour for a 4-vCPU machine; all models run locally (no API fees)."
+  }
+}
