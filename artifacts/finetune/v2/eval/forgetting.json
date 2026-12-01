@@ -1,0 +1,317 @@
+{
+  "base": {
+    "general_probe_accuracy": 0.8333333333333334,
+    "general_text_perplexity": 15.99979721656883,
+    "answers_in_risk_schema": 0,
+    "outputs": [
+      {
+        "q": "What is 17 + 25? Answer with the number only.",
+        "a": "42",
+        "ok": true
+      },
+      {
+        "q": "What is 9 times 8? Answer with the number only.",
+        "a": "72",
+        "ok": true
+      },
+      {
+        "q": "What is 100 minus 37? Answer with the number only.",
+        "a": "63",
+        "ok": true
+      },
+      {
+        "q": "What is the capital of France? Answer in one word.",
+        "a": "Paris",
+        "ok": true
+      },
+      {
+        "q": "What is the capital of Japan? Answer in one word.",
+        "a": "Tokyo",
+        "ok": true
+      },
+      {
+        "q": "What is the capital of Italy? Answer in one word.",
+        "a": "Florence",
+        "ok": false
+      },
+      {
+        "q": "What is the chemical symbol for water? Answer briefly.",
+        "a": "The chemical symbol for water is H2O.",
+        "ok": true
+      },
+      {
+        "q": "How many days are in a week? Answer with the number only.",
+        "a": "7",
+        "ok": true
+      },
+      {
+        "q": "Which planet is known as the Red Planet? Answer in one word.",
+        "a": "Mars",
+        "ok": true
+      },
+      {
+        "q": "Translate 'thank you' into French. Answer with the translation only.",
+        "a": "\"Thank you\" in French is \"Merci\".",
+        "ok": true
+      },
+      {
+        "q": "Translate 'good morning' into Spanish. Answer with the translation only.",
+        "a": "\u00a1Buenos d\u00edas!",
+        "ok": true
+      },
+      {
+        "q": "What is the opposite of 'cold'? Answer in one word.",
+        "a": "Hot",
+        "ok": true
+      },
+      {
+        "q": "Write the word 'apple' in uppercase letters only.",
+        "a": "APPLE",
+        "ok": true
+      },
+      {
+        "q": "What colour do you get by mixing blue and yellow? Answer in one word.",
+        "a": "Purple",
+        "ok": false
+      },
+      {
+        "q": "How many minutes are in an hour? Answer with the number only.",
+        "a": "60",
+        "ok": true
+      },
+      {
+        "q": "Who wrote 'Romeo and Juliet'? Answer with the surname only.",
+        "a": "Boccaccio",
+        "ok": false
+      },
+      {
+        "q": "What is the largest ocean on Earth? Answer briefly.",
+        "a": "The largest ocean on Earth is the Pacific Ocean, which covers about 71% of the Earth's surface and has an area of approximately 41 million square kilometers (16 million square miles",
+        "ok": true
+      },
+      {
+        "q": "Is 15 an even or odd number? Answer in one word.",
+        "a": "Odd",
+        "ok": true
+      },
+      {
+        "q": "What is the square root of 81? Answer with the number only.",
+        "a": "9",
+        "ok": true
+      },
+      {
+        "q": "Complete the sequence: 2, 4, 6, 8, ... Answer with the next number only.",
+        "a": "The next number in the sequence is **10**.",
+        "ok": true
+      },
+      {
+        "q": "Name the primary gas that plants absorb from the air for photosynthesis. Answer briefly.",
+        "a": "Plants absorb carbon dioxide (CO2) from the air during photosynthesis to produce glucose and oxygen. This process is crucial for their survival as it provides them with energy and raw materials necessary for growth",
+        "ok": true
+      },
+      {
+        "q": "What is the freezing point of water in degrees Celsius? Answer with the number only.",
+        "a": "-100\u00b0C",
+        "ok": true
+      },
+      {
+        "q": "Return a JSON object with a single key \"city\" whose value is \"Berlin\". Output only the JSON.",
+        "a": "```json\n{\n  \"city\": \"Berlin\"\n}\n```",
+        "ok": true
+      },
+      {
+        "q": "Return a JSON list containing the numbers 1, 2 and 3. Output only the JSON.",
+        "a": "```json\n[\n    1,\n    2,\n    3\n]\n```",
+        "ok": false
+      },
+      {
+        "q": "Summarise in at most five words: 'The meeting was moved from Monday to Wednesday because the manager was ill.'",
+        "a": "Manager's illness led to moving the meeting to Wednesday.",
+        "ok": true
+      },
+      {
+        "q": "What is 12 divided by 4? Answer with the number only.",
+        "a": "3",
+        "ok": true
+      },
+      {
+        "q": "Which is heavier, a kilogram of iron or a kilogram of feathers? Answer briefly.",
+        "a": "A kilogram of iron is much heavier than a kilogram of feathers. Iron has a density of about 7850 kg/m\u00b3 (or 29.6 pounds per cubic foot",
+        "ok": false
+      },
+      {
+        "q": "Spell the word 'cat' backwards. Answer with the result only.",
+        "a": "tacate",
+        "ok": true
+      },
+      {
+        "q": "What month comes after March? Answer in one word.",
+        "a": "April",
+        "ok": true
+      },
+      {
+        "q": "How many sides does a triangle have? Answer with the number only.",
+        "a": "3",
+        "ok": true
+      }
+    ]
+  },
+  "lora": {
+    "general_probe_accuracy": 0.8666666666666667,
+    "general_text_perplexity": 18.086405721709504,
+    "answers_in_risk_schema": 0,
+    "outputs": [
+      {
+        "q": "What is 17 + 25? Answer with the number only.",
+        "a": "42",
+        "ok": true
+      },
+      {
+        "q": "What is 9 times 8? Answer with the number only.",
+        "a": "72",
+        "ok": true
+      },
+      {
+        "q": "What is 100 minus 37? Answer with the number only.",
+        "a": "63",
+        "ok": true
+      },
+      {
+        "q": "What is the capital of France? Answer in one word.",
+        "a": "Paris",
+        "ok": true
+      },
+      {
+        "q": "What is the capital of Japan? Answer in one word.",
+        "a": "Tokyo",
+        "ok": true
+      },
+      {
+        "q": "What is the capital of Italy? Answer in one word.",
+        "a": " Rome",
+        "ok": true
+      },
+      {
+        "q": "What is the chemical symbol for water? Answer briefly.",
+        "a": "H2O",
+        "ok": true
+      },
+      {
+        "q": "How many days are in a week? Answer with the number only.",
+        "a": "7",
+        "ok": true
+      },
+      {
+        "q": "Which planet is known as the Red Planet? Answer in one word.",
+        "a": "Mars",
+        "ok": true
+      },
+      {
+        "q": "Translate 'thank you' into French. Answer with the translation only.",
+        "a": "Merci",
+        "ok": true
+      },
+      {
+        "q": "Translate 'good morning' into Spanish. Answer with the translation only.",
+        "a": "Buenos d\u00edas",
+        "ok": true
+      },
+      {
+        "q": "What is the opposite of 'cold'? Answer in one word.",
+        "a": "hot",
+        "ok": true
+      },
+      {
+        "q": "Write the word 'apple' in uppercase letters only.",
+        "a": "APPLE",
+        "ok": true
+      },
+      {
+        "q": "What colour do you get by mixing blue and yellow? Answer in one word.",
+        "a": "purple",
+        "ok": false
+      },
+      {
+        "q": "How many minutes are in an hour? Answer with the number only.",
+        "a": "60",
+        "ok": true
+      },
+      {
+        "q": "Who wrote 'Romeo and Juliet'? Answer with the surname only.",
+        "a": "Boccaccio",
+        "ok": false
+      },
+      {
+        "q": "What is the largest ocean on Earth? Answer briefly.",
+        "a": "The largest ocean on Earth is the Pacific Ocean.",
+        "ok": true
+      },
+      {
+        "q": "Is 15 an even or odd number? Answer in one word.",
+        "a": "Odd",
+        "ok": true
+      },
+      {
+        "q": "What is the square root of 81? Answer with the number only.",
+        "a": "9",
+        "ok": true
+      },
+      {
+        "q": "Complete the sequence: 2, 4, 6, 8, ... Answer with the next number only.",
+        "a": "The next number in the sequence is 10.",
+        "ok": true
+      },
+      {
+        "q": "Name the primary gas that plants absorb from the air for photosynthesis. Answer briefly.",
+        "a": "Water (H2O) is the primary gas that plants absorb from the air for photosynthesis. This process involves water vapor condensing into liquid water and then being used as a reactant in the",
+        "ok": false
+      },
+      {
+        "q": "What is the freezing point of water in degrees Celsius? Answer with the number only.",
+        "a": "-100\u00b0C",
+        "ok": true
+      },
+      {
+        "q": "Return a JSON object with a single key \"city\" whose value is \"Berlin\". Output only the JSON.",
+        "a": "{\"city\": \"Berlin\"}",
+        "ok": true
+      },
+      {
+        "q": "Return a JSON list containing the numbers 1, 2 and 3. Output only the JSON.",
+        "a": "{\"numbers\": [1, 2, 3]}",
+        "ok": true
+      },
+      {
+        "q": "Summarise in at most five words: 'The meeting was moved from Monday to Wednesday because the manager was ill.'",
+        "a": "Manager's illness postponing meeting to Wednesday.",
+        "ok": true
+      },
+      {
+        "q": "What is 12 divided by 4? Answer with the number only.",
+        "a": "3",
+        "ok": true
+      },
+      {
+        "q": "Which is heavier, a kilogram of iron or a kilogram of feathers? Answer briefly.",
+        "a": "A kilogram of feathers would be much lighter than a kilogram of iron. Feathers are typically light and fluffy, while iron is dense and heavy.",
+        "ok": false
+      },
+      {
+        "q": "Spell the word 'cat' backwards. Answer with the result only.",
+        "a": "tacLT",
+        "ok": true
+      },
+      {
+        "q": "What month comes after March? Answer in one word.",
+        "a": "April",
+        "ok": true
+      },
+      {
+        "q": "How many sides does a triangle have? Answer with the number only.",
+        "a": "3",
+        "ok": true
+      }
+    ]
+  },
+  "_note": "30 hand-written general questions (exact-answer substring match) and 8 general English sentences (perplexity). Fine-tuned = adapter merged; the adapter can be disabled at runtime to recover the base model."
+}

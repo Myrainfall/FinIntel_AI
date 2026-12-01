@@ -422,7 +422,19 @@
     "note": "Precision is measured against items annotated on the gold passage only; retrieved chunks can contain other genuine but unannotated risks, so precision is a lower bound."
   },
   "bench": null,
-  "forgetting": null,
+  "forgetting": {
+    "base": {
+      "general_probe_accuracy": 0.8333333333333334,
+      "general_text_perplexity": 15.99979721656883,
+      "answers_in_risk_schema": 0
+    },
+    "lora": {
+      "general_probe_accuracy": 0.8666666666666667,
+      "general_text_perplexity": 18.086405721709504,
+      "answers_in_risk_schema": 0
+    },
+    "_note": "30 hand-written general questions (exact-answer substring match) and 8 general English sentences (perplexity). Fine-tuned = adapter merged; the adapter can be disabled at runtime to recover the base model."
+  },
   "training": {
     "lora_r16": {
       "version": "2.0.0",
@@ -435,6 +447,141 @@
       "trainable_params": 8798208,
       "trainable_pct": 1.75,
       "peak_rss_mb": 9723.1
+    }
+  },
+  "guarded": {
+    "_note": "Post-hoc: defined after the first results were seen; not part of the pre-declared decision rule.",
+    "real_test": {
+      "base_engineered": {
+        "item": {
+          "precision": 0.023809523809523808,
+          "recall": 0.023809523809523808,
+          "f1": 0.023809523809523808
+        },
+        "item_all_fields": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "hallucination_rate": 0.0,
+        "false_risk_rate_on_negative_docs": 0.25,
+        "n_pred_items": 42,
+        "items_rejected_by_guard": 21
+      },
+      "base_fewshot": {
+        "item": {
+          "precision": 0.2857142857142857,
+          "recall": 0.047619047619047616,
+          "f1": 0.08163265306122448
+        },
+        "item_all_fields": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "hallucination_rate": 0.0,
+        "false_risk_rate_on_negative_docs": 0.0,
+        "n_pred_items": 7,
+        "items_rejected_by_guard": 53
+      },
+      "base_minimal": {
+        "item": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "item_all_fields": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "hallucination_rate": 0.0,
+        "false_risk_rate_on_negative_docs": 0.0,
+        "n_pred_items": 0,
+        "items_rejected_by_guard": 0
+      },
+      "ft_lora": {
+        "item": {
+          "precision": 0.41025641025641024,
+          "recall": 0.38095238095238093,
+          "f1": 0.39506172839506165
+        },
+        "item_all_fields": {
+          "precision": 0.3333333333333333,
+          "recall": 0.30952380952380953,
+          "f1": 0.3209876543209877
+        },
+        "hallucination_rate": 0.0,
+        "false_risk_rate_on_negative_docs": 0.125,
+        "n_pred_items": 39,
+        "items_rejected_by_guard": 10
+      }
+    },
+    "test": {
+      "base_engineered": {
+        "item": {
+          "precision": 0.09375,
+          "recall": 0.06315789473684211,
+          "f1": 0.07547169811320754
+        },
+        "item_all_fields": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "hallucination_rate": 0.0,
+        "false_risk_rate_on_negative_docs": 0.3888888888888889,
+        "n_pred_items": 128,
+        "items_rejected_by_guard": 61
+      },
+      "base_fewshot": {
+        "item": {
+          "precision": 0.13846153846153847,
+          "recall": 0.04736842105263158,
+          "f1": 0.07058823529411765
+        },
+        "item_all_fields": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "hallucination_rate": 0.0,
+        "false_risk_rate_on_negative_docs": 0.1111111111111111,
+        "n_pred_items": 65,
+        "items_rejected_by_guard": 148
+      },
+      "base_minimal": {
+        "item": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "item_all_fields": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "hallucination_rate": 0.0,
+        "false_risk_rate_on_negative_docs": 0.0,
+        "n_pred_items": 0,
+        "items_rejected_by_guard": 0
+      },
+      "ft_lora": {
+        "item": {
+          "precision": 0.7419354838709677,
+          "recall": 0.7263157894736842,
+          "f1": 0.7340425531914895
+        },
+        "item_all_fields": {
+          "precision": 0.5591397849462365,
+          "recall": 0.5473684210526316,
+          "f1": 0.5531914893617021
+        },
+        "hallucination_rate": 0.0,
+        "false_risk_rate_on_negative_docs": 0.0,
+        "n_pred_items": 186,
+        "items_rejected_by_guard": 1
+      }
     }
   },
   "costs": {
