@@ -49,6 +49,19 @@ def main():
                          ("real_test", "Real SEC 10-K passages (test only)"), ("train_sample", "Training sample (40)")):
         if split in R["systems"]:
             out += [f"### {title}", systems_table(split, R), ""]
+    if R.get("guarded"):
+        G = R["guarded"]
+        out += ["### After the serving guard (post-hoc; not part of the decision rule)", G.get("_note", ""), "",
+                "| Split | System | Item P | Item R | Item F1 | F1 all fields | Halluc. rate | False-risk | Items rejected |",
+                "|---|---|---|---|---|---|---|---|---|"]
+        for split in ("test", "real_test"):
+            for k in NAMES:
+                if k in G.get(split, {}):
+                    g = G[split][k]
+                    out.append(f"| {split} | {NAMES[k]} | {f(g['item']['precision'])} | {f(g['item']['recall'])} | {f(g['item']['f1'])} | "
+                               f"{f(g['item_all_fields']['f1'])} | {f(g['hallucination_rate'])} | {f(g['false_risk_rate_on_negative_docs'])} | "
+                               f"{g['items_rejected_by_guard']} |")
+        out.append("")
     if R.get("rag"):
         g = R["rag"]
         out += ["### Fine-tuned + RAG (real positives)", "| Metric | Value |", "|---|---|"]

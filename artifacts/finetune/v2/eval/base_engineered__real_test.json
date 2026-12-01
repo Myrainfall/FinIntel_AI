@@ -1,0 +1,427 @@
+{
+  "system": "base_engineered",
+  "split": "real_test",
+  "n": 42,
+  "metrics": {
+    "n_docs": 42,
+    "n_gold_items": 42,
+    "n_pred_items": 63,
+    "json_valid_rate": 1.0,
+    "schema_valid_rate": 0.7857142857142857,
+    "issuer_accuracy": 0.5476190476190477,
+    "exact_match": 0.0,
+    "item": {
+      "precision": 0.031746031746031744,
+      "recall": 0.047619047619047616,
+      "f1": 0.03809523809523809
+    },
+    "item_span_only": {
+      "precision": 0.2222222222222222,
+      "recall": 0.3333333333333333,
+      "f1": 0.26666666666666666
+    },
+    "item_all_fields": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "matched_direction_accuracy": 0.5,
+    "matched_severity_accuracy": 0.5,
+    "matched_driver_token_f1": 0.5555555555555556,
+    "matched_values_precision": 0.0,
+    "matched_values_recall": 0.0,
+    "groundedness": 0.6825396825396826,
+    "hallucinated_items": 20,
+    "hallucination_rate": 0.31746031746031744,
+    "negative_docs": 8,
+    "false_risk_rate_on_negative_docs": 0.375,
+    "extraction_accuracy": 0.0
+  },
+  "throughput": {
+    "wall_seconds": 571.6,
+    "seconds_per_doc_batched": 13.61,
+    "mean_input_tokens": 553.5,
+    "mean_output_tokens": 177.5,
+    "p95_seconds_per_doc_batched": 16.67
+  },
+  "outputs": [
+    {
+      "id": "real-000",
+      "raw": "{\n  \"issuer\": \"American Airlines Group Inc.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"annual interest rates increasing\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Annual interest rates increasing 100 basis points\"\n    }\n  ]\n}",
+      "n_pred": 1,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-001",
+      "raw": "{\n  \"issuer\": \"American Airlines Group Inc.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"net cash provided by operating activities\",\n      \"direction\": \"decreasing\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The company reported a $3.1 billion and $4.0 billion net cash provided by operating activities in 2025 and 2024, respectively.\"\n    }\n  ]\n}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-002",
+      "raw": "{\n  \"issuer\": \"AMC ENTERTAINMENT HOLDINGS, INC.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"revenue decline\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The company's revenues have declined significantly since the last fiscal year.\"\n    },\n    {\n      \"category\": \"leverage\",\n      \"driver\": \"debt level\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The company has a high level of debt compared to its revenue.\"\n    }\n  ]\n}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-003",
+      "raw": "{\n  \"issuer\": \"AMC ENTERTAINMENT HOLDINGS, INC.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"debt levels\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The company's debt levels are high\"\n    },\n    {\n      \"category\": \"interest_rate\",\n      \"driver\": \"debt levels\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Interest rates are expected to increase\"\n    }\n  ]\n}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-004",
+      "raw": "{\n  \"issuer\": \"AMC ENTERTAINMENT HOLDINGS, INC.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"market price of our Common Stock declines\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The market price of our Common Stock declined significantly.\"\n    },\n    {\n      \"category\": \"leverage\",\n      \"driver\": \"fair value of our debt declines\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Our debt has been rated AA+ and we have a strong financial position.\"\n    }\n  ]\n}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-005",
+      "raw": "{\n  \"issuer\": \"BOEING CO.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"pension plan funding status\",\n      \"direction\": \"improving\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Our pension plans were $4.3 billion and $4.8 billion underfunded as measured under U.S. GAAP on an ERISA basis, which we do not expect to make significant contributions to our pension plans in 2026.\"\n    }\n  ]\n}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-006",
+      "raw": "{\n  \"issuer\": \"BOEING CO.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"customer financing commitments totaling $15.2 billion and $17.1 billion at December 31, 2025 and 2024\",\n      \"direction\": \"stable\",\n      \"severity\": \"medium\",\n      \"values\": [],\n      \"evidence\": \"We anticipate that we will not be required to fund a significant portion of our financing commitments as we continue to work with third party financiers to provide alternative financing to customers.\"\n    }\n  ]\n}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-007",
+      "raw": "{\n  \"issuer\": \"BOEING CO.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"change in underlying operational assumptions\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Changes in underlying operational assumptions\"\n    },\n    {\n      \"category\": \"leverage\",\n      \"driver\": \"ability to implement planned risk mitigation plans\",\n      \"direction\": \"stable\",\n      \"severity\": \"medium\",\n      \"values\": [],\n      \"evidence\": \"Unable to implement planned risk mitigation plans\"\n    },\n    {\n      \"category\": \"refinancing\",\n      \"driver\": \"failure to achieve productivity targets\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Failure to achieve productivity targets\"\n    },\n    {\n      \"category\": \"interest_rate\",\n      \"driver\": \"supplier shortages\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Supplier shortages\"\n    },\n    {\n      \"category\": \"currency\",\n      \"driver\": \"quality issues\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Quality issues\"\n    },\n    {\n      \"category\": \"commodity\",\n      \"driver\": \"pricing issues\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Pricing issues\"\n    }\n  ]\n}",
+      "n_pred": 6,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-008",
+      "raw": "{\n  \"issuer\": \"BOEING CO.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"contracts with the Society of Professional Engineering Employees in Aerospace\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The contracts represent approximately 16,000 Boeing employees\"\n    }\n  ]\n}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-009",
+      "raw": "{\n  \"issuer\": \"BOEING CO.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"revenue decrease\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Revenues decreased by $11,277 million in 2024 compared with 2023\"\n    },\n    {\n      \"category\": \"leverage\",\n      \"driver\": \"revenue decrease\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"BDS revenues decreased by $1,015 million primarily due to higher net unfavorable cumulative contract catch-up adjustments on major fixed-price development programs\"\n    },\n    {\n      \"category\": \"refinancing\",\n      \"driver\": \"revenue decrease\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"BGS revenues increased by $827 million primarily due to higher commercial services revenue\"\n    }\n  ]\n}",
+      "n_pred": 3,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-010",
+      "raw": "{\n  \"issuer\": \"Carnival Corp Ltd.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"decrease in average interest rates\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The decrease in average interest rates\"\n    },\n    {\n      \"category\": \"leverage\",\n      \"driver\": \"decrease in total debt\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Decrease in total debt\"\n    },\n    {\n      \"category\": \"commodity\",\n      \"driver\": \"increase in capitalized interest\",\n      \"direction\": \"improving\",\n      \"severity\": \"medium\",\n      \"values\": [],\n      \"evidence\": \"Increase in capitalized interest\"\n    }\n  ]\n}",
+      "n_pred": 3,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-011",
+      "raw": "{\n  \"issuer\": \"Carnival Corp Ltd.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"debt transactions\",\n      \"direction\": \"improving\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The increase in debt extinguishment and modification costs was due to debt transactions occurring during the respective periods.\"\n    }\n  ]\n}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-012",
+      "raw": "{\"issuer\": \"Carnival Corp Ltd.\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"cash and cash equivalents + available for borrowing under our multicurrency revolving credit facility\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [], \"evidence\": \"We had $6.4 billion of liquidity including $1.9 billion of cash and cash equivalents and $4.5 billion available for borrowing under our multicurrency revolving credit facility.\"}}}",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-013",
+      "raw": "{\n  \"issuer\": \"CVS Health Corp.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"cash flow\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The company's cash flow is expected to improve\"\n    },\n    {\n      \"category\": \"leverage\",\n      \"driver\": \"debt levels\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The company's debt levels are expected to increase\"\n    },\n    {\n      \"category\": \"refinancing\",\n      \"driver\": \"debt restructuring\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The company may need to refinance its debt\"\n    },\n    {\n      \"category\": \"interest_rate\",\n      \"driver\": \"interest rates\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Interest rates are expected to rise\"\n    },\n    {\n      \"category\": \"currency\",\n      \"driver\": \"currencies\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The company's currency is expected to depreciate\"\n    },\n    {\n      \"category\": \"commodity\",\n      \"driver\": \"commodities\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The company's commodity prices are expected to decline\"\n    },\n    {\n      \"category\": \"profitability\",\n      \"driver\": \"operating margins\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The company's operating margins are expected to decrease\"\n    },\n    {\n      \"category\": \"demand\",\n      \"driver\": \"customer demand\",\n      \"direction\": \"deter",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-014",
+      "raw": "{\n  \"issuer\": \"Caesars Entertainment, Inc.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"negative cash flow\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"We completed our annual impairment tests as of October 1, 2025.\"\n    },\n    {\n      \"category\": \"leverage\",\n      \"driver\": \"decrease in projected future cash flows\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Our Regional segment\u2019s impairments were due to a decrease in projected future cash flows at certain regional properties primarily due to localized competition within certain markets.\"\n    },\n    {\n      \"category\": \"refinancing\",\n      \"driver\": \"decrease in projected future cash flows\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"We identified three reporting units in the Regional segment with estimated fair values associated with trademarks and goodwill below their respective carrying values and recorded impairments.\"\n    }\n  ]\n}",
+      "n_pred": 3,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-015",
+      "raw": "{\n  \"issuer\": \"Caesars Entertainment, Inc.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"long-term debt\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The face value of long-term debt was $11.9 billion\"\n    }\n  ]\n}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-016",
+      "raw": "{\n  \"issuer\": \"Caesars Entertainment, Inc.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"Term SOFR\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Our annual interest cost would change by approximately $61 million based on gross amounts outstanding at December 31, 2025\"\n    }\n  ]\n}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-017",
+      "raw": "{\n  \"issuer\": \"Caesars Entertainment, Inc.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"increased casino revenues\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The increase in casino revenues was primarily driven by significant growth in iGaming handle coupled with improved iGaming and sports betting hold in our Caesars Digital segment.\"\n    },\n    {\n      \"category\": \"leverage\",\n      \"driver\": \"completion of Caesars Virginia's permanent facility and renovation and expansion of the rebranded Caesars New Orleans\",\n      \"direction\": \"improving\",\n      \"severity\": \"medium\",\n      \"values\": [],\n      \"evidence\": \"These increases were partially offset by declines in net revenues in certain competitive markets in our Regional segment and net revenues in our Las Vegas region which was due to lower customer visitation, consistent with city-wide trends, and lower table games hold compared to the same prior year period.\"\n    }\n  ]\n}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-018",
+      "raw": "{\n  \"issuer\": \"DELTA AIR LINES, INC.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"revenue\",\n      \"direction\": \"stable\",\n      \"severity\": \"medium\",\n      \"values\": [],\n      \"evidence\": \"The company's revenue increased significantly in 2025.\"\n    },\n    {\n      \"category\": \"leverage\",\n      \"driver\": \"operating expenses\",\n      \"direction\": \"decreasing\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Operating expenses decreased by $212 million compared to 2024.\"\n    }\n  ]\n}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-019",
+      "raw": "{\n  \"issuer\": \"DELTA AIR LINES, INC.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"non-fuel unit costs\",\n      \"direction\": \"improving\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Non-fuel unit costs increased 2.4% to 13.86 cents compared to 2024\"\n    }\n  ]\n}",
+      "n_pred": 1,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-020",
+      "raw": "{\n  \"issuer\": \"DELTA AIR LINES, INC.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"strong demand for premium products across our domestic network\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The increase in domestic revenue primarily resulted from strong demand for premium products across our domestic network.\"\n    },\n    {\n      \"category\": \"leverage\",\n      \"driver\": \"delivery of new aircraft that include more premium seat capacity and an increase in yield in premium products compared to main cabin\",\n      \"direction\": \"improving\",\n      \"severity\": \"medium\",\n      \"values\": [],\n      \"evidence\": \"We generated higher growth in premium products revenue compared to main cabin\"\n    }\n  ]\n}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-021",
+      "raw": "{\n  \"issuer\": \"DELTA AIR LINES, INC.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"capacity\",\n      \"direction\": \"improving\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"We continued to invest in our joint venture partnership with Korean Air through the introduction of a new route from Salt Lake City to Seoul-Incheon.\"\n    }\n  ]\n}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-022",
+      "raw": "{\n  \"issuer\": \"FORD MOTOR CO.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"total equity attributable to Ford\",\n      \"direction\": \"improving\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"At December 31, 2024, total equity attributable to Ford was $44.8 billion, an increase of $2.1 billion compared with December 31, 2023.\"\n    },\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"total equity attributable to Ford\",\n      \"direction\": \"decreasing\",\n      \"severity\": \"medium\",\n      \"values\": [],\n      \"evidence\": \"At December 31, 2025, total equity attributable to Ford was $36.0 billion, a decrease of $8.9 billion compared with December 31, 2024.\"\n    }\n  ]\n}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-023",
+      "raw": "{\n  \"issuer\": \"KOHLS Corp.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"higher debt is deteriorating\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Higher debt is deteriorating\"\n    },\n    {\n      \"category\": \"leverage\",\n      \"driver\": \"higher debt is deteriorating\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Higher debt is deteriorating\"\n    },\n    {\n      \"category\": \"refinancing\",\n      \"driver\": \"higher debt is deteriorating\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Higher debt is deteriorating\"\n    },\n    {\n      \"category\": \"interest_rate\",\n      \"driver\": \"higher debt is deteriorating\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Higher debt is deteriorating\"\n    },\n    {\n      \"category\": \"currency\",\n      \"driver\": \"higher debt is deteriorating\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Higher debt is deteriorating\"\n    },\n    {\n      \"category\": \"commodity\",\n      \"driver\": \"higher debt is deteriorating\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Higher debt is deteriorating\"\n    },\n    {\n      \"category\": \"profitability\",\n      \"driver\": \"higher debt is deteriorating\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Higher debt is deteriorating\"\n    },\n    {\n      \"category\": \"demand\",\n      \"driver\": \"higher debt is deteriorating\",\n      \"direction\": \"deteriorating\",\n      \"",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-024",
+      "raw": "{\n  \"issuer\": \"KOHLS Corp.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"inventory management\",\n      \"direction\": \"improving\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Strong inventory management was driven by fewer clearance markdowns, as our inventory decreased 7% to last year, and receipts for the year were down 8%\"\n    }\n  ]\n}",
+      "n_pred": 1,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-025",
+      "raw": "{\n  \"issuer\": \"KOHLS Corp.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"debt levels\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Our Board of Directors declared a quarterly cash dividend of $0.125 per share.\"\n    },\n    {\n      \"category\": \"interest_rate\",\n      \"driver\": \"debt levels\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"In the second quarter of 2025, we issued $360 million in aggregate principal amount of 10.000% senior secured notes due 2030; in addition $353 million in aggregate principal amount of our 4.25% notes matured and were repaid.\"\n    }\n  ]\n}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-026",
+      "raw": "{\n  \"issuer\": \"KOHLS Corp.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"cash and cash equivalents balance increase\",\n      \"direction\": \"improving\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Our period-end cash and cash equivalents balance increased to $674 million from $134 million in 2024.\"\n    }\n  ]\n}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-027",
+      "raw": "{\n  \"issuer\": \"KOHLS Corp.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"higher net income\",\n      \"direction\": \"improving\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Operating cash flow increased due to a higher net income\"\n    }\n  ]\n}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-028",
+      "raw": "{\n  \"issuer\": \"KOHLS Corp.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"cash flow\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Our corporate website is https://corporate.kohls.com. Through the \u201cInvestors\u201d portion of this website, we make available, free of charge, our proxy statements, Annual Reports on Form 10-K, Quarterly Reports on Form 10-Q, Current Reports on Form 8-K, Securities and Exchange Commission (\u201cSEC\u201d) Forms 3, 4, and 5, and any amendments to those reports filed or furnished pursuant to Sections 13(a) and 15(d) of the Securities Exchange Act of 1934, as amended, as soon as reasonably practicable after such material has been filed with, or furnished to, the SEC.\"\n    }\n  ]\n}",
+      "n_pred": 1,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-029",
+      "raw": "{\n  \"issuer\": \"Lumen Technologies, Inc.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"outages in network, hosting, cloud, or IT platforms\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"We experience outages in our network, hosting, cloud, or IT platforms, or failures of our products and services \u2014 including basic and enhanced 911 emergency services.\"\n    },\n    {\n      \"category\": \"leverage\",\n      \"driver\": \"revenue and customer service performance\",\n      \"direction\": \"improving\",\n      \"severity\": \"medium\",\n      \"values\": [],\n      \"evidence\": \"These disruptions expose us to many of the same risks described above for cyber-attacks and may lead to lost revenue, issuance of customer credits or refunds, complete customer loss, regulatory fines, and reputational harm.\"\n    }\n  ]\n}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-030",
+      "raw": "{\n  \"issuer\": \"Macy's, Inc.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"volume of new credit accounts\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Deterioration in economic conditions could adversely affect the volume of new credit accounts\"\n    },\n    {\n      \"category\": \"leverage\",\n      \"driver\": \"amount of credit card program balances\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"These conditions could result in the Company receiving lower payments under the credit card program\"\n    },\n    {\n      \"category\": \"refinancing\",\n      \"driver\": \"program expenses\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"These conditions could result in the Company receiving lower payments under the credit card program\"\n    }\n  ]\n}",
+      "n_pred": 3,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-031",
+      "raw": "{\n  \"issuer\": \"Macy's, Inc.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"inventory purchases\",\n      \"direction\": \"stable\",\n      \"severity\": \"medium\",\n      \"values\": [],\n      \"evidence\": \"We do not maintain any material long-term purchase commitments with our suppliers\"\n    }\n  ]\n}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-032",
+      "raw": "```json\n{\n  \"issuer\": \"Macy's, Inc.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"current cash flow\",\n      \"direction\": \"stable\",\n      \"severity\": \"medium\",\n      \"values\": [],\n      \"evidence\": \"The company maintains a strong liquidity position through various sources such as cash reserves and investments.\"\n    },\n    {\n      \"category\": \"leverage\",\n      \"driver\": \"total assets\",\n      \"direction\": \"stable\",\n      \"severity\": \"medium\",\n      \"values\": [],\n      \"evidence\": \"Leverage levels are managed effectively to support growth while maintaining financial stability.\"\n    },\n    {\n      \"category\": \"refinancing\",\n      \"driver\": \"debt-to-equity ratio\",\n      \"direction\": \"stable\",\n      \"severity\": \"medium\",\n      \"values\": [],\n      \"evidence\": \"Refinancing activities are conducted prudently to manage debt levels and maintain operational efficiency.\"\n    },\n    {\n      \"category\": \"interest_rate\",\n      \"driver\": \"interest rates on loans\",\n      \"direction\": \"stable\",\n      \"severity\": \"medium\",\n      \"values\": [],\n      \"evidence\": \"Interest rate management strategies are in place to mitigate potential risks associated with interest rate fluctuations.\"\n    },\n    {\n      \"category\": \"currency\",\n      \"driver\": \"exchange rates\",\n      \"direction\": \"stable\",\n      \"severity\": \"medium\",\n      \"values\": [],\n      \"evidence\": \"Currency exchange rates are managed to ensure smooth operations and avoid adverse impacts on financial performance.\"\n    },\n    {\n      \"category\": \"commodity\",\n      \"driver\": \"inventory levels\",\n      \"direction\": \"stable\",\n      \"severity\": \"medium\",\n      \"values\": [],\n      \"evidence\": \"Inventory levels are maintained to meet seasonal demands and supply chain needs.\"\n    },\n    {\n      \"category\": \"profitability\",\n      \"driver\": \"net income margins\",\n      \"direction\": \"stable\",\n      \"severity\": \"medium\",\n      \"values\": [],\n      \"evidence\": \"Profitability metrics are monitored regularly to identify areas",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-033",
+      "raw": "{\n  \"issuer\": \"Norwegian Cruise Line Holdings Ltd.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"free liquidity\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The company's financial covenants require free liquidity of no less than $250 million at all times.\"\n    },\n    {\n      \"category\": \"leverage\",\n      \"driver\": \"EBITDA to consolidated debt service ratio\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The ratio is currently at least 1.25 to 1.00 but may improve to 1.50 to 1.00 if free liquidity exceeds $300 million.\"\n    }\n  ]\n}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-034",
+      "raw": "{\n  \"issuer\": \"NEWELL BRANDS INC.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"current cash flow\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Current cash flow is expected to improve\"\n    },\n    {\n      \"category\": \"leverage\",\n      \"driver\": \"debt levels\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Debt levels are expected to increase\"\n    },\n    {\n      \"category\": \"refinancing\",\n      \"driver\": \"renewal rates\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Renewal rates are expected to decrease\"\n    },\n    {\n      \"category\": \"interest_rate\",\n      \"driver\": \"interest rates\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Interest rates are expected to rise\"\n    },\n    {\n      \"category\": \"currency\",\n      \"driver\": \"currencies\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Currencies are expected to weaken\"\n    },\n    {\n      \"category\": \"commodity\",\n      \"driver\": \"commodities\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Commodities prices are expected to decline\"\n    },\n    {\n      \"category\": \"profitability\",\n      \"driver\": \"operating margins\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Operating margins are expected to decrease\"\n    },\n    {\n      \"category\": \"demand\",\n      \"driver\": \"customer demand\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-035",
+      "raw": "{\n  \"issuer\": \"United Airlines Holdings, Inc.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"increased cost provisions\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The Company has $8.6 billion in variable rate debt\"\n    },\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"non-U.S. entities\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"This could affect the Company's solvency\"\n    }\n  ]\n}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-036",
+      "raw": "{\n  \"issuer\": \"United Airlines Holdings, Inc.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"price and availability of aircraft fuel\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The company routinely enters into purchase contracts that are customarily indexed to market prices for aircraft fuel\"\n    }\n  ]\n}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-037",
+      "raw": "{\n  \"issuer\": \"United Airlines Holdings, Inc.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"U.S. dollar strength\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"The result of a uniform 1% strengthening in the value of the U.S. dollar from December 31, 2025 levels relative to each of the currencies in which the Company has foreign currency exposure would result in a decrease in pre-tax income of approximately $12 million for the year ending December 31, 2026.\"\n    }\n  ]\n}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-038",
+      "raw": "{\"issuer\": \"Xerox Holdings Corp.\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"debt levels\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [], \"evidence\": \"We target a leverage ratio of less than 3.0x total debt to EBITDA.\"}}}",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-039",
+      "raw": "{\n  \"issuer\": \"Xerox Holdings Corp.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"revenue growth\",\n      \"direction\": \"improving\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Reinvention's focus on optimizing commercial operations, leveraging acquired businesses, and simplifying the business.\"\n    },\n    {\n      \"category\": \"leverage\",\n      \"driver\": \"revenue growth\",\n      \"direction\": \"improving\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Continued use of GBS to design and implement continuous operating efficiencies.\"\n    }\n  ]\n}",
+      "n_pred": 2,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-040",
+      "raw": "{\n  \"issuer\": \"BOEING CO.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"Core operating earnings/(loss)\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Management believes these core earnings measures provide investors additional insights into operational performance\"\n    },\n    {\n      \"category\": \"leverage\",\n      \"driver\": \"Core operating margins\",\n      \"direction\": \"improving\",\n      \"severity\": \"medium\",\n      \"values\": [],\n      \"evidence\": \"Management believes these core earnings measures provide investors additional insights into operational performance\"\n    },\n    {\n      \"category\": \"refinancing\",\n      \"driver\": \"Core earnings/(loss) per share\",\n      \"direction\": \"deteriorating\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Management believes these core earnings measures provide investors additional insights into operational performance\"\n    }\n  ]\n}",
+      "n_pred": 3,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "real-041",
+      "raw": "{\n  \"issuer\": \"Carnival Corp Ltd.\",\n  \"risks\": [\n    {\n      \"category\": \"liquidity\",\n      \"driver\": \"revenue growth\",\n      \"direction\": \"improving\",\n      \"severity\": \"high\",\n      \"values\": [],\n      \"evidence\": \"Passenger ticket revenues increased by $956 million, or 5.8%, to $17.4 billion in 2025 from $16.5 billion in 2024.\"\n    }\n  ]\n}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    }
+  ]
+}

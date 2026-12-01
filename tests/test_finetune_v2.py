@@ -110,6 +110,13 @@ def test_postprocess_rejects_ungrounded_numbers():
     assert out["rejected_ungrounded"][0]["values_grounded"] is False
 
 
+def test_postprocess_rejects_off_schema_category():
+    text = "Net debt to EBITDA at Acme Holdings rose sharply to 4.9x in 2025."
+    raw = json.dumps({"issuer": "Acme Holdings", "risks": [{**_risk(text), "category": "competition"}]})
+    out = postprocess(raw, text)
+    assert out["risks"] == [] and out["rejected_ungrounded"][0]["in_schema"] is False
+
+
 def test_fewshot_prompt_contains_demonstrations():
     shots = [_row("Text one.", [])]
     msgs = schema.build_messages("Target.", "fewshot", shots)

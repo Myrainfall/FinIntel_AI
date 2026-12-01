@@ -1,0 +1,1129 @@
+{
+  "system": "base_minimal",
+  "split": "test",
+  "n": 120,
+  "metrics": {
+    "n_docs": 120,
+    "n_gold_items": 190,
+    "n_pred_items": 0,
+    "json_valid_rate": 0.9916666666666667,
+    "schema_valid_rate": 0.0,
+    "issuer_accuracy": 0.0,
+    "exact_match": 0.0,
+    "item": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "item_span_only": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "item_all_fields": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "matched_direction_accuracy": 0.0,
+    "matched_severity_accuracy": 0.0,
+    "matched_driver_token_f1": 0.0,
+    "matched_values_precision": 0.0,
+    "matched_values_recall": 0.0,
+    "groundedness": 1.0,
+    "hallucinated_items": 0,
+    "hallucination_rate": 0.0,
+    "negative_docs": 18,
+    "false_risk_rate_on_negative_docs": 0.0,
+    "extraction_accuracy": 0.0
+  },
+  "throughput": {
+    "wall_seconds": 692.4,
+    "seconds_per_doc_batched": 5.77,
+    "mean_input_tokens": 108.6,
+    "mean_output_tokens": 103.2,
+    "p95_seconds_per_doc_batched": 9.35
+  },
+  "outputs": [
+    {
+      "id": "syn-tes-0000",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"company_name\": \"Fairhaven Chemicals\",\n      \"risk_category\": \"Financial Risks\",\n      \"risk_type\": \"Cash Flow Management\",\n      \"impact\": \"Negative\",\n      \"details\": \"In 2020, cash from operations at Fairhaven Chemicals improved significantly by $271.9 million from $247.3 million, indicating a potential negative impact on financial stability.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0001",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Employee behavior\",\n      \"description\": \"Employees were trained on new policies and procedures, which may lead to increased risk of non-compliance with company policies.\"\n    },\n    {\n      \"risk_category\": \"Customer service\",\n      \"description\": \"The company received an industry award for customer service, indicating a positive reputation but also suggesting that there might be some potential for fraud or unethical practices.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0002",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_factor\": \"Risk of liquidity constraints\",\n      \"description\": \"The firm's ability to meet its short-term obligations\"\n    },\n    {\n      \"risk_factor\": \"Risk of operational disruptions\",\n      \"description\": \"Disruptions due to natural disasters or other events\"\n    },\n    {\n      \"risk_factor\": \"Risk of regulatory changes\",\n      \"description\": \"Changes in regulations affecting operations\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0003",
+      "raw": "```json\n{\n  \"debt_risks\": [\n    {\n      \"currency\": \"Dollar\",\n      \"percentage_change\": \"-0.4%\"\n    },\n    {\n      \"currency\": \"Other currency\",\n      \"percentage_change\": \"+0.6%\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0004",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Non-recurring gains\",\n      \"percentage_of_profit\": 28.9,\n      \"source\": \"Non-recurring gains contributed 28.9% of Fairhaven Hotels's pre-tax profit in 2019.\"\n    },\n    {\n      \"risk_category\": \"Site visits\",\n      \"number_of_visits\": 6,\n      \"source\": \"Fairhaven Hotels hosted 6 site visits for analysts during the year.\"\n    },\n    {\n      \"risk_category\": \"Code of Conduct\",\n      \"source\": \"An updated code of conduct was rolled out to employees.\"\n    },\n    {\n      \"risk_category\": \"Industry Award\",\n      \"award_name\": \"Customer Service Industry Award\",\n      \"source\": \"Fairhaven Hotels received an industry award for customer service.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0005",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Debt\",\n      \"risk_type\": \"Debt Denominated in Currencies Other Than Dollar\",\n      \"impact\": \"Materially\",\n      \"details\": \"Saltmarsh Retail Group's debt denominated in currencies other than the dollar increased significantly from 34.5% to 50.0% in 2024.\"\n    },\n    {\n      \"risk_category\": \"Investor Relations\",\n      \"risk_type\": \"Site Visits\",\n      \"impact\": \"Significant\",\n      \"details\": \"Saltmarsh Retail Group hosted 44 site visits for analysts during the year.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0006",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_factor\": \"Net Debt\",\n      \"impact\": \"- modestly\"\n    },\n    {\n      \"risk_factor\": \"Spreads\",\n      \"impact\": \"- noticeably\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0007",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational\",\n      \"description\": \"Site visits by analysts and collective bargaining agreements\"\n    },\n    {\n      \"risk_category\": \"Financial\",\n      \"description\": \"Sustainability report publication date\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0008",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Market Risk\",\n      \"description\": \"The firm's reported forward-looking statements are based on assumptions about market conditions, which can be influenced by economic downturns, geopolitical events, or changes in consumer preferences.\"\n    },\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"The firm faces challenges in managing its operations due to regulatory compliance issues, supply chain disruptions, and potential financial losses from operational errors.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0009",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Supplier Finance\",\n      \"description\": \"Supplier finance programs funded 37.3% of Saltmarsh Logistics's trade payables at the end of 2022, which may impact future performance.\"\n    },\n    {\n      \"risk_category\": \"Trade Payables\",\n      \"description\": \"Steel and aluminium purchases cost Saltmarsh Logistics $115.4m in 2025, which strengthened significantly from $130.1m, indicating potential financial strain.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0010",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Environmental Risks\",\n      \"description\": \"Falcon Materials' accrued environmental remediation liabilities worsened significantly, from $488 million to $552.3 million.\"\n    },\n    {\n      \"risk_category\": \"Operational Risks\",\n      \"description\": \"The firm published a sustainability report in March, but an updated code of conduct was rolled out to employees, which may not fully address operational risks.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0011",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Site visits and reporting: The company's operations are subject to potential disruptions due to increased regulatory scrutiny, which could impact the quality and timeliness of its reports.\"\n    },\n    {\n      \"risk_category\": \"Financial Risk\",\n      \"description\": \"Revenue from sales and marketing: The revenue generated from selling products is dependent on market demand and competition, which can fluctuate unpredictably.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0012",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Debt\",\n      \"description\": \"Debt denominated in currencies other than the dollar at Pioneer Energy, which weakened significantly from 24.1% to 27.9% in 2020.\"\n    },\n    {\n      \"risk_category\": \"Sustainability\",\n      \"description\": \"Steel and aluminum purchases cost Pioneer Energy $214.4m in 2022; that bill decreased sharply from $429.9m.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0013",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational\",\n      \"description\": \"Site visits declined, capacity utilization fell, and labor costs increased.\",\n      \"impact\": \"Potential impact on revenue and profitability\"\n    },\n    {\n      \"risk_category\": \"Financial\",\n      \"description\": \"Wage agreements affected labour costs, which decreased by $286.8m compared to 2020.\",\n      \"impact\": \"Potential impact on financial performance\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0014",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Commodity Purchases\",\n      \"percentage_of_spots\": 32.2,\n      \"description\": \"The company's expectation is for 32.2% of its 2020 commodity purchases to be bought at spot prices.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0015",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_factor\": \"Hosted 71 site visits\",\n      \"impact\": \"Affecting future performance\"\n    },\n    {\n      \"risk_factor\": \"Commodity purchases expected to be bought at spot prices\",\n      \"impact\": \"Affecting future performance\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0016",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Debt\",\n      \"description\": \"Debt denominated in currencies other than the dollar at Pioneer Communications decreased from 41.4% to 62.5%\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0017",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"company_name\": \"Highpoint Materials\",\n      \"date\": \"March\",\n      \"net_debt_change\": \"-$159.4m\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0018",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"company_name\": \"Highpoint Materials\",\n      \"date\": \"2020\",\n      \"change_in_costs\": \"-$532.3m to -$602.6m\",\n      \"updated_code_of_conduct\": \"An updated code of conduct was rolled out to employees\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0019",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"company_name\": \"Greystone Communications\",\n      \"percentage_of_employees_covered\": 89.3,\n      \"net_debt_increased\": \"$1145.0m\",\n      \"site_visits\": 46\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0020",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Debt\",\n      \"description\": \"Net Debt Deterioration: The company reported a slight decrease in its net debt of $380 million from $372.8 million two years prior.\"\n    },\n    {\n      \"risk_category\": \"Customer Service\",\n      \"description\": \"Industry Award: Received an industry award for customer service, which is positive news but may not guarantee future performance.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0021",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Financial Risks\",\n      \"description\": \"Hollins Communications' financial performance, including its customer service awards and steel and aluminum purchase costs.\",\n      \"potential_impact\": \"The company's financial performance may be negatively impacted by these factors.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0022",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Decrease in EBIT margin from 11.3% to 10.4%\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0023",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Supplier Finance\",\n      \"description\": \"Funded 23.5% of Orchard Energy's trade payables at the end of 2023, indicating potential financial risk.\"\n    },\n    {\n      \"risk_category\": \"Employee Training\",\n      \"description\": \"Updated code of conduct to improve employee trust and reduce future risks.\"\n    },\n    {\n      \"risk_category\": \"Operational Performance\",\n      \"description\": \"Capacity utilisation fell sharply from 94.1% in 2019 to 51.2% in 2023, suggesting operational performance issues.\"\n    },\n    {\n      \"risk_category\": \"Currency Risk\",\n      \"description\": \"Debt denominated in currencies other than the dollar at Orchard Energy decreased from 10.0% to 10.9% in 2025, indicating currency risk.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0024",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Financial Risks\",\n      \"description\": \"The company's financial performance is not yet publicly disclosed, and there is a risk that the reported figures may be inaccurate or misleading.\",\n      \"impact\": \"Negative\"\n    },\n    {\n      \"risk_category\": \"Operational Risks\",\n      \"description\": \"The company has recently implemented new policies and procedures, which could lead to operational disruptions or delays.\",\n      \"impact\": \"Negative\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0025",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Financial Risks\",\n      \"description\": \"Worsening labour costs and receiving industry awards\",\n      \"impact\": \"Negative impact on cash flow\"\n    },\n    {\n      \"risk_category\": \"Operational Risks\",\n      \"description\": \"Decrease in cash from operations\",\n      \"impact\": \"Negative impact on liquidity\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0026",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Covenant Headroom: The group had a covenant headroom of 21.0%, which is below the target of 25%. This could lead to increased interest rates, affecting future performance.\"\n    },\n    {\n      \"risk_category\": \"Financial Risk\",\n      \"description\": \"Supplier Finance Programs: The group financed 52.0% of its trade payables at the end of 2022, indicating potential financial strain on the company.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0027",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Financial Risks\",\n      \"description\": \"Cash from Operations: Marginally increased by $749.1M compared to $736.7M in 2023.\",\n      \"source\": \"Hollins Communications\"\n    },\n    {\n      \"risk_category\": \"Sustainability Report\",\n      \"description\": \"Improved spreads on refinancing to 4.5% from 4.6% in 2025.\",\n      \"source\": \"Hollins Communications\"\n    },\n    {\n      \"risk_category\": \"Environmental Remediation Liabilities\",\n      \"description\": \"Strengthened liabilities from $437.5M to $327.8M in 2023.\",\n      \"source\": \"Hollins Communications\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0028",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational\",\n      \"description\": \"Capacity utilisation: 79.2% (moderately) compared to 88.1% in 2024.\",\n      \"impact\": \"Operational risk - Potential loss if capacity utilization falls below target.\"\n    },\n    {\n      \"risk_category\": \"Sustainability\",\n      \"description\": \"Published sustainability report in March, but cash flow remains stable.\",\n      \"impact\": \"Financial risk - Cash flow stability is important for financial health.\"\n    },\n    {\n      \"risk_category\": \"Market\",\n      \"description\": \"Spreads on refinancing decreased marginally, but not significantly.\",\n      \"impact\": \"Market risk - Fluctuations in interest rates can impact profitability.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0029",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"company_name\": \"Maplewood Materials\",\n      \"risk_category\": \"Interest Rate Risk\",\n      \"impact\": \"The company's interest rate on its debt has fallen significantly since 2017.\"\n    },\n    {\n      \"company_name\": \"Maplewood Materials\",\n      \"risk_category\": \"Customer Service Rating\",\n      \"impact\": \"The company received an industry award for customer service and is now more competitive.\"\n    },\n    {\n      \"company_name\": \"Maplewood Materials\",\n      \"risk_category\": \"Sustainability Reporting\",\n      \"impact\": \"The company's sustainability report was updated in March and represents a significant portion of its revenue.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0030",
+      "raw": "```json\n{\n  \"EBIT_margin\": {\n    \"moderate\": true,\n    \"from\": 19.1,\n    \"to\": 20.5,\n    \"description\": \"Several risk factors described elsewhere in this report may affect future performance\"\n  },\n  \"steel_and_aluminium_purchases_cost\": {\n    \"increased\": true,\n    \"amount\": \"$300.1m\",\n    \"previous_value\": \"$195.0m\"\n  }\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0031",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational\",\n      \"description\": \"Pending lawsuits with potential materiality\"\n    },\n    {\n      \"risk_category\": \"Financial\",\n      \"description\": \"Highpoint Holdings' financial performance is subject to fluctuations due to various risk factors\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0032",
+      "raw": "```json\n{\n  \"debt_denominated_in_currencies\": {\n    \"other\": {\n      \"percentage\": 35.6,\n      \"value\": 36.6\n    },\n    \"dollar\": {\n      \"percentage\": 36.6,\n      \"value\": 35.6\n    }\n  },\n  \"spread_on_refinancing\": {\n    \"marginally\": {\n      \"percentage\": 1.2,\n      \"value\": 1.2\n    },\n    \"a_year_ago\": {\n      \"percentage\": 1.2,\n      \"value\": 1.2\n    }\n  },\n  \"risk_factors_desc\": [\n    \"Several risk factors described elsewhere in this report may affect future performance.\"\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0033",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Financial Risks\",\n      \"description\": \"The firm's forward-looking statement about sustainability is based on optimistic assumptions, which may not be accurate or reliable.\",\n      \"potential_impact\": \"This could lead to financial losses if the company's actions do not match these expectations.\"\n    },\n    {\n      \"risk_category\": \"Operational Risks\",\n      \"description\": \"The firm has a history of poor financial performance, including negative cash flow and high debt levels.\",\n      \"potential_impact\": \"These factors could affect the company's ability to meet its financial obligations and maintain its operations.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0034",
+      "raw": "```json\n{\n  \"risk_factors\": [\n    {\n      \"description\": \"Decrease in capacity utilisation\",\n      \"impact\": \"Negative impact on future performance\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0035",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Debt\",\n      \"description\": \"Debt denominated in currencies other than the dollar at Aurora Industries improved from 59.7% to 52.2% in 2024.\",\n      \"impact\": \"This improvement could negatively impact future performance due to potential currency fluctuations.\"\n    },\n    {\n      \"risk_category\": \"Inadequate Capitalization\",\n      \"description\": \"The group has a substantial amount of indebtedness, with $316.0m of borrowings outstanding at the end of 2021.\",\n      \"impact\": \"This debt level could lead to increased financial stress and potentially negative impacts on future performance.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0036",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Covenant Headroom: The company had a covenant headroom of 29.5%, which is below the minimum required by law, indicating potential operational difficulties.\"\n    },\n    {\n      \"risk_category\": \"Financial Risk\",\n      \"description\": \"Borrowing Repricing Risk: The company's borrowing rate will likely reprice to market rates, potentially increasing interest expenses and reducing cash flow.\"\n    },\n    {\n      \"risk_category\": \"Environmental Risk\",\n      \"description\": \"Environmental Remediation Liabilities: The company's environmental remediation liabilities have decreased slightly but remain significant, raising concerns about financial stability.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0037",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_factor\": \"Repricing risk\",\n      \"impact\": \"The company's borrowings will likely reprice to market rates, which could impact their financial stability.\"\n    },\n    {\n      \"risk_factor\": \"Customer service reputation\",\n      \"impact\": \"The company received an industry award for customer service, but this does not necessarily guarantee continued success or profitability.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0038",
+      "raw": "```json\n{\n  \"renewal_risks\": [\n    {\n      \"contract_type\": \"contracts\",\n      \"percentage_renewed\": 45.2,\n      \"source\": \"Foxhall Chemicals\"\n    },\n    {\n      \"code_of_conduct\": \"updated_code_of_conduct\",\n      \"source\": \"Foxhall Chemicals\"\n    },\n    {\n      \"sustainability_report\": \"published_in_march\",\n      \"source\": \"Foxhall Chemicals\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0039",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Financial Risks\",\n      \"description\": \"Customer Service: Brightwater Retail Group received an industry award for customer service.\",\n      \"impact\": \"Positive\"\n    },\n    {\n      \"risk_category\": \"Operational Risks\",\n      \"description\": \"Site Visits: Brightwater Retail Group hosted 63 site visits for analysts during the year.\",\n      \"impact\": \"Negative\"\n    },\n    {\n      \"risk_category\": \"Operating Risks\",\n      \"description\": \"Costs: Steel and aluminum purchases cost Brightwater Retail Group $387.2m in 2019; that bill decreased substantially from $519.3m.\",\n      \"impact\": \"Negative\"\n    },\n    {\n      \"risk_category\": \"Interest Coverage Ratio: EBIT: Brightwater Retail Group's interest coverage ratio was 5.26 times in 2019, which improved significantly to 6.06 times in 2023.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0040",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"company_name\": \"Foxhall Chemicals\",\n      \"renewal_contract_percentage\": 20.7,\n      \"renewal_year\": 2025,\n      \"cost_of_renewal\": \"$405.5 million\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0041",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"company_name\": \"Evergreen Hotels\",\n      \"cost_investment\": \"$517.0m\",\n      \"increase_margin\": \"-$500.8m\",\n      \"award_for_customer_service\": \"industry\",\n      \"accrued_liabilities\": {\n        \"environmental_remediation\": {\n          \"rise_in_value\": \"$72.4m\"\n        }\n      },\n      \"EBIT_coverage_ratio\": {\n        \"over_2020\": \"11.6 times\",\n        \"improvement\": \"substantially\"\n      }\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0042",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_factor\": \"Debt denominated in currencies other than the dollar\",\n      \"impact\": \"-10.7%\",\n      \"description\": \"Improved by 8.0%\"\n    },\n    {\n      \"risk_factor\": \"Forward-looking statements\",\n      \"impact\": \"Increased by 10.7%\",\n      \"description\": \"Improved by 8.0%\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0043",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Market Risk\",\n      \"description\": \"The firm's expectation that 45.2% of its 2020 commodity purchases will be bought at spot prices is a significant risk due to potential fluctuations in global commodity markets.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0044",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risks\",\n      \"description\": \"Customer Service Issues: The industry award for customer service indicates potential operational risks, such as delays or quality issues that could impact customer satisfaction and brand reputation.\"\n    },\n    {\n      \"risk_category\": \"Financial Risks\",\n      \"description\": \"Employee Compensation: Collective bargaining agreements covering 17.8% of employees suggest financial risks related to employee compensation, which could affect profitability and cash flow.\"\n    },\n    {\n      \"risk_category\": \"Market Risk\",\n      \"description\": \"Industry Awards: The mention of receiving industry awards suggests market risk, as these awards might indicate a competitive advantage or a need for innovation in the aerospace industry.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0045",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"company_name\": \"Ashford Chemicals\",\n      \"date\": \"2022\",\n      \"net_debt_change\": \"-$692.3m\",\n      \"code_of_conduct_updated\": \"Yes\",\n      \"site_visits\": \"53\",\n      \"cost_of_purchases\": \"$419.5m\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0046",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Revenue\",\n      \"description\": \"Contracts representing 25.7% of Greystone Communications's revenue are due for renewal, which could lead to financial losses if these contracts do not meet or exceed expectations.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0047",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Decrease in EBIT margin due to sharp decline in revenue and contract renewals.\",\n      \"potential_impact\": \"Potential financial loss if the decrease continues.\"\n    },\n    {\n      \"risk_category\": \"Market Risk\",\n      \"description\": \"Increased risk of losing contracts due to higher spreads on refinancing.\",\n      \"potential_impact\": \"Potential financial loss if the refinancing spreads increase further.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0048",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_factor\": \"Industry awards\",\n      \"impact\": \"Negative\"\n    },\n    {\n      \"risk_factor\": \"Customer service\",\n      \"impact\": \"Positive\"\n    },\n    {\n      \"risk_factor\": \"Site visits\",\n      \"impact\": \"Positive\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0049",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Non-recurring gains\",\n      \"percentage_of_profit\": 39.5,\n      \"description\": \"Ashford Holdings' non-recurring gains contributed 39.5% of its pre-tax profit in 2025\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0050",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Increased capacity utilization and improved customer service may lead to higher operational costs, which could be a risk if not managed effectively.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0051",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational\",\n      \"description\": \"Cash from operations fell by $295.2m from $337.7m in 2023, indicating a potential liquidity issue.\"\n    },\n    {\n      \"risk_category\": \"Environmental\",\n      \"description\": \"Accrued environmental remediation liabilities remain flat at $216.4m from $215.5m in 2024, suggesting ongoing financial pressure.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0052",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational\",\n      \"description\": \"Site visits and reporting: Risk that analyst sites may be visited without proper authorization, leading to potential data breaches or misreporting.\"\n    },\n    {\n      \"risk_category\": \"Financial\",\n      \"description\": \"Sustainability report publication: Risk that the company's financial statements could be misleading due to inaccuracies or omissions in the sustainability report.\"\n    },\n    {\n      \"risk_category\": \"Legal\",\n      \"description\": \"Code of conduct rollout: Risk that employees may not adhere to the new code of conduct, potentially compromising their professional integrity.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0053",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Employee training and updates on new codes of conduct may introduce operational risk due to potential confusion or miscommunication among employees.\"\n    },\n    {\n      \"risk_category\": \"Customer Service Risk\",\n      \"description\": \"Receiving an industry award for customer service could be seen as a positive endorsement, potentially increasing trust but also presenting a risk of perceived favoritism if not properly managed.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0054",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Forward-looking statements\",\n      \"description\": \"The company's forward-looking statements about its financial performance may not be accurate due to various factors such as market conditions, economic indicators, and regulatory changes.\",\n      \"potential_impact\": \"This could lead to inaccurate investment decisions or potential losses if investors rely on these statements.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0055",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Non-recurring gains\",\n      \"percentage_of_profit\": 14.7,\n      \"description\": \"Gains from non-recurring transactions\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0056",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Site visits and awards for customer service are positive indicators of good operational performance.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0057",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational\",\n      \"description\": \"Improved capacity utilisation but with a slight decline in costs.\",\n      \"impact\": \"Negative impact on financial performance.\"\n    },\n    {\n      \"risk_category\": \"Financial\",\n      \"description\": \"Increased costs due to higher steel and aluminum purchases.\",\n      \"impact\": \"Negative impact on financial performance.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0058",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational\",\n      \"description\": \"Deterioration in Labour Costs: Fairhaven Energy's labour costs declined significantly, leading to a decrease in reported earnings.\",\n      \"impact\": \"Negative impact on financial performance\"\n    },\n    {\n      \"risk_category\": \"Financial Reporting\",\n      \"description\": \"Unhedging of Foreign-Currency Cash Flows: The company has left 21.5% of its forecast foreign-currency cash flows unhedged, which could lead to liquidity issues and potential losses if these funds are not managed effectively.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0059",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational\",\n      \"description\": \"Capacity utilisation fell marginally to 75.2% in 2019 from 76.0%, which could impact financial performance.\"\n    },\n    {\n      \"risk_category\": \"Financial\",\n      \"description\": \"Accrued environmental remediation liabilities remained flat at $100.9m from $101.7m, but steel and aluminum purchases increased by $512.6m in 2021, potentially affecting cash flow.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0060",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"company_name\": \"Coldbrook Holdings\",\n      \"renewal_contract_percentage\": 52.4,\n      \"code_of_conduct_updated\": true,\n      \"environmental_liabilities\": {\n        \"rise_in_2022\": 373.2m - 296.4m = 76.8m\n      }\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0061",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Financial Risks\",\n      \"description\": \"Driftwood Health Systems' financial performance: The company reported a significant increase in costs for steel and aluminum, which is expected to affect its cash flow and liquidity.\",\n      \"potential_impact\": \"This could lead to higher interest expenses or reduced cash reserves.\"\n    },\n    {\n      \"risk_category\": \"Operational Risks\",\n      \"description\": \"Purchasing steel and aluminium materials: The increased costs may impact the company's ability to meet production requirements and maintain operational efficiency.\",\n      \"potential_impact\": \"This could result in delays in product delivery and potential supply chain disruptions.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0062",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Interest Rate Risk\",\n      \"description\": \"Interest rates have increased significantly since 2021.\"\n    },\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"The company's financial performance has been affected by a decline in patient volume.\",\n      \"details\": \"EBIT (Earnings Before Interest and Taxes) coverage ratio decreased from 6.59 times to 6.49 times.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0063",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Decrease in EBIT margin from 13.0% to 12.8%\"\n    },\n    {\n      \"risk_category\": \"Market Risk\",\n      \"description\": \"Decrease in EBIT margin due to market conditions\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0064",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_factor\": \"Forward-looking statements\",\n      \"description\": \"Several risk factors described elsewhere in this report may affect future performance.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0065",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Interest Coverage\",\n      \"impact\": \"Positive\",\n      \"value\": 8.50,\n      \"source\": \"EBIT (Earnings Before Interest and Taxes)\"\n    },\n    {\n      \"risk_category\": \"Code of Conduct\",\n      \"impact\": \"Negative\",\n      \"value\": 1.54,\n      \"source\": \"Updated Code of Conduct\"\n    },\n    {\n      \"risk_category\": \"Customer Service\",\n      \"impact\": \"Positive\",\n      \"value\": 3.92,\n      \"source\": \"Industry Award for Customer Service\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0066",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"company_name\": \"Keystone Foods\",\n      \"risk_category\": \"Sustainability\",\n      \"risk_description\": \"Steel and aluminum purchases cost Keystone Foods $147.3m in 2024; that bill increased materially from $96.2m.\",\n      \"impact_on_cash_flow\": \"Spreads on Keystone Foods's refinancing held steady to 4.0% over benchmark in 2019, against 3.9% a year ago.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0067",
+      "raw": "```json\n{\n  \"risk_factors\": [\n    {\n      \"description\": \"Steel and aluminum purchases\",\n      \"impact\": \"$671.8m\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0068",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Debt\",\n      \"description\": \"Debt denominated in currencies other than the dollar at Silverline Retail Group decreased modestly from 15.9% to 15.6%\"\n    },\n    {\n      \"risk_category\": \"Environmental Remediation Liabilities\",\n      \"description\": \"Silverline Retail Group's accrued environmental remediation liabilities increased significantly from $463.4m to $623.3m during 2020\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0069",
+      "raw": "```json\n{\n  \"debt_denominated_in_currencies\": [\n    {\n      \"currency\": \"Dollar\",\n      \"percentage_change\": -0.19\n    },\n    {\n      \"currency\": \"Euro\",\n      \"percentage_change\": 0.07\n    }\n  ],\n  \"sustainability_report_repricing\": 0.582,\n  \"borrowing_repricing_percentage\": 58.2\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0070",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_factor\": \"Debt overhang\",\n      \"description\": \"The company's significant debt level and potential for further growth to be financed by additional borrowing.\"\n    },\n    {\n      \"risk_factor\": \"Operational challenges\",\n      \"description\": \"Potential difficulties in managing operations due to increased financial obligations.\"\n    },\n    {\n      \"risk_factor\": \"Market conditions\",\n      \"description\": \"Changes in market demand or economic conditions that could impact sales and profitability.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0071",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_factor\": \"Hosted site visits\",\n      \"impact\": \"- modestly\"\n    },\n    {\n      \"risk_factor\": \"Cash from operations\",\n      \"impact\": \"- modestly\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0072",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Debt\",\n      \"description\": \"Net Debt Worsened\"\n    },\n    {\n      \"risk_category\": \"Sustainability Report\",\n      \"description\": \"Published Sustainability Report in March\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0073",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Debt\",\n      \"description\": \"Moderately increased debt denominated in currencies other than the dollar\"\n    },\n    {\n      \"risk_category\": \"Forward-looking statements\",\n      \"description\": \"Industry award for customer service\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0074",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"company_name\": \"Maplewood Chemicals\",\n      \"cost_investment\": \"$133.6m\",\n      \"previous_cost\": \"$123.6m\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0075",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risks\",\n      \"description\": \"Increased labour costs and capacity utilisation deterioration\"\n    },\n    {\n      \"risk_category\": \"Financial Risks\",\n      \"description\": \"Industry award for customer service\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0076",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Foreign Currency Risk\",\n      \"percentage_of_forecast\": 32.3,\n      \"description\": \"Unhedging of 32.3% of forecast foreign-currency cash flows\"\n    },\n    {\n      \"risk_category\": \"Non-Recurring Gains\",\n      \"percentage_of_pre-tax_profit\": 23.3,\n      \"description\": \"Gains from non-recurring transactions (23.3%)\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0077",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Debt\",\n      \"description\": \"The company has substantial debt with $513.5 million outstanding at the end of 2023.\"\n    },\n    {\n      \"risk_category\": \"Cash Flow\",\n      \"description\": \"In 2024, cash from operations increased by $502.8 million from $325.7 million the year before.\"\n    },\n    {\n      \"risk_category\": \"Sustainability Reporting\",\n      \"description\": \"A forward-looking statement about sustainability is expected in March.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0078",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Financial Risks\",\n      \"description\": \"Unhedging of foreign-currency cash flows\",\n      \"impact\": \"Negative impact on financial performance\"\n    },\n    {\n      \"risk_category\": \"Environmental Risks\",\n      \"description\": \"Decrease in environmental remediation liabilities\",\n      \"impact\": \"Positive impact on financial performance\"\n    },\n    {\n      \"risk_category\": \"Debt Risks\",\n      \"description\": \"Decline in debt levels\",\n      \"impact\": \"No significant impact on financial performance\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0079",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"type\": \"debt_improvement\",\n      \"amount\": \"$292.5m\"\n    },\n    {\n      \"type\": \"code_of_conduct_update\",\n      \"amount\": \"$326.4m\"\n    },\n    {\n      \"type\": \"industry_award\",\n      \"amount\": \"$187.1m\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0080",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Commodity Purchases\",\n      \"risk_type\": \"Market Risk\",\n      \"impact\": \"High\",\n      \"description\": \"The company is expecting a significant portion of its 2023 commodity purchases to be bought at spot prices, which could lead to market risk due to fluctuations in commodity prices.\"\n    },\n    {\n      \"risk_category\": \"Employee Code of Conduct\",\n      \"risk_type\": \"Internal Control Risk\",\n      \"impact\": \"Medium\",\n      \"description\": \"An updated code of conduct has been implemented to address potential issues with employee behavior and ethical standards, but it does not directly impact the financial performance or credit risk of the company.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0081",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Collective bargaining agreements\",\n      \"percentage_of_employees\": 16.3,\n      \"impact_on_performance\": \"Affecting future performance\"\n    },\n    {\n      \"risk_category\": \"Revenue contracts\",\n      \"percentage_of_renewals\": 58.7,\n      \"potential_impact\": \"Affecting future performance\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0082",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"company_name\": \"Hollins Retail Group\",\n      \"industry_award\": \"Customer Service Award\",\n      \"repricing_rate\": \"About 33.6%\",\n      \"costs\": {\n        \"Steel and Aluminium Purchases\": \"$471.7M\",\n        \"Contracts Representing 61.2% of Revenue\": \"$516.3M\"\n      }\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0083",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Covenant Headroom: Vantage Foods has a covenant headroom of 55.3%, which is expected to be met by 17.0% of its 2020 commodity purchases.\"\n    },\n    {\n      \"risk_category\": \"Financial Risk\",\n      \"description\": \"Sustainability Report: The firm's sustainability report was published in March, indicating that it may face financial and reputational risks due to environmental concerns.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0084",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_factor\": \"Supplier finance programs\",\n      \"impact\": \"-32.3%\"\n    },\n    {\n      \"risk_factor\": \"Earnings margin\",\n      \"impact\": \"-10.1%\"\n    },\n    {\n      \"risk_factor\": \"Spreads\",\n      \"impact\": \"-4.9%\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0085",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_type\": \"Non-recurring gains\",\n      \"percentage_of_profit\": 42.5,\n      \"description\": \"Gains from non-recurring transactions\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0086",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"company_name\": \"Fairhaven Hotels\",\n      \"award\": \"Industry award for customer service\",\n      \"cost_in_bill\": \"$650.2m\"\n    },\n    {\n      \"company_name\": \"Steel and aluminium\",\n      \"purchase_cost\": \"$605.0m\",\n      \"weakened_bill\": \"$650.2m\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0087",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Cash Flow\",\n      \"description\": \"Cash from operations: Flat to $749.8M from $751.0M, unchanged from previous year.\"\n    },\n    {\n      \"risk_category\": \"Code of Conduct\",\n      \"description\": \"Updated code of conduct to employees: Flat to 2.7% over benchmark in 2024, unchanged from last year.\"\n    },\n    {\n      \"risk_category\": \"Refinancing Spread\",\n      \"description\": \"Spread on refinancing remains flat to 2.7% over benchmark in 2024, unchanged from last year.\"\n    },\n    {\n      \"risk_category\": \"EBIT Margin\",\n      \"description\": \"EBIT margin remains flat from 20.0% to 19.9%, unchanged from previous year.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0088",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Market Risk\",\n      \"description\": \"The firm's website may not be updated regularly, leading to outdated information.\",\n      \"impact\": \"This could lead to inaccurate financial projections.\"\n    },\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Site visits may not reflect all aspects of operations, potentially affecting accuracy of financial data.\",\n      \"impact\": \"This could result in inaccuracies in financial reports.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0089",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risks\",\n      \"description\": \"Hosted 83 site visits for analysts, which may lead to increased operational costs.\"\n    },\n    {\n      \"risk_category\": \"Market Risk\",\n      \"description\": \"Published a sustainability report in March, which may impact investor perception negatively.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0090",
+      "raw": "```json\n{\n  \"non_recurring_gains\": {\n    \"percentage\": 51.0,\n    \"coverage_percentage\": 74.0\n  },\n  \"employees\": {\n    \"covered_percentage\": 74.0\n  },\n  \"site_visits\": {\n    \"number\": 76,\n    \"frequency\": \"during the year\"\n  }\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0091",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational\",\n      \"description\": \"Weak capacity utilisation, potential decline in revenue due to reduced occupancy rates.\"\n    },\n    {\n      \"risk_category\": \"Financial\",\n      \"description\": \"Increased steel and aluminum costs, impacting profitability.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0092",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Spreads\",\n      \"percentage_spread\": 4.2,\n      \"previous_year_percentage_spread\": 2.9\n    },\n    {\n      \"risk_category\": \"EBIT margin\",\n      \"percentage_change\": -0.4,\n      \"previous_year_percentage_change\": 0.3\n    },\n    {\n      \"risk_category\": \"Capacity utilisation\",\n      \"percentage_change\": +0.2,\n      \"previous_year_percentage_change\": -0.2\n    },\n    {\n      \"risk_category\": \"Site visits\",\n      \"number_of_visits\": 2,\n      \"previous_year_number_of_visits\": 51.2\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0093",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_factor\": \"Pending lawsuits seeking damages of $171. 2m\",\n      \"impact\": \"Material\"\n    },\n    {\n      \"risk_factor\": \"Earnings margin weakening from 4. 3% to 3. 5%\",\n      \"impact\": \"Moderate\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0094",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_factor\": \"Industry award for customer service\",\n      \"impact\": \"Positive\"\n    },\n    {\n      \"risk_factor\": \"Accrued environmental remediation liabilities\",\n      \"impact\": \"Negative\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0095",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Market Risk\",\n      \"description\": \"Spread on Quarry Holdings's refinancing deteriorated\"\n    },\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Updated code of conduct for employees\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0096",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Debt\",\n      \"description\": \"The debt denominated in currencies other than the dollar at Aurora Chemicals increased from 57.3% to 61.9% in 2020, which could lead to financial strain and potential default.\"\n    },\n    {\n      \"risk_category\": \"Customer Service\",\n      \"description\": \"Received an industry award for customer service, indicating a positive reputation but also suggesting that there may be areas for improvement in terms of customer satisfaction.\"\n    },\n    {\n      \"risk_category\": \"Sustainability Report\",\n      \"description\": \"Published its sustainability report in March, showing commitment to environmental and social responsibility, which is generally seen as a positive development.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0097",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"company_name\": \"Evergreen Materials\",\n      \"accrued_liabilities\": \"$213.0m to $192.4m\",\n      \"industry_award\": \"customer service\",\n      \"sustainability_report\": \"published in March\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0098",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"company_name\": \"Brightwater Materials\",\n      \"date\": \"2025\",\n      \"net_debt_decrease\": \"$1226.5m\",\n      \"code_of_conduct_outdated\": \"Yes\",\n      \"ebit_margin_decline\": \"-16.5%\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0099",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"type\": \"Debt\",\n      \"description\": \"Deterioration of debt denominated in currencies other than the dollar\"\n    },\n    {\n      \"type\": \"Cash flow\",\n      \"description\": \"Broadly unchanged cash from operations\"\n    },\n    {\n      \"type\": \"Customer service\",\n      \"description\": \"Industry award for customer service\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0100",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Capacity Utilization\",\n      \"impact\": \"Modest improvement\",\n      \"description\": \"Improvement in capacity utilization across the group's network\"\n    },\n    {\n      \"risk_category\": \"Environmental Remediation Liabilities\",\n      \"impact\": \"Moderate increase\",\n      \"description\": \"Increase in environmental remediation liabilities\"\n    },\n    {\n      \"risk_category\": \"Sustainability Report\",\n      \"impact\": \"No impact\",\n      \"description\": \"Published sustainability report but no specific impact mentioned\"\n    },\n    {\n      \"risk_category\": \"Customer Service\",\n      \"impact\": \"Stable\",\n      \"description\": \"Spreads on refinancing remained stable\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0101",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Customer Service\",\n      \"description\": \"Newhaven Hotels received an industry award for customer service.\"\n    },\n    {\n      \"risk_category\": \"Environmental Remediation Liabilities\",\n      \"description\": \"Accrued environmental remediation liabilities increased from $258.8m to $292.8m during 2024.\"\n    },\n    {\n      \"risk_category\": \"Earnings Dilution\",\n      \"description\": \"EBIT coverage decreased from 1.12 times to 1.58 times.\"\n    },\n    {\n      \"risk_category\": \"Forward-Looking Statements\",\n      \"description\": \"Spreads on the group's refinancing held steady to 4.7% over benchmark in 2022, against 4.6% a year ago.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0102",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Labor Costs\",\n      \"impact\": \"-$326.5m to -$335.2m\",\n      \"reason\": \"New wage agreements\"\n    },\n    {\n      \"risk_category\": \"EBIT Margin\",\n      \"impact\": \"-10.7% to -8.9%\",\n      \"reason\": \"Economic conditions, market trends, competition, etc.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0103",
+      "raw": "```json\n{\n  \"risk_factors\": [\n    {\n      \"description\": \"Several risk factors described elsewhere in this report may affect future performance.\",\n      \"affected_by\": \"An updated code of conduct was rolled out to employees.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0104",
+      "raw": "```json\n{\n  \"debt_denominated_in_currencies\": [\n    {\n      \"currency\": \"Dollar\",\n      \"decline_percentage\": 50.0,\n      \"target_percentage\": 31.5\n    }\n  ],\n  \"forward-looking_statements\": [\n    {\n      \"statement_type\": \"Forward-looking statement\",\n      \"risk_and_uncertainties\": [\n        {\n          \"risk\": \"Risk of currency fluctuations affecting debt denominated in other currencies\",\n          \"uncertainty\": \"Potential loss of significant debt denominated in other currencies\"\n        },\n        {\n          \"risk\": \"Risk of increased costs due to lower demand for certain products\",\n          \"uncertainty\": \"Increased expenses may occur due to reduced steel and aluminum purchases\"\n        },\n        {\n          \"risk\": \"Risk of rising environmental remediation liabilities\",\n          \"uncertainty\": \"Higher liability amounts may arise due to ongoing environmental remediation efforts\"\n        }\n      ]\n    }\n  ],\n  \"accrued_liabilities\": [\n    {\n      \"category\": \"Environmental Remediation Liabilities\",\n      \"amount\": \"$218.7M\",\n      \"change_percentage\": \"+$28.7M\"\n    },\n    {\n      \"category\": \"Accrued Environmental Liabilities\",\n      \"amount\": \"$288.7M\",\n      \"change_percentage\": \"-$60.0M\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0105",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Brightwater Holdings experienced high site visit rates, which may indicate potential issues with customer service or operational inefficiencies.\"\n    },\n    {\n      \"risk_category\": \"Market Risk\",\n      \"description\": \"The firm's publication of a sustainability report in March suggests it may face scrutiny from investors regarding its environmental policies.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0106",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Market Risk\",\n      \"description\": \"Refinancing spreads remained stable at 4.9%.\"\n    },\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Updated Code of Conduct did not significantly impact operational risk.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0107",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational\",\n      \"description\": \"Highpoint Chemicals' high labour costs and increased spreads on refinancing.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0108",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"company_name\": \"Highpoint Materials\",\n      \"accrued_liabilities\": \"$207.8m to $234.0m\",\n      \"agreement_coverage\": \"26.0%\",\n      \"industry_award\": \"Customer Service\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0109",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Financial Risks\",\n      \"description\": \"The firm's forward-looking statement about receiving an industry award for customer service may not be reliable due to potential changes in market conditions or regulatory requirements.\",\n      \"impact\": \"Potential impact on financial performance\"\n    },\n    {\n      \"risk_category\": \"Operational Risks\",\n      \"description\": \"Publishing a sustainability report in March is a positive move but it does not guarantee future compliance with environmental regulations, which could lead to reputational damage.\",\n      \"impact\": \"Potential impact on operational efficiency and reputation\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0110",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Covenant Headroom Exceeded\"\n    },\n    {\n      \"risk_category\": \"Credit Risk\",\n      \"description\": \"Customer Service Issues\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0111",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Market Risk\",\n      \"description\": \"Refinancing spreads worsened materially over benchmark in 2021.\"\n    },\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Saltmarsh Foods received an industry award for customer service.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0112",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Financial Risks\",\n      \"description\": \"Non-recurring gains (52.4%)\",\n      \"source\": \"Aurora Chemicals\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0113",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"company_name\": \"Driftwood Health Systems\",\n      \"industry_award\": \"Customer Service Award\",\n      \"EBIT_margin_decrease\": \"-5%\",\n      \"sustainability_report_published\": \"March\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0114",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Debt\",\n      \"debt_decrease_percentage\": 0.3,\n      \"reason_for_decrease\": \"Non-recurring gains contributed 16.8% of pre-tax profit\"\n    },\n    {\n      \"risk_category\": \"Non-recurring gains\",\n      \"non_recurring_gain_amount\": 16.8,\n      \"reason_for_non_recurring_gain\": \"Several risk factors described elsewhere in this report may affect future performance\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0115",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risks\",\n      \"description\": \"Failure to meet delivery schedules or delays in deliveries\"\n    },\n    {\n      \"risk_category\": \"Financial Risks\",\n      \"description\": \"Increased costs due to higher freight rates or increased demand\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0116",
+      "raw": "```json\n{\n  \"risk_factors\": [\n    {\n      \"description\": \"Forward-looking statements\",\n      \"impact\": \"Risk\"\n    },\n    {\n      \"description\": \"Industry award for customer service\",\n      \"impact\": \"Positive\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0117",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Debt\",\n      \"description\": \"Oakmont Holdings has substantial debt with $574.5m of borrowings outstanding at the end of 2021.\",\n      \"impact\": \"Negative impact on liquidity\"\n    },\n    {\n      \"risk_category\": \"Foreign-Currency Risk\",\n      \"description\": \"Oakmont Holdings leaves 7.3% of forecast foreign-currency cash flows for 2025 unhedged.\",\n      \"impact\": \"Negative impact on hedging strategy\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0118",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational\",\n      \"description\": \"Site visits and customer service awards\",\n      \"impact\": \"Negative\"\n    },\n    {\n      \"risk_category\": \"Financial\",\n      \"description\": \"EBIT coverage\",\n      \"impact\": \"Positive\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0119",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Market Risk\",\n      \"description\": \"Commodity Purchases\",\n      \"impact\": \"If spot prices for commodities fall below expected levels, it could lead to higher costs for Oakmont Communications.\"\n    },\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Code of Conduct\",\n      \"impact\": \"The company's updated code of conduct may not fully protect against operational risks associated with compliance and ethical standards.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    }
+  ]
+}

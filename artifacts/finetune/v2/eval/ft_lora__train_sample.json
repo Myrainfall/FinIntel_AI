@@ -1,0 +1,409 @@
+{
+  "system": "ft_lora",
+  "split": "train_sample",
+  "n": 40,
+  "metrics": {
+    "n_docs": 40,
+    "n_gold_items": 58,
+    "n_pred_items": 60,
+    "json_valid_rate": 1.0,
+    "schema_valid_rate": 0.975,
+    "issuer_accuracy": 1.0,
+    "exact_match": 0.725,
+    "item": {
+      "precision": 0.9166666666666666,
+      "recall": 0.9482758620689655,
+      "f1": 0.9322033898305084
+    },
+    "item_span_only": {
+      "precision": 0.95,
+      "recall": 0.9827586206896551,
+      "f1": 0.9661016949152542
+    },
+    "item_all_fields": {
+      "precision": 0.8,
+      "recall": 0.8275862068965517,
+      "f1": 0.8135593220338982
+    },
+    "matched_direction_accuracy": 1.0,
+    "matched_severity_accuracy": 0.8727272727272727,
+    "matched_driver_token_f1": 0.990909090909091,
+    "matched_values_precision": 0.9818181818181818,
+    "matched_values_recall": 0.9818181818181818,
+    "groundedness": 0.9833333333333333,
+    "hallucinated_items": 1,
+    "hallucination_rate": 0.016666666666666666,
+    "negative_docs": 6,
+    "false_risk_rate_on_negative_docs": 0.3333333333333333,
+    "extraction_accuracy": 0.8275862068965517
+  },
+  "throughput": {
+    "wall_seconds": 341.4,
+    "seconds_per_doc_batched": 8.54,
+    "mean_input_tokens": 106.6,
+    "mean_output_tokens": 137.6,
+    "p95_seconds_per_doc_batched": 8.96
+  },
+  "outputs": [
+    {
+      "id": "syn-tra-0000",
+      "raw": "{\"issuer\": \"Thornbury Industries\", \"risks\": []}",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0014",
+      "raw": "{\"issuer\": \"Newhaven Industries\", \"risks\": [{\"category\": \"refinancing\", \"driver\": \"new issue coupon\", \"direction\": \"deteriorating\", \"severity\": \"medium\", \"values\": [\"3.4%\", \"3.1%\"], \"evidence\": \"Newhaven Industries's new bonds in 2019 carried coupons of 3.4%, a level that worsened moderately from the 3.1% paid on the notes they replaced.\"}, {\"category\": \"leverage\", \"driver\": \"debt to capital\", \"direction\": \"deteriorating\", \"severity\": \"low\", \"values\": [\"38.7%\", \"42.1%\"], \"evidence\": \"Newhaven Industries's debt-to-capital ratio worsened moderately from 38.7% to 42.1% in 2022.\"}, {\"category\": \"liquidity\", \"driver\": \"revolver availability\", \"direction\": \"stable\", \"severity\": \"low\", \"values\": [\"$295.3m\", \"$293.6m\"], \"evidence\": \"Undrawn revolving credit capacity at the group remained flat in 2020, standing at $295.3m against $293.6m previously.\"}]}",
+      "n_pred": 3,
+      "n_gold": 3,
+      "tp": 3,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0028",
+      "raw": "{\"issuer\": \"Beacon Chemicals\", \"risks\": [{\"category\": \"legal_regulatory\", \"driver\": \"compliance cost\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"$130.5m\", \"$117.3m\"], \"evidence\": \"Compliance spending at Beacon Chemicals fell meaningfully in 2023, $130.5m to $117.3m, following new rules.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0042",
+      "raw": "{\"issuer\": \"Vantage Materials\", \"risks\": [{\"category\": \"profitability\", \"driver\": \"goodwill\", \"direction\": \"exposure\", \"severity\": \"medium\", \"values\": [\"37.0%\"], \"evidence\": \"Goodwill represented 37.0% of Vantage Materials's total assets at the end of 2020 and could be impaired if trading weakens.\"}, {\"category\": \"legal_regulatory\", \"driver\": \"regulatory capital headroom\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"1.0%\", \"1.5%\"], \"evidence\": \"Regulatory capital headroom at Vantage Materials improved sharply in 2019, from 1.0% to 1.5% above the minimum.\"}]}",
+      "n_pred": 2,
+      "n_gold": 3,
+      "tp": 2,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0056",
+      "raw": "{\"issuer\": \"Redwood Communications\", \"risks\": [{\"category\": \"profitability\", \"driver\": \"goodwill\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"40.5%\"], \"evidence\": \"Goodwill represented 40.5% of Redwood Communications's total assets at the end of 2022 and could be impaired if trading weakens.\"}, {\"category\": \"commodity\", \"driver\": \"fuel share of costs\", \"direction\": \"exposure\", \"severity\": \"medium\", \"values\": [\"30.8%\"], \"evidence\": \"Fuel accounted for 30.8% of Redwood Communications's operating expenses in 2020, and the company does not hedge fuel prices.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 2,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0070",
+      "raw": "{\"issuer\": \"Prairie Chemicals\", \"risks\": []}",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0084",
+      "raw": "{\"issuer\": \"Pioneer Foods\", \"risks\": [{\"category\": \"demand\", \"driver\": \"revenue\", \"direction\": \"stable\", \"severity\": \"low\", \"values\": [\"$227.8m\", \"$227.6m\"], \"evidence\": \"Revenue at Pioneer Foods held steady in 2022 to $227.8m, against $227.6m the prior year.\"}, {\"category\": \"leverage\", \"driver\": \"secured debt\", \"direction\": \"exposure\", \"severity\": \"medium\", \"values\": [\"29.3%\"], \"evidence\": \"Secured borrowings made up 29.3% of Pioneer Foods's total debt as of December 31, 2024.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 2,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0098",
+      "raw": "{\"issuer\": \"Brightwater Health Systems\", \"risks\": [{\"category\": \"commodity\", \"driver\": \"raw material costs\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"$428.3m\", \"$515.1m\"], \"evidence\": \"Brightwater Health Systems's raw material bill decreased moderately in 2025, reaching $428.3m against $515.1m.\"}, {\"category\": \"legal_regulatory\", \"driver\": \"regulatory investigation\", \"direction\": \"exposure\", \"severity\": \"medium\", \"values\": [\"$273.1m\"], \"evidence\": \"Brightwater Health Systems is the subject of a regulatory investigation that could result in penalties of up to $273.1m, according to its 2019 disclosures.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 2,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0112",
+      "raw": "{\"issuer\": \"Sterling Materials\", \"risks\": []}",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0126",
+      "raw": "{\"issuer\": \"Oakmont Logistics\", \"risks\": [{\"category\": \"leverage\", \"driver\": \"total debt\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"$698.0m\", \"$832.1m\"], \"evidence\": \"Gross borrowings at Oakmont Logistics fell meaningfully over 2025, reaching $698.0m from $832.1m.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0140",
+      "raw": "{\"issuer\": \"Keystone Industries\", \"risks\": [{\"category\": \"commodity\", \"driver\": \"fuel share of costs\", \"direction\": \"exposure\", \"severity\": \"low\", \"values\": [\"11.9%\"], \"evidence\": \"Fuel accounted for 11.9% of Keystone Industries's operating expenses in 2019, and the company does not hedge fuel prices.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0154",
+      "raw": "{\"issuer\": \"Meridian Hotels\", \"risks\": [{\"category\": \"currency\", \"driver\": \"translation loss\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"$176.1m\", \"$130.1m\"], \"evidence\": \"Foreign-exchange translation losses at Meridian Hotels rose substantially to $176.1m in 2022 from $130.1m.\"}, {\"category\": \"liquidity\", \"driver\": \"going concern\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"$129.8m\"], \"evidence\": \"Meridian Hotels held $129.8m of cash at the end of 2021, and its auditors raised substantial doubt about its ability to continue as a going concern.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 2,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0168",
+      "raw": "{\"issuer\": \"Juniper Chemicals\", \"risks\": [{\"category\": \"commodity\", \"driver\": \"fuel share of costs\", \"direction\": \"exposure\", \"severity\": \"medium\", \"values\": [\"26.5%\"], \"evidence\": \"Fuel accounted for 26.5% of Juniper Chemicals's operating expenses in 2020, and the company does not hedge fuel prices.\"}, {\"category\": \"interest_rate\", \"driver\": \"floating-rate debt\", \"direction\": \"deteriorating\", \"severity\": \"low\", \"values\": [\"53.9%\", \"58.2%\"], \"evidence\": \"The floating-rate share of Juniper Chemicals's borrowings increased moderately from 53.9% to 58.2% in 2019.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 2,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0182",
+      "raw": "{\"issuer\": \"Beacon Materials\", \"risks\": [{\"category\": \"operational\", \"driver\": \"plant utilisation\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"77.2%\", \"54.0%\"], \"evidence\": \"Plant utilisation at Beacon Materials climbed materially to 77.2% in 2024 from 54.0%.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0196",
+      "raw": "{\"issuer\": \"Pioneer Industries\", \"risks\": [{\"category\": \"demand\", \"driver\": \"customer loyalty\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"improved\"], \"evidence\": \"The company redesigned its customer loyalty app.\"}, {\"category\": \"operational\", \"driver\": \"fleet size\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"36\"], \"evidence\": \"The group's fleet of delivery vehicles grew to 36 units.\"}]}",
+      "n_pred": 2,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0210",
+      "raw": "{\"issuer\": \"Greystone Holdings\", \"risks\": [{\"category\": \"demand\", \"driver\": \"customer concentration\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"58.8%\"], \"evidence\": \"Greystone Holdings's largest customer accounted for 58.8% of revenue in 2025.\"}, {\"category\": \"leverage\", \"driver\": \"leverage ratio\", \"direction\": \"deteriorating\", \"severity\": \"medium\", \"values\": [\"4.90x\", \"4.98x\"], \"evidence\": \"Management reported that leverage at Greystone Holdings rose modestly in 2020 (4.90x to 4.98x).\"}, {\"category\": \"operational\", \"driver\": \"inventory\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"$120.1m\", \"$181.1m\"], \"evidence\": \"Inventory held by Greystone Holdings weakened sharply over 2021, from $120.1m to $181.1m.\"}]}",
+      "n_pred": 3,
+      "n_gold": 3,
+      "tp": 3,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0224",
+      "raw": "{\"issuer\": \"Aurora Energy\", \"risks\": [{\"category\": \"commodity\", \"driver\": \"commodity hedge coverage\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"126.1%\", \"85.8%\"], \"evidence\": \"Hedge coverage of Aurora Energy's expected commodity purchases improved significantly to 126.1% for 2022 from 85.8%.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0238",
+      "raw": "{\"issuer\": \"Ashford Aerospace\", \"risks\": [{\"category\": \"interest_rate\", \"driver\": \"interest expense\", \"direction\": \"deteriorating\", \"severity\": \"medium\", \"values\": [\"$561.1m\", \"$482.5m\"], \"evidence\": \"Interest expense at Ashford Aerospace rose noticeably to $561.1m in 2025 from $482.5m.\"}, {\"category\": \"commodity\", \"driver\": \"commodity hedge coverage\", \"direction\": \"stable\", \"severity\": \"low\", \"values\": [\"16.5%\", \"16.3%\"], \"evidence\": \"Hedge coverage of Ashford Aerospace's expected commodity purchases was broadly unchanged to 16.5% for 2023 from 16.3%.\"}, {\"category\": \"operational\", \"driver\": \"outage losses\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"$139.9m\", \"$167.0m\"], \"evidence\": \"Losses from operational outages at Ashford Aerospace fell moderately in 2024 to $139.9m from $167.0m.\"}]}",
+      "n_pred": 3,
+      "n_gold": 3,
+      "tp": 3,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0252",
+      "raw": "{\"issuer\": \"Ironbridge Communications\", \"risks\": [{\"category\": \"legal_regulatory\", \"driver\": \"compliance cost\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"$125.6m\", \"$157.2m\"], \"evidence\": \"Compliance spending at Ironbridge Communications worsened sharply in 2025, $125.6m to $157.2m, following new rules.\"}, {\"category\": \"currency\", \"driver\": \"non-US revenue\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"73.4%\"], \"evidence\": \"Sales outside the United States generated 73.4% of the group's revenue in 2025.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 2,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0266",
+      "raw": "{\"issuer\": \"Crescent Industries\", \"risks\": [{\"category\": \"refinancing\", \"driver\": \"near-term maturities\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"$35.7m\", \"$50.9m\"], \"evidence\": \"Debt falling due within two years at Crescent Industries fell sharply to $35.7m at end-2019 from $50.9m.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0280",
+      "raw": "{\"issuer\": \"Newhaven Foods\", \"risks\": [{\"category\": \"legal_regulatory\", \"driver\": \"regulatory fines\", \"direction\": \"deteriorating\", \"severity\": \"$14.8m to $17.2m\", \"evidence\": \"Regulatory penalties paid by Newhaven Foods deteriorated noticeably in 2024 ($14.8m to $17.2m).\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tra-0294",
+      "raw": "{\"issuer\": \"Bluewater Logistics\", \"risks\": [{\"category\": \"interest_rate\", \"driver\": \"interest expense\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"$275.4m\", \"$279.0m\"], \"evidence\": \"Interest expense at Bluewater Logistics fell modestly to $275.4m in 2019 from $279.0m.\"}, {\"category\": \"demand\", \"driver\": \"customer concentration\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"27.2%\"], \"evidence\": \"Bluewater Logistics's largest customer accounted for 27.2% of revenue in 2023.\"}, {\"category\": \"profitability\", \"driver\": \"return on assets\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"9.7%\", \"5.4%\"], \"evidence\": \"Return on assets at Bluewater Logistics decreased substantially in 2020, from 9.7% to 5.4%.\"}]}",
+      "n_pred": 3,
+      "n_gold": 3,
+      "tp": 3,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0308",
+      "raw": "{\"issuer\": \"Foxhall Aerospace\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"free cash flow\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"$484.4m\", \"$670.3m\"], \"evidence\": \"Free cash flow generated by Foxhall Aerospace weakened substantially to $484.4m in 2021 compared with $670.3m in the prior year.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0322",
+      "raw": "{\"issuer\": \"Westbrook Energy\", \"risks\": [{\"category\": \"leverage\", \"driver\": \"secured debt\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"34.4%\"], \"evidence\": \"Secured borrowings made up 34.4% of Westbrook Energy's total debt as of December 31, 2019.\"}, {\"category\": \"demand\", \"driver\": \"market share\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"44.9%\", \"28.5%\"], \"evidence\": \"Westbrook Energy's market share deteriorated significantly over 2022, moving from 44.9% to 28.5%.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 2,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0336",
+      "raw": "{\"issuer\": \"Greystone Foods\", \"risks\": [{\"category\": \"profitability\", \"driver\": \"gross margin\", \"direction\": \"deteriorating\", \"severity\": \"medium\", \"values\": [\"17.4%\", \"18.8%\"], \"evidence\": \"Gross margin for Greystone Foods declined meaningfully, landing at 17.4% for 2022 against 18.8% prior.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0350",
+      "raw": "{\"issuer\": \"Driftwood Aerospace\", \"risks\": [{\"category\": \"leverage\", \"driver\": \"total debt\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"$979.5m\", \"$687.4m\"], \"evidence\": \"Gross borrowings at the group climbed sharply over 2025, reaching $979.5m from $687.4m.\"}, {\"category\": \"liquidity\", \"driver\": \"free cash flow\", \"direction\": \"deteriorating\", \"severity\": \"low\", \"values\": [\"$384.7m\", \"$392.8m\"], \"evidence\": \"Free cash flow generated by Driftwood Aerospace declined slightly to $384.7m in 2021 compared with $392.8m in the prior year.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 2,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0364",
+      "raw": "{\"issuer\": \"Prairie Logistics\", \"risks\": [{\"category\": \"legal_regulatory\", \"driver\": \"compliance cost\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"$12.3m\", \"$15.6m\"], \"evidence\": \"Compliance spending at Prairie Logistics increased significantly in 2019, $12.3m to $15.6m, following new rules.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0378",
+      "raw": "{\"issuer\": \"Sterling Communications\", \"risks\": []}",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0392",
+      "raw": "{\"issuer\": \"Granite Holdings\", \"risks\": [{\"category\": \"legal_regulatory\", \"driver\": \"regulatory capital headroom\", \"direction\": \"deteriorating\", \"severity\": \"low\", \"values\": [\"2.1%\", \"2.0%\"], \"evidence\": \"Regulatory capital headroom at the company declined slightly in 2024, from 2.1% to 2.0% above the minimum.\"}, {\"category\": \"liquidity\", \"driver\": \"net debt to EBITDA\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"2.12x\", \"2.17x\"], \"evidence\": \"Net debt to EBITDA at Granite Holdings declined modestly to 2.12x in 2024 from 2.17x.\"}, {\"category\": \"refinancing\", \"driver\": \"unrefinanced maturities\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"$202.4m\"], \"evidence\": \"The company has $202.4m of notes maturing in 2024 for which no refinancing has yet been arranged.\"}]}",
+      "n_pred": 3,
+      "n_gold": 3,
+      "tp": 2,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0406",
+      "raw": "{\"issuer\": \"Ironbridge Logistics\", \"risks\": [{\"category\": \"commodity\", \"driver\": \"raw material costs\", \"direction\": \"deteriorating\", \"severity\": \"medium\", \"values\": [\"$935.6m\", \"$866.0m\"], \"evidence\": \"Ironbridge Logistics's raw material bill worsened moderately in 2022, reaching $935.6m against $866.0m.\"}, {\"category\": \"operational\", \"driver\": \"revenue\", \"direction\": \"deteriorating\", \"severity\": \"medium\", \"values\": [\"$388.8m\", \"$456.9m\"], \"evidence\": \"Revenue at Ironbridge Logistics decreased meaningfully in 2021 to $388.8m, against $456.9m the prior year.\"}, {\"category\": \"operational\", \"driver\": \"plant utilisation\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"39.4%\", \"43.4%\"], \"evidence\": \"Plant utilisation at Ironbridge Logistics declined meaningfully to 39.4% in 2021 from 43.4%.\"}]}",
+      "n_pred": 3,
+      "n_gold": 3,
+      "tp": 2,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0420",
+      "raw": "{\"issuer\": \"Keystone Aerospace\", \"risks\": [{\"category\": \"commodity\", \"driver\": \"fuel cost\", \"direction\": \"deteriorating\", \"severity\": \"medium\", \"values\": [\"$183.6m\", \"$169.4m\"], \"evidence\": \"Fuel expense at Keystone Aerospace increased noticeably to $183.6m in 2023 from $169.4m.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0434",
+      "raw": "{\"issuer\": \"Thornbury Health Systems\", \"risks\": [{\"category\": \"demand\", \"driver\": \"vehicle fleet size\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"245\"], \"evidence\": \"The group's fleet of delivery vehicles grew to 245 units.\"}]}",
+      "n_pred": 1,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0448",
+      "raw": "{\"issuer\": \"Ridgeview Logistics\", \"risks\": [{\"category\": \"currency\", \"driver\": \"FX hedge ratio\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"65.4%\", \"48.8%\"], \"evidence\": \"The share of forecast currency flows hedged by Ridgeview Logistics climbed substantially to 65.4% for 2023 from 48.8%.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0462",
+      "raw": "{\"issuer\": \"Silverline Energy\", \"risks\": [{\"category\": \"commodity\", \"driver\": \"energy cost\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"$116.0m\", \"$102.4m\"], \"evidence\": \"Energy costs for Silverline Energy's plants fell noticeably from $116.0m to $102.4m over 2025.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0476",
+      "raw": "{\"issuer\": \"Dunmore Communications\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"cash and equivalents\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"$117.6m\", \"$158.8m\"], \"evidence\": \"Dunmore Communications's cash and equivalents fell materially to $117.6m at the end of 2021 from $158.8m a year earlier.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0490",
+      "raw": "{\"issuer\": \"Beacon Chemicals\", \"risks\": [{\"category\": \"refinancing\", \"driver\": \"unrefinanced maturities\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"$213.2m\"], \"evidence\": \"Beacon Chemicals has $213.2m of notes maturing in 2021 for which no refinancing has yet been arranged.\"}, {\"category\": \"currency\", \"driver\": \"FX hedge ratio\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"52.9%\", \"51.2%\"], \"evidence\": \"The share of forecast currency flows hedged by Beacon Chemicals climbed slightly to 52.9% for 2022 from 51.2%.\"}, {\"category\": \"leverage\", \"driver\": \"leverage ratio\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"1.78x\", \"0.89x\"], \"evidence\": \"Management reported that leverage at Beacon Chemicals improved significantly in 2022 (1.78x to 0.89x).\"}]}",
+      "n_pred": 3,
+      "n_gold": 3,
+      "tp": 3,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0504",
+      "raw": "{\"issuer\": \"Oakmont Foods\", \"risks\": [{\"category\": \"currency\", \"driver\": \"unhedged FX exposure\", \"direction\": \"deteriorating\", \"severity\": \"medium\", \"values\": [\"$588.7m\", \"$677.8m\"], \"evidence\": \"Oakmont Foods's unhedged foreign-currency exposure weakened meaningfully in 2020, from $588.7m to $677.8m.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0518",
+      "raw": "{\"issuer\": \"Redwood Logistics\", \"risks\": [{\"category\": \"legal_regulatory\", \"driver\": \"regulatory investigation\", \"direction\": \"exposure\", \"severity\": \"medium\", \"values\": [\"$570.5m\"], \"evidence\": \"Redwood Logistics is the subject of a regulatory investigation that could result in penalties of up to $570.5m, according to its 2023 disclosures.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0532",
+      "raw": "{\"issuer\": \"Cedar Communications\", \"risks\": [{\"category\": \"profitability\", \"driver\": \"goodwill\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"49.6%\"], \"evidence\": \"Goodwill represented 49.6% of Cedar Communications's total assets at the end of 2023 and could be impaired if trading weakens.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tra-0546",
+      "raw": "{\"issuer\": \"Westbrook Communications\", \"risks\": [{\"category\": \"operational\", \"driver\": \"outage losses\", \"direction\": \"deteriorating\", \"severity\": \"low\", \"values\": [\"$164.2m\", \"$161.7m\"], \"evidence\": \"Losses from operational outages at Westbrook Communications worsened marginally in 2022 to $164.2m from $161.7m.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": true,
+      "schema_valid": true
+    }
+  ]
+}

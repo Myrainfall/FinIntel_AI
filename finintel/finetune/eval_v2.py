@@ -29,7 +29,8 @@ from pathlib import Path
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
-from finintel.finetune.schema import build_messages, grounded_item, parse_json, score, coerce  # noqa: E402
+from finintel.finetune import data_v2  # noqa: E402
+from finintel.finetune.schema import RISK_KEYS, build_messages, grounded_item, parse_json, score, coerce  # noqa: E402
 from finintel.finetune.train_v2 import BASE_MODEL, OUT, load_rows  # noqa: E402
 
 EVAL = OUT / "eval"
@@ -382,6 +383,7 @@ def collect() -> dict:
             cards[run] = {k: c[k] for k in ("version", "method", "selected_checkpoint", "selected_val_loss", "train_seconds",
                                             "seconds_per_step", "optimizer_steps", "trainable_params", "trainable_pct", "peak_rss_mb")}
     out["training"] = cards
+    out["guarded"] = guarded_analysis()
     # Cost model (illustrative CPU price).
     costs = {}
     for run, c in cards.items():
@@ -394,6 +396,35 @@ def collect() -> dict:
     out["costs"] = costs
     (OUT / "results_v2.json").write_text(json.dumps(out, indent=2))
     return out
+
+
+def guarded_analysis() -> dict:
+    """POST-HOC analysis (defined after the first results; NOT part of decision_rule.json).
+
+    Re-scores every cached output after the serving guard in finintel/finetune/extractor.postprocess,
+    which drops items whose evidence/values are not in the source or whose enums are off-schema.
+    This is what a FinIntel user actually sees. No model is run; only cached outputs are re-scored.
+    """
+    from finintel.finetune.extractor import postprocess
+    res = {"_note": "Post-hoc: defined after the first results were seen; not part of the pre-declared decision rule."}
+    for p in sorted(EVAL.glob("*__*.json")):
+        d = json.loads(p.read_text())
+        if d["system"] == "ft_lora_rag" or d["split"] not in ("test", "real_test"):
+            continue
+        rows = data_v2.load("real" if d["split"] == "real_test" else d["split"])
+        by_id = {o["id"]: o for o in d["outputs"]}
+        outs, n_rej = [], 0
+        for r in rows:
+            g = postprocess(by_id[r["id"]]["raw"], r["text"])
+            n_rej += len(g["rejected_ungrounded"])
+            keep = [{k: it[k] for k in RISK_KEYS} for it in g["risks"]]
+            outs.append(json.dumps({"issuer": g["issuer"], "risks": keep}))
+        m = score(outs, rows)
+        res.setdefault(d["split"], {})[d["system"]] = {
+            "item": m["item"], "item_all_fields": m["item_all_fields"], "hallucination_rate": m["hallucination_rate"],
+            "false_risk_rate_on_negative_docs": m["false_risk_rate_on_negative_docs"], "n_pred_items": m["n_pred_items"],
+            "items_rejected_by_guard": n_rej}
+    return res
 
 
 def main(cmd: str):

@@ -17,7 +17,7 @@ import threading
 import time
 from pathlib import Path
 
-from finintel.finetune.schema import coerce, grounded_item, parse_json, schema_errors
+from finintel.finetune.schema import CATEGORIES, DIRECTIONS, SEVERITIES, coerce, grounded_item, parse_json, schema_errors
 
 ROOT = Path(__file__).resolve().parents[2]
 ADAPTER = ROOT / "artifacts" / "finetune" / "v2" / "lora_r16" / "adapter"
@@ -55,7 +55,9 @@ def postprocess(raw: str, text: str) -> dict:
     kept, rejected = [], []
     for it in view["risks"]:
         g = grounded_item(it, text)
-        (kept if g["grounded"] else rejected).append({**it, **g})
+        g["in_schema"] = (it["category"] in CATEGORIES and it["direction"] in DIRECTIONS
+                          and it["severity"] in SEVERITIES)
+        (kept if g["grounded"] and g["in_schema"] else rejected).append({**it, **g})
     return {"issuer": view["issuer"], "risks": kept, "rejected_ungrounded": rejected,
             "schema_valid": not errs, "schema_errors": errs[:5]}
 
