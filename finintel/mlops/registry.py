@@ -17,7 +17,8 @@ from finintel.audit import log_event
 ROOT = Path(__file__).resolve().parents[2]
 Q = ROOT / "artifacts" / "quant"
 HIST = Q / "registry_history.json"
-MODEL_IDS = {"random_forest_benchmark": "DM-001", "xgboost_challenger": "DM-002", "logistic_baseline": "DM-003"}
+MODEL_IDS = {"random_forest_benchmark": "DM-001", "xgboost_challenger": "DM-002", "logistic_baseline": "DM-003",
+             "v2/xgboost_challenger_ttc": "DM-001", "v2/logistic_baseline_ttc": "DM-001", "v2/xgboost_monotone_ttc": "DM-001"}
 
 
 def history() -> list[dict]:

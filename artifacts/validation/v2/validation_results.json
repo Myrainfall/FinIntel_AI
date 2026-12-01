@@ -1,0 +1,378 @@
+{
+  "champion": "xgboost_challenger|ttc",
+  "independence_disclosure": "DM-001 v2 validation (SIMULATED validator role: val.mrm).\n\nINDEPENDENCE DISCLOSURE: the developer code (finintel/quant/develop.py) and this validator code were written by\nthe same author (an AI assistant) in one project. Separation is procedural only: the validator (a) does not import\nthe developer's feature code for the implementation test, (b) recomputes every metric from the raw panel and the\nserialised model, (c) builds its own challenger, and (d) records findings the developer must answer. This is NOT\ngenuine independent institutional validation as described in SR 26-2 (effective challenge by staff with\n\"sufficient independence\" and \"organizational standing\").",
+  "V1_implementation": {
+    "rows_developer": 37921,
+    "rows_validator": 37921,
+    "rows_only_developer": 0,
+    "rows_only_validator": 0,
+    "label_agreement": 1.0,
+    "feature_match_rate": {
+      "tl_ta": 1.0,
+      "roa": 1.0,
+      "ebit_ta": 1.0,
+      "cash_ta": 1.0,
+      "wc_ta": 1.0
+    },
+    "pass": true
+  },
+  "V2_replication": {
+    "test": {
+      "developer": 0.8396230730524679,
+      "validator": 0.8396230730524679
+    },
+    "oot": {
+      "developer": 0.8401584022038566,
+      "validator": 0.8401584022038566
+    },
+    "pass": true
+  },
+  "V3_conceptual_soundness": {
+    "champion": {
+      "tl_ta_up_1sd": {
+        "mean_change": 0.003238983452320099,
+        "pass": true
+      },
+      "roa_down_1sd": {
+        "mean_change": 0.003653336316347122,
+        "pass": true
+      },
+      "ebit_ta_down_1sd": {
+        "mean_change": 0.01613093540072441,
+        "pass": true
+      },
+      "cash_ta_down_1sd": {
+        "mean_change": -0.009650185704231262,
+        "pass": false
+      },
+      "cfo_tl_down_1sd": {
+        "mean_change": 0.00960690900683403,
+        "pass": true
+      },
+      "log_icr_down_1sd": {
+        "mean_change": 0.002422373741865158,
+        "pass": true
+      },
+      "current_ratio_down_1sd": {
+        "mean_change": 0.0017370618879795074,
+        "pass": true
+      }
+    },
+    "monotone_variant": {
+      "tl_ta_up_1sd": {
+        "mean_change": 0.00440225750207901,
+        "pass": true
+      },
+      "roa_down_1sd": {
+        "mean_change": 0.008994348347187042,
+        "pass": true
+      },
+      "ebit_ta_down_1sd": {
+        "mean_change": 0.012299422174692154,
+        "pass": true
+      },
+      "cash_ta_down_1sd": {
+        "mean_change": 0.013779502362012863,
+        "pass": true
+      },
+      "cfo_tl_down_1sd": {
+        "mean_change": 0.020912494510412216,
+        "pass": true
+      },
+      "log_icr_down_1sd": {
+        "mean_change": 0.004105288535356522,
+        "pass": true
+      },
+      "current_ratio_down_1sd": {
+        "mean_change": 0.003737904131412506,
+        "pass": true
+      }
+    }
+  },
+  "V4_outcomes": {
+    "test": {
+      "auc": 0.8396230730524679,
+      "pr_auc": 0.30057531680661825,
+      "pred_to_obs": 0.7540812023434927,
+      "hosmer_lemeshow": {
+        "statistic": 59.162830327699226,
+        "p_value": 6.801383900523206e-10
+      }
+    },
+    "oot": {
+      "auc": 0.8401584022038566,
+      "pr_auc": 0.23105250102966168,
+      "pred_to_obs": 1.4582527548902564,
+      "hosmer_lemeshow": {
+        "statistic": 36.445099100867914,
+        "p_value": 1.4553319372390128e-05
+      }
+    },
+    "yearly_backtest": [
+      {
+        "fiscal_year": 2019,
+        "n": 2378,
+        "observed_events": 179,
+        "expected_events": 125.5,
+        "binomial_95_range": [
+          105,
+          147
+        ],
+        "traffic_light": "red",
+        "auc": 0.7645171370429932
+      },
+      {
+        "fiscal_year": 2020,
+        "n": 2481,
+        "observed_events": 180,
+        "expected_events": 155.5,
+        "binomial_95_range": [
+          132,
+          180
+        ],
+        "traffic_light": "green",
+        "auc": 0.8179028441740307
+      },
+      {
+        "fiscal_year": 2021,
+        "n": 2594,
+        "observed_events": 210,
+        "expected_events": 132.5,
+        "binomial_95_range": [
+          111,
+          155
+        ],
+        "traffic_light": "red",
+        "auc": 0.8435382710131033
+      },
+      {
+        "fiscal_year": 2022,
+        "n": 2478,
+        "observed_events": 137,
+        "expected_events": 129.2,
+        "binomial_95_range": [
+          108,
+          151
+        ],
+        "traffic_light": "green",
+        "auc": 0.8364975975704438
+      },
+      {
+        "fiscal_year": 2023,
+        "n": 2466,
+        "observed_events": 88,
+        "expected_events": 132.4,
+        "binomial_95_range": [
+          111,
+          155
+        ],
+        "traffic_light": "red",
+        "auc": 0.8425290542090375
+      },
+      {
+        "fiscal_year": 2024,
+        "n": 2554,
+        "observed_events": 92,
+        "expected_events": 130.1,
+        "binomial_95_range": [
+          109,
+          152
+        ],
+        "traffic_light": "red",
+        "auc": 0.8376584960971992
+      }
+    ]
+  },
+  "V5_benchmarking": {
+    "test": {
+      "champion_auc": 0.8396230730524679,
+      "logistic_baseline_auc": 0.7819166552307762,
+      "random_forest_auc": 0.8401799246756019,
+      "altman_zpp_auc": 0.6091688394858424,
+      "validator_altman_logit_auc": 0.6897659454431789,
+      "champion_minus_baseline": {
+        "mean": 0.05857917194346001,
+        "ci95": [
+          0.04022792720782555,
+          0.07641271501521077
+        ]
+      },
+      "champion_minus_rf": {
+        "mean": -0.00016916633049827304,
+        "ci95": [
+          -0.009530262150066466,
+          0.010069196255271353
+        ]
+      },
+      "champion_minus_validator_challenger": {
+        "mean": 0.15019147960548607,
+        "ci95": [
+          0.12538936622968078,
+          0.1757612731565577
+        ]
+      }
+    },
+    "oot": {
+      "champion_auc": 0.8401584022038566,
+      "logistic_baseline_auc": 0.8055762167125803,
+      "random_forest_auc": 0.8477605601469237,
+      "altman_zpp_auc": 0.7044702708907253,
+      "validator_altman_logit_auc": 0.7256290174471992,
+      "champion_minus_baseline": {
+        "mean": 0.03378157396893608,
+        "ci95": [
+          0.013320273225566195,
+          0.05529008929537995
+        ]
+      },
+      "champion_minus_rf": {
+        "mean": -0.00788637377365937,
+        "ci95": [
+          -0.020027722657075815,
+          0.005437265417088813
+        ]
+      },
+      "champion_minus_validator_challenger": {
+        "mean": 0.11337493883565514,
+        "ci95": [
+          0.08218980583057645,
+          0.13750641864941154
+        ]
+      }
+    }
+  },
+  "V6_stress": {
+    "mean_base": 0.05159033462405205,
+    "mean_stressed": 0.059184517711400986,
+    "share_of_firms_score_up": 0.735410094637224,
+    "pass": true
+  },
+  "V7_stability": {
+    "score_psi_train_to_test": 0.027742910246211474,
+    "score_psi_train_to_oot": 0.01790323014297229,
+    "score_psi_train_to_fy2025": 0.046023287734958854,
+    "feature_psi_train_to_oot": {
+      "wc_ta": 0.018068606220751578,
+      "re_ta": 0.07450649461109736,
+      "ebit_ta": 0.10264423258826147,
+      "eq_tl": 0.010268752863982216,
+      "sales_ta": 0.048567857611826436,
+      "tl_ta": 0.008582101004074236,
+      "ltd_ta": 0.015449172196760154,
+      "cash_ta": 0.01974656517592923,
+      "cfo_tl": 0.08645643550612618,
+      "roa": 0.07710469749547819,
+      "current_ratio": 0.02414937641755107,
+      "log_icr": 0.03844458199986181,
+      "log_assets": 0.04313798799439695,
+      "rev_growth": 0.06086676749155587,
+      "d_tl_ta": 0.02406383258087423,
+      "d_roa": 0.04550939514127604
+    }
+  },
+  "V8_data_quality": {
+    "duplicate_firm_years": 0,
+    "censoring_rate_by_score_decile_2021_2023": {
+      "1": 0.0208,
+      "2": 0.0257,
+      "3": 0.0429,
+      "4": 0.0441,
+      "5": 0.0539,
+      "6": 0.0784,
+      "7": 0.0735,
+      "8": 0.1115,
+      "9": 0.1544,
+      "10": 0.1581
+    },
+    "censoring_top_vs_bottom_decile": 7.5975346020761245,
+    "missing_rate_train_vs_oot": {
+      "log_icr": [
+        0.3468001741401828,
+        0.5840637450199203
+      ],
+      "ltd_ta": [
+        0.39303439268611234,
+        0.4051792828685259
+      ],
+      "sales_ta": [
+        0.148062690465825,
+        0.1099601593625498
+      ],
+      "cfo_tl": [
+        0.17757945145842402,
+        0.0199203187250996
+      ]
+    }
+  },
+  "V9_population": {
+    "auc_seen_firms": 0.8563365585277934,
+    "auc_new_firms": 0.7513687154837879,
+    "share_new_firms_test": 0.27287066246056785,
+    "application_controls": [
+      "score_issuer() returns 'already_in_distress_state' instead of a score for out-of-population issuers",
+      "every score carries a 'not a probability of default' caveat"
+    ]
+  },
+  "findings": [
+    {
+      "id": "V2-F1",
+      "severity": "Medium",
+      "area": "Outcomes analysis / calibration",
+      "title": "Calibration level outside tolerance out of time",
+      "detail": "OOT predicted/observed = 1.46 (tolerance 0.75-1.33). TTC calibration reduced but did not remove the v1 drift."
+    },
+    {
+      "id": "V2-F2",
+      "severity": "Medium",
+      "area": "Back-testing",
+      "title": "Red back-test years",
+      "detail": "Observed events outside the 99.9% binomial range in fiscal years [2019, 2021, 2023, 2024]."
+    },
+    {
+      "id": "V2-F3",
+      "severity": "Medium",
+      "area": "Conceptual soundness",
+      "title": "Counter-intuitive directional responses in champion",
+      "detail": "['cash_ta_down_1sd'] move scores against credit theory. Monotone-constrained variant passes all checks."
+    },
+    {
+      "id": "V2-F4",
+      "severity": "Medium",
+      "area": "Use / population",
+      "title": "Weaker discrimination for firms not seen in training",
+      "detail": "Test AUC 0.751 for new firms vs 0.856 for firms seen in training (27% of test firm-years are new)."
+    },
+    {
+      "id": "V2-F5",
+      "severity": "Medium",
+      "area": "Data / label",
+      "title": "Censoring concentrated in high-risk firms",
+      "detail": "Firms in the top score decile stop filing 7.6x as often as the bottom decile; excluding them likely understates realised distress for the riskiest names."
+    },
+    {
+      "id": "V2-F7",
+      "severity": "Medium",
+      "area": "Governance",
+      "title": "Validation independence is simulated",
+      "detail": "Developer and validator code were produced by the same author. Organisationally independent validation is required before any real use."
+    },
+    {
+      "id": "V2-F8",
+      "severity": "Low",
+      "area": "Development process",
+      "title": "Class-weighting choice not optimised",
+      "detail": "Unweighted XGBoost scored higher on validation years (PR-AUC 0.258 vs 0.249) - below the 0.01 materiality margin, but should be revisited in the next version via cross-validation."
+    }
+  ],
+  "conclusion": {
+    "recommendation": "Approve with restrictions",
+    "restrictions": [
+      "Research triage and ranking only; scores are not probabilities of default and must not be used for sizing, pricing, capital, provisioning or automated decisions",
+      "Non-financial corporates with a classified balance sheet only; issuers already in the distress-proxy state are routed to analyst review",
+      "Display scores as percentiles with the 'not a PD' caveat; no absolute-probability thresholds in policy",
+      "Quarterly monitoring of score PSI and annual back-test; recalibration review before 2027-06-30"
+    ],
+    "open_high_findings": [],
+    "independence_note": "Simulated validation; must be repeated by an organisationally independent function before real use."
+  }
+}

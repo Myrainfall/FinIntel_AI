@@ -81,8 +81,11 @@ def explain_row(X: pd.DataFrame, bundle: dict) -> list[dict]:
     """
     try:
         import shap
-        xgb_bundle = load_model("xgboost_challenger")
-        booster = xgb_bundle["model"].estimator.estimator  # FrozenEstimator -> XGBClassifier
+        champ = bundle["model"]
+        if hasattr(champ, "model") and type(champ.model).__name__ == "XGBClassifier":
+            booster = champ.model  # v2 champion: explain the champion itself (closes v1 surrogate finding)
+        else:  # v1 random-forest champion: XGBoost challenger used as explanation surrogate
+            booster = load_model("xgboost_challenger")["model"].estimator.estimator
         sv = shap.TreeExplainer(booster).shap_values(X)[0]
     except Exception:  # pragma: no cover - explanation is best-effort
         return []

@@ -180,6 +180,7 @@ def run() -> dict:
     store.retire_model("mrm.admin", "DM-000", "Superseded by DM-001 after validation", replacement="DM-001")
     write_mdd()
     write_validation_report(v, findings)
+    v2_lifecycle()
     pa = write_pa_docs()
     store.transition("dev.risk", "PA-001", "pending_validation")
     pv = store.start_validation("rita.risk", "PA-001", "Numerical verification against brute-force repricing")
@@ -191,6 +192,77 @@ def run() -> dict:
     store.record_approval("ic.chair", "PA-001", "approved_with_restrictions", "Fixed-rate bullet bonds only; scenario P&L by full repricing", f"Max Taylor error at 200bp {pa['max_taylor_err_200bp_pct']:.3f}% of price")
     store.transition("ic.chair", "PA-001", "in_use")
     return store.dashboard()
+
+
+def v2_lifecycle() -> None:
+    """DM-001 v2: methodology change -> redevelopment -> simulated validation -> approval with restrictions -> promotion.
+    Runs only when the v2 development and validation artifacts exist."""
+    m2p = ROOT / "artifacts" / "quant" / "v2" / "metrics.json"
+    v2p = ROOT / "artifacts" / "validation" / "v2" / "validation_results.json"
+    if not (m2p.exists() and v2p.exists()):
+        return
+    from finintel.governance.docs_v2 import write_mdd as mdd2, write_vr as vr2
+    m2, v2 = json.loads(m2p.read_text()), json.loads(v2p.read_text())
+    champ = m2["champion_rule"]["champion"]
+    store.request_change("dev.quant", "DM-001", "1.0.0", "2.0.0", "methodology",
+                         f"v2: champion {champ} (XGBoost, TTC calibration) replaces random forest; logistic baseline redefined; monotone variant evaluated")
+    store.transition("dev.quant", "DM-001", "in_development", "v2 redevelopment")
+    store.upsert_model("dev.quant", **{**[x for x in INVENTORY if x["model_id"] == "DM-001"][0], "version": "2.0.0",
+                       "name": "Corporate distress-proxy model (XGBoost, v2)", "status": "in_development",
+                       "methodology": "XGBoost (tuned by expanding-window CV), Platt + through-the-cycle calibration; logistic baseline; RF and Altman Z'' benchmarks.",
+                       "artifacts": [f"artifacts/quant/v2/{champ.replace('|', '_')}.joblib", "artifacts/quant/v2/metrics.json", "docs/models/MDD_DM-001_v2.md"]})
+    store.upsert_model("dev.quant", **{**[x for x in INVENTORY if x["model_id"] == "DM-002"][0], "name": "Random forest (v1 champion, retained as benchmark)",
+                       "status": "approved_with_restrictions", "use_restrictions": "Benchmark only"})
+    store.upsert_model("dev.quant", **{**[x for x in INVENTORY if x["model_id"] == "DM-003"][0], "version": "2.0.0",
+                       "methodology": "L2 logistic regression, C tuned by yearly CV; eq_tl dropped (collinear); TTC calibration.",
+                       "status": "approved_with_restrictions", "use_restrictions": "Benchmark and fallback only"})
+    store.transition("dev.quant", "DM-001", "pending_validation", "MDD v2 submitted")
+    vid = store.start_validation("val.mrm", "DM-001", "v2 full revalidation (methodology change): implementation, conceptual soundness, outcomes, benchmarking, stability, data, use")
+    # Close v1 findings that v2 remediates; leave the rest open.
+    for f in store.rows("SELECT * FROM findings WHERE model_id='DM-001' AND status='open'"):
+        if f["title"].startswith("Explanation surrogate"):
+            store.close_finding("val.mrm", f["finding_id"], "v2 champion is XGBoost; TreeSHAP explains the champion directly.")
+        elif f["title"].startswith("Calibration level drift"):
+            store.close_finding("val.mrm", f["finding_id"], "Superseded by V2-F1 after TTC recalibration (tracked there).")
+        elif f["title"].startswith("Counter-intuitive directional"):
+            store.close_finding("val.mrm", f["finding_id"], "Superseded by V2-F3 (assessed on the v2 champion).")
+        elif f["title"].startswith("Proxy label and survivorship"):
+            store.close_finding("val.mrm", f["finding_id"], "Superseded by V2-F5 (censoring quantified by score decile).")
+        elif f["title"].startswith("Validator independence"):
+            store.close_finding("val.mrm", f["finding_id"], "Superseded by V2-F7.")
+        elif f["title"].startswith("Calibration shape rejected"):
+            store.close_finding("val.mrm", f["finding_id"], "Superseded by V2-F2 (yearly binomial back-test) and V2-F1.")
+    sev_due = {"High": 60, "Medium": 120, "Low": 180}
+    for f in v2["findings"]:
+        store.add_finding("val.mrm", "DM-001", f["severity"], f"{f['id']}: {f['title']}", f["detail"],
+                          "head.credit.research" if f["id"] == "V2-F7" else "dev.quant", due(sev_due[f["severity"]]), vid)
+    b = v2["V5_benchmarking"]["oot"]
+    store.add_challenge("val.mrm", "DM-001", "v2 champion selection",
+        "Unweighted XGBoost beat the weighted challenger on validation and test. Why not use it?",
+        "Validation-period gain (PR-AUC +0.009) is below the pre-declared 0.01 materiality margin; switching on test evidence would be test-set selection. Deferred to v3.",
+        "Accepted; tracked as V2-F8")
+    store.add_challenge("val.mrm", "DM-001", "Calibration approach",
+        f"TTC calibration still over-predicts out of time (pred/obs {v2['V4_outcomes']['oot']['pred_to_obs']:.2f}). Is the remediation adequate?",
+        "TTC anchors to the 2010-2020 long-run rate; 2023-24 was an unusually benign period. Scores are displayed as percentiles only.",
+        "Partially accepted; V2-F1 remains open with percentile-only display as a compensating control")
+    store.add_challenge("val.mrm", "DM-001", "Benchmark value",
+        f"Does the champion add value over a simple Altman logit? OOT AUC {b['champion_auc']:.3f} vs {b['validator_altman_logit_auc']:.3f}.",
+        "Yes: bootstrap CI of the AUC difference excludes zero (see VR section 6).", "Accepted")
+    store.add_challenge("pat.pm", "DM-001", "Use for new issuers",
+        "Can the score be used for new issues from companies we have never covered?",
+        f"Discrimination is weaker for firms not in training (AUC {v2['V9_population']['auc_new_firms']:.3f}); the UI flags this and analyst review is mandatory.",
+        "Accepted with restriction")
+    store.complete_validation("val.mrm", vid, v2["conclusion"]["recommendation"], "docs/models/VR_DM-001_v2.md")
+    decision = "approved_with_restrictions" if v2["conclusion"]["recommendation"].startswith("Approve") else "rejected"
+    store.record_approval("ic.chair", "DM-001", decision, "; ".join(v2["conclusion"]["restrictions"]),
+                          "v2 revalidation (simulated independence): discrimination and implementation verified; calibration and censoring findings open")
+    if decision != "rejected":
+        store.transition("ic.chair", "DM-001", "in_use", "v2 deployed to research copilot and portfolio limit L6")
+        from finintel.mlops import registry
+        registry.MODEL_IDS[f"v2/{champ.replace('|', '_')}"] = "DM-001"
+        registry.promote(f"v2/{champ.replace('|', '_')}", "ic.chair", "DM-001 v2 approved with restrictions after revalidation")
+    mdd2()
+    vr2()
 
 
 if __name__ == "__main__":

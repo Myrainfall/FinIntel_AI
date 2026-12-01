@@ -185,11 +185,42 @@ def ann_experiment() -> dict:
     return save("E12_ann_hnsw", out)
 
 
+def followup() -> dict:
+    """E13 (added after E2): rank-fusion reranking; then select a configuration on DEV by the rule declared
+    here, BEFORE looking at held-out:  maximise dev answer correctness; ties -> higher abstention accuracy ->
+    higher Recall@5 -> lower p95 latency. Then run baseline + selected once on HELD-OUT, then ANN (E12)."""
+    cands = {"base (replace-rerank, rrf k=60)": ({}, variant()),
+             "fuse-rerank, rrf k=60": ({"rerank_mode": "fuse"}, variant(rerank_mode="fuse")),
+             "fuse-rerank, rrf k=10": ({"rerank_mode": "fuse", "rrf_k": 10}, variant(rerank_mode="fuse", rrf_k=10)),
+             "no-rerank, rrf k=10": ({"rerank": False, "rrf_k": 10}, variant(rerank=False, rrf_k=10))}
+    rows = load("dev")
+    res = {}
+    for lab, (ov, cfg) in cands.items():
+        r = run_retrieval(cfg, rows)
+        e = run_e2e(cfg, rows)["summary"]
+        res[lab] = {"overrides": ov, "retrieval": r, "e2e": e}
+        print(f"  E13 {lab:32s} R@5={r['recall@5']:.3f} MRR={r['mrr@10']:.3f} correct={e['answer_correctness']:.3f} "
+              f"cite={e['citation_accuracy']:.3f} abstain={e['abstention_accuracy']:.3f} p95={e['latency_p95_s']:.2f}", flush=True)
+    key = lambda lab: (round(res[lab]["e2e"]["answer_correctness"], 4), round(res[lab]["e2e"]["abstention_accuracy"], 4),
+                       round(res[lab]["retrieval"]["recall@5"], 4), -res[lab]["e2e"]["latency_p95_s"])  # noqa: E731
+    best = max(res, key=key)
+    sel = {"label": best, "overrides": res[best]["overrides"], "rule": "max dev correctness, then abstention accuracy, then Recall@5, then lower p95"}
+    save("E13_rerank_fusion", {"variable": "reranking mode and RRF k (dev)", "split": "dev", "results": res, "selected": sel})
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "selected_config.json").write_text(json.dumps(sel, indent=2))
+    print("  selected on DEV:", sel, flush=True)
+    heldout(sel)
+    ann_experiment()
+    return sel
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "all"
     if cmd == "ann":
         ann_experiment()
     elif cmd == "heldout":
         heldout()
+    elif cmd == "followup":
+        followup()
     else:
         run_all()

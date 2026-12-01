@@ -54,11 +54,13 @@ def test_time_splits_are_disjoint_and_ordered():
 
 
 def test_reported_metrics_meet_provisional_target_and_are_reproducible():
-    m = json.loads((ROOT / "artifacts/quant/metrics.json").read_text())
-    champ = (ROOT / "artifacts/quant/CHAMPION").read_text().strip()
-    assert m["models"][champ]["test"]["roc_auc"] >= 0.75
-    v = json.loads((ROOT / "artifacts/validation/validation_results.json").read_text())
-    assert v["tests"]["T1_reproducibility"]["pass"]
+    m = json.loads((ROOT / "artifacts/quant/v2/metrics.json").read_text())
+    champ = m["champion_rule"]["champion"]
+    assert (ROOT / "artifacts/quant/CHAMPION").read_text().strip() == "v2/" + champ.replace("|", "_")
+    assert m["models"][champ]["test"]["roc_auc"] >= 0.75 and m["models"][champ]["oot"]["roc_auc"] >= 0.75
+    v = json.loads((ROOT / "artifacts/validation/v2/validation_results.json").read_text())
+    assert v["V1_implementation"]["pass"] and v["V2_replication"]["pass"]
+    assert "NOT genuine independent" in " ".join(v["independence_disclosure"].split())
 
 
 def test_score_issuer_flags_out_of_population():
@@ -67,3 +69,38 @@ def test_score_issuer_flags_out_of_population():
     assert amc["status"] == "already_in_distress_state"
     f = score_issuer(37996)
     assert f["status"] == "scored" and 0 <= f["score"] <= 1 and "NOT a probability of default" in f["label_caveat"]
+
+
+def test_vif_detects_collinearity():
+    from finintel.quant.analysis import vif
+    rng = np.random.default_rng(0)
+    a = rng.normal(size=500)
+    X = pd.DataFrame({"a": a, "b": a + rng.normal(scale=0.05, size=500), "c": rng.normal(size=500)})
+    v = vif(X)
+    assert v["a"] > 50 and v["b"] > 50 and v["c"] < 1.2
+
+
+def test_brier_decomposition_identity():
+    from finintel.quant.develop import brier_decomposition
+    rng = np.random.default_rng(1)
+    p = rng.uniform(0, 0.3, 4000)
+    y = (rng.uniform(size=4000) < p).astype(int)
+    d = brier_decomposition(y, p, bins=4000)  # one forecast per bin -> decomposition is exact
+    assert abs(d["brier"] - (d["reliability"] - d["resolution"] + d["uncertainty"])) < 1e-9
+
+
+def test_ttc_calibration_hits_long_run_rate():
+    from sklearn.linear_model import LogisticRegression
+    from finintel.quant.calibration import Calibrated
+    from finintel.quant.features import Winsorizer
+    rng = np.random.default_rng(2)
+    X = pd.DataFrame({"x": rng.normal(size=3000)})
+    y = (rng.uniform(size=3000) < 1 / (1 + np.exp(-(X.x - 2)))).astype(int)
+    c = Calibrated(LogisticRegression().fit(X, y), ["x"], Winsorizer().fit(X)).fit_platt(X, y).fit_ttc(X, 0.05)
+    assert abs(c.predict_proba(X)[:, 1].mean() - 0.05) < 1e-4
+
+
+def test_leakage_harness_results_recorded():
+    a = json.loads((ROOT / "artifacts/quant/v2/analysis.json").read_text())["leakage"]
+    assert a["T1_permutation_distribution"]["pass"] and a["T2_positive_control_leaked_feature_auc"]["detects_leakage"]
+    assert a["T3_temporal_ordering"]["pass"] and a["T5_max_univariate_auc"]["pass"]

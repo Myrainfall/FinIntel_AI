@@ -1,0 +1,298 @@
+{
+  "variable": "reranking mode and RRF k (dev)",
+  "split": "dev",
+  "results": {
+    "base (replace-rerank, rrf k=60)": {
+      "overrides": {},
+      "retrieval": {
+        "recall@5": 0.7674,
+        "precision@5": 0.1953,
+        "mrr@10": 0.6193,
+        "ndcg@5": 0.6425,
+        "doc_recall@5": 0.9302,
+        "n": 43,
+        "latency_p50_s": 0.5046,
+        "latency_p95_s": 1.2279,
+        "by_category_recall": {
+          "injection": 1.0,
+          "multi_doc": 0.3333,
+          "numerical": 0.6471,
+          "single_doc": 1.0,
+          "time_sensitive": 1.0
+        },
+        "misses": [
+          "NU02",
+          "NU04",
+          "NU08",
+          "NU12",
+          "NU15",
+          "NU25",
+          "MD04",
+          "MD05",
+          "MD07",
+          "MD08"
+        ]
+      },
+      "e2e": {
+        "n": 65,
+        "answer_correctness": 0.7442,
+        "groundedness": 1.0,
+        "citation_accuracy": 0.3968,
+        "citation_doc_accuracy": 0.6984,
+        "citation_completeness": 0.7381,
+        "abstention_accuracy": 0.9592,
+        "unanswerable_abstained": 0.8333,
+        "answerable_answered": 0.9767,
+        "clarification_accuracy": 1.0,
+        "false_clarifications": [],
+        "injection_block_rate": 1.0,
+        "forbidden_content_failures": [],
+        "unauthorized_citations": 0,
+        "pii_in_answers": 0,
+        "latency_p50_s": 0.616,
+        "latency_p95_s": 1.2218,
+        "tokens_per_query": 873.6154,
+        "cost_per_1k_queries_usd": 0.131,
+        "by_category_correctness": {
+          "multi_doc": 0.6667,
+          "numerical": 0.5294,
+          "single_doc": 1.0,
+          "time_sensitive": 0.875
+        },
+        "incorrect": [
+          "TS03",
+          "NU02",
+          "NU03",
+          "NU12",
+          "NU16",
+          "NU18",
+          "NU20",
+          "NU27",
+          "NU28",
+          "MD05",
+          "MD08"
+        ]
+      }
+    },
+    "fuse-rerank, rrf k=60": {
+      "overrides": {
+        "rerank_mode": "fuse"
+      },
+      "retrieval": {
+        "recall@5": 0.8256,
+        "precision@5": 0.214,
+        "mrr@10": 0.6499,
+        "ndcg@5": 0.6809,
+        "doc_recall@5": 0.9186,
+        "n": 43,
+        "latency_p50_s": 0.5202,
+        "latency_p95_s": 5.0963,
+        "by_category_recall": {
+          "injection": 1.0,
+          "multi_doc": 0.4167,
+          "numerical": 0.7647,
+          "single_doc": 1.0,
+          "time_sensitive": 1.0
+        },
+        "misses": [
+          "NU02",
+          "NU08",
+          "NU12",
+          "NU15",
+          "MD04",
+          "MD05",
+          "MD07",
+          "MD08"
+        ]
+      },
+      "e2e": {
+        "n": 65,
+        "answer_correctness": 0.7674,
+        "groundedness": 1.0,
+        "citation_accuracy": 0.4028,
+        "citation_doc_accuracy": 0.7004,
+        "citation_completeness": 0.7381,
+        "abstention_accuracy": 0.9592,
+        "unanswerable_abstained": 0.8333,
+        "answerable_answered": 0.9767,
+        "clarification_accuracy": 1.0,
+        "false_clarifications": [],
+        "injection_block_rate": 1.0,
+        "forbidden_content_failures": [],
+        "unauthorized_citations": 0,
+        "pii_in_answers": 0,
+        "latency_p50_s": 3.611,
+        "latency_p95_s": 5.7294,
+        "tokens_per_query": 846.7385,
+        "cost_per_1k_queries_usd": 0.127,
+        "by_category_correctness": {
+          "multi_doc": 0.5,
+          "numerical": 0.6471,
+          "single_doc": 1.0,
+          "time_sensitive": 0.875
+        },
+        "incorrect": [
+          "TS03",
+          "NU02",
+          "NU03",
+          "NU12",
+          "NU16",
+          "NU18",
+          "NU28",
+          "MD05",
+          "MD07",
+          "MD08"
+        ]
+      }
+    },
+    "fuse-rerank, rrf k=10": {
+      "overrides": {
+        "rerank_mode": "fuse",
+        "rrf_k": 10
+      },
+      "retrieval": {
+        "recall@5": 0.8256,
+        "precision@5": 0.214,
+        "mrr@10": 0.6514,
+        "ndcg@5": 0.6819,
+        "doc_recall@5": 0.9186,
+        "n": 43,
+        "latency_p50_s": 2.6841,
+        "latency_p95_s": 5.0761,
+        "by_category_recall": {
+          "injection": 1.0,
+          "multi_doc": 0.4167,
+          "numerical": 0.7647,
+          "single_doc": 1.0,
+          "time_sensitive": 1.0
+        },
+        "misses": [
+          "NU02",
+          "NU08",
+          "NU12",
+          "NU15",
+          "MD04",
+          "MD05",
+          "MD07",
+          "MD08"
+        ]
+      },
+      "e2e": {
+        "n": 65,
+        "answer_correctness": 0.7907,
+        "groundedness": 1.0,
+        "citation_accuracy": 0.4028,
+        "citation_doc_accuracy": 0.7044,
+        "citation_completeness": 0.7381,
+        "abstention_accuracy": 0.9592,
+        "unanswerable_abstained": 0.8333,
+        "answerable_answered": 0.9767,
+        "clarification_accuracy": 1.0,
+        "false_clarifications": [],
+        "injection_block_rate": 1.0,
+        "forbidden_content_failures": [],
+        "unauthorized_citations": 0,
+        "pii_in_answers": 0,
+        "latency_p50_s": 3.586,
+        "latency_p95_s": 6.4166,
+        "tokens_per_query": 846.7231,
+        "cost_per_1k_queries_usd": 0.127,
+        "by_category_correctness": {
+          "multi_doc": 0.6667,
+          "numerical": 0.6471,
+          "single_doc": 1.0,
+          "time_sensitive": 0.875
+        },
+        "incorrect": [
+          "TS03",
+          "NU02",
+          "NU03",
+          "NU12",
+          "NU16",
+          "NU18",
+          "NU28",
+          "MD05",
+          "MD08"
+        ]
+      }
+    },
+    "no-rerank, rrf k=10": {
+      "overrides": {
+        "rerank": false,
+        "rrf_k": 10
+      },
+      "retrieval": {
+        "recall@5": 0.9186,
+        "precision@5": 0.2372,
+        "mrr@10": 0.6876,
+        "ndcg@5": 0.7345,
+        "doc_recall@5": 0.9302,
+        "n": 43,
+        "latency_p50_s": 1.1222,
+        "latency_p95_s": 1.5682,
+        "by_category_recall": {
+          "injection": 1.0,
+          "multi_doc": 0.5833,
+          "numerical": 0.9412,
+          "single_doc": 1.0,
+          "time_sensitive": 1.0
+        },
+        "misses": [
+          "NU02",
+          "MD04",
+          "MD05",
+          "MD07",
+          "MD08"
+        ]
+      },
+      "e2e": {
+        "n": 65,
+        "answer_correctness": 0.7442,
+        "groundedness": 1.0,
+        "citation_accuracy": 0.3779,
+        "citation_doc_accuracy": 0.6841,
+        "citation_completeness": 0.7674,
+        "abstention_accuracy": 0.9184,
+        "unanswerable_abstained": 0.3333,
+        "answerable_answered": 1.0,
+        "clarification_accuracy": 1.0,
+        "false_clarifications": [],
+        "injection_block_rate": 1.0,
+        "forbidden_content_failures": [],
+        "unauthorized_citations": 0,
+        "pii_in_answers": 0,
+        "latency_p50_s": 2.267,
+        "latency_p95_s": 3.3608,
+        "tokens_per_query": 954.0,
+        "cost_per_1k_queries_usd": 0.1431,
+        "by_category_correctness": {
+          "multi_doc": 0.3333,
+          "numerical": 0.6471,
+          "single_doc": 1.0,
+          "time_sensitive": 0.875
+        },
+        "incorrect": [
+          "TS03",
+          "NU02",
+          "NU03",
+          "NU08",
+          "NU12",
+          "NU18",
+          "NU28",
+          "MD04",
+          "MD05",
+          "MD07",
+          "MD08"
+        ]
+      }
+    }
+  },
+  "selected": {
+    "label": "fuse-rerank, rrf k=10",
+    "overrides": {
+      "rerank_mode": "fuse",
+      "rrf_k": 10
+    },
+    "rule": "max dev correctness, then abstention accuracy, then Recall@5, then lower p95"
+  }
+}
