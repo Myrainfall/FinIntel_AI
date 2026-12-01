@@ -23,10 +23,13 @@ from finintel.rag.security import User, can_access, detect_injection, redact_pii
 # are > 0 for passages it judges relevant. The value was fixed BEFORE running the evaluation
 # set (not tuned on it); its effect is reported in docs/EVALUATION_RESULTS.md.
 ABSTAIN_THRESHOLD = 0.0
-# v1 used -2.0 and always filled up to 4 sentences; evaluation showed padding with marginally
-# relevant sentences (citation correctness 0.81). v2 keeps a sentence only if the cross-encoder
-# judges it relevant (logit > 0 — the same boundary as abstention), always keeping the best one.
-SENTENCE_MIN_SCORE = 0.0
+# Answer-composition history (see docs/EVALUATION_RESULTS.md):
+#  v1: sentences from the top-4 passages, sentence logit >= -2 -> padded answers, citation correctness 0.81.
+#  v2: sentence logit > 0 -> FAILED the access-control regression test (dropped the Xerox restricted-list
+#      sentence for a compliance user). Rejected.
+#  v3: v1 sentence threshold, but only from passages the cross-encoder judged relevant
+#      (passage logit > 0, same boundary as abstention; the best passage is always eligible).
+SENTENCE_MIN_SCORE = -2.0
 BOILERPLATE = re.compile(r"SYNTHETIC DOCUMENT|not investment advice|^Table of Contents", re.I)
 INSUFFICIENT = "INSUFFICIENT EVIDENCE: the documents you are authorised to access do not support an answer to this question."
 
@@ -60,7 +63,8 @@ def extractive_answer(question: str, hits: list[Hit], max_sentences: int = 4) ->
     """Select the most relevant sentences (cross-encoder scored) and cite their source.
     Grounded by construction: every sentence is copied verbatim from a cited passage."""
     ce = get_cross_encoder()
-    cands = [(i, s) for i, h in enumerate(hits[:4]) for s in _split_sentences(h.chunk.text)]
+    eligible = [i for i, h in enumerate(hits[:4]) if i == 0 or h.score > ABSTAIN_THRESHOLD]
+    cands = [(i, s) for i in eligible for s in _split_sentences(hits[i].chunk.text)]
     if not cands:
         return INSUFFICIENT, []
     scores = ce.predict([(question, s) for _, s in cands], show_progress_bar=False) if ce else np.zeros(len(cands))
@@ -69,7 +73,7 @@ def extractive_answer(question: str, hits: list[Hit], max_sentences: int = 4) ->
     for j in order:
         i, s = cands[j]
         key = s.lower()[:80]
-        if (chosen and scores[j] < SENTENCE_MIN_SCORE) or key in seen:
+        if scores[j] < SENTENCE_MIN_SCORE or key in seen:
             continue
         seen.add(key)
         chosen.append(f"- {s} [{i + 1}]")
