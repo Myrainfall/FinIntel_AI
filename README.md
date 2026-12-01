@@ -19,8 +19,9 @@ One integrated web application for a **fictional** institutional asset manager (
 ## Headline results (details: [docs/EVALUATION_RESULTS.md](docs/EVALUATION_RESULTS.md))
 | Area | Result |
 |---|---|
-| Distress model (2021–22 test / 2023–24 OOT) | AUC 0.840 / 0.848 (RF champion); XGBoost challenger not significantly better |
-| Validation | OOT calibration 1.94× over-prediction → approved **with restrictions** |
+| Distress model v2 (2021–22 test / 2023–24 OOT) | XGBoost champion AUC 0.840 / 0.840 vs logistic baseline 0.782 / 0.806 vs Altman Z″ 0.609 / 0.704 |
+| Validation v2 (simulated independence, disclosed) | implementation replicated exactly; OOT calibration 1.46×; censoring 7.6× in top decile → approve **with restrictions** |
+| RAG benchmark v2 (129 questions, held-out) | Recall@5 0.864, correctness 0.795, 0 unauthorised citations, 0 PII; gates for recall/correctness/citations **not met** |
 | RAG end-to-end (44 cases) | correctness 0.939, citation correctness 0.859 (target 0.95 **not met**), 0 unauthorised retrievals, 0 PII leaks, p95 0.57 s |
 | Ops | exception recall 10% (manual sample) → 100% (rules, synthetic data) |
 | Fine-tuning (LoRA, 0.5B) | held-out macro field accuracy 0.844 vs 0.610 engineered prompt (synthetic data) |
@@ -38,9 +39,9 @@ Rebuild everything from public data: `make data corpus train validate governance
 
 ## Documentation
 [Architecture](docs/ARCHITECTURE.md) · [Status](docs/PROJECT_STATUS.md) · [Technical decisions](docs/TECHNICAL_DECISIONS.md) ·
-[SR 26-2 mapping](docs/SR_26_2_MAPPING.md) · [Evaluation results](docs/EVALUATION_RESULTS.md) · [Demo script](docs/DEMO_SCRIPT.md) ·
+[SR 26-2 mapping](docs/SR_26_2_MAPPING.md) · [SR 26-2 applicability](docs/SR_26_2_APPLICABILITY.md) · [RAG experiment report](docs/RAG_EXPERIMENT_REPORT.md) · [Quant/MRM interview guide](docs/INTERVIEW_QUANT_MRM.md) · [Evaluation results](docs/EVALUATION_RESULTS.md) · [Demo script](docs/DEMO_SCRIPT.md) ·
 [Learning curriculum](docs/LEARNING_CURRICULUM.md) · [Interview preparation](docs/INTERVIEW_PREPARATION.md) ·
-Model documents: [MDD DM-001](docs/models/MDD_DM-001.md), [VR DM-001](docs/models/VR_DM-001.md), [MDD PA-001](docs/models/MDD_PA-001.md), [VR PA-001](docs/models/VR_PA-001.md)
+Model documents: [MDD DM-001 v2](docs/models/MDD_DM-001_v2.md), [VR DM-001 v2](docs/models/VR_DM-001_v2.md), [MDD v1](docs/models/MDD_DM-001.md), [VR v1](docs/models/VR_DM-001.md), [MDD PA-001](docs/models/MDD_PA-001.md), [VR PA-001](docs/models/VR_PA-001.md)
 
 ## Regulatory note
 SR 26-2 (Federal Reserve/OCC/FDIC, April 17, 2026; supersedes SR 11-7 and SR 21-8) is supervisory guidance for banking

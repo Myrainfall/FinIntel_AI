@@ -15,7 +15,19 @@ _Last updated 2026-12-01. Scope: local-only (Azure dropped by owner decision, TD
 | H — MLOps (local) | Done: MLflow, content-hash versioning, registry promote/rollback, drift PSI, release gates, audit chain, CI, Docker | `.github/workflows/ci.yml`, `finintel/mlops/` |
 | UI | Done: one app, eight sections, demo RBAC | `finintel/web/static/` |
 
+## Second development round (2026-12-01)
+| Area | Status | Evidence |
+|---|---|---|
+| DM-001 v2 quant development | Done: EDA, missingness, VIF, imbalance, leakage tests, LR vs XGBoost (+monotone, RF, Altman), TTC calibration, SHAP, stress, stability | `docs/models/MDD_DM-001_v2.md` |
+| DM-001 v2 validation (simulated) | Done: independent re-implementation, replication, back-test, validator challenger, censoring; approve with restrictions | `docs/models/VR_DM-001_v2.md` |
+| SR 26-2 mapping v2 | Done: 21 areas; regulatory expectation vs implementation choice vs app functionality; applicability boundary | `docs/SR_26_2_MAPPING.md`, `docs/SR_26_2_APPLICABILITY.md` |
+| RAG v2 | Done: 112-document corpus (30 real 10-Ks), 129-question benchmark, 14 controlled experiments, held-out confirmation, HNSW | `docs/RAG_EXPERIMENT_REPORT.md` |
+| Interview material | 55 quant/MRM questions; retrieval mathematics module | `docs/INTERVIEW_QUANT_MRM.md`, `docs/learning/09_*`, `docs/learning/10_*` |
+
 ## Targets not met (reported, not hidden)
+- RAG v2 held-out: Recall@5 0.864 (< 0.90), answer correctness 0.795 (< 0.85), strict citation accuracy 0.375 (< 0.95);
+  multi-document correctness 0.17 is the main weakness (answer composition, not retrieval).
+- DM-001 v2: OOT calibration 1.46× (Medium finding), censoring and new-firm weaknesses (Medium findings).
 - RAG citation correctness 0.859 vs 0.95 target.
 - DM-001 out-of-time calibration level 1.94× (High validation finding; use restricted to ranking).
 - OPS-001 classifier macro-F1 0.28 (not approved).

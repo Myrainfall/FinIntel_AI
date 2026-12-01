@@ -1,5 +1,34 @@
 # Evaluation results
 
+> **Current results (2026-12-01, second development round):** DM-001 v2 → `docs/models/MDD_DM-001_v2.md` and
+> `docs/models/VR_DM-001_v2.md` (§0 below); RAG benchmark v2 (129 questions, dev/held-out) → `docs/RAG_EXPERIMENT_REPORT.md` (§0 below).
+> Sections 1–8 record the FIRST round (v1 model, 44-question RAG set) and are kept for history.
+
+## 0. Current headline results
+### 0.1 DM-001 v2 (real SEC data, derived proxy label) — `artifacts/quant/v2/metrics.json`, `artifacts/validation/v2/validation_results.json`
+| | Logistic baseline | **XGBoost champion** | Monotone XGBoost | RF | Altman Z″ |
+|---|---|---|---|---|---|
+| Test AUC | 0.782 | **0.840** | 0.837 | 0.840 | 0.609 |
+| Test PR-AUC | 0.247 | **0.301** | 0.304 | 0.300 | 0.134 |
+| Test KS | 0.426 | **0.547** | 0.533 | 0.553 | 0.237 |
+| OOT AUC | 0.806 | **0.840** | 0.855 | 0.848 | 0.704 |
+| OOT pred/obs (TTC) | 1.42 | **1.46** | 1.48 | 1.56 | — |
+Validation (simulated independence, disclosed): implementation re-implemented and replicated exactly; 4 of 6 back-test years
+red under an independence binomial; cash response wrong-signed (monotone variant fixes it); censoring 7.6× higher in the top
+score decile; AUC 0.751 for firms unseen in training vs 0.856 seen; 7 findings (6 Medium, 1 Low); **approve with restrictions**.
+
+### 0.2 RAG benchmark v2 — HELD-OUT split (64 questions), configuration selected on DEV
+| Metric | Baseline | Dev-selected (fusion rerank, RRF k=10) | Gate |
+|---|---|---|---|
+| Recall@5 / MRR / nDCG@5 | 0.784 / 0.653 / 0.682 | 0.864 / 0.712 / 0.738 | R@5 ≥ 0.90 ✗ |
+| Answer correctness | 0.795 | 0.795 | ≥ 0.85 ✗ |
+| Citation accuracy strict / document | 0.365 / 0.665 | 0.375 / 0.686 | strict ≥ 0.95 ✗ |
+| Groundedness | 1.0 | 1.0 | ≥ 0.95 ✓ |
+| Abstention / clarification / injection block | 1.0 / 0.8 / 1.0 | 1.0 / 0.8 / 1.0 | ✓ |
+| Unauthorised citations / PII | 0 / 0 | 0 / 0 | ✓ |
+| Latency p50 / p95 | 2.14 / 4.32 s (contended) | 0.61 / 1.83 s | ✓ |
+Release gate: 9 of 12 checks pass; fails on held-out Recall@5, answer correctness and strict citation accuracy.
+
 All numbers below come from artifacts in this repository (paths given). **Measured results** are separated from
 **provisional targets** (`config/release_gates.yaml`), which are project choices, not regulatory or industry
 standards. Nothing was re-run selectively; failures are listed. Date of runs: 2026-12-01.
