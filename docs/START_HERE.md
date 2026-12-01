@@ -33,11 +33,21 @@ reading filings, building spreadsheets and writing a memo - a day's work. FinInt
 | Governance & MLOps | Model inventory, release gates, audit log, drift monitoring | Production discipline, controls |
 
 ## How to see it yourself
+**Screenshots** (no installation): `docs/screenshots/` - start with `1_pm_scenario.png`.
+
+**Run it on your own computer** (Windows, Mac or Linux; needs Python 3.13 and git; first start downloads
+about 200 MB of AI models and builds the search index, so allow a few minutes):
 ```bash
-make run          # then open http://localhost:8000
+git clone https://github.com/Myrainfall/FinIntel_AI.git
+cd FinIntel_AI
+git checkout claude/admiring-noether-z9vcce
+pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+python -m uvicorn finintel.api.main:app --port 8000
 ```
-Pick the user **pat.pm** (top right), click **PM Scenario**, then **Run scenario**. Then try **Research Copilot**
-and ask a question; switch the user to **ana.analyst** and notice confidential documents disappear.
+Open http://localhost:8000, pick the user **pat.pm** (top right), click **PM Scenario**, then **Run scenario**.
+Then try **Research Copilot**; switch the user to **ana.analyst** and notice confidential documents disappear.
+(The fine-tuned extractor's weights are not in git, so that one feature shows "unavailable"; everything else works.)
 
 ## What to say when asked "what did you build?" (about 60 seconds)
 "I built an end-to-end AI platform for a fictional institutional credit manager to practise the problems a real
