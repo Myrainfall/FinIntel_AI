@@ -42,6 +42,7 @@ class RAGConfig:
     rerank: bool = True
     rerank_depth: int = 20
     rrf_k: int = 60
+    rerank_mode: str = "replace"      # replace | fuse (RRF of first-stage and cross-encoder ranks)
     generator: str = "extractive"     # extractive | local_hf
     index: IndexConfig = field(default_factory=IndexConfig)
     abstain_threshold: float = ABSTAIN_THRESHOLD
@@ -176,7 +177,7 @@ def retrieve(question_text: str, rq, user: User, cfg: RAGConfig, as_of: str | No
         for t in rq.tickers:
             m = ix.candidate_mask(allowed, tickers=[t], **base)
             lists.append(ix.search(question_text, m, method=cfg.method, k=per, rerank=cfg.rerank, rrf_k=cfg.rrf_k,
-                                   rerank_depth=cfg.rerank_depth))
+                                   rerank_depth=cfg.rerank_depth, rerank_mode=cfg.rerank_mode))
         hits, seen = [], set()
         for r in range(max((len(x) for x in lists), default=0)):
             for lst in lists:
@@ -185,7 +186,8 @@ def retrieve(question_text: str, rq, user: User, cfg: RAGConfig, as_of: str | No
         eligible = int(ix.candidate_mask(allowed, tickers=rq.tickers, **base).sum())
         return hits, {**info, "decomposed": True, "sub_queries": len(lists), "eligible_chunks": eligible, "index": ix.version}
     mask = ix.candidate_mask(allowed, tickers=tickers or None, **base)
-    hits = ix.search(question_text, mask, method=cfg.method, k=cfg.k, rerank=cfg.rerank, rrf_k=cfg.rrf_k, rerank_depth=cfg.rerank_depth)
+    hits = ix.search(question_text, mask, method=cfg.method, k=cfg.k, rerank=cfg.rerank, rrf_k=cfg.rrf_k, rerank_depth=cfg.rerank_depth,
+                     rerank_mode=cfg.rerank_mode)
     return hits, {**info, "eligible_chunks": int(mask.sum()), "index": ix.version}
 
 

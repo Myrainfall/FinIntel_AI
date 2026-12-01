@@ -199,7 +199,7 @@ class HybridIndex:
         return kept, {"post_filter_shortfall": max(0, min(n, allowed) - len(kept))}
 
     def search(self, q: str, mask: np.ndarray, method: str = "hybrid", k: int = 8, fetch: int = 40,
-               rerank: bool = True, rrf_k: int = 60, rerank_depth: int = 20) -> list[Hit]:
+               rerank: bool = True, rrf_k: int = 60, rerank_depth: int = 20, rerank_mode: str = "replace") -> list[Hit]:
         if method in ("keyword", "bm25"):
             scores = self.keyword_scores(q) if method == "keyword" else self.bm25_scores(q)
             order = self._rank(scores, mask, fetch)
@@ -219,18 +219,28 @@ class HybridIndex:
             order = sorted(fused, key=lambda i: -fused[i]["rrf"])[:fetch]
             hits = [Hit(self.chunks[i], fused[i]["rrf"], fused[i]["ranks"]) for i in order]
         if rerank and hits:
-            hits = self.rerank(q, hits[:max(k, rerank_depth)])
+            hits = self.rerank(q, hits[:max(k, rerank_depth)], mode=rerank_mode, rrf_k=rrf_k)
         return hits[:k]
 
-    def rerank(self, q: str, hits: list[Hit]) -> list[Hit]:
+    def rerank(self, q: str, hits: list[Hit], mode: str = "replace", rrf_k: int = 60) -> list[Hit]:
+        """mode="replace": order by cross-encoder logit (standard).
+        mode="fuse": order by RRF(first-stage rank, cross-encoder rank). Added after experiment E2 showed the
+        web-trained cross-encoder demoting terse financial table rows. In both modes h.score holds the
+        cross-encoder logit, which the pipeline uses for abstention."""
         ce = get_cross_encoder()
         if ce is None:
             return hits
         scores = ce.predict([(q, h.chunk.text) for h in hits], show_progress_bar=False)
-        for h, s in zip(hits, scores):
+        for r, (h, s) in enumerate(zip(hits, scores)):
             h.ranks["pre_rerank_score"] = h.score
+            h.ranks["first_stage_rank"] = r + 1
             h.score = float(s)  # logit; > 0 means "relevant" for ms-marco cross-encoders
-        return sorted(hits, key=lambda h: -h.score)
+        by_ce = sorted(hits, key=lambda h: -h.score)
+        if mode == "replace":
+            return by_ce
+        for r, h in enumerate(by_ce):
+            h.ranks["fused"] = 1 / (rrf_k + h.ranks["first_stage_rank"]) + 1 / (rrf_k + r + 1)
+        return sorted(hits, key=lambda h: -h.ranks["fused"])
 
 
 _INDEX: dict[str, HybridIndex] = {}
