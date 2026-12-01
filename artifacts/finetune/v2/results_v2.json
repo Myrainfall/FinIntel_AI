@@ -509,7 +509,53 @@
     },
     "note": "Precision is measured against items annotated on the gold passage only; retrieved chunks can contain other genuine but unannotated risks, so precision is a lower bound."
   },
-  "bench": null,
+  "bench": {
+    "lora_unmerged": {
+      "load_seconds": 6.7,
+      "param_memory_mb": 2011.3,
+      "latency_p50_s": 9.86,
+      "latency_p95_s": 23.79,
+      "output_tokens_per_second_batch1": 10.2,
+      "batched_seconds_per_doc": 8.46,
+      "item_f1_on_subset": 0.619,
+      "exact_match_on_subset": 0.438,
+      "schema_valid_rate_on_subset": 1.0
+    },
+    "lora": {
+      "load_seconds": 1.6,
+      "param_memory_mb": 1976.1,
+      "latency_p50_s": 7.48,
+      "latency_p95_s": 20.84,
+      "output_tokens_per_second_batch1": 12.9,
+      "batched_seconds_per_doc": 7.59,
+      "item_f1_on_subset": 0.619,
+      "exact_match_on_subset": 0.438,
+      "schema_valid_rate_on_subset": 1.0
+    },
+    "lora_int8": {
+      "load_seconds": 9.4,
+      "param_memory_mb": 544.7,
+      "latency_p50_s": 4.35,
+      "latency_p95_s": 22.91,
+      "output_tokens_per_second_batch1": 20.4,
+      "batched_seconds_per_doc": 2.62,
+      "item_f1_on_subset": 0.0,
+      "exact_match_on_subset": 0.0,
+      "schema_valid_rate_on_subset": 0.0
+    },
+    "qlora": {
+      "load_seconds": 4.2,
+      "param_memory_mb": 486.5,
+      "latency_p50_s": 15.53,
+      "latency_p95_s": 47.01,
+      "output_tokens_per_second_batch1": 5.7,
+      "batched_seconds_per_doc": 9.68,
+      "item_f1_on_subset": 0.683,
+      "exact_match_on_subset": 0.375,
+      "schema_valid_rate_on_subset": 1.0
+    },
+    "_note": "n=16 synthetic test passages, 4 CPU threads, greedy decoding. int8 = torch dynamic quantisation of Linear layers after merging the adapter. param_memory_mb counts parameters only. torch 2.15.0+cpu."
+  },
   "forgetting": {
     "base": {
       "general_probe_accuracy": 0.8333333333333334,

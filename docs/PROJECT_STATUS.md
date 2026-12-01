@@ -24,7 +24,19 @@ _Last updated 2026-12-01. Scope: local-only (Azure dropped by owner decision, TD
 | RAG v2 | Done: 112-document corpus (30 real 10-Ks), 129-question benchmark, 14 controlled experiments, held-out confirmation, HNSW | `docs/RAG_EXPERIMENT_REPORT.md` |
 | Interview material | 55 quant/MRM questions; retrieval mathematics module | `docs/INTERVIEW_QUANT_MRM.md`, `docs/learning/09_*`, `docs/learning/10_*` |
 
+## Third development round (2026-12-01): fine-tuning and GenAI evaluation
+| Area | Status | Evidence |
+|---|---|---|
+| Extraction task + data | Done: 10-category risk schema, annotation guidelines, 560/80/120 synthetic split with disjoint templates/issuers/distractors, dedup, 42-passage real 10-K test set (AI-assisted labels, pending human review) | `data/finetune_v2/`, `docs/finetune/ANNOTATION_GUIDELINES.md` |
+| Training | Done and actually run: LoRA r=16 (63 min) and QLoRA NF4 (61 min) on CPU, answer-only loss, loss monitoring, checkpoint retention + resume, model cards with hashes | `artifacts/finetune/v2/*/model_card.json`, `train_log.jsonl` |
+| Evaluation | Done: 5 systems × 2 test sets, RAG mode, inference benchmark (merged/unmerged/int8/QLoRA), forgetting probe, costs, pre-declared decision rule | `docs/FINETUNING_EXPERIMENT_REPORT.md`, `artifacts/finetune/v2/decision.json` |
+| Integration | Done: `/api/extract` (text and entitlement-filtered RAG mode), Fine-tuning Lab UI, grounding guard, GA-004 v2.0.0 in inventory, release-gate checks | `finintel/finetune/extractor.py`, `tests/test_finetune_v2.py` |
+| Teaching + interviews | Done: 12-part module, 45 interview questions | `docs/learning/11_llm_finetuning_v2.md`, `docs/INTERVIEW_FINETUNING_GENAI.md` |
+
 ## Targets not met (reported, not hidden)
+- Fine-tuning v2 on real 10-K text: item F1 0.396 (< 0.60 gate), schema validity 0.905 (< 0.95), raw hallucination
+  0.204 (> 0.05) → pre-declared rule says **do not adopt as default**. RAG mode recall 0.12 vs 0.43 with the correct
+  passage (retrieval-limited). PyTorch dynamic int8 quantisation destroyed the fine-tuned behaviour (F1 0.0).
 - RAG v2 held-out: Recall@5 0.864 (< 0.90), answer correctness 0.795 (< 0.85), strict citation accuracy 0.375 (< 0.95);
   multi-document correctness 0.17 is the main weakness (answer composition, not retrieval).
 - DM-001 v2: OOT calibration 1.46× (Medium finding), censoring and new-firm weaknesses (Medium findings).
@@ -32,7 +44,7 @@ _Last updated 2026-12-01. Scope: local-only (Azure dropped by owner decision, TD
 - DM-001 out-of-time calibration level 1.94× (High validation finding; use restricted to ranking).
 - OPS-001 classifier macro-F1 0.28 (not approved).
 - Two end-to-end answer failures (S01 paraphrase, D01 CSV row).
-- Release gate therefore exits non-zero (10/11 checks pass); merging to `main` would fail the CI gate job.
+- Release gate exits non-zero (11 of 17 checks pass after the fine-tuning round); merging to `main` would fail the CI gate job.
 
 ## Known limitations
 - Ground truth (44 RAG cases) authored with AI assistance; **needs owner/human review**. No held-out set yet.
@@ -46,7 +58,8 @@ _Last updated 2026-12-01. Scope: local-only (Azure dropped by owner decision, TD
 1. Owner review of the evaluation ground truth; add a held-out, human-written question set.
 2. Address citation correctness without tuning to the visible set (e.g. one-citation-per-claim composition).
 3. Real default labels (8-K Item 1.03 bankruptcy filings) and recalibration of DM-001 (open High finding).
-4. Real-text labelled set for the extraction model.
+4. Human review of the 42 real extraction labels; human-labelled real training text for the extractor.
+5. Retrieval for extraction RAG mode (filter to filings) evaluated on a new held-out set.
 
 ## Verified achievements (candidate resume material — NOT added to any resume)
 Independent project, not Barclays work. Each bullet cites its evidence in this repository.

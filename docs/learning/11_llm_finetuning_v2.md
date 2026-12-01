@@ -167,7 +167,21 @@ when the verb is neutral ("rose" on a cost vs a revenue line); severity errors w
 computed; domain-shift failures on long, legalistic 10-K sentences; retrieval misses in RAG mode.
 
 ## Part 7 — Actual results
-See `docs/FINETUNING_EXPERIMENT_REPORT.md` §3–§8 (numbers copied from `artifacts/finetune/v2/results_v2.json`).
+Full tables: `docs/FINETUNING_EXPERIMENT_REPORT.md` §3 (rendered from `artifacts/finetune/v2/results_v2.json`).
+What to remember, and what each number teaches:
+
+| Observation (measured) | Concept it illustrates |
+|---|---|
+| Val loss 0.950 → 0.104 at step 70, then rising while train loss → 0.001 | Overfitting; early stopping by checkpoint selection |
+| F1 0.93 train sample → 0.73 unseen synthetic → 0.40 real 10-K | Generalisation gap; distribution shift from template data |
+| Prompted 0.5 B model: F1 ≤ 0.08; fine-tuned: 0.73 | Fine-tuning teaches *format and task*, which a small model cannot follow from instructions alone |
+| Few-shot made schema validity *worse* (0.23 / 0.07) | Small models copy demonstrations, including their values |
+| All real-text hallucinations quote real evidence but add a number or off-schema category | Why grounding checks are the key control |
+| General QA 0.833 → 0.867, perplexity 16.0 → 18.1 | Little catastrophic forgetting with LoRA (frozen base, low rank) |
+| QLoRA: same real F1 (0.400 vs 0.396), 8.3 vs 9.7 GB peak RAM, slower on CPU | 4-bit NF4 weights preserve quality; de-quantisation costs speed without GPU kernels |
+| int8 dynamic quantisation: F1 0.0 | Quantisation can silently destroy behaviour — always re-evaluate after compressing |
+| RAG mode recall 0.12 vs 0.43 with correct passage | Combining RAG and fine-tuning only helps if retrieval finds the evidence |
+
 
 ## Part 8 — Relevance to financial institutions
 Fine-tuned extractors are model-risk objects: they need intended-use statements, data lineage, validation on

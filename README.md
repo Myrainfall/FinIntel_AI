@@ -7,7 +7,8 @@ One integrated web application for a **fictional** institutional asset manager (
    point-in-time (as-of) answers, citations to page/section, abstention and prompt-injection defences.
 2. **Portfolio Analytics** — deterministic bond math, limits, concentration and full-repricing stress tests.
 3. **Quantitative Models** — corporate distress-proxy models on public SEC XBRL data (logistic, random forest, XGBoost).
-4. **Fine-tuning Lab** — LoRA on Qwen2.5-0.5B-Instruct for structured risk extraction vs. base and prompt-engineered.
+4. **Fine-tuning Lab** — LoRA and QLoRA on Qwen2.5-0.5B-Instruct for structured credit-risk extraction, compared with
+   minimal, engineered and few-shot prompting on synthetic and real SEC 10-K text, with a grounded serving guard.
 5. **Model Risk Management** — SR 26-2-referenced inventory, tiering, independent validation, findings, challenge, approvals.
 6. **AI Governance & Evaluation** — retrieval and end-to-end GenAI metrics, release gates, LLM-judge reliability.
 7. **MLOps Monitoring** — registry/rollback, drift (PSI), versioning, audit chain.
@@ -24,7 +25,7 @@ One integrated web application for a **fictional** institutional asset manager (
 | RAG benchmark v2 (129 questions, held-out) | Recall@5 0.864, correctness 0.795, 0 unauthorised citations, 0 PII; gates for recall/correctness/citations **not met** |
 | RAG end-to-end (44 cases) | correctness 0.939, citation correctness 0.859 (target 0.95 **not met**), 0 unauthorised retrievals, 0 PII leaks, p95 0.57 s |
 | Ops | exception recall 10% (manual sample) → 100% (rules, synthetic data) |
-| Fine-tuning (LoRA, 0.5B) | held-out macro field accuracy 0.844 vs 0.610 engineered prompt (synthetic data) |
+| Fine-tuning v2 (LoRA, 0.5B) | item F1 0.73 synthetic / 0.40 real 10-K vs ≤ 0.08 best prompting; real hallucination 0.20 → **not adopted as default** by pre-declared rule ([report](docs/FINETUNING_EXPERIMENT_REPORT.md)) |
 | LLM judge | order-sensitive (75% consistency); token-overlap checker blind to fact swaps → fixed |
 
 ## Quick start
@@ -35,7 +36,7 @@ make run            # http://localhost:8000 — pick a demo user top-right
 make test-fast      # seconds
 make test           # includes model-loading tests
 ```
-Rebuild everything from public data: `make data corpus train validate governance eval gate` (fine-tuning: `make finetune`, ~1–3 h on CPU).
+Rebuild everything from public data: `make data corpus train validate governance eval gate` (fine-tuning v2: `make finetune-v2`, ~5 h on CPU).
 
 ## Documentation
 [Architecture](docs/ARCHITECTURE.md) · [Status](docs/PROJECT_STATUS.md) · [Technical decisions](docs/TECHNICAL_DECISIONS.md) ·

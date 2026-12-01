@@ -13,7 +13,7 @@ governance:  ## rebuild inventory, workflow records, MDD / VR documents
 	$(PY) -m finintel.governance.seed
 finetune:    ## LoRA experiment (CPU, ~1h)
 	$(PY) -m finintel.finetune.dataset && $(PY) -m finintel.finetune.lora train && $(PY) -m finintel.finetune.lora evaluate
-finetune-v2: ## v2 risk extractor: data, LoRA + QLoRA training, five-way evaluation (CPU, ~4 h)
+finetune-v2: ## v2 risk extractor: data, LoRA + QLoRA training, five-way evaluation (CPU, ~5 h)
 	$(PY) scripts/build_real_extraction_set.py && $(PY) -m finintel.finetune.data_v2 && \
 	HF_HUB_OFFLINE=1 $(PY) -m finintel.finetune.train_v2 --method lora && \
 	HF_HUB_OFFLINE=1 $(PY) -m finintel.finetune.train_v2 --method qlora && \

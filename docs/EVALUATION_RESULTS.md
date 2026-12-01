@@ -29,6 +29,18 @@ score decile; AUC 0.751 for firms unseen in training vs 0.856 seen; 7 findings (
 | Latency p50 / p95 | 2.14 / 4.32 s (contended) | 0.61 / 1.83 s | ✓ |
 Release gate: 9 of 12 checks pass; fails on held-out Recall@5, answer correctness and strict citation accuracy.
 
+### 0.3 Fine-tuning v2: risk extraction — `artifacts/finetune/v2/results_v2.json`, full report `docs/FINETUNING_EXPERIMENT_REPORT.md`
+| System | Synthetic test item F1 | Real 10-K item F1 | Real schema-valid | Real hallucination |
+|---|---|---|---|---|
+| Base, minimal prompt | 0.000 | 0.000 | 0.000 | 0.000 (no items) |
+| Base, engineered prompt | 0.079 | 0.038 | 0.786 | 0.317 |
+| Base, few-shot | 0.065 | 0.078 | 0.071 | 0.667 |
+| **LoRA fine-tuned** | **0.732** | **0.396** | 0.905 | 0.204 |
+| QLoRA fine-tuned | 0.674 | 0.400 | 0.881 | 0.208 |
+| LoRA + RAG (top-3) | — | 0.064 (recall 0.119) | — | — |
+Pre-declared decision: **not adopted as default** (real-text hallucination 0.204 > 0.05). After the serving guard
+(post-hoc analysis) real hallucination is 0 at F1 0.395. No catastrophic forgetting (general QA 0.867 vs 0.833).
+
 All numbers below come from artifacts in this repository (paths given). **Measured results** are separated from
 **provisional targets** (`config/release_gates.yaml`), which are project choices, not regulatory or industry
 standards. Nothing was re-run selectively; failures are listed. Date of runs: 2026-12-01.
@@ -108,7 +120,7 @@ Release gate (`python -m finintel.mlops.monitoring`): **10 of 11 checks pass; fa
 The v1 checker could not detect fact swaps; v2 catches numeric swaps but not polarity/entity swaps. The judge is
 order-sensitive. Synthetic perturbations; not validated against human labels.
 
-## 6. Fine-tuning (Module C) — `artifacts/finetune/results.json`
+## 6. Fine-tuning (Module C, first round; superseded by §0.3) — `artifacts/finetune/results.json`
 80 held-out examples (unseen templates and issuers). Qwen2.5-0.5B-Instruct, LoRA r=16 (1.75% of weights), 2 epochs, 51 min CPU.
 
 | Metric | Base, minimal prompt | Base, engineered prompt | LoRA, minimal prompt |
