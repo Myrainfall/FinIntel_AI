@@ -14,6 +14,8 @@ financial institutions, 10 interview questions with answers, code to inspect, an
 | 06 | [GenAI evaluation & AI governance](learning/06_genai_evaluation.md) | complete | validation mindset applied to LLMs |
 | 07 | [MLOps / LLMOps (local)](learning/07_mlops.md) | complete | model change management |
 | 08 | [Operational intelligence](learning/08_operational_intelligence.md) | complete | process controls |
+| 09 | [Retrieval mathematics + Azure AI Search mapping](learning/09_retrieval_mathematics.md) | complete | new — embeddings, BM25, HNSW, RRF, reranking |
+| 10 | [DM-001 v2 development and validation](learning/10_dm001_v2_development_and_validation.md) | complete | wholesale PD development and validation |
 
 ## Suggested order (about 4 weeks, ~1 hour/day)
 **Week 1 — strengths first (beginner→intermediate):** 01, 04, 03. Run `make train validate governance` and read the

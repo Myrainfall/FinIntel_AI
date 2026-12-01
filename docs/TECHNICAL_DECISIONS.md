@@ -65,6 +65,20 @@ Each entry: decision · alternatives · why · consequences. Dated 2026-12-01 un
 - **Kept:** everything that runs locally — Docker image, GitHub Actions CI, MLflow, registry/rollback, drift, release gates, audit chain, demo RBAC.
 - **Consequence:** the Azure items in the original brief (Module H) are out of scope; no cloud deployment is claimed anywhere.
 
+## TD-16 DM-001 v2 design choices (2026-12-01)
+- Logistic baseline drops `eq_tl` (algebraic transform of `tl_ta`, ρ = −0.98); trees keep all features.
+- Through-the-cycle calibration (intercept anchored to the 2010–2020 long-run rate) chosen on conceptual grounds before
+  OOT results, in response to the v1 High finding. Outcome: OOT pred/obs 1.86 → 1.46 (improved, not fixed).
+- Pre-declared champion rule (test PR-AUC margin 0.01 and OOT non-inferiority) → XGBoost. The unweighted XGBoost looked
+  better but was not adopted: its validation-period edge (0.009) is below the margin and switching on test results would be selection.
+- Validator code path separated from the developer's; independence is simulated and disclosed (finding V2-F7).
+
+## TD-17 RAG v2 configuration (2026-12-01)
+- Benchmark v2 (129 questions, span-level labels, stratified dev/held-out). Experiments changed one variable at a time on dev.
+- Finding: the MS MARCO cross-encoder *lowered* recall on financial tables when it replaced the first-stage order; rank fusion
+  of first-stage and reranker ranks (RRF k = 10) was selected on dev by a pre-declared rule and confirmed on held-out
+  (Recall@5 0.784 → 0.864); answer correctness unchanged (0.795) — composition is now the bottleneck.
+
 ## Acceptance criteria
 Provisional project targets from the brief (`config/release_gates.yaml`) are **not** regulatory or industry standards:
 - **ROC-AUC ≥ 0.75**: published accounting-ratio distress models typically report AUC 0.75–0.90; 0.75 is a minimum for useful *ranking*. Evaluated on both 2021–22 test and 2023–24 OOT windows.

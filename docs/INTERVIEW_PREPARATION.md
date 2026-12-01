@@ -12,6 +12,8 @@ SR 26-2 principles to the quantitative models while governing generative AI sepa
 against pre-declared criteria, including where it fell short."
 (Keep Barclays facts and this independent project strictly separate; the project is independent work.)
 
+Deep-dive banks: [55 quantitative / validation / SR 26-2 questions](INTERVIEW_QUANT_MRM.md) and the RAG questions in [module 09](learning/09_retrieval_mathematics.md).
+
 ## Beginner bank (definitions with substance)
 1. AUC vs PR-AUC — when does each mislead? (01)
 2. What is BM25 and why does it beat embeddings on "T+1"? (02)

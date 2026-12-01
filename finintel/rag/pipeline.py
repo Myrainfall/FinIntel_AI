@@ -41,8 +41,10 @@ class RAGConfig:
     k: int = 6
     rerank: bool = True
     rerank_depth: int = 20
-    rrf_k: int = 60
-    rerank_mode: str = "replace"      # replace | fuse (RRF of first-stage and cross-encoder ranks)
+    # Defaults selected on the DEV split by a pre-declared rule and confirmed once on HELD-OUT (experiment E13):
+    # Recall@5 0.784 -> 0.864 on held-out. See docs/RAG_EXPERIMENT_REPORT.md.
+    rrf_k: int = 10
+    rerank_mode: str = "fuse"         # replace | fuse (RRF of first-stage and cross-encoder ranks)
     generator: str = "extractive"     # extractive | local_hf
     index: IndexConfig = field(default_factory=IndexConfig)
     abstain_threshold: float = ABSTAIN_THRESHOLD

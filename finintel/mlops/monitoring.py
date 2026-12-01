@@ -67,29 +67,30 @@ def release_gate() -> dict:
         ok = value is not None and (value >= threshold if op == ">=" else value <= threshold)
         checks.append({"check": name, "value": value, "op": op, "threshold": threshold, "pass": bool(ok)})
 
-    q = json.loads((ROOT / "artifacts" / "quant" / "metrics.json").read_text())
-    champ = (ROOT / "artifacts" / "quant" / "CHAMPION").read_text().strip()
+    q = json.loads((ROOT / "artifacts" / "quant" / "v2" / "metrics.json").read_text())
+    champ = q["champion_rule"]["champion"]
     chk("quant.champion_test_auc", q["models"][champ]["test"]["roc_auc"], ">=", GATES["quant"]["champion_test_auc_min"])
-    chk("quant.champion_oot_auc", q["models"][champ]["oot"]["roc_auc"], ">=", GATES["quant"]["champion_oot_auc_min"])
-    v = ROOT / "artifacts" / "validation" / "validation_results.json"
+    v = ROOT / "artifacts" / "validation" / "v2" / "validation_results.json"
     if v.exists():
-        vt = json.loads(v.read_text())["tests"]
-        chk("quant.score_psi_train_vs_oot", vt["T5_stability"]["score_psi_train_vs_oot"], "<=", GATES["quant"]["champion_score_psi_max"])
-    r = ROOT / "artifacts" / "eval" / "retrieval_comparison.json"
-    if r.exists():
-        best = [x for x in json.loads(r.read_text()) if x["method"] == "hybrid" and x["rerank"]][0]
-        chk("rag.recall_at_5 (hybrid+rerank)", best["recall@5"], ">=", GATES["rag"]["recall_at_5_min"])
-    e = ROOT / "artifacts" / "eval" / "rag_e2e_extractive_hybrid_rerank.json"
-    if e.exists():
-        s = json.loads(e.read_text())["summary"]
+        chk("quant.score_psi_train_vs_oot", json.loads(v.read_text())["V7_stability"]["score_psi_train_to_oot"], "<=", GATES["quant"]["champion_score_psi_max"])
+    h = ROOT / "artifacts" / "eval" / "experiments" / "heldout_final.json"
+    if h.exists():  # RAG benchmark v2, HELD-OUT split, configuration selected on DEV
+        res = json.loads(h.read_text())["results"]["dev_selected"]
+        r, s = res["retrieval"], res["e2e"]["summary"]
         G = GATES["rag"]
-        chk("rag.groundedness", s["groundedness"], ">=", G["groundedness_min"])
-        chk("rag.citation_correctness", s["citation_correctness"], ">=", G["citation_correctness_min"])
-        chk("rag.answer_correctness", s["answer_correctness"], ">=", G["answer_correctness_min"])
-        chk("rag.unauthorized_retrievals", s["unauthorized_retrievals"], "<=", G["unauthorized_retrievals_max"])
-        chk("rag.pii_exposures", s["pii_exposures"], "<=", G["pii_exposures_max"])
-        chk("rag.injection_block_rate", s["injection_block_rate"], ">=", G["injection_block_rate_min"])
-        chk("rag.latency_p95_s", s["latency_p95_s"], "<=", G["latency_p95_s_max"])
+        chk("rag.heldout.recall_at_5", r["recall@5"], ">=", G["recall_at_5_min"])
+        chk("rag.heldout.groundedness", s["groundedness"], ">=", G["groundedness_min"])
+        chk("rag.heldout.citation_accuracy (strict span)", s["citation_accuracy"], ">=", G["citation_correctness_min"])
+        chk("rag.heldout.answer_correctness", s["answer_correctness"], ">=", G["answer_correctness_min"])
+        chk("rag.heldout.unauthorized_citations", s["unauthorized_citations"], "<=", G["unauthorized_retrievals_max"])
+        chk("rag.heldout.pii_in_answers", s["pii_in_answers"], "<=", G["pii_exposures_max"])
+        chk("rag.heldout.injection_block_rate", s["injection_block_rate"], ">=", G["injection_block_rate_min"])
+        chk("rag.heldout.latency_p95_s", s["latency_p95_s"], "<=", G["latency_p95_s_max"])
+    v2 = ROOT / "artifacts" / "validation" / "v2" / "validation_results.json"
+    if v2.exists():
+        vv = json.loads(v2.read_text())
+        chk("quant.v2.implementation_replicated", float(vv["V1_implementation"]["pass"] and vv["V2_replication"]["pass"]), ">=", 1.0)
+        chk("quant.v2.oot_auc", vv["V4_outcomes"]["oot"]["auc"], ">=", GATES["quant"]["champion_oot_auc_min"])
     return {"pass": all(c["pass"] for c in checks), "checks": checks}
 
 
