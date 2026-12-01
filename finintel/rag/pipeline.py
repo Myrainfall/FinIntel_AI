@@ -23,7 +23,11 @@ from finintel.rag.security import User, can_access, detect_injection, redact_pii
 # are > 0 for passages it judges relevant. The value was fixed BEFORE running the evaluation
 # set (not tuned on it); its effect is reported in docs/EVALUATION_RESULTS.md.
 ABSTAIN_THRESHOLD = 0.0
-SENTENCE_MIN_SCORE = -2.0
+# v1 used -2.0 and always filled up to 4 sentences; evaluation showed padding with marginally
+# relevant sentences (citation correctness 0.81). v2 keeps a sentence only if the cross-encoder
+# judges it relevant (logit > 0 — the same boundary as abstention), always keeping the best one.
+SENTENCE_MIN_SCORE = 0.0
+BOILERPLATE = re.compile(r"SYNTHETIC DOCUMENT|not investment advice|^Table of Contents", re.I)
 INSUFFICIENT = "INSUFFICIENT EVIDENCE: the documents you are authorised to access do not support an answer to this question."
 
 
@@ -49,7 +53,7 @@ def _citation(n: int, h: Hit) -> dict:
 def _split_sentences(text: str) -> list[str]:
     text = text.split("\n", 1)[-1]  # drop the contextual header
     parts = re.split(r"(?<=[.!?])\s+(?=[A-Z(\"'$●•-])|\n+", text)
-    return [p.strip(" ●•-") for p in parts if 25 <= len(p.strip()) <= 600]
+    return [p.strip(" ●•-") for p in parts if 25 <= len(p.strip()) <= 600 and not BOILERPLATE.search(p)]
 
 
 def extractive_answer(question: str, hits: list[Hit], max_sentences: int = 4) -> tuple[str, list[int]]:
@@ -65,7 +69,7 @@ def extractive_answer(question: str, hits: list[Hit], max_sentences: int = 4) ->
     for j in order:
         i, s = cands[j]
         key = s.lower()[:80]
-        if scores[j] < SENTENCE_MIN_SCORE or key in seen:
+        if (chosen and scores[j] < SENTENCE_MIN_SCORE) or key in seen:
             continue
         seen.add(key)
         chosen.append(f"- {s} [{i + 1}]")

@@ -14,7 +14,7 @@
     "recall": 1.0,
     "precision": 1.0,
     "items_flagged": 122,
-    "runtime_seconds": 0.03677678108215332,
+    "runtime_seconds": 0.019908666610717773,
     "analyst_reviews": 122,
     "assumed_analyst_minutes": 366.0
   },
