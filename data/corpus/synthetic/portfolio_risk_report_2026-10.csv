@@ -1,0 +1,25 @@
+ticker,issuer,sector,internal_rating,face_musd,price,market_value_musd
+MSFT,Microsoft Corp,Technology,AAA,10.0,95.4,9.54
+ORCL,Oracle Corp,Technology,BBB,10.0,97.1,9.71
+XRX,Xerox Holdings Corp,Technology,B+,4.0,81.0,3.24
+T,AT&T Inc,Telecom & Media,BBB,10.0,93.8,9.38
+VZ,Verizon Communications,Telecom & Media,BBB+,10.0,96.2,9.62
+CHTR,Charter Communications,Telecom & Media,BB,5.0,90.5,4.53
+LUMN,Lumen Technologies,Telecom & Media,CCC+,3.0,78.0,2.34
+SIRI,Sirius XM Holdings,Telecom & Media,BB,4.0,95.0,3.8
+F,Ford Motor Co,Autos,BBB-,10.5,101.2,10.63
+GM,General Motors Co,Autos,BBB,10.0,100.4,10.04
+BA,Boeing Co,Aerospace & Defense,BBB-,10.0,99.0,9.9
+CCL,Carnival Corp,Leisure & Travel,BB,7.0,100.8,7.06
+NCLH,Norwegian Cruise Line,Leisure & Travel,B+,5.0,98.6,4.93
+CZR,Caesars Entertainment,Leisure & Travel,B,5.0,99.5,4.97
+AMC,AMC Entertainment,Leisure & Travel,CCC,3.0,72.5,2.17
+DAL,Delta Air Lines,Airlines,BBB-,10.0,98.7,9.87
+UAL,United Airlines Holdings,Airlines,BB,6.0,96.9,5.81
+AAL,American Airlines Group,Airlines,B,4.0,97.0,3.88
+M,Macy's Inc,Retail,BB+,5.0,97.5,4.88
+KSS,Kohl's Corp,Retail,BB,5.0,84.0,4.2
+BBWI,Bath & Body Works,Retail,BB,5.0,101.5,5.08
+CVS,CVS Health Corp,Healthcare,BBB,10.0,86.0,8.6
+OXY,Occidental Petroleum,Energy,BBB-,9.0,104.0,9.36
+NWL,Newell Brands,Consumer Products,B+,4.0,96.0,3.84

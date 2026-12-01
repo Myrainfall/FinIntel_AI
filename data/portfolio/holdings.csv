@@ -1,0 +1,25 @@
+position_id,ticker,cik,issuer,sector,internal_rating,coupon_pct,maturity,face_musd,price,as_of,synthetic
+P001,MSFT,789019,Microsoft Corp,Technology,AAA,3.3,2032-02-06,10.0,95.4,2026-11-30,True
+P002,ORCL,1341439,Oracle Corp,Technology,BBB,4.9,2033-02-06,10.0,97.1,2026-11-30,True
+P003,XRX,1770450,Xerox Holdings Corp,Technology,B+,5.5,2028-08-15,4.0,81.0,2026-11-30,True
+P004,T,732717,AT&T Inc,Telecom & Media,BBB,4.35,2034-03-01,10.0,93.8,2026-11-30,True
+P005,VZ,732712,Verizon Communications,Telecom & Media,BBB+,4.02,2031-12-03,10.0,96.2,2026-11-30,True
+P006,CHTR,1091667,Charter Communications,Telecom & Media,BB,4.75,2032-02-01,5.0,90.5,2026-11-30,True
+P007,LUMN,18926,Lumen Technologies,Telecom & Media,CCC+,4.13,2030-05-15,3.0,78.0,2026-11-30,True
+P008,SIRI,908937,Sirius XM Holdings,Telecom & Media,BB,4.0,2028-07-15,4.0,95.0,2026-11-30,True
+P009,F,37996,Ford Motor Co,Autos,BBB-,6.1,2032-08-19,10.5,101.2,2026-11-30,True
+P010,GM,1467858,General Motors Co,Autos,BBB,5.6,2032-10-15,10.0,100.4,2026-11-30,True
+P011,BA,12927,Boeing Co,Aerospace & Defense,BBB-,5.15,2030-05-01,10.0,99.0,2026-11-30,True
+P012,CCL,815097,Carnival Corp,Leisure & Travel,BB,6.0,2029-05-01,7.0,100.8,2026-11-30,True
+P013,NCLH,1513761,Norwegian Cruise Line,Leisure & Travel,B+,5.88,2030-03-15,5.0,98.6,2026-11-30,True
+P014,CZR,1590895,Caesars Entertainment,Leisure & Travel,B,6.5,2032-02-15,5.0,99.5,2026-11-30,True
+P015,AMC,1411579,AMC Entertainment,Leisure & Travel,CCC,7.5,2029-02-15,3.0,72.5,2026-11-30,True
+P016,DAL,27904,Delta Air Lines,Airlines,BBB-,4.38,2028-04-19,10.0,98.7,2026-11-30,True
+P017,UAL,100517,United Airlines Holdings,Airlines,BB,4.63,2029-04-15,6.0,96.9,2026-11-30,True
+P018,AAL,6201,American Airlines Group,Airlines,B,5.75,2029-04-20,4.0,97.0,2026-11-30,True
+P019,M,794367,Macy's Inc,Retail,BB+,5.88,2030-03-15,5.0,97.5,2026-11-30,True
+P020,KSS,885639,Kohl's Corp,Retail,BB,4.63,2031-05-01,5.0,84.0,2026-11-30,True
+P021,BBWI,701985,Bath & Body Works,Retail,BB,6.63,2030-10-01,5.0,101.5,2026-11-30,True
+P022,CVS,64803,CVS Health Corp,Healthcare,BBB,5.05,2048-03-25,10.0,86.0,2026-11-30,True
+P023,OXY,797468,Occidental Petroleum,Energy,BBB-,6.45,2036-09-15,9.0,104.0,2026-11-30,True
+P024,NWL,814453,Newell Brands,Consumer Products,B+,6.38,2030-09-15,4.0,96.0,2026-11-30,True

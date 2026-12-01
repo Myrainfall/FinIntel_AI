@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/
+mlruns/
+artifacts/mlflow.db
+artifacts/index/
+artifacts/audit/
+artifacts/governance.db
+artifacts/*.log
+artifacts/finetune/lora_adapter/checkpoint-*/
+.env
+*.env
