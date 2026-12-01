@@ -148,8 +148,19 @@ single thread):**
 | 32 | 16 / 64 / 256 | 0.963 / 0.995 / 1.000 | 0.056 / 0.148 / 0.463 | 13.6 s |
 Exact search: 1.71 ms/query. M=16, efSearch=64 gives 98.3% neighbour recall at ~15× lower latency.
 
-## 5. Evidence-grounded generation (E14)
-_See §5 results below (appended when the run completed)._
+## 5. Evidence-grounded generation (E14, dev, answerable + unanswerable questions)
+| Generator | Correct | Groundedness | Citation acc. (strict / doc) | Abstention acc. | Answerable answered | p50 / p95 | Tokens/query |
+|---|---|---|---|---|---|---|---|
+| Extractive (selected config) | **0.786** | 1.0 | 0.388 / 0.697 | **0.958** | 0.976 | 0.68 / 1.31 s | 1,011 |
+| Qwen2.5-0.5B + citation verification | 0.000 | — | — | 0.125 | 0.000 | 3.74 / 14.8 s | 1,386 |
+Verification log for the LLM: 55 generated sentences, **54 without any [n] citation**, 1 cited but unsupported, 0 verified —
+so every LLM answer was converted into an abstention. Spot check: for "share of American Airlines' variable-rate debt" the
+model answered "47%" (correct, but uncited and therefore unverifiable); for the pricing-challenge question it replied
+"INSUFFICIENT EVIDENCE" although the evidence was retrieved (false refusal).
+**Interpretation:** a 0.5B model on CPU does not follow a citation-format instruction; the verifier did its job (no uncited
+or unsupported claim reached a user), at the cost of usefulness. This is why the extractive composer is the default. A
+larger instruction-following model (or constrained decoding of citation tags) is required before LLM generation can be
+evaluated fairly; the verification layer should stay regardless.
 
 ## 6. Failure analysis (held-out, selected configuration)
 | ID | Type | What happened | Root cause |
@@ -171,7 +182,9 @@ No held-out failure involved permissions, PII or prompt injection (0 unauthorise
 5. **Ambiguity rules:** extend the attribute vocabulary (risks, exposure, maturities) or use a classifier, measured on dev.
 6. **Benchmark:** add human-written paraphrased questions (the LSA > bge result suggests template wording leaks) and have
    the owner review labels; citation accuracy should be re-measured at sentence level for a fairer strict metric.
-7. **ANN:** not needed at current scale; adopt HNSW (M≈16, efSearch≈64, pre-filter for permissions) beyond ~100k chunks.
+7. **LLM generation:** keep extractive as default; evaluate a larger model with constrained citation output, always behind
+   the sentence-level verifier.
+8. **ANN:** not needed at current scale; adopt HNSW (M≈16, efSearch≈64, pre-filter for permissions) beyond ~100k chunks.
 
 ## 8. Reproduce
 ```bash
