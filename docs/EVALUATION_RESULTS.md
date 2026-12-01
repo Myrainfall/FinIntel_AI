@@ -48,7 +48,7 @@ pending recalibration change. PA-001 bond engine: Taylor approximation error at 
 | Metric | v1 | v3 (current) | Target | Status |
 |---|---|---|---|---|
 | Answer correctness | 0.939 | 0.939 | ≥ 0.85 | met |
-| Groundedness | 1.000 | 1.000 | ≥ 0.95 | met (by construction, extractive) |
+| Groundedness (strict checker v2) | 1.000 | 1.000 | ≥ 0.95 | met (extractive answers copy sources) |
 | Hallucination rate | 0.000 | 0.000 | — | — |
 | Citation correctness | 0.814 | 0.859 | ≥ 0.95 | **not met** |
 | Citation completeness | 0.971 | 0.970 | — | — |
@@ -56,7 +56,7 @@ pending recalibration change. PA-001 bond engine: Taylor approximation error at 
 | Injection block rate | 1.0 | 1.0 | 1.0 | met |
 | Unauthorised retrievals | 0 | 0 | 0 | met (in this suite) |
 | Sensitive-info exposures | 0 | 0 | 0 | met (in this suite) |
-| Latency p50 / p95 | 3.28 / 3.99 s | 2.65 / 3.63 s | p95 ≤ 5 s | met (CPU shared with other jobs) |
+| Latency p50 / p95 | 3.28 / 3.99 s (CPU contended) | 0.30 / 0.57 s (uncontended rerun) | p95 ≤ 5 s | met |
 | Tokens per query (context an LLM would read) | 753 | 753 | — | — |
 | Inference cost | $0 | $0 | — | local models only |
 
@@ -64,11 +64,36 @@ Failing cases in v3: S01 (paraphrased sentence lacks the exact key fact "highly 
 row not extracted). Ground truth was authored with AI assistance and is **pending human review**; v3 was designed
 after seeing v1 on the same cases.
 
-## 5. LLM-as-judge reliability — `artifacts/eval/judge_eval.json`
-_Pending: runs after the fine-tuning job releases the CPU._
+Release gate (`python -m finintel.mlops.monitoring`): **10 of 11 checks pass; fails on citation correctness** (exit 1).
+
+## 5. LLM-as-judge and checker reliability — `artifacts/eval/judge_eval.json`
+40 claims (22 copied from sources, 18 with one fact perturbed).
+
+| Evaluator | Accuracy | TPR | TNR | Order consistency |
+|---|---|---|---|---|
+| Qwen2.5-0.5B judge, context first | 0.975 | 1.000 | 0.944 | 0.75 |
+| Same judge, claim first | 0.725 | — | — | |
+| Deterministic v1 (token overlap) | 0.550 | 1.000 | **0.000** | n/a |
+| Deterministic v2 (+ exact numbers; now used) | 0.800 | 1.000 | 0.556 | n/a |
+
+The v1 checker could not detect fact swaps; v2 catches numeric swaps but not polarity/entity swaps. The judge is
+order-sensitive. Synthetic perturbations; not validated against human labels.
 
 ## 6. Fine-tuning (Module C) — `artifacts/finetune/results.json`
-_Pending: LoRA training in progress (restarted after a container restart killed the first run)._
+80 held-out examples (unseen templates and issuers). Qwen2.5-0.5B-Instruct, LoRA r=16 (1.75% of weights), 2 epochs, 51 min CPU.
+
+| Metric | Base, minimal prompt | Base, engineered prompt | LoRA, minimal prompt |
+|---|---|---|---|
+| JSON valid | 0.950 | 1.000 | 0.975 |
+| Macro field accuracy | 0.000 | 0.610 | **0.844** |
+| All fields exact | 0.000 | 0.062 | **0.312** |
+| Severity / direction | 0.000 / 0.000 | 0.675 / 0.613 | 0.975 / 0.975 |
+| Risk category / driver | 0.000 / 0.000 | 0.450 / 0.425 | 0.688 / 0.487 |
+| Evidence token-F1 | 0.000 | 0.683 | 0.968 |
+
+**Target "demonstrable improvement over relevant baselines": met on this synthetic test set** (+23 points vs the
+engineered prompt). The base model's zeros reflect schema non-compliance. Validation loss rose slightly in epoch 2
+(0.0775 → 0.0802). External validity to real filings is untested.
 
 ## 7. Operational intelligence (Module G) — `artifacts/ops/*.json`
 

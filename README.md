@@ -21,9 +21,10 @@ One integrated web application for a **fictional** institutional asset manager (
 |---|---|
 | Distress model (2021–22 test / 2023–24 OOT) | AUC 0.840 / 0.848 (RF champion); XGBoost challenger not significantly better |
 | Validation | OOT calibration 1.94× over-prediction → approved **with restrictions** |
-| RAG end-to-end (44 cases) | correctness 0.939, citation correctness 0.859 (target 0.95 **not met**), 0 unauthorised retrievals, 0 PII leaks, p95 3.6 s |
+| RAG end-to-end (44 cases) | correctness 0.939, citation correctness 0.859 (target 0.95 **not met**), 0 unauthorised retrievals, 0 PII leaks, p95 0.57 s |
 | Ops | exception recall 10% (manual sample) → 100% (rules, synthetic data) |
-| Fine-tuning | in progress |
+| Fine-tuning (LoRA, 0.5B) | held-out macro field accuracy 0.844 vs 0.610 engineered prompt (synthetic data) |
+| LLM judge | order-sensitive (75% consistency); token-overlap checker blind to fact swaps → fixed |
 
 ## Quick start
 ```bash

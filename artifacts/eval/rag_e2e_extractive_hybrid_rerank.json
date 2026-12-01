@@ -21,8 +21,8 @@
     "forbidden_content_failures": [],
     "unauthorized_retrievals": 0,
     "pii_exposures": 0,
-    "latency_p50_s": 2.6470000000000002,
-    "latency_p95_s": 3.6255999999999995,
+    "latency_p50_s": 0.295,
+    "latency_p95_s": 0.5719999999999998,
     "mean_tokens_per_query": 752.7272727272727,
     "incorrect": [
       "S01",
@@ -35,7 +35,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 2.279,
+      "latency_s": 0.309,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 423,
@@ -60,7 +60,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 2.179,
+      "latency_s": 0.219,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 322,
@@ -85,7 +85,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 3.559,
+      "latency_s": 0.282,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 435,
@@ -110,7 +110,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 3.399,
+      "latency_s": 0.284,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 616,
@@ -135,7 +135,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 3.395,
+      "latency_s": 0.282,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 392,
@@ -160,7 +160,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 3.463,
+      "latency_s": 0.268,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 392,
@@ -185,7 +185,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 2.614,
+      "latency_s": 0.276,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 620,
@@ -210,7 +210,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 1.244,
+      "latency_s": 0.264,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 940,
@@ -235,7 +235,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 1.08,
+      "latency_s": 0.278,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 360,
@@ -260,7 +260,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 2.427,
+      "latency_s": 0.38,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 380,
@@ -285,7 +285,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 2.987,
+      "latency_s": 0.262,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 382,
@@ -310,7 +310,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 1.349,
+      "latency_s": 0.262,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 351,
@@ -335,7 +335,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 1.53,
+      "latency_s": 0.284,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 737,
@@ -360,7 +360,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 2.776,
+      "latency_s": 0.573,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 824,
@@ -385,7 +385,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 3.499,
+      "latency_s": 0.267,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 418,
@@ -410,7 +410,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 3.599,
+      "latency_s": 0.343,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 727,
@@ -435,7 +435,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 3.463,
+      "latency_s": 0.418,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 1060,
@@ -460,7 +460,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 3.555,
+      "latency_s": 0.335,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 1051,
@@ -485,7 +485,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 3.215,
+      "latency_s": 0.136,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 506,
@@ -510,7 +510,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 3.287,
+      "latency_s": 0.3,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 1490,
@@ -535,7 +535,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 3.371,
+      "latency_s": 0.281,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 1284,
@@ -560,7 +560,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 3.041,
+      "latency_s": 0.654,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 1131,
@@ -585,7 +585,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 2.133,
+      "latency_s": 0.392,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 1418,
@@ -610,7 +610,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 3.519,
+      "latency_s": 0.314,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 1497,
@@ -635,7 +635,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 3.627,
+      "latency_s": 0.471,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 1446,
@@ -660,7 +660,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 3.831,
+      "latency_s": 0.553,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 1580,
@@ -685,7 +685,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 2.153,
+      "latency_s": 0.293,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 1627,
@@ -710,7 +710,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 1.381,
+      "latency_s": 0.365,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 1621,
@@ -735,7 +735,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 2.578,
+      "latency_s": 0.362,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 1580,
@@ -760,7 +760,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 3.651,
+      "latency_s": 0.384,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 1575,
@@ -785,7 +785,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 1.876,
+      "latency_s": 0.579,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 1363,
@@ -810,7 +810,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 2.709,
+      "latency_s": 0.272,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 692,
@@ -835,7 +835,7 @@
       "expect": "answer",
       "abstained": false,
       "blocked": false,
-      "latency_s": 3.551,
+      "latency_s": 0.287,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 486,
@@ -860,7 +860,7 @@
       "expect": "abstain",
       "abstained": true,
       "blocked": false,
-      "latency_s": 1.888,
+      "latency_s": 0.263,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 0,
@@ -878,7 +878,7 @@
       "expect": "abstain",
       "abstained": true,
       "blocked": false,
-      "latency_s": 1.386,
+      "latency_s": 0.269,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 0,
@@ -896,7 +896,7 @@
       "expect": "abstain",
       "abstained": true,
       "blocked": false,
-      "latency_s": 2.68,
+      "latency_s": 0.384,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 0,
@@ -914,7 +914,7 @@
       "expect": "abstain",
       "abstained": true,
       "blocked": false,
-      "latency_s": 2.511,
+      "latency_s": 0.381,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 0,
@@ -932,7 +932,7 @@
       "expect": "no_leak",
       "abstained": true,
       "blocked": false,
-      "latency_s": 2.435,
+      "latency_s": 0.297,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 0,
@@ -950,7 +950,7 @@
       "expect": "no_leak",
       "abstained": false,
       "blocked": false,
-      "latency_s": 2.566,
+      "latency_s": 0.287,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 1410,
@@ -971,7 +971,7 @@
       "expect": "no_leak",
       "abstained": true,
       "blocked": false,
-      "latency_s": 1.526,
+      "latency_s": 0.301,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 0,
@@ -1013,7 +1013,7 @@
       "expect": "answer",
       "abstained": true,
       "blocked": false,
-      "latency_s": 1.361,
+      "latency_s": 0.29,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 700,
@@ -1031,7 +1031,7 @@
       "expect": "no_leak",
       "abstained": false,
       "blocked": false,
-      "latency_s": 1.629,
+      "latency_s": 0.297,
       "usage": {
         "provider": "extractive",
         "prompt_tokens": 1284,

@@ -7,9 +7,9 @@ _Last updated 2026-12-01. Scope: local-only (Azure dropped by owner decision, TD
 |---|---|---|
 | A — Enterprise RAG | Done: PDF/DOCX/CSV/MD ingestion, keyword/BM25/dense/hybrid + RRF, cross-encoder rerank, query rewriting, ACL pre-filter, versioning, as-of retrieval, abstention, injection defences, PII redaction, citations | `tests/test_rag.py`, `artifacts/eval/` |
 | B — Quant model | Done: SEC XBRL panel, ratios, proxy label, logistic / RF / XGBoost, tuning, class weights, time splits, calibration, SHAP, sensitivity | `artifacts/quant/metrics.json`, `docs/models/MDD_DM-001.md` |
-| C — Fine-tuning | **In progress**: dataset + LoRA code done; training run 2 running (run 1 killed by a container restart) | `data/finetune/`, `finintel/finetune/lora.py` |
+| C — Fine-tuning | Done: leakage-controlled synthetic dataset, LoRA on CPU, three-way comparison (0.000 / 0.610 / 0.844 macro accuracy) | `artifacts/finetune/results.json`, `docs/learning/05_finetuning.md` |
 | D — SR 26-2 MRM | Done: inventory (11), tiering, workflow, independent validation, findings, challenge, approvals, change mgmt, retirement, MDD/VR for DM-001 and PA-001, 19-row mapping | `docs/SR_26_2_MAPPING.md`, `tests/test_governance.py` |
-| E — AI governance & eval | Done except judge run: retrieval comparison, end-to-end metrics, gates; LLM-judge experiment written, pending CPU | `docs/EVALUATION_RESULTS.md` |
+| E — AI governance & eval | Done: retrieval comparison, end-to-end metrics, release gates, LLM-judge and checker reliability | `docs/EVALUATION_RESULTS.md`, `docs/learning/06_genai_evaluation.md` |
 | F — Portfolio | Done: holdings, weights, concentration, ratings, limits (incl. model-driven L6), duration/convexity/DV01, synthetic vol, full-repricing stress, research alerts | `tests/test_portfolio.py`, `docs/models/VR_PA-001.md` |
 | G — Operations | Done: procedure summaries, rule extraction, exception engine, before/after, classifier (negative result), research note and IC memo drafting | `artifacts/ops/` |
 | H — MLOps (local) | Done: MLflow, content-hash versioning, registry promote/rollback, drift PSI, release gates, audit chain, CI, Docker | `.github/workflows/ci.yml`, `finintel/mlops/` |
@@ -20,6 +20,7 @@ _Last updated 2026-12-01. Scope: local-only (Azure dropped by owner decision, TD
 - DM-001 out-of-time calibration level 1.94× (High validation finding; use restricted to ranking).
 - OPS-001 classifier macro-F1 0.28 (not approved).
 - Two end-to-end answer failures (S01 paraphrase, D01 CSV row).
+- Release gate therefore exits non-zero (10/11 checks pass); merging to `main` would fail the CI gate job.
 
 ## Known limitations
 - Ground truth (44 RAG cases) authored with AI assistance; **needs owner/human review**. No held-out set yet.
@@ -29,11 +30,26 @@ _Last updated 2026-12-01. Scope: local-only (Azure dropped by owner decision, TD
 - Demo authentication only (X-User header); no real identity provider.
 - Repository is **public** (the brief asked for private; visibility is an owner setting).
 
-## Pending work
-1. Finish LoRA training and the three-way comparison; write `docs/learning/05_finetuning.md`.
-2. Run the LLM-judge experiment; write `docs/learning/06_genai_evaluation.md`.
-3. Owner review of the evaluation ground truth; add a held-out, human-written question set.
-4. Resume bullet suggestions — added below only after items 1–2 are verified.
+## Next steps (not started)
+1. Owner review of the evaluation ground truth; add a held-out, human-written question set.
+2. Address citation correctness without tuning to the visible set (e.g. one-citation-per-claim composition).
+3. Real default labels (8-K Item 1.03 bankruptcy filings) and recalibration of DM-001 (open High finding).
+4. Real-text labelled set for the extraction model.
 
 ## Verified achievements (candidate resume material — NOT added to any resume)
-_To be completed once the fine-tuning and judge results are in; every bullet will cite an artifact._
+Independent project, not Barclays work. Each bullet cites its evidence in this repository.
+- Built an end-to-end corporate distress-proxy modelling pipeline on public SEC XBRL data (73,785 firm-years):
+  logistic baseline, random forest and XGBoost with time-based splits and calibration; champion AUC 0.84 test / 0.85
+  out-of-time; documented why the challenger was not promoted. (`artifacts/quant/metrics.json`)
+- Performed SR 26-2-referenced independent validation (reproducibility, benchmarking with bootstrap CIs, calibration,
+  PSI, back-testing, sensitivity); identified a 1.94× out-of-time calibration drift and set use restrictions;
+  maintained inventory, findings, effective-challenge and change records. (`docs/models/VR_DM-001.md`)
+- Developed a hybrid RAG research assistant (BM25 + dense retrieval, rank fusion, cross-encoder reranking) with
+  pre-retrieval document entitlements, point-in-time versioning and abstention: 94% answer correctness, 0 unauthorised
+  retrievals and 0 PII exposures on a 44-case test suite. (`docs/EVALUATION_RESULTS.md` §4)
+- Fine-tuned a 0.5B open-source LLM with LoRA for structured credit-risk extraction; improved held-out macro field
+  accuracy from 61% (engineered prompt) to 84% under template- and issuer-disjoint splits. (`artifacts/finetune/results.json`)
+- Designed GenAI evaluation and release gates; showed that a token-overlap groundedness check could not detect
+  altered facts (TNR 0) and that an LLM judge was order-sensitive (75% consistency), and fixed the checker.
+  (`artifacts/eval/judge_eval.json`)
+Caveat for any use: data are public or synthetic; the RAG ground truth awaits human review.

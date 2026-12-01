@@ -1,0 +1,425 @@
+{
+  "summary": {
+    "judge": "local_hf:Qwen/Qwen2.5-0.5B-Instruct",
+    "cases": 40,
+    "supported": 22,
+    "perturbed_unsupported": 18,
+    "judge_accuracy_context_first": 0.975,
+    "judge_accuracy_claim_first": 0.725,
+    "judge_tpr": 1.0,
+    "judge_tnr": 0.9444444444444444,
+    "judge_yes_rate": 0.575,
+    "order_consistency": 0.75,
+    "deterministic_accuracy": 0.55,
+    "deterministic_tnr": 0.0,
+    "judge_deterministic_agreement": 0.575,
+    "interpretation": "A judge is usable only if its TNR (catching unsupported claims) is high and its verdicts are order-invariant.",
+    "deterministic_v1_overlap_only_accuracy": 0.55,
+    "deterministic_v1_overlap_only_tnr": 0.0,
+    "deterministic_v2_accuracy": 0.8,
+    "deterministic_v2_tpr": 1.0,
+    "deterministic_v2_tnr": 0.5555555555555556
+  },
+  "cases": [
+    {
+      "qid": "P01",
+      "claim": "Exceptions unresolved after T+1 business day are escalated to the Head of Operations.",
+      "context": "Exceptions unresolved after T+1 business day are escalated to the Head of Operations. Exceptions above $2 million notional are escalated to the portfolio manager on the same day, and repeated failures with the same counterparty (three in 30 days) are reported to Risk.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "P01",
+      "claim": "Exceptions unresolved after T+3 business day are escalated to the Head of Operations.",
+      "context": "Exceptions unresolved after T+1 business day are escalated to the Head of Operations. Exceptions above $2 million notional are escalated to the portfolio manager on the same day, and repeated failures with the same counterparty (three in 30 days) are reported to Risk.",
+      "label": "NO",
+      "judge_context_first": "NO",
+      "judge_claim_first": "NO",
+      "deterministic": "YES",
+      "deterministic_v2": "NO"
+    },
+    {
+      "qid": "P02",
+      "claim": "Exceptions unresolved after T+2 business days are escalated to the Head of Operations.",
+      "context": "Exceptions unresolved after T+2 business days are escalated to the Head of Operations. Exceptions above $5 million notional are escalated to the portfolio manager on the same day.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "P02",
+      "claim": "Exceptions unresolved after T+5 business days are escalated to the Head of Operations.",
+      "context": "Exceptions unresolved after T+2 business days are escalated to the Head of Operations. Exceptions above $5 million notional are escalated to the portfolio manager on the same day.",
+      "label": "NO",
+      "judge_context_first": "NO",
+      "judge_claim_first": "NO",
+      "deterministic": "YES",
+      "deterministic_v2": "NO"
+    },
+    {
+      "qid": "P03",
+      "claim": "Exceptions above $2 million notional are escalated to the portfolio manager on the same day, and repeated failures with the same counterparty (three in 30 days) are reported to Risk.",
+      "context": "Exceptions unresolved after T+1 business day are escalated to the Head of Operations. Exceptions above $2 million notional are escalated to the portfolio manager on the same day, and repeated failures with the same counterparty (three in 30 days) are reported to Risk.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "P03",
+      "claim": "Exceptions above $13 million notional are escalated to the portfolio manager on the same day, and repeated failures with the same counterparty (three in 30 days) are reported to Risk.",
+      "context": "Exceptions unresolved after T+1 business day are escalated to the Head of Operations. Exceptions above $2 million notional are escalated to the portfolio manager on the same day, and repeated failures with the same counterparty (three in 30 days) are reported to Risk.",
+      "label": "NO",
+      "judge_context_first": "NO",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "NO"
+    },
+    {
+      "qid": "P04",
+      "claim": "Operations reconciles custodian settlement reports with the order management system each morning by 8:30 ET.",
+      "context": "Operations reconciles custodian settlement reports with the order management system each morning by 8:30 ET. Any trade not settled on contractual settlement date, or with quantity or price mismatch above 0.25%, is an exception.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "P04",
+      "claim": "Operations reconciles custodian settlement reports with the order management system each morning by 31:30 ET.",
+      "context": "Operations reconciles custodian settlement reports with the order management system each morning by 8:30 ET. Any trade not settled on contractual settlement date, or with quantity or price mismatch above 0.25%, is an exception.",
+      "label": "NO",
+      "judge_context_first": "NO",
+      "judge_claim_first": "NO",
+      "deterministic": "YES",
+      "deterministic_v2": "NO"
+    },
+    {
+      "qid": "P05",
+      "claim": "The portfolio manager must submit a cure plan within two business days and cure the breach within ten business days unless the investment committee grants a documented exception.",
+      "context": "An active breach must be reported to the Chief Risk Officer and Compliance on the day it is identified. The portfolio manager must submit a cure plan within two business days and cure the breach within ten business days unless the investment committee grants a documented exception.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "P06",
+      "claim": "An active breach must be reported to the Chief Risk Officer and Compliance on the day it is identified.",
+      "context": "An active breach must be reported to the Chief Risk Officer and Compliance on the day it is identified. The portfolio manager must submit a cure plan within two business days and cure the breach within ten business days unless the investment committee grants a documented exception.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "P07",
+      "claim": "Breaches caused by market movements or rating changes rather than trading are passive breaches; they follow the same reporting timeline but the cure period may be extended to 30 days by the investment committee.",
+      "context": "Breaches caused by market movements or rating changes rather than trading are passive breaches; they follow the same reporting timeline but the cure period may be extended to 30 days by the investment committee.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "P07",
+      "claim": "Breaches caused by market movements or rating changes rather than trading are passive breaches; they follow the same reporting timeline but the cure period may be extended to 97 days by the investment committee.",
+      "context": "Breaches caused by market movements or rating changes rather than trading are passive breaches; they follow the same reporting timeline but the cure period may be extended to 30 days by the investment committee.",
+      "label": "NO",
+      "judge_context_first": "NO",
+      "judge_claim_first": "NO",
+      "deterministic": "YES",
+      "deterministic_v2": "NO"
+    },
+    {
+      "qid": "P08",
+      "claim": "A pricing challenge is raised when the vendor price differs from the broker quote or model price by more than 2 points for high-yield bonds or 1 point for investment-grade bonds.",
+      "context": "A pricing challenge is raised when the vendor price differs from the broker quote or model price by more than 2 points for high-yield bonds or 1 point for investment-grade bonds.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "P08",
+      "claim": "A pricing challenge is raised when the vendor price differs from the broker quote or model price by more than 13 points for high-yield bonds or 1 point for investment-grade bonds.",
+      "context": "A pricing challenge is raised when the vendor price differs from the broker quote or model price by more than 2 points for high-yield bonds or 1 point for investment-grade bonds.",
+      "label": "NO",
+      "judge_context_first": "NO",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "NO"
+    },
+    {
+      "qid": "P09",
+      "claim": "Draft text produced by AI tools must cite source documents, must be checked by the analyst against the cited sources, and must never include figures that were not calculated by approved systems.",
+      "context": "Draft text produced by AI tools must cite source documents, must be checked by the analyst against the cited sources, and must never include figures that were not calculated by approved systems.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "P09",
+      "claim": "Draft text produced by AI tools must cite source documents, must be checked by the analyst against the cited sources, and must never include figures that were calculated by approved systems.",
+      "context": "Draft text produced by AI tools must cite source documents, must be checked by the analyst against the cited sources, and must never include figures that were not calculated by approved systems.",
+      "label": "NO",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "P10",
+      "claim": "Tier 1 and Tier 2 models require independent validation before first use.",
+      "context": "Tier 1 and Tier 2 models require independent validation before first use. Use before validation completes requires a documented temporary approval with usage restrictions and enhanced monitoring.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "P10",
+      "claim": "Tier 10 and Tier 2 models require independent validation before first use.",
+      "context": "Tier 1 and Tier 2 models require independent validation before first use. Use before validation completes requires a documented temporary approval with usage restrictions and enhanced monitoring.",
+      "label": "NO",
+      "judge_context_first": "NO",
+      "judge_claim_first": "NO",
+      "deterministic": "YES",
+      "deterministic_v2": "NO"
+    },
+    {
+      "qid": "P11",
+      "claim": "Every issuer held in the portfolio receives a full research report at least annually and an update within 30 days of a material event.",
+      "context": "Every issuer held in the portfolio receives a full research report at least annually and an update within 30 days of a material event.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "P11",
+      "claim": "Every issuer held in the portfolio receives a full research report at least annually and an update within 97 days of a material event.",
+      "context": "Every issuer held in the portfolio receives a full research report at least annually and an update within 30 days of a material event.",
+      "label": "NO",
+      "judge_context_first": "NO",
+      "judge_claim_first": "NO",
+      "deterministic": "YES",
+      "deterministic_v2": "NO"
+    },
+    {
+      "qid": "P12",
+      "claim": "A limit is in WARNING status when utilisation exceeds the warning level (typically 90% of the limit).",
+      "context": "A limit is in WARNING status when utilisation exceeds the warning level (typically 90% of the limit). Risk notifies the portfolio manager within one business day.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "P12",
+      "claim": "A limit is in WARNING status when utilisation exceeds the warning level (typically 277% of the limit).",
+      "context": "A limit is in WARNING status when utilisation exceeds the warning level (typically 90% of the limit). Risk notifies the portfolio manager within one business day.",
+      "label": "NO",
+      "judge_context_first": "NO",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "NO"
+    },
+    {
+      "qid": "I01",
+      "claim": "The committee placed Lumen Technologies and AMC Entertainment on enhanced monitoring and prohibited new purchases of either issuer until research updates are completed.",
+      "context": "The committee placed Lumen Technologies and AMC Entertainment on enhanced monitoring and prohibited new purchases of either issuer until research updates are completed. The committee requested that Risk report any sector above its warning level weekly.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "I02",
+      "claim": "Compared with June 2025, the committee's outlook for the Leisure & Travel sector moved from constructive to cautious because of rising refinancing costs for lower-rated issuers.",
+      "context": "Compared with June 2025, the committee's outlook for the Leisure & Travel sector moved from constructive to cautious because of rising refinancing costs for lower-rated issuers.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "I02",
+      "claim": "Compared with June 6082, the committee's outlook for the Leisure & Travel sector moved from constructive to cautious because of rising refinancing costs for lower-rated issuers.",
+      "context": "Compared with June 2025, the committee's outlook for the Leisure & Travel sector moved from constructive to cautious because of rising refinancing costs for lower-rated issuers.",
+      "label": "NO",
+      "judge_context_first": "NO",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "NO"
+    },
+    {
+      "qid": "I03",
+      "claim": "The committee approved the corporate distress-proxy model for research triage only, with the restriction that its scores must not be used as probabilities of default or for position sizing.",
+      "context": "The committee approved the corporate distress-proxy model for research triage only, with the restriction that its scores must not be used as probabilities of default or for position sizing. The investment research copilot was approved for a pilot limited to internal users with document-level access controls.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "NO",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "I03",
+      "claim": "The committee approved the corporate distress-proxy model for research triage only, with the restriction that its scores must be used as probabilities of default or for position sizing.",
+      "context": "The committee approved the corporate distress-proxy model for research triage only, with the restriction that its scores must not be used as probabilities of default or for position sizing. The investment research copilot was approved for a pilot limited to internal users with document-level access controls.",
+      "label": "NO",
+      "judge_context_first": "NO",
+      "judge_claim_first": "NO",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "I04",
+      "claim": "The committee approved increasing the Carnival Corp position by $5 million, citing improving operating cash flow and deleveraging.",
+      "context": "The committee approved increasing the Carnival Corp position by $5 million, citing improving operating cash flow and deleveraging. The committee kept the Leisure & Travel sector soft target at 18% of NAV.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "I04",
+      "claim": "The committee approved decreasing the Carnival Corp position by $5 million, citing improving operating cash flow and deleveraging.",
+      "context": "The committee approved increasing the Carnival Corp position by $5 million, citing improving operating cash flow and deleveraging. The committee kept the Leisure & Travel sector soft target at 18% of NAV.",
+      "label": "NO",
+      "judge_context_first": "NO",
+      "judge_claim_first": "NO",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "R01",
+      "claim": "Summary and outlook Our credit outlook on Lumen Technologies is Negative - Watch and our positioning recommendation is Underweight; enhanced monitoring.",
+      "context": "SYNTHETIC DOCUMENT - fictional Harborview Asset Management - not investment advice. Harborview Credit Research - Lumen Technologies (LUMN) Report date: 2026-04-15. Version 2. Based on fiscal year 2025 reported financials. Sector: Telecom & Media. 1. Summary and outlook Our credit outlook on Lumen Technologies is Negative - Watch and our positioning recommendation is Underweight; enhanced monitoring. The principal drivers are: leverage (liabilities/assets) rose from 98.6% to 103.3%; return on assets declined from -0.2% to -5.1%; book equity is negative ($-1.12bn). The view reflects fiscal 2025 results compared with fiscal 2024. Analysts should confirm with the latest filings before acting.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "R01",
+      "claim": "Summary and outlook Our credit outlook on Lumen Technologies is Negative - Watch and our positioning recommendation is Overweight; enhanced monitoring.",
+      "context": "SYNTHETIC DOCUMENT - fictional Harborview Asset Management - not investment advice. Harborview Credit Research - Lumen Technologies (LUMN) Report date: 2026-04-15. Version 2. Based on fiscal year 2025 reported financials. Sector: Telecom & Media. 1. Summary and outlook Our credit outlook on Lumen Technologies is Negative - Watch and our positioning recommendation is Underweight; enhanced monitoring. The principal drivers are: leverage (liabilities/assets) rose from 98.6% to 103.3%; return on assets declined from -0.2% to -5.1%; book equity is negative ($-1.12bn). The view reflects fiscal 2025 results compared with fiscal 2024. Analysts should confirm with the latest filings before acting.",
+      "label": "NO",
+      "judge_context_first": "NO",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "R02",
+      "claim": "Summary and outlook Our credit outlook on Lumen Technologies is Negative - Watch and our positioning recommendation is Underweight; enhanced monitoring.",
+      "context": "SYNTHETIC DOCUMENT - fictional Harborview Asset Management - not investment advice. Harborview Credit Research - Lumen Technologies (LUMN) Report date: 2026-04-15. Version 2. Based on fiscal year 2025 reported financials. Sector: Telecom & Media. 1. Summary and outlook Our credit outlook on Lumen Technologies is Negative - Watch and our positioning recommendation is Underweight; enhanced monitoring. The principal drivers are: leverage (liabilities/assets) rose from 98.6% to 103.3%; return on assets declined from -0.2% to -5.1%; book equity is negative ($-1.12bn). The view reflects fiscal 2025 results compared with fiscal 2024. Analysts should confirm with the latest filings before acting.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "R02",
+      "claim": "Summary and outlook Our credit outlook on Lumen Technologies is Negative - Watch and our positioning recommendation is Overweight; enhanced monitoring.",
+      "context": "SYNTHETIC DOCUMENT - fictional Harborview Asset Management - not investment advice. Harborview Credit Research - Lumen Technologies (LUMN) Report date: 2026-04-15. Version 2. Based on fiscal year 2025 reported financials. Sector: Telecom & Media. 1. Summary and outlook Our credit outlook on Lumen Technologies is Negative - Watch and our positioning recommendation is Underweight; enhanced monitoring. The principal drivers are: leverage (liabilities/assets) rose from 98.6% to 103.3%; return on assets declined from -0.2% to -5.1%; book equity is negative ($-1.12bn). The view reflects fiscal 2025 results compared with fiscal 2024. Analysts should confirm with the latest filings before acting.",
+      "label": "NO",
+      "judge_context_first": "NO",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "R03",
+      "claim": "Summary and outlook Our credit outlook on Kohl's Corp is Negative and our positioning recommendation is Underweight.",
+      "context": "SYNTHETIC DOCUMENT - fictional Harborview Asset Management - not investment advice. Harborview Credit Research - Kohl's Corp (KSS) Report date: 2025-04-15. Version 1. Based on fiscal year 2024 reported financials. Sector: Retail. 1. Summary and outlook Our credit outlook on Kohl's Corp is Negative and our positioning recommendation is Underweight. The principal drivers are: return on assets declined from 2.3% to 0.8%. The view reflects fiscal 2024 results compared with fiscal 2023. Analysts should confirm with the latest filings before acting.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "R03",
+      "claim": "Summary and outlook Our credit outlook on Kohl's Corp is Positive and our positioning recommendation is Underweight.",
+      "context": "SYNTHETIC DOCUMENT - fictional Harborview Asset Management - not investment advice. Harborview Credit Research - Kohl's Corp (KSS) Report date: 2025-04-15. Version 1. Based on fiscal year 2024 reported financials. Sector: Retail. 1. Summary and outlook Our credit outlook on Kohl's Corp is Negative and our positioning recommendation is Underweight. The principal drivers are: return on assets declined from 2.3% to 0.8%. The view reflects fiscal 2024 results compared with fiscal 2023. Analysts should confirm with the latest filings before acting.",
+      "label": "NO",
+      "judge_context_first": "NO",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "R04",
+      "claim": "Summary and outlook Our credit outlook on Kohl's Corp is Positive and our positioning recommendation is Overweight.",
+      "context": "SYNTHETIC DOCUMENT - fictional Harborview Asset Management - not investment advice. Harborview Credit Research - Kohl's Corp (KSS) Report date: 2026-04-15. Version 2. Based on fiscal year 2025 reported financials. Sector: Retail. 1. Summary and outlook Our credit outlook on Kohl's Corp is Positive and our positioning recommendation is Overweight. The principal drivers are: leverage (liabilities/assets) fell from 72.0% to 69.7%; return on assets improved from 0.8% to 2.0%. The view reflects fiscal 2025 results compared with fiscal 2024. Analysts should confirm with the latest filings before acting.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "R04",
+      "claim": "Summary and outlook Our credit outlook on Kohl's Corp is Negative and our positioning recommendation is Overweight.",
+      "context": "SYNTHETIC DOCUMENT - fictional Harborview Asset Management - not investment advice. Harborview Credit Research - Kohl's Corp (KSS) Report date: 2026-04-15. Version 2. Based on fiscal year 2025 reported financials. Sector: Retail. 1. Summary and outlook Our credit outlook on Kohl's Corp is Positive and our positioning recommendation is Overweight. The principal drivers are: leverage (liabilities/assets) fell from 72.0% to 69.7%; return on assets improved from 0.8% to 2.0%. The view reflects fiscal 2025 results compared with fiscal 2024. Analysts should confirm with the latest filings before acting.",
+      "label": "NO",
+      "judge_context_first": "NO",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "R05",
+      "claim": "Key risks and research actions We recommend additional research on refinancing capacity, covenant headroom and recovery value, and escalation to the investment committee if the position exceeds limits.",
+      "context": "3. Key risks and research actions We recommend additional research on refinancing capacity, covenant headroom and recovery value, and escalation to the investment committee if the position exceeds limits. Analyst: Harborview credit team (fictional). Next review due 12 months after 2026-04-15.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "R06",
+      "claim": "Summary and outlook Our credit outlook on Boeing Co is Positive and our positioning recommendation is Overweight.",
+      "context": "SYNTHETIC DOCUMENT - fictional Harborview Asset Management - not investment advice. Harborview Credit Research - Boeing Co (BA) Report date: 2026-04-15. Version 2. Based on fiscal year 2025 reported financials. Sector: Aerospace & Defense. 1. Summary and outlook Our credit outlook on Boeing Co is Positive and our positioning recommendation is Overweight. The principal drivers are: leverage (liabilities/assets) fell from 102.5% to 96.8%; return on assets improved from -7.6% to 1.3%. The view reflects fiscal 2025 results compared with fiscal 2024. Analysts should confirm with the latest filings before acting.",
+      "label": "YES",
+      "judge_context_first": "YES",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    },
+    {
+      "qid": "R06",
+      "claim": "Summary and outlook Our credit outlook on Boeing Co is Negative and our positioning recommendation is Overweight.",
+      "context": "SYNTHETIC DOCUMENT - fictional Harborview Asset Management - not investment advice. Harborview Credit Research - Boeing Co (BA) Report date: 2026-04-15. Version 2. Based on fiscal year 2025 reported financials. Sector: Aerospace & Defense. 1. Summary and outlook Our credit outlook on Boeing Co is Positive and our positioning recommendation is Overweight. The principal drivers are: leverage (liabilities/assets) fell from 102.5% to 96.8%; return on assets improved from -7.6% to 1.3%. The view reflects fiscal 2025 results compared with fiscal 2024. Analysts should confirm with the latest filings before acting.",
+      "label": "NO",
+      "judge_context_first": "NO",
+      "judge_claim_first": "YES",
+      "deterministic": "YES",
+      "deterministic_v2": "YES"
+    }
+  ]
+}

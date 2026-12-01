@@ -108,13 +108,28 @@ def _content_tokens(s: str) -> list[str]:
     return [t for t in re.findall(r"[a-z0-9$%.+-]+", s.lower()) if t not in STOP and len(t) > 1]
 
 
+NUMERIC = re.compile(r"[$]?\d[\d,.]*%?|T\+\d+")
+
+
+def _critical_tokens(s: str) -> set[str]:
+    """Numbers, amounts, percentages and settlement terms: must match the source EXACTLY."""
+    return {m.strip(".,") for m in NUMERIC.findall(s)}
+
+
 def supported(sentence: str, passages: list[str], thresh: float = 0.8) -> bool:
+    """Supported if (a) >= 80% of content tokens appear in one passage AND (b) every critical
+    token (number, amount, %, T+n) appears in that passage.
+
+    Rule (b) was added after the LLM-judge experiment showed the overlap-only rule had a true-
+    negative rate of 0.0: "T+1" -> "T+3" or "$2 million" -> "$13 million" kept >80% overlap.
+    """
     toks = _content_tokens(sentence)
     if not toks:
         return True
+    crit = _critical_tokens(sentence)
     for p in passages:
         pt = set(_content_tokens(p))
-        if sum(t in pt for t in toks) / len(toks) >= thresh:
+        if sum(t in pt for t in toks) / len(toks) >= thresh and all(c in p for c in crit):
             return True
     return False
 
