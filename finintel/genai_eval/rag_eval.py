@@ -105,7 +105,9 @@ def compare_retrieval() -> list[dict]:
 
 # ------------------------------------------------------------------ end-to-end evaluation
 def _content_tokens(s: str) -> list[str]:
-    return [t for t in re.findall(r"[a-z0-9$%.+-]+", s.lower()) if t not in STOP and len(t) > 1]
+    # strip sentence punctuation: "$11.94bn." must match "$11.94bn" (bug caught by tests/test_rag_v2.py)
+    toks = (t.strip(".,;:") for t in re.findall(r"[a-z0-9$%.+-]+", s.lower()))
+    return [t for t in toks if t not in STOP and len(t) > 1]
 
 
 NUMERIC = re.compile(r"[$]?\d[\d,.]*%?|T\+\d+")
