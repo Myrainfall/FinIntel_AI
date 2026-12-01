@@ -214,6 +214,24 @@ def followup() -> dict:
     return sel
 
 
+def generation_experiment() -> dict:
+    """E14: extractive composer vs local LLM (Qwen2.5-0.5B) with per-sentence citation verification, on DEV
+    answerable + unanswerable questions, using the DEV-selected retrieval configuration."""
+    sel = json.loads((OUT / "selected_config.json").read_text())["overrides"]
+    rows = load("dev", ANSWERABLE | {"unanswerable"})
+    res = {}
+    for gen in ("extractive", "local_hf"):
+        out = run_e2e(variant(generator=gen, **sel), rows)
+        ver = [x["verification"] for x in out["per_question"] if x.get("verification")]
+        tot = {k: sum(v[k] for v in ver) for k in ("sentences", "uncited", "unsupported", "verified")} if ver else {}
+        out["summary"]["llm_sentence_verification"] = tot
+        res[gen] = out
+        s = out["summary"]
+        print(f"  E14 {gen:10s} correct={s['answer_correctness']:.3f} grounded={s['groundedness']} cite_acc={s['citation_accuracy']} "
+              f"abstain={s['abstention_accuracy']:.3f} p95={s['latency_p95_s']:.1f}s tokens={s['tokens_per_query']:.0f} verification={tot}", flush=True)
+    return save("E14_generation", {"variable": "answer generator (dev)", "split": "dev", "results": res})
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "all"
     if cmd == "ann":
@@ -222,5 +240,7 @@ if __name__ == "__main__":
         heldout()
     elif cmd == "followup":
         followup()
+    elif cmd == "generation":
+        generation_experiment()
     else:
         run_all()
