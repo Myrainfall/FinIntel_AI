@@ -1,1 +1,47 @@
-# FinIntel_AI
+# FinIntel AI — Investment Intelligence & Model Governance (demonstration)
+
+One integrated web application for a **fictional** institutional asset manager ("Harborview"). It combines:
+
+1. **Investment Research Copilot** — hybrid retrieval (BM25 + dense embeddings, Reciprocal Rank Fusion, cross-encoder
+   reranking) over real SEC 10-K excerpts and synthetic internal documents, with document-level access control,
+   point-in-time (as-of) answers, citations to page/section, abstention and prompt-injection defences.
+2. **Portfolio Analytics** — deterministic bond math, limits, concentration and full-repricing stress tests.
+3. **Quantitative Models** — corporate distress-proxy models on public SEC XBRL data (logistic, random forest, XGBoost).
+4. **Fine-tuning Lab** — LoRA on Qwen2.5-0.5B-Instruct for structured risk extraction vs. base and prompt-engineered.
+5. **Model Risk Management** — SR 26-2-referenced inventory, tiering, independent validation, findings, challenge, approvals.
+6. **AI Governance & Evaluation** — retrieval and end-to-end GenAI metrics, release gates, LLM-judge reliability.
+7. **MLOps Monitoring** — registry/rollback, drift (PSI), versioning, audit chain.
+8. **Operational Intelligence** — procedure summaries, rule extraction, settlement exceptions, memo drafting.
+
+> **Data:** public SEC data and synthetic documents only — no employer information. Distress scores are relative
+> rankings, **not probabilities of default**. Not investment advice. Runs entirely locally; no cloud services.
+
+## Headline results (details: [docs/EVALUATION_RESULTS.md](docs/EVALUATION_RESULTS.md))
+| Area | Result |
+|---|---|
+| Distress model (2021–22 test / 2023–24 OOT) | AUC 0.840 / 0.848 (RF champion); XGBoost challenger not significantly better |
+| Validation | OOT calibration 1.94× over-prediction → approved **with restrictions** |
+| RAG end-to-end (44 cases) | correctness 0.939, citation correctness 0.859 (target 0.95 **not met**), 0 unauthorised retrievals, 0 PII leaks, p95 3.6 s |
+| Ops | exception recall 10% (manual sample) → 100% (rules, synthetic data) |
+| Fine-tuning | in progress |
+
+## Quick start
+```bash
+pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+grep -v '^torch==' requirements.txt | pip install -r /dev/stdin
+make run            # http://localhost:8000 — pick a demo user top-right
+make test-fast      # seconds
+make test           # includes model-loading tests
+```
+Rebuild everything from public data: `make data corpus train validate governance eval gate` (fine-tuning: `make finetune`, ~1–3 h on CPU).
+
+## Documentation
+[Architecture](docs/ARCHITECTURE.md) · [Status](docs/PROJECT_STATUS.md) · [Technical decisions](docs/TECHNICAL_DECISIONS.md) ·
+[SR 26-2 mapping](docs/SR_26_2_MAPPING.md) · [Evaluation results](docs/EVALUATION_RESULTS.md) · [Demo script](docs/DEMO_SCRIPT.md) ·
+[Learning curriculum](docs/LEARNING_CURRICULUM.md) · [Interview preparation](docs/INTERVIEW_PREPARATION.md) ·
+Model documents: [MDD DM-001](docs/models/MDD_DM-001.md), [VR DM-001](docs/models/VR_DM-001.md), [MDD PA-001](docs/models/MDD_PA-001.md), [VR PA-001](docs/models/VR_PA-001.md)
+
+## Regulatory note
+SR 26-2 (Federal Reserve/OCC/FDIC, April 17, 2026; supersedes SR 11-7 and SR 21-8) is supervisory guidance for banking
+organisations, most relevant above $30bn in assets. It is used here as a reference framework for a fictional firm.
+Generative and agentic AI are outside its scope (footnote 3) and are governed by a separate evaluation framework.
