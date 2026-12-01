@@ -58,7 +58,7 @@ label noise (proxy ≠ default); regime shift (calibration fitted in COVID years
 ## 8. Relevance to financial institutions
 This is a small-scale version of wholesale PD scorecard development: ratio engineering, rare-event handling,
 calibration to a central tendency, and the distinction between rank-ordering power and calibration accuracy that
-drives CECL/IFRS 9 and capital use. Your Barclays wholesale PD experience maps onto every step; the new pieces
+drives CECL/IFRS 9 and capital use. Wholesale PD modelling experience maps onto every step; the new pieces
 here are open data engineering, ML challengers and SHAP explainability under model-risk constraints.
 
 ## 9–10. Interview questions with model answers

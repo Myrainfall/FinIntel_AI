@@ -9,7 +9,7 @@ RAG engine (GA-001), model registry and governance store, release gates and eval
 > operations log are **synthetic** and labelled as such in every file and screen. Issuer financials are
 > public SEC XBRL data; 10-K excerpts are public filings. The workflows are generic industry patterns
 > written for this demonstration. They do not describe, and make no claim to replicate, the systems or
-> procedures of Prudential or any other firm.
+> procedures of any real firm.
 
 Code: `finintel/am/` · API: `/api/am/*` (`finintel/api/am_routes.py`) · UI: *Workbench*, *Research Desk*,
 *Risk & Compliance*, *Operations Center*, *Business Case* · Data: `scripts/build_am_data.py` → `data/am/`

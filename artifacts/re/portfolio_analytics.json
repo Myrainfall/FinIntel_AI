@@ -1,0 +1,1517 @@
+{
+  "label": "SYNTHETIC portfolio priced off the REAL latest 10y Treasury yield via a documented cap-rate rule",
+  "summary": {
+    "properties": 40,
+    "gross_value_musd": 1049.3961190295215,
+    "debt_musd": 540.4237373136297,
+    "portfolio_ltv": 0.5149854545044553,
+    "value_weighted_cap_rate": 0.06412368275643524,
+    "portfolio_dscr": 1.5575217333947087,
+    "min_dscr": 1.25,
+    "by_kind_value_share": {
+      "industrial": 0.4559,
+      "multifamily": 0.2684,
+      "office": 0.0859,
+      "retail": 0.1684,
+      "single_family_rental": 0.0213
+    },
+    "by_kind_cap_rate": {
+      "industrial": 0.0612,
+      "multifamily": 0.0639,
+      "office": 0.1012,
+      "retail": 0.0767,
+      "single_family_rental": 0.0664
+    },
+    "as_of_ust10y_pct": 5.13,
+    "as_of_month": "2026-10-01"
+  },
+  "stress": {
+    "rates_up_200": {
+      "value_change": -0.10873304383926219,
+      "shock": {
+        "rate_bp": 200,
+        "cap_bp": 75,
+        "vacancy_pp": 0,
+        "rent": 0.0
+      },
+      "loans_breaching": 16,
+      "breaches": [
+        {
+          "property": "IND-10 Phoenix",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.712,
+          "dscr": 1.087
+        },
+        {
+          "property": "IND-11 New York",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.643,
+          "dscr": 0.976
+        },
+        {
+          "property": "IND-12 Los Angeles",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.581,
+          "dscr": 1.045
+        },
+        {
+          "property": "IND-13 Chicago",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.528,
+          "dscr": 1.046
+        },
+        {
+          "property": "IND-14 Dallas",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.563,
+          "dscr": 1.046
+        },
+        {
+          "property": "IND-15 Miami",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.598,
+          "dscr": 0.993
+        },
+        {
+          "property": "IND-17 Seattle",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.522,
+          "dscr": 1.139
+        },
+        {
+          "property": "IND-18 Boston",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.714,
+          "dscr": 1.061
+        },
+        {
+          "property": "MUL-25 Miami",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.679,
+          "dscr": 1.147
+        },
+        {
+          "property": "MUL-26 Atlanta",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.684,
+          "dscr": 1.074
+        },
+        {
+          "property": "MUL-31 New York",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.554,
+          "dscr": 1.122
+        },
+        {
+          "property": "MUL-32 Los Angeles",
+          "breaches": [
+            "LTV",
+            "DSCR"
+          ],
+          "ltv": 0.779,
+          "dscr": 0.992
+        },
+        {
+          "property": "MUL-34 Dallas",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.587,
+          "dscr": 1.044
+        },
+        {
+          "property": "SIN-36 Atlanta",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.587,
+          "dscr": 1.128
+        },
+        {
+          "property": "SIN-37 Seattle",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.736,
+          "dscr": 0.993
+        }
+      ]
+    },
+    "recession": {
+      "value_change": -0.344041733990864,
+      "shock": {
+        "rate_bp": -50,
+        "cap_bp": 100,
+        "vacancy_pp": 8,
+        "rent": -0.08
+      },
+      "loans_breaching": 31,
+      "breaches": [
+        {
+          "property": "OFF-01 New York",
+          "breaches": [
+            "LTV"
+          ],
+          "ltv": 0.852,
+          "dscr": 1.943
+        },
+        {
+          "property": "OFF-02 Los Angeles",
+          "breaches": [
+            "LTV"
+          ],
+          "ltv": 0.753,
+          "dscr": 2.39
+        },
+        {
+          "property": "OFF-04 Dallas",
+          "breaches": [
+            "LTV"
+          ],
+          "ltv": 1.156,
+          "dscr": 1.309
+        },
+        {
+          "property": "OFF-05 Miami",
+          "breaches": [
+            "LTV"
+          ],
+          "ltv": 1.079,
+          "dscr": 1.431
+        },
+        {
+          "property": "OFF-06 Atlanta",
+          "breaches": [
+            "LTV"
+          ],
+          "ltv": 0.77,
+          "dscr": 1.728
+        },
+        {
+          "property": "OFF-07 Seattle",
+          "breaches": [
+            "LTV"
+          ],
+          "ltv": 0.872,
+          "dscr": 1.521
+        },
+        {
+          "property": "IND-09 Denver",
+          "breaches": [
+            "LTV"
+          ],
+          "ltv": 1.009,
+          "dscr": 1.414
+        },
+        {
+          "property": "IND-10 Phoenix",
+          "breaches": [
+            "LTV",
+            "DSCR"
+          ],
+          "ltv": 0.914,
+          "dscr": 1.121
+        },
+        {
+          "property": "IND-11 New York",
+          "breaches": [
+            "LTV",
+            "DSCR"
+          ],
+          "ltv": 0.831,
+          "dscr": 1.086
+        },
+        {
+          "property": "IND-12 Los Angeles",
+          "breaches": [
+            "LTV",
+            "DSCR"
+          ],
+          "ltv": 0.755,
+          "dscr": 1.05
+        },
+        {
+          "property": "IND-13 Chicago",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.689,
+          "dscr": 1.047
+        },
+        {
+          "property": "IND-14 Dallas",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.727,
+          "dscr": 1.066
+        },
+        {
+          "property": "IND-15 Miami",
+          "breaches": [
+            "LTV",
+            "DSCR"
+          ],
+          "ltv": 0.775,
+          "dscr": 1.075
+        },
+        {
+          "property": "IND-16 Atlanta",
+          "breaches": [
+            "LTV"
+          ],
+          "ltv": 0.83,
+          "dscr": 1.433
+        },
+        {
+          "property": "IND-17 Seattle",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.678,
+          "dscr": 1.153
+        }
+      ]
+    },
+    "office_downturn": {
+      "value_change": -0.05949224485006044,
+      "shock": {
+        "rate_bp": 100,
+        "cap_bp": 175,
+        "vacancy_pp": 15,
+        "rent": -0.15,
+        "kinds": [
+          "office"
+        ]
+      },
+      "loans_breaching": 8,
+      "breaches": [
+        {
+          "property": "OFF-01 New York",
+          "breaches": [
+            "LTV",
+            "DSCR"
+          ],
+          "ltv": 1.809,
+          "dscr": 0.796
+        },
+        {
+          "property": "OFF-02 Los Angeles",
+          "breaches": [
+            "LTV",
+            "DSCR"
+          ],
+          "ltv": 1.761,
+          "dscr": 0.892
+        },
+        {
+          "property": "OFF-03 Chicago",
+          "breaches": [
+            "LTV",
+            "DSCR"
+          ],
+          "ltv": 1.07,
+          "dscr": 1.097
+        },
+        {
+          "property": "OFF-04 Dallas",
+          "breaches": [
+            "LTV",
+            "DSCR"
+          ],
+          "ltv": 2.363,
+          "dscr": 0.589
+        },
+        {
+          "property": "OFF-05 Miami",
+          "breaches": [
+            "LTV",
+            "DSCR"
+          ],
+          "ltv": 2.351,
+          "dscr": 0.603
+        },
+        {
+          "property": "OFF-06 Atlanta",
+          "breaches": [
+            "LTV",
+            "DSCR"
+          ],
+          "ltv": 1.565,
+          "dscr": 0.789
+        },
+        {
+          "property": "OFF-07 Seattle",
+          "breaches": [
+            "LTV",
+            "DSCR"
+          ],
+          "ltv": 1.641,
+          "dscr": 0.749
+        },
+        {
+          "property": "OFF-08 Boston",
+          "breaches": [
+            "LTV",
+            "DSCR"
+          ],
+          "ltv": 1.405,
+          "dscr": 0.91
+        }
+      ]
+    },
+    "stagflation": {
+      "value_change": -0.29794986176547944,
+      "shock": {
+        "rate_bp": 250,
+        "cap_bp": 125,
+        "vacancy_pp": 4,
+        "rent": -0.03,
+        "opex": 0.1
+      },
+      "loans_breaching": 32,
+      "breaches": [
+        {
+          "property": "OFF-01 New York",
+          "breaches": [
+            "LTV"
+          ],
+          "ltv": 0.757,
+          "dscr": 1.535
+        },
+        {
+          "property": "OFF-04 Dallas",
+          "breaches": [
+            "LTV",
+            "DSCR"
+          ],
+          "ltv": 1.029,
+          "dscr": 1.137
+        },
+        {
+          "property": "OFF-05 Miami",
+          "breaches": [
+            "LTV"
+          ],
+          "ltv": 0.954,
+          "dscr": 1.253
+        },
+        {
+          "property": "OFF-07 Seattle",
+          "breaches": [
+            "LTV"
+          ],
+          "ltv": 0.786,
+          "dscr": 1.311
+        },
+        {
+          "property": "IND-09 Denver",
+          "breaches": [
+            "LTV"
+          ],
+          "ltv": 0.905,
+          "dscr": 1.22
+        },
+        {
+          "property": "IND-10 Phoenix",
+          "breaches": [
+            "LTV",
+            "DSCR"
+          ],
+          "ltv": 0.857,
+          "dscr": 0.922
+        },
+        {
+          "property": "IND-11 New York",
+          "breaches": [
+            "LTV",
+            "DSCR"
+          ],
+          "ltv": 0.787,
+          "dscr": 0.823
+        },
+        {
+          "property": "IND-12 Los Angeles",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.71,
+          "dscr": 0.885
+        },
+        {
+          "property": "IND-13 Chicago",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.649,
+          "dscr": 0.885
+        },
+        {
+          "property": "IND-14 Dallas",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.687,
+          "dscr": 0.89
+        },
+        {
+          "property": "IND-15 Miami",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.733,
+          "dscr": 0.837
+        },
+        {
+          "property": "IND-16 Atlanta",
+          "breaches": [
+            "LTV",
+            "DSCR"
+          ],
+          "ltv": 0.772,
+          "dscr": 1.088
+        },
+        {
+          "property": "IND-17 Seattle",
+          "breaches": [
+            "DSCR"
+          ],
+          "ltv": 0.639,
+          "dscr": 0.966
+        },
+        {
+          "property": "IND-18 Boston",
+          "breaches": [
+            "LTV",
+            "DSCR"
+          ],
+          "ltv": 0.878,
+          "dscr": 0.883
+        },
+        {
+          "property": "RET-19 Denver",
+          "breaches": [
+            "LTV",
+            "DSCR"
+          ],
+          "ltv": 0.824,
+          "dscr": 0.981
+        }
+      ]
+    }
+  },
+  "rate_sensitivity": [
+    {
+      "cap_shift_bp": -50,
+      "rate_shift_bp": 0,
+      "value_change": 0.08924631283530204,
+      "portfolio_dscr": 1.5575217333947085
+    },
+    {
+      "cap_shift_bp": -50,
+      "rate_shift_bp": 100,
+      "value_change": 0.08924631283530204,
+      "portfolio_dscr": 1.401147361276399
+    },
+    {
+      "cap_shift_bp": -50,
+      "rate_shift_bp": 200,
+      "value_change": 0.08924631283530204,
+      "portfolio_dscr": 1.27101697840987
+    },
+    {
+      "cap_shift_bp": -50,
+      "rate_shift_bp": 300,
+      "value_change": 0.08924631283530204,
+      "portfolio_dscr": 1.161343112211876
+    },
+    {
+      "cap_shift_bp": 0,
+      "rate_shift_bp": 0,
+      "value_change": -1.1102230246251565e-16,
+      "portfolio_dscr": 1.5575217333947085
+    },
+    {
+      "cap_shift_bp": 0,
+      "rate_shift_bp": 100,
+      "value_change": -1.1102230246251565e-16,
+      "portfolio_dscr": 1.401147361276399
+    },
+    {
+      "cap_shift_bp": 0,
+      "rate_shift_bp": 200,
+      "value_change": -1.1102230246251565e-16,
+      "portfolio_dscr": 1.27101697840987
+    },
+    {
+      "cap_shift_bp": 0,
+      "rate_shift_bp": 300,
+      "value_change": -1.1102230246251565e-16,
+      "portfolio_dscr": 1.161343112211876
+    },
+    {
+      "cap_shift_bp": 50,
+      "rate_shift_bp": 0,
+      "value_change": -0.07530421363686679,
+      "portfolio_dscr": 1.5575217333947085
+    },
+    {
+      "cap_shift_bp": 50,
+      "rate_shift_bp": 100,
+      "value_change": -0.07530421363686679,
+      "portfolio_dscr": 1.401147361276399
+    },
+    {
+      "cap_shift_bp": 50,
+      "rate_shift_bp": 200,
+      "value_change": -0.07530421363686679,
+      "portfolio_dscr": 1.27101697840987
+    },
+    {
+      "cap_shift_bp": 50,
+      "rate_shift_bp": 300,
+      "value_change": -0.07530421363686679,
+      "portfolio_dscr": 1.161343112211876
+    },
+    {
+      "cap_shift_bp": 100,
+      "rate_shift_bp": 0,
+      "value_change": -0.13976131084084642,
+      "portfolio_dscr": 1.5575217333947085
+    },
+    {
+      "cap_shift_bp": 100,
+      "rate_shift_bp": 100,
+      "value_change": -0.13976131084084642,
+      "portfolio_dscr": 1.401147361276399
+    },
+    {
+      "cap_shift_bp": 100,
+      "rate_shift_bp": 200,
+      "value_change": -0.13976131084084642,
+      "portfolio_dscr": 1.27101697840987
+    },
+    {
+      "cap_shift_bp": 100,
+      "rate_shift_bp": 300,
+      "value_change": -0.13976131084084642,
+      "portfolio_dscr": 1.161343112211876
+    },
+    {
+      "cap_shift_bp": 150,
+      "rate_shift_bp": 0,
+      "value_change": -0.1956007426180537,
+      "portfolio_dscr": 1.5575217333947085
+    },
+    {
+      "cap_shift_bp": 150,
+      "rate_shift_bp": 100,
+      "value_change": -0.1956007426180537,
+      "portfolio_dscr": 1.401147361276399
+    },
+    {
+      "cap_shift_bp": 150,
+      "rate_shift_bp": 200,
+      "value_change": -0.1956007426180537,
+      "portfolio_dscr": 1.27101697840987
+    },
+    {
+      "cap_shift_bp": 150,
+      "rate_shift_bp": 300,
+      "value_change": -0.1956007426180537,
+      "portfolio_dscr": 1.161343112211876
+    },
+    {
+      "cap_shift_bp": 200,
+      "rate_shift_bp": 0,
+      "value_change": -0.2444721798966154,
+      "portfolio_dscr": 1.5575217333947085
+    },
+    {
+      "cap_shift_bp": 200,
+      "rate_shift_bp": 100,
+      "value_change": -0.2444721798966154,
+      "portfolio_dscr": 1.401147361276399
+    },
+    {
+      "cap_shift_bp": 200,
+      "rate_shift_bp": 200,
+      "value_change": -0.2444721798966154,
+      "portfolio_dscr": 1.27101697840987
+    },
+    {
+      "cap_shift_bp": 200,
+      "rate_shift_bp": 300,
+      "value_change": -0.2444721798966154,
+      "portfolio_dscr": 1.161343112211876
+    }
+  ],
+  "covenants": {
+    "max_ltv": 0.75,
+    "min_dscr": 1.2
+  },
+  "holdings": [
+    {
+      "name": "OFF-01 New York",
+      "kind": "office",
+      "noi": 1122549.50271,
+      "cap_rate": 0.09897,
+      "ltv": 0.47646,
+      "dscr": 2.93188,
+      "debt_yield": 0.20771,
+      "cash_on_cash": 0.12456,
+      "metro": "NY-New York",
+      "tier": 1,
+      "age": 22.4,
+      "quality": 3,
+      "lease_term_yrs": 7.4,
+      "synthetic": true,
+      "value": 11342799.59159,
+      "loan": 5404400.23306,
+      "rate": 0.07085,
+      "interest_only": true,
+      "debt_service": 382877.36322
+    },
+    {
+      "name": "OFF-02 Los Angeles",
+      "kind": "office",
+      "noi": 526257.2434,
+      "cap_rate": 0.1168,
+      "ltv": 0.4107,
+      "dscr": 3.76749,
+      "debt_yield": 0.2844,
+      "cash_on_cash": 0.1456,
+      "metro": "CA-Los Angeles",
+      "tier": 1,
+      "age": 10.3,
+      "quality": 1,
+      "lease_term_yrs": 2.7,
+      "synthetic": true,
+      "value": 4505456.6199,
+      "loan": 1850409.43242,
+      "rate": 0.07549,
+      "interest_only": true,
+      "debt_service": 139683.88129
+    },
+    {
+      "name": "OFF-03 Chicago",
+      "kind": "office",
+      "noi": 2071878.66372,
+      "cap_rate": 0.08517,
+      "ltv": 0.40112,
+      "dscr": 2.67837,
+      "debt_yield": 0.21234,
+      "cash_on_cash": 0.08912,
+      "metro": "IL-Chicago",
+      "tier": 2,
+      "age": 19.5,
+      "quality": 2,
+      "lease_term_yrs": 2.5,
+      "synthetic": true,
+      "value": 24325076.32997,
+      "loan": 9757281.24887,
+      "rate": 0.06931,
+      "interest_only": false,
+      "debt_service": 773559.90244
+    },
+    {
+      "name": "OFF-04 Dallas",
+      "kind": "office",
+      "noi": 455041.86473,
+      "cap_rate": 0.11015,
+      "ltv": 0.6614,
+      "dscr": 1.9963,
+      "debt_yield": 0.16655,
+      "cash_on_cash": 0.16236,
+      "metro": "TX-Dallas",
+      "tier": 2,
+      "age": 40.3,
+      "quality": 1,
+      "lease_term_yrs": 6.9,
+      "synthetic": true,
+      "value": 4130973.96132,
+      "loan": 2732233.66751,
+      "rate": 0.07442,
+      "interest_only": false,
+      "debt_service": 227942.98471
+    },
+    {
+      "name": "OFF-05 Miami",
+      "kind": "office",
+      "noi": 1309012.93944,
+      "cap_rate": 0.11372,
+      "ltv": 0.60294,
+      "dscr": 2.23957,
+      "debt_yield": 0.1886,
+      "cash_on_cash": 0.15851,
+      "metro": "FL-Miami",
+      "tier": 2,
+      "age": 73.8,
+      "quality": 2,
+      "lease_term_yrs": 8.8,
+      "synthetic": true,
+      "value": 11511195.76132,
+      "loan": 6940503.65832,
+      "rate": 0.07538,
+      "interest_only": false,
+      "debt_service": 584493.04995
+    },
+    {
+      "name": "OFF-06 Atlanta",
+      "kind": "office",
+      "noi": 850913.51328,
+      "cap_rate": 0.10107,
+      "ltv": 0.43948,
+      "dscr": 2.62648,
+      "debt_yield": 0.22997,
+      "cash_on_cash": 0.11166,
+      "metro": "GA-Atlanta",
+      "tier": 2,
+      "age": 24.6,
+      "quality": 3,
+      "lease_term_yrs": 6.4,
+      "synthetic": true,
+      "value": 8419067.32175,
+      "loan": 3700051.65287,
+      "rate": 0.07941,
+      "interest_only": false,
+      "debt_service": 323975.24347
+    },
+    {
+      "name": "OFF-07 Seattle",
+      "kind": "office",
+      "noi": 2103721.8481,
+      "cap_rate": 0.09684,
+      "ltv": 0.51289,
+      "dscr": 2.23003,
+      "debt_yield": 0.18881,
+      "cash_on_cash": 0.10965,
+      "metro": "WA-Seattle",
+      "tier": 1,
+      "age": 50.0,
+      "quality": 3,
+      "lease_term_yrs": 2.4,
+      "synthetic": true,
+      "value": 21724375.80829,
+      "loan": 11142135.83257,
+      "rate": 0.07592,
+      "interest_only": false,
+      "debt_service": 943359.47817
+    },
+    {
+      "name": "OFF-08 Boston",
+      "kind": "office",
+      "noi": 366153.72714,
+      "cap_rate": 0.08725,
+      "ltv": 0.43687,
+      "dscr": 2.77853,
+      "debt_yield": 0.19973,
+      "cash_on_cash": 0.09918,
+      "metro": "MA-Boston",
+      "tier": 1,
+      "age": 15.9,
+      "quality": 3,
+      "lease_term_yrs": 7.0,
+      "synthetic": true,
+      "value": 4196364.79915,
+      "loan": 1833255.94719,
+      "rate": 0.07188,
+      "interest_only": true,
+      "debt_service": 131779.53226
+    },
+    {
+      "name": "IND-09 Denver",
+      "kind": "industrial",
+      "noi": 1260014.23929,
+      "cap_rate": 0.10284,
+      "ltv": 0.67275,
+      "dscr": 1.83827,
+      "debt_yield": 0.15286,
+      "cash_on_cash": 0.1433,
+      "metro": "CO-Denver",
+      "tier": 2,
+      "age": 2.9,
+      "quality": 1,
+      "lease_term_yrs": 6.5,
+      "synthetic": true,
+      "value": 12252228.8817,
+      "loan": 8242733.46754,
+      "rate": 0.07409,
+      "interest_only": false,
+      "debt_service": 685435.87431
+    },
+    {
+      "name": "IND-10 Phoenix",
+      "kind": "industrial",
+      "noi": 3953940.62655,
+      "cap_rate": 0.06488,
+      "ltv": 0.63791,
+      "dscr": 1.32017,
+      "debt_yield": 0.10171,
+      "cash_on_cash": 0.04346,
+      "metro": "AZ-Phoenix",
+      "tier": 3,
+      "age": 32.1,
+      "quality": 2,
+      "lease_term_yrs": 4.4,
+      "synthetic": true,
+      "value": 60938015.57123,
+      "loan": 38872792.63615,
+      "rate": 0.06651,
+      "interest_only": false,
+      "debt_service": 2995030.4636
+    },
+    {
+      "name": "IND-11 New York",
+      "kind": "industrial",
+      "noi": 3020613.3909,
+      "cap_rate": 0.04992,
+      "ltv": 0.55931,
+      "dscr": 1.25,
+      "debt_yield": 0.08925,
+      "cash_on_cash": 0.02266,
+      "metro": "NY-New York",
+      "tier": 1,
+      "age": 20.5,
+      "quality": 2,
+      "lease_term_yrs": 8.6,
+      "synthetic": true,
+      "value": 60509879.98442,
+      "loan": 33843923.77716,
+      "rate": 0.0714,
+      "interest_only": true,
+      "debt_service": 2416490.71272
+    },
+    {
+      "name": "IND-12 Los Angeles",
+      "kind": "industrial",
+      "noi": 2259956.1658,
+      "cap_rate": 0.05617,
+      "ltv": 0.51287,
+      "dscr": 1.25,
+      "debt_yield": 0.10951,
+      "cash_on_cash": 0.02306,
+      "metro": "CA-Los Angeles",
+      "tier": 1,
+      "age": 49.8,
+      "quality": 2,
+      "lease_term_yrs": 5.6,
+      "synthetic": true,
+      "value": 40236791.55498,
+      "loan": 20636245.18824,
+      "rate": 0.07947,
+      "interest_only": false,
+      "debt_service": 1807964.93264
+    },
+    {
+      "name": "IND-13 Chicago",
+      "kind": "industrial",
+      "noi": 3003107.05913,
+      "cap_rate": 0.05105,
+      "ltv": 0.46002,
+      "dscr": 1.25,
+      "debt_yield": 0.11098,
+      "cash_on_cash": 0.01891,
+      "metro": "IL-Chicago",
+      "tier": 2,
+      "age": 7.3,
+      "quality": 3,
+      "lease_term_yrs": 6.7,
+      "synthetic": true,
+      "value": 58824047.12552,
+      "loan": 27060050.54311,
+      "rate": 0.08087,
+      "interest_only": false,
+      "debt_service": 2402485.6473
+    },
+    {
+      "name": "IND-14 Dallas",
+      "kind": "industrial",
+      "noi": 2600593.40844,
+      "cap_rate": 0.05205,
+      "ltv": 0.492,
+      "dscr": 1.25813,
+      "debt_yield": 0.10579,
+      "cash_on_cash": 0.02102,
+      "metro": "TX-Dallas",
+      "tier": 2,
+      "age": 6.5,
+      "quality": 3,
+      "lease_term_yrs": 5.8,
+      "synthetic": true,
+      "value": 49963901.50141,
+      "loan": 24582131.97974,
+      "rate": 0.07522,
+      "interest_only": false,
+      "debt_service": 2067033.16441
+    },
+    {
+      "name": "IND-15 Miami",
+      "kind": "industrial",
+      "noi": 3908940.581,
+      "cap_rate": 0.05022,
+      "ltv": 0.52012,
+      "dscr": 1.25,
+      "debt_yield": 0.09656,
+      "cash_on_cash": 0.02093,
+      "metro": "FL-Miami",
+      "tier": 2,
+      "age": 4.2,
+      "quality": 3,
+      "lease_term_yrs": 7.1,
+      "synthetic": true,
+      "value": 77830068.7087,
+      "loan": 40481022.56277,
+      "rate": 0.07725,
+      "interest_only": true,
+      "debt_service": 3127152.4648
+    },
+    {
+      "name": "IND-16 Atlanta",
+      "kind": "industrial",
+      "noi": 1445187.52411,
+      "cap_rate": 0.06733,
+      "ltv": 0.57012,
+      "dscr": 1.68639,
+      "debt_yield": 0.1181,
+      "cash_on_cash": 0.06375,
+      "metro": "GA-Atlanta",
+      "tier": 2,
+      "age": 27.5,
+      "quality": 2,
+      "lease_term_yrs": 1.2,
+      "synthetic": true,
+      "value": 21464794.95309,
+      "loan": 12237439.04182,
+      "rate": 0.07003,
+      "interest_only": true,
+      "debt_service": 856970.07018
+    },
+    {
+      "name": "IND-17 Seattle",
+      "kind": "industrial",
+      "noi": 3811803.49849,
+      "cap_rate": 0.05312,
+      "ltv": 0.45738,
+      "dscr": 1.36836,
+      "debt_yield": 0.11613,
+      "cash_on_cash": 0.02635,
+      "metro": "WA-Seattle",
+      "tier": 1,
+      "age": 14.4,
+      "quality": 2,
+      "lease_term_yrs": 5.3,
+      "synthetic": true,
+      "value": 71763640.81226,
+      "loan": 32822952.9163,
+      "rate": 0.07617,
+      "interest_only": false,
+      "debt_service": 2785668.98042
+    },
+    {
+      "name": "IND-18 Boston",
+      "kind": "industrial",
+      "noi": 1586054.01046,
+      "cap_rate": 0.06434,
+      "ltv": 0.63924,
+      "dscr": 1.28665,
+      "debt_yield": 0.10065,
+      "cash_on_cash": 0.03973,
+      "metro": "MA-Boston",
+      "tier": 1,
+      "age": 39.7,
+      "quality": 3,
+      "lease_term_yrs": 3.7,
+      "synthetic": true,
+      "value": 24652293.31628,
+      "loan": 15758669.18049,
+      "rate": 0.06799,
+      "interest_only": false,
+      "debt_service": 1232700.35084
+    },
+    {
+      "name": "RET-19 Denver",
+      "kind": "retail",
+      "noi": 2790454.49938,
+      "cap_rate": 0.06863,
+      "ltv": 0.59836,
+      "dscr": 1.52039,
+      "debt_yield": 0.1147,
+      "cash_on_cash": 0.05849,
+      "metro": "CO-Denver",
+      "tier": 2,
+      "age": 4.8,
+      "quality": 2,
+      "lease_term_yrs": 5.6,
+      "synthetic": true,
+      "value": 40659029.2033,
+      "loan": 24328632.55803,
+      "rate": 0.07544,
+      "interest_only": true,
+      "debt_service": 1835352.37743
+    },
+    {
+      "name": "RET-20 Phoenix",
+      "kind": "retail",
+      "noi": 1145027.29355,
+      "cap_rate": 0.07556,
+      "ltv": 0.4644,
+      "dscr": 2.1076,
+      "debt_yield": 0.1627,
+      "cash_on_cash": 0.07414,
+      "metro": "AZ-Phoenix",
+      "tier": 3,
+      "age": 21.4,
+      "quality": 1,
+      "lease_term_yrs": 8.1,
+      "synthetic": true,
+      "value": 15154542.36672,
+      "loan": 7037813.14782,
+      "rate": 0.0667,
+      "interest_only": false,
+      "debt_service": 543284.9569
+    },
+    {
+      "name": "RET-21 New York",
+      "kind": "retail",
+      "noi": 1065926.2672,
+      "cap_rate": 0.06668,
+      "ltv": 0.51306,
+      "dscr": 1.53038,
+      "debt_yield": 0.12997,
+      "cash_on_cash": 0.04746,
+      "metro": "NY-New York",
+      "tier": 1,
+      "age": 6.4,
+      "quality": 2,
+      "lease_term_yrs": 4.0,
+      "synthetic": true,
+      "value": 15985730.88337,
+      "loan": 8201577.29294,
+      "rate": 0.07624,
+      "interest_only": false,
+      "debt_service": 696512.92469
+    },
+    {
+      "name": "RET-22 Los Angeles",
+      "kind": "retail",
+      "noi": 3174266.67845,
+      "cap_rate": 0.07254,
+      "ltv": 0.42326,
+      "dscr": 2.28567,
+      "debt_yield": 0.17139,
+      "cash_on_cash": 0.07075,
+      "metro": "CA-Los Angeles",
+      "tier": 1,
+      "age": 2.2,
+      "quality": 1,
+      "lease_term_yrs": 1.7,
+      "synthetic": true,
+      "value": 43756218.82314,
+      "loan": 18520430.96589,
+      "rate": 0.07499,
+      "interest_only": true,
+      "debt_service": 1388769.67711
+    },
+    {
+      "name": "RET-23 Chicago",
+      "kind": "retail",
+      "noi": 3073411.16141,
+      "cap_rate": 0.07443,
+      "ltv": 0.53044,
+      "dscr": 1.856,
+      "debt_yield": 0.14031,
+      "cash_on_cash": 0.0731,
+      "metro": "IL-Chicago",
+      "tier": 2,
+      "age": 25.1,
+      "quality": 3,
+      "lease_term_yrs": 3.5,
+      "synthetic": true,
+      "value": 41294078.12232,
+      "loan": 21904196.95472,
+      "rate": 0.0756,
+      "interest_only": true,
+      "debt_service": 1655932.14147
+    },
+    {
+      "name": "RET-24 Dallas",
+      "kind": "retail",
+      "noi": 2036606.00406,
+      "cap_rate": 0.10232,
+      "ltv": 0.55563,
+      "dscr": 2.56249,
+      "debt_yield": 0.18414,
+      "cash_on_cash": 0.1404,
+      "metro": "TX-Dallas",
+      "tier": 2,
+      "age": 20.2,
+      "quality": 1,
+      "lease_term_yrs": 7.6,
+      "synthetic": true,
+      "value": 19905083.75158,
+      "loan": 11059918.81682,
+      "rate": 0.07186,
+      "interest_only": true,
+      "debt_service": 794776.73676
+    },
+    {
+      "name": "MUL-25 Miami",
+      "kind": "multifamily",
+      "noi": 799849.20642,
+      "cap_rate": 0.07338,
+      "ltv": 0.61629,
+      "dscr": 1.37442,
+      "debt_yield": 0.11906,
+      "cash_on_cash": 0.0521,
+      "metro": "FL-Miami",
+      "tier": 2,
+      "age": 23.8,
+      "quality": 2,
+      "lease_term_yrs": 1.0,
+      "synthetic": true,
+      "value": 10900454.31968,
+      "loan": 6717861.02273,
+      "rate": 0.07829,
+      "interest_only": false,
+      "debt_service": 581955.08587
+    },
+    {
+      "name": "MUL-26 Atlanta",
+      "kind": "multifamily",
+      "noi": 997180.6342,
+      "cap_rate": 0.06834,
+      "ltv": 0.61639,
+      "dscr": 1.28726,
+      "debt_yield": 0.11087,
+      "cash_on_cash": 0.03975,
+      "metro": "GA-Atlanta",
+      "tier": 2,
+      "age": 59.2,
+      "quality": 1,
+      "lease_term_yrs": 1.0,
+      "synthetic": true,
+      "value": 14591615.0327,
+      "loan": 8994104.63777,
+      "rate": 0.07769,
+      "interest_only": false,
+      "debt_service": 774653.99727
+    },
+    {
+      "name": "MUL-27 Seattle",
+      "kind": "multifamily",
+      "noi": 1441482.56354,
+      "cap_rate": 0.08724,
+      "ltv": 0.64919,
+      "dscr": 1.56886,
+      "debt_yield": 0.13439,
+      "cash_on_cash": 0.09017,
+      "metro": "WA-Seattle",
+      "tier": 1,
+      "age": 32.8,
+      "quality": 1,
+      "lease_term_yrs": 1.0,
+      "synthetic": true,
+      "value": 16522687.72272,
+      "loan": 10726400.02606,
+      "rate": 0.07712,
+      "interest_only": false,
+      "debt_service": 918806.09939
+    },
+    {
+      "name": "MUL-28 Boston",
+      "kind": "multifamily",
+      "noi": 2769727.01963,
+      "cap_rate": 0.05655,
+      "ltv": 0.43701,
+      "dscr": 1.48815,
+      "debt_yield": 0.12939,
+      "cash_on_cash": 0.03295,
+      "metro": "MA-Boston",
+      "tier": 1,
+      "age": 16.6,
+      "quality": 2,
+      "lease_term_yrs": 1.0,
+      "synthetic": true,
+      "value": 48980697.79457,
+      "loan": 21405271.44769,
+      "rate": 0.07868,
+      "interest_only": false,
+      "debt_service": 1861186.33255
+    },
+    {
+      "name": "MUL-29 Denver",
+      "kind": "multifamily",
+      "noi": 2899536.1435,
+      "cap_rate": 0.05718,
+      "ltv": 0.40977,
+      "dscr": 1.7962,
+      "debt_yield": 0.13954,
+      "cash_on_cash": 0.04294,
+      "metro": "CO-Denver",
+      "tier": 2,
+      "age": 17.6,
+      "quality": 3,
+      "lease_term_yrs": 1.0,
+      "synthetic": true,
+      "value": 50711558.62155,
+      "loan": 20779948.4957,
+      "rate": 0.06731,
+      "interest_only": false,
+      "debt_service": 1614259.24637
+    },
+    {
+      "name": "MUL-30 Phoenix",
+      "kind": "multifamily",
+      "noi": 1173750.31515,
+      "cap_rate": 0.06747,
+      "ltv": 0.43747,
+      "dscr": 2.13562,
+      "debt_yield": 0.15422,
+      "cash_on_cash": 0.06377,
+      "metro": "AZ-Phoenix",
+      "tier": 3,
+      "age": 7.5,
+      "quality": 1,
+      "lease_term_yrs": 1.0,
+      "synthetic": true,
+      "value": 17397820.19697,
+      "loan": 7611057.71236,
+      "rate": 0.07221,
+      "interest_only": true,
+      "debt_service": 549607.06474
+    },
+    {
+      "name": "MUL-31 New York",
+      "kind": "multifamily",
+      "noi": 2602028.118,
+      "cap_rate": 0.05266,
+      "ltv": 0.48489,
+      "dscr": 1.35626,
+      "debt_yield": 0.10859,
+      "cash_on_cash": 0.02685,
+      "metro": "NY-New York",
+      "tier": 1,
+      "age": 13.3,
+      "quality": 3,
+      "lease_term_yrs": 1.0,
+      "synthetic": true,
+      "value": 49416122.96684,
+      "loan": 23961179.30037,
+      "rate": 0.07029,
+      "interest_only": false,
+      "debt_service": 1918536.0751
+    },
+    {
+      "name": "MUL-32 Los Angeles",
+      "kind": "multifamily",
+      "noi": 918703.88642,
+      "cap_rate": 0.06078,
+      "ltv": 0.69388,
+      "dscr": 1.2817,
+      "debt_yield": 0.0876,
+      "cash_on_cash": 0.04364,
+      "metro": "CA-Los Angeles",
+      "tier": 1,
+      "age": 17.8,
+      "quality": 1,
+      "lease_term_yrs": 1.0,
+      "synthetic": true,
+      "value": 15114731.7728,
+      "loan": 10487795.25699,
+      "rate": 0.06834,
+      "interest_only": true,
+      "debt_service": 716784.4955
+    },
+    {
+      "name": "MUL-33 Chicago",
+      "kind": "multifamily",
+      "noi": 584984.88538,
+      "cap_rate": 0.05895,
+      "ltv": 0.41992,
+      "dscr": 1.74024,
+      "debt_yield": 0.14038,
+      "cash_on_cash": 0.04323,
+      "metro": "IL-Chicago",
+      "tier": 2,
+      "age": 3.2,
+      "quality": 2,
+      "lease_term_yrs": 1.0,
+      "synthetic": true,
+      "value": 9923560.34551,
+      "loan": 4167096.15665,
+      "rate": 0.07103,
+      "interest_only": false,
+      "debt_service": 336152.65987
+    },
+    {
+      "name": "MUL-34 Dallas",
+      "kind": "multifamily",
+      "noi": 2719896.25006,
+      "cap_rate": 0.05649,
+      "ltv": 0.51791,
+      "dscr": 1.25,
+      "debt_yield": 0.10907,
+      "cash_on_cash": 0.02343,
+      "metro": "TX-Dallas",
+      "tier": 2,
+      "age": 11.9,
+      "quality": 3,
+      "lease_term_yrs": 1.0,
+      "synthetic": true,
+      "value": 48150142.7731,
+      "loan": 24937590.75888,
+      "rate": 0.07905,
+      "interest_only": false,
+      "debt_service": 2175917.00004
+    },
+    {
+      "name": "SIN-35 Miami",
+      "kind": "single_family_rental",
+      "noi": 347079.41717,
+      "cap_rate": 0.05692,
+      "ltv": 0.42747,
+      "dscr": 1.69122,
+      "debt_yield": 0.13315,
+      "cash_on_cash": 0.04063,
+      "metro": "FL-Miami",
+      "tier": 2,
+      "age": 15.5,
+      "quality": 3,
+      "lease_term_yrs": 1.0,
+      "synthetic": true,
+      "value": 6097771.93885,
+      "loan": 2606591.5331,
+      "rate": 0.06863,
+      "interest_only": false,
+      "debt_service": 205224.30675
+    },
+    {
+      "name": "SIN-36 Atlanta",
+      "kind": "single_family_rental",
+      "noi": 269211.0008,
+      "cap_rate": 0.06258,
+      "ltv": 0.52453,
+      "dscr": 1.34774,
+      "debt_yield": 0.1193,
+      "cash_on_cash": 0.03396,
+      "metro": "GA-Atlanta",
+      "tier": 2,
+      "age": 4.3,
+      "quality": 1,
+      "lease_term_yrs": 1.0,
+      "synthetic": true,
+      "value": 4302090.16928,
+      "loan": 2256560.42857,
+      "rate": 0.08056,
+      "interest_only": false,
+      "debt_service": 199749.27865
+    },
+    {
+      "name": "SIN-37 Seattle",
+      "kind": "single_family_rental",
+      "noi": 93746.66963,
+      "cap_rate": 0.06355,
+      "ltv": 0.65835,
+      "dscr": 1.25,
+      "debt_yield": 0.09652,
+      "cash_on_cash": 0.0372,
+      "metro": "WA-Seattle",
+      "tier": 1,
+      "age": 30.9,
+      "quality": 2,
+      "lease_term_yrs": 1.0,
+      "synthetic": true,
+      "value": 1475275.37014,
+      "loan": 971246.26531,
+      "rate": 0.07722,
+      "interest_only": true,
+      "debt_service": 74997.33571
+    },
+    {
+      "name": "SIN-38 Boston",
+      "kind": "single_family_rental",
+      "noi": 179934.88177,
+      "cap_rate": 0.07289,
+      "ltv": 0.41188,
+      "dscr": 2.11592,
+      "debt_yield": 0.17697,
+      "cash_on_cash": 0.06536,
+      "metro": "MA-Boston",
+      "tier": 1,
+      "age": 13.4,
+      "quality": 3,
+      "lease_term_yrs": 1.0,
+      "synthetic": true,
+      "value": 2468598.19493,
+      "loan": 1016770.35555,
+      "rate": 0.07467,
+      "interest_only": false,
+      "debt_service": 85038.69107
+    },
+    {
+      "name": "SIN-39 Denver",
+      "kind": "single_family_rental",
+      "noi": 327540.5148,
+      "cap_rate": 0.06394,
+      "ltv": 0.62509,
+      "dscr": 1.29082,
+      "debt_yield": 0.10229,
+      "cash_on_cash": 0.03842,
+      "metro": "CO-Denver",
+      "tier": 2,
+      "age": 15.7,
+      "quality": 1,
+      "lease_term_yrs": 1.0,
+      "synthetic": true,
+      "value": 5122446.20648,
+      "loan": 3201969.7407,
+      "rate": 0.06927,
+      "interest_only": false,
+      "debt_service": 253746.32548
+    },
+    {
+      "name": "SIN-40 Phoenix",
+      "kind": "single_family_rental",
+      "noi": 225060.60527,
+      "cap_rate": 0.07828,
+      "ltv": 0.5675,
+      "dscr": 1.62926,
+      "debt_yield": 0.13795,
+      "cash_on_cash": 0.06991,
+      "metro": "AZ-Phoenix",
+      "tier": 3,
+      "age": 13.3,
+      "quality": 1,
+      "lease_term_yrs": 1.0,
+      "synthetic": true,
+      "value": 2874889.85008,
+      "loan": 1631491.47285,
+      "rate": 0.07593,
+      "interest_only": false,
+      "debt_service": 138136.94894
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # AGENTS.md — rules for any AI agent working in this repository
 
 ## Non-negotiable rules
-1. **Public or synthetic data only.** Never add confidential information from Barclays, Prudential or any employer.
+1. **Public or synthetic data only.** Never add confidential information from any current, former or prospective employer.
    Synthetic documents must carry the SYNTHETIC banner and `synthetic: true` metadata.
 2. **Never fabricate results.** Every number in docs must come from an artifact produced by code in this repo
    (`artifacts/**`, `docs/models/*` are generated). If a run fails or a target is missed, report it.

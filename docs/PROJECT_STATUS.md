@@ -73,7 +73,7 @@ _Last updated 2026-12-01. Scope: local-only (Azure dropped by owner decision, TD
 5. Retrieval for extraction RAG mode (filter to filings) evaluated on a new held-out set.
 
 ## Verified achievements (candidate resume material — NOT added to any resume)
-Independent project, not Barclays work. Each bullet cites its evidence in this repository.
+Independent personal project, not employer work. Each bullet cites its evidence in this repository.
 - Built an end-to-end corporate distress-proxy modelling pipeline on public SEC XBRL data (73,785 firm-years):
   logistic baseline, random forest and XGBoost with time-based splits and calibration; champion AUC 0.84 test / 0.85
   out-of-time; documented why the challenger was not promoted. (`artifacts/quant/metrics.json`)

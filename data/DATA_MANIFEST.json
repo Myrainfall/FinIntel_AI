@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-01T18:29:41+00:00",
+  "generated_utc": "2026-12-01T23:48:23+00:00",
   "files": {
     "data/processed/fundamentals_panel.csv": {
       "sha256": "4e71529592d70dd031f63f374bcde462664e7d6d740eafa98ac6836a17ce77de",
@@ -548,6 +548,46 @@
     "config/am_workflows.yaml": {
       "sha256": "d4178b3271085e279ec88b90d71e439d638c1e7c95542502b00ffd6f2dc83224",
       "bytes": 11190
+    },
+    "data/re/DATA_CARD.md": {
+      "sha256": "b5c803c7bf19f0460075eff2bcb0af671abe9457c837027007b87b0e6b0f99e8",
+      "bytes": 3242
+    },
+    "data/re/raw/ames_housing.csv": {
+      "sha256": "1cf821e5ab53ce9ac177cb663872c2d2b8c5b385f85eed495ce62a213bd34f86",
+      "bytes": 1005429
+    },
+    "data/re/raw/california_housing_1990.csv": {
+      "sha256": "8a3727f4cf54ac1a327f69b1d5b4db54c5834ea81c6e4efc0d163300022a685e",
+      "bytes": 1423529
+    },
+    "data/re/raw/case_shiller_20city_nsa.csv": {
+      "sha256": "c2e83ad5a7811d044b1fc76755d1aa85e34d9d20b2f6dd8d6e875d2a6a53899f",
+      "bytes": 86859
+    },
+    "data/re/raw/case_shiller_20city_sa.csv": {
+      "sha256": "4bf80d6f13e79650580d88759480b186957665c5e3358e0fd39b0f9738c6f75b",
+      "bytes": 86621
+    },
+    "data/re/raw/case_shiller_national.csv": {
+      "sha256": "dde3b53db5f5ea7ce7bc08d2dec09ff707e02f2c6424c730ad1ffcb63efa4f4a",
+      "bytes": 16199
+    },
+    "data/re/raw/us_10y_yield_monthly.csv": {
+      "sha256": "7c2fe012b8321c347eea8e2afd3d0a3ec98fe7dbaec06329888c7bb1786d0068",
+      "bytes": 15094
+    },
+    "data/re/raw/us_cpi_monthly.csv": {
+      "sha256": "2ecfbf773d57204fd5acf122ca36897019da0bce3f777d15c37399aa57e5a617",
+      "bytes": 29473
+    },
+    "data/re/synthetic/cre_transactions_synthetic.csv": {
+      "sha256": "2a1021b60fe0fdd3011331e6d7852c1957c312129b8641c518d84512e72b77ca",
+      "bytes": 540364
+    },
+    "data/re/synthetic/re_portfolio_synthetic.csv": {
+      "sha256": "6187d12e173eb43a68812a1f3cf0d4725d1ae3fde6d955532337a1a85f5c826e",
+      "bytes": 8156
     },
     "prompts/rag_answer.yaml": {
       "sha256": "7a6012a7cd4b54a2be6ba38be8e7ec1c48ded1fdfde0952a2afc553098047e51",

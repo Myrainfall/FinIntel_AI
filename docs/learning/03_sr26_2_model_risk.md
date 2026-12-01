@@ -58,9 +58,9 @@ treated as black boxes; claiming SR 26-2 governs GenAI or every asset manager.
 - The pending recalibration change automatically moved DM-001 to `under_review`.
 
 ## 8. Relevance to financial institutions
-Prudential (as an insurer/asset manager) is not a banking organisation under SR 26-2, but bank-affiliated asset
+An insurer or asset manager is not a banking organisation under SR 26-2, but bank-affiliated asset
 managers and any team building models used by banks meet it directly, and many non-bank firms adopt it as
-best practice. The second employer explicitly asks for SR 26-2 + AI MRM experience: the strongest talking point
+best practice. Where a role asks for SR 26-2 and AI model risk experience, the strongest talking point
 is how you separate in-scope non-generative ML from out-of-scope GenAI while still governing both.
 
 ## 9–10. Interview questions with model answers

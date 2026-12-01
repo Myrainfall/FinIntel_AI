@@ -45,7 +45,7 @@ Coverage gains from deterministic automation are large and cheap; the ML classif
 headline accuracy hid failure on every minority class.
 
 ## 8. Relevance
-Prudential's posting highlights operational efficiency; the defensible story is measured before/after with explicit
+Asset-management job postings often highlight operational efficiency; the defensible story is measured before/after with explicit
 assumptions, not "AI saved 80% of time".
 
 ## 9–10. Interview questions
