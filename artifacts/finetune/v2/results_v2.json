@@ -176,6 +176,50 @@
           "mean_output_tokens": 132.0,
           "p95_seconds_per_doc_batched": 9.32
         }
+      },
+      "ft_qlora": {
+        "metrics": {
+          "n_docs": 42,
+          "n_gold_items": 42,
+          "n_pred_items": 53,
+          "json_valid_rate": 0.9761904761904762,
+          "schema_valid_rate": 0.8809523809523809,
+          "issuer_accuracy": 0.5238095238095238,
+          "exact_match": 0.09523809523809523,
+          "item": {
+            "precision": 0.3584905660377358,
+            "recall": 0.4523809523809524,
+            "f1": 0.4
+          },
+          "item_span_only": {
+            "precision": 0.6226415094339622,
+            "recall": 0.7857142857142857,
+            "f1": 0.6947368421052631
+          },
+          "item_all_fields": {
+            "precision": 0.18867924528301888,
+            "recall": 0.23809523809523808,
+            "f1": 0.21052631578947367
+          },
+          "matched_direction_accuracy": 0.6842105263157895,
+          "matched_severity_accuracy": 0.6842105263157895,
+          "matched_driver_token_f1": 0.5274018379281538,
+          "matched_values_precision": 0.7894736842105263,
+          "matched_values_recall": 0.6140350877192983,
+          "groundedness": 0.7924528301886793,
+          "hallucinated_items": 11,
+          "hallucination_rate": 0.20754716981132076,
+          "negative_docs": 8,
+          "false_risk_rate_on_negative_docs": 0.5,
+          "extraction_accuracy": 0.23809523809523808
+        },
+        "throughput": {
+          "wall_seconds": 456.6,
+          "seconds_per_doc_batched": 10.87,
+          "mean_input_tokens": 148.5,
+          "mean_output_tokens": 141.4,
+          "p95_seconds_per_doc_batched": 16.89
+        }
       }
     },
     "test": {
@@ -354,6 +398,50 @@
           "mean_output_tokens": 142.8,
           "p95_seconds_per_doc_batched": 10.76
         }
+      },
+      "ft_qlora": {
+        "metrics": {
+          "n_docs": 120,
+          "n_gold_items": 190,
+          "n_pred_items": 184,
+          "json_valid_rate": 1.0,
+          "schema_valid_rate": 1.0,
+          "issuer_accuracy": 1.0,
+          "exact_match": 0.38333333333333336,
+          "item": {
+            "precision": 0.6847826086956522,
+            "recall": 0.6631578947368421,
+            "f1": 0.6737967914438502
+          },
+          "item_span_only": {
+            "precision": 0.9728260869565217,
+            "recall": 0.9421052631578948,
+            "f1": 0.9572192513368984
+          },
+          "item_all_fields": {
+            "precision": 0.5217391304347826,
+            "recall": 0.5052631578947369,
+            "f1": 0.5133689839572193
+          },
+          "matched_direction_accuracy": 0.9444444444444444,
+          "matched_severity_accuracy": 0.7936507936507936,
+          "matched_driver_token_f1": 0.5159486016628874,
+          "matched_values_precision": 0.9788359788359788,
+          "matched_values_recall": 0.9722222222222222,
+          "groundedness": 1.0,
+          "hallucinated_items": 0,
+          "hallucination_rate": 0.0,
+          "negative_docs": 18,
+          "false_risk_rate_on_negative_docs": 0.0,
+          "extraction_accuracy": 0.5052631578947369
+        },
+        "throughput": {
+          "wall_seconds": 1286.6,
+          "seconds_per_doc_batched": 10.72,
+          "mean_input_tokens": 108.6,
+          "mean_output_tokens": 140.8,
+          "p95_seconds_per_doc_batched": 12.77
+        }
       }
     },
     "train_sample": {
@@ -447,6 +535,18 @@
       "trainable_params": 8798208,
       "trainable_pct": 1.75,
       "peak_rss_mb": 9723.1
+    },
+    "qlora_r16": {
+      "version": "2.0.0-qlora",
+      "method": "qlora",
+      "selected_checkpoint": "step-70",
+      "selected_val_loss": 0.0897590527300604,
+      "train_seconds": 3665.9,
+      "seconds_per_step": 26.19,
+      "optimizer_steps": 140,
+      "trainable_params": 8798208,
+      "trainable_pct": 2.716,
+      "peak_rss_mb": 8316.8
     }
   },
   "guarded": {
@@ -515,6 +615,22 @@
         "false_risk_rate_on_negative_docs": 0.125,
         "n_pred_items": 39,
         "items_rejected_by_guard": 10
+      },
+      "ft_qlora": {
+        "item": {
+          "precision": 0.4146341463414634,
+          "recall": 0.40476190476190477,
+          "f1": 0.4096385542168674
+        },
+        "item_all_fields": {
+          "precision": 0.21951219512195122,
+          "recall": 0.21428571428571427,
+          "f1": 0.21686746987951805
+        },
+        "hallucination_rate": 0.0,
+        "false_risk_rate_on_negative_docs": 0.125,
+        "n_pred_items": 41,
+        "items_rejected_by_guard": 12
       }
     },
     "test": {
@@ -581,23 +697,42 @@
         "false_risk_rate_on_negative_docs": 0.0,
         "n_pred_items": 186,
         "items_rejected_by_guard": 1
+      },
+      "ft_qlora": {
+        "item": {
+          "precision": 0.6847826086956522,
+          "recall": 0.6631578947368421,
+          "f1": 0.6737967914438502
+        },
+        "item_all_fields": {
+          "precision": 0.5217391304347826,
+          "recall": 0.5052631578947369,
+          "f1": 0.5133689839572193
+        },
+        "hallucination_rate": 0.0,
+        "false_risk_rate_on_negative_docs": 0.0,
+        "n_pred_items": 184,
+        "items_rejected_by_guard": 0
       }
     }
   },
   "costs": {
     "train_lora_r16_usd": 0.21,
+    "train_qlora_r16_usd": 0.204,
     "inference_usd_per_1000_docs": {
       "real_test": {
         "base_engineered": 0.756,
         "base_fewshot": 0.573,
         "base_minimal": 0.283,
-        "ft_lora": 0.414
+        "ft_lora": 0.414,
+        "ft_qlora": 0.604
       },
       "test": {
         "base_engineered": 0.702,
         "base_fewshot": 0.567,
         "base_minimal": 0.321,
-        "ft_lora": 0.477
+        "ft_lora": 0.477,
+        "ft_qlora": 0.596
       },
       "train_sample": {
         "ft_lora": 0.474
