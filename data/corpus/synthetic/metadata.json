@@ -305,6 +305,210 @@
     "recommendation": "Underweight",
     "based_on_fiscal_year": 2025
   },
+  "research_DAL_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Delta Air Lines",
+    "doc_id": "research-dal",
+    "title": "Delta Air Lines credit research report",
+    "ticker": "DAL",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Stable",
+    "recommendation": "Market weight",
+    "based_on_fiscal_year": 2024
+  },
+  "research_DAL_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Delta Air Lines",
+    "doc_id": "research-dal",
+    "title": "Delta Air Lines credit research report",
+    "ticker": "DAL",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Positive",
+    "recommendation": "Overweight",
+    "based_on_fiscal_year": 2025
+  },
+  "research_UAL_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "United Airlines Holdings",
+    "doc_id": "research-ual",
+    "title": "United Airlines Holdings credit research report",
+    "ticker": "UAL",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Positive",
+    "recommendation": "Overweight",
+    "based_on_fiscal_year": 2024
+  },
+  "research_UAL_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "United Airlines Holdings",
+    "doc_id": "research-ual",
+    "title": "United Airlines Holdings credit research report",
+    "ticker": "UAL",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Positive",
+    "recommendation": "Overweight",
+    "based_on_fiscal_year": 2025
+  },
+  "research_AAL_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "American Airlines Group",
+    "doc_id": "research-aal",
+    "title": "American Airlines Group credit research report",
+    "ticker": "AAL",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Negative",
+    "recommendation": "Underweight",
+    "based_on_fiscal_year": 2024
+  },
+  "research_AAL_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "American Airlines Group",
+    "doc_id": "research-aal",
+    "title": "American Airlines Group credit research report",
+    "ticker": "AAL",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Negative - Watch",
+    "recommendation": "Underweight; enhanced monitoring",
+    "based_on_fiscal_year": 2025
+  },
+  "research_NCLH_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Norwegian Cruise Line",
+    "doc_id": "research-nclh",
+    "title": "Norwegian Cruise Line credit research report",
+    "ticker": "NCLH",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Positive",
+    "recommendation": "Overweight",
+    "based_on_fiscal_year": 2024
+  },
+  "research_NCLH_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Norwegian Cruise Line",
+    "doc_id": "research-nclh",
+    "title": "Norwegian Cruise Line credit research report",
+    "ticker": "NCLH",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Stable",
+    "recommendation": "Market weight",
+    "based_on_fiscal_year": 2025
+  },
+  "research_CZR_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Caesars Entertainment",
+    "doc_id": "research-czr",
+    "title": "Caesars Entertainment credit research report",
+    "ticker": "CZR",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Negative",
+    "recommendation": "Underweight",
+    "based_on_fiscal_year": 2024
+  },
+  "research_CZR_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Caesars Entertainment",
+    "doc_id": "research-czr",
+    "title": "Caesars Entertainment credit research report",
+    "ticker": "CZR",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Stable",
+    "recommendation": "Market weight",
+    "based_on_fiscal_year": 2025
+  },
+  "research_CVS_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "CVS Health Corp",
+    "doc_id": "research-cvs",
+    "title": "CVS Health Corp credit research report",
+    "ticker": "CVS",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Negative",
+    "recommendation": "Underweight",
+    "based_on_fiscal_year": 2024
+  },
+  "research_CVS_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "CVS Health Corp",
+    "doc_id": "research-cvs",
+    "title": "CVS Health Corp credit research report",
+    "ticker": "CVS",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Negative",
+    "recommendation": "Underweight",
+    "based_on_fiscal_year": 2025
+  },
   "OP-001_settlement_exceptions_v1.docx": {
     "synthetic": true,
     "version": 1,

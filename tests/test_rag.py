@@ -68,3 +68,21 @@ def test_event_date_is_not_an_as_of_date():
     """Regression (eval case S03): 'in January 2024' names an event, not a point-in-time view."""
     assert rewrite("What happened to the Boeing 737-9 in January 2024?").as_of is None
     assert rewrite("What was the view as of March 2025?").as_of == "2025-03-28"
+
+
+def test_table_linearization_rebuilds_rows():
+    from finintel.rag.documents import linearize_tables
+    lines = ["3. Financial summary (from SEC XBRL filings)", "Metric (USD)", "FY2024", "FY2025",
+             "Revenue", "$1.00bn", "$2.00bn", "Cash", "$0.50bn", "n/a", "Liquidity was adequate."]
+    out = linearize_tables(lines)
+    assert "Revenue: FY2024 $1.00bn; FY2025 $2.00bn." in out and "Cash: FY2024 $0.50bn; FY2025 n/a." in out
+    assert out[0].startswith("3. Financial summary") and out[-1] == "Liquidity was adequate."
+
+
+def test_chunk_strategies_respect_size_and_locator():
+    from finintel.rag.documents import Document, chunk_documents
+    d = Document("d", "T", "f", "x", "2026-01-01", sections=[("p.1", " ".join(f"Word{i}." for i in range(500)))])
+    for strat in ("fixed", "sentence", "section"):
+        cs = chunk_documents([d], 100, 20, strat)
+        assert cs and all(c.locator == "p.1" for c in cs)
+        assert max(len(c.text.split("\n", 1)[1].split()) for c in cs) <= 200

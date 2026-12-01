@@ -1,89 +1,173 @@
 {
-  "generated_utc": "2026-12-01T03:14:54+00:00",
+  "generated_utc": "2026-12-01T03:24:46+00:00",
   "files": {
     "data/processed/fundamentals_panel.csv": {
       "sha256": "4e71529592d70dd031f63f374bcde462664e7d6d740eafa98ac6836a17ce77de",
       "bytes": 12372195
     },
+    "data/corpus/public_sec/AAL_10K_2024.md": {
+      "sha256": "10a5dcc71d067234a9cec77a62abbd82823a68cd432774f78e946fab3ac5ca0d",
+      "bytes": 26129
+    },
+    "data/corpus/public_sec/AAL_10K_2025.md": {
+      "sha256": "a56e386426cb9ee9e0a13d997e39660658c1888dc33f95e4381dfc351500dc06",
+      "bytes": 26642
+    },
+    "data/corpus/public_sec/AMC_10K_2024.md": {
+      "sha256": "7737d3b0e5665ae7999964cf0169a7c34c5232f6aea312f189f33bfe8126e5ee",
+      "bytes": 18650
+    },
     "data/corpus/public_sec/AMC_10K_2025.md": {
-      "sha256": "1e9fa07e934038369f0527cf3318240a0fdbb9184e979be190e4236ef6101772",
-      "bytes": 18606
+      "sha256": "804ba6b76634876130f3d155d02bdd44e826894b5abeed4dcb717faf9f85087f",
+      "bytes": 18648
+    },
+    "data/corpus/public_sec/BA_10K_2024.md": {
+      "sha256": "d3b9a75424a528442ddb0d48d6ea4b5c6f9960aed4cb00110e1db662ad251d0a",
+      "bytes": 36479
     },
     "data/corpus/public_sec/BA_10K_2025.md": {
-      "sha256": "224948630c74cf4bfd2a2c7e6f04b48379a7214bac161ce99f2543b823ed8778",
-      "bytes": 36449
+      "sha256": "e534c4a6cb84e6c610771d97273d0f3afa3c691d0d99b20604eb7bad8e109a71",
+      "bytes": 36491
+    },
+    "data/corpus/public_sec/CCL_10K_2024.md": {
+      "sha256": "82eb557802e7dc14485f322ca1aeb48cc7008433c481444035e1f6603ce512cf",
+      "bytes": 36657
     },
     "data/corpus/public_sec/CCL_10K_2025.md": {
-      "sha256": "09c82f1492caac00f1a24814363583248bec35d5244462bfb124be17ed1237ef",
-      "bytes": 32249
+      "sha256": "0fb5c4536dc8c313fa4635d3aee6da4de5bd5e55f38f2ec839c495fc326c87fe",
+      "bytes": 32291
+    },
+    "data/corpus/public_sec/CVS_10K_2024.md": {
+      "sha256": "6bdbb7e7fc707891409b917e74385318668956fc21dcd6a9408aa39b1cb5d002",
+      "bytes": 18627
+    },
+    "data/corpus/public_sec/CVS_10K_2025.md": {
+      "sha256": "14cf6d4d6dfced2b5bcc32335b0f285121452638432b725d57c59874411e48d4",
+      "bytes": 18629
+    },
+    "data/corpus/public_sec/CZR_10K_2024.md": {
+      "sha256": "edd9d7d856f059fd3e20fff791fdac6f87aa22f60e852e1c6d6088748ca32549",
+      "bytes": 18563
+    },
+    "data/corpus/public_sec/CZR_10K_2025.md": {
+      "sha256": "95c8f6417420ae6f0fd24779c78c87933a56a96a51e7dae716117a5962694c80",
+      "bytes": 36598
+    },
+    "data/corpus/public_sec/DAL_10K_2024.md": {
+      "sha256": "682c41497e1fef8a93c467c56f5f73b2371de4127d53fdeffda76aeeed0837a8",
+      "bytes": 24150
+    },
+    "data/corpus/public_sec/DAL_10K_2025.md": {
+      "sha256": "98292913133149050d97486fbd3aaca46834de723275ff73c44c1333caed5d4f",
+      "bytes": 24453
+    },
+    "data/corpus/public_sec/F_10K_2024.md": {
+      "sha256": "9950853c0c5ceff63ebd9e049f3dbb72465427e10d2ba6b591d068b519742fb5",
+      "bytes": 25748
     },
     "data/corpus/public_sec/F_10K_2025.md": {
-      "sha256": "49f3d0b640489a55805b8dca37e90ce9886e89d3dbd2623dd58bcd502460738e",
-      "bytes": 25733
+      "sha256": "73060d4fed7b35f8012814b98bbe21a18ac19cb875026139de87590a65ba2cb0",
+      "bytes": 25775
+    },
+    "data/corpus/public_sec/KSS_10K_2025.md": {
+      "sha256": "feb910e3e401d4761f4032afc96cb6fe68511e7886e52bf9528fd099a7e5cc8c",
+      "bytes": 36612
     },
     "data/corpus/public_sec/KSS_10K_2026.md": {
-      "sha256": "7a63eab0d6b4f607362718eff8c2a19e097e08054960e15c59de94bc26e93b38",
-      "bytes": 36569
+      "sha256": "8ee133a15f8cd75fe5ab91203eed1b34aa22838b11e8f167abb6b927f7563692",
+      "bytes": 36611
+    },
+    "data/corpus/public_sec/LUMN_10K_2024.md": {
+      "sha256": "9931de71e2f7d15871f4dbe2f6113c223993d6b80c8673409032e16e85becea5",
+      "bytes": 18549
     },
     "data/corpus/public_sec/LUMN_10K_2025.md": {
-      "sha256": "ab6a1c1e7a31bab353ca147c5ea4b8c132b48efe4fce3f78e0d40ed8ea694eb5",
-      "bytes": 18595
+      "sha256": "4b7be2f834843ddb53c1ded8c4e9ffbafcc0586c2e62ccd35dc52c6eecc394f6",
+      "bytes": 18637
+    },
+    "data/corpus/public_sec/M_10K_2025.md": {
+      "sha256": "42b460e338f5de8041a3d93b51bb634638c334335fa8157e1efdac11225fb1ff",
+      "bytes": 36657
     },
     "data/corpus/public_sec/M_10K_2026.md": {
-      "sha256": "8fcab6af01e37073926f49527e0c1d9a81f8b42feec13bac8b72985b303c83d4",
+      "sha256": "400d2ebfd221caea53c8b706e3b36fc14c88efd870048f958d4c4efb864053b0",
+      "bytes": 36759
+    },
+    "data/corpus/public_sec/NCLH_10K_2024.md": {
+      "sha256": "739755175cc315431e5ab2b3a09a9205ea4d50bcf81340be9948151e49ccee5a",
       "bytes": 36717
     },
+    "data/corpus/public_sec/NCLH_10K_2025.md": {
+      "sha256": "18989f9d9b5ee7d843b2fd0627f6ea29d71fd430d41bbc0d9f285af2490eff36",
+      "bytes": 36695
+    },
+    "data/corpus/public_sec/NWL_10K_2024.md": {
+      "sha256": "fe4d2ecab098ed0d9d6870eaa92af750b45e31e7c66af32cefcd5d71528c4cf0",
+      "bytes": 36780
+    },
     "data/corpus/public_sec/NWL_10K_2025.md": {
-      "sha256": "c8d36b46f7be209f1e8920665fc9bbf92ad53a511d00683569aa33755b1be632",
-      "bytes": 36737
+      "sha256": "c925ccf8828670339f2b5051c22bb693750fc148282f224442be896277a6fdba",
+      "bytes": 36779
+    },
+    "data/corpus/public_sec/UAL_10K_2024.md": {
+      "sha256": "ee561d5c2bc924c9fbcb5b9869aad8607ac7b19b661a1c90472f6cfdeae84f61",
+      "bytes": 26771
+    },
+    "data/corpus/public_sec/UAL_10K_2025.md": {
+      "sha256": "39f1838cb854d77bacfd07ce52ba9d5902a827c6da393b427b9c65cd276c2c48",
+      "bytes": 26952
+    },
+    "data/corpus/public_sec/XRX_10K_2024.md": {
+      "sha256": "62300c7dac9d15a6e73709de27ef6727afd1517d88068b2b9c84dcf38a529938",
+      "bytes": 36636
     },
     "data/corpus/public_sec/XRX_10K_2025.md": {
-      "sha256": "38164b5305cecedd13616839cca789d96dcb4576b3322790d601d36c275c140b",
-      "bytes": 36613
+      "sha256": "5e10a8d53560009654a8ae14919ad1af113bb2850f86c456c8eba13b14788b2e",
+      "bytes": 36655
     },
     "data/corpus/synthetic/IC_memo_2025-06-18.docx": {
-      "sha256": "3701886fcd54aa34e27908534766a7a30c919ea132f7333a2322b63d3359abfa",
+      "sha256": "7272c50194566860c53c350662d21461a481d9ed81527597028ff34e980c4d13",
       "bytes": 36967
     },
     "data/corpus/synthetic/IC_memo_2026-02-11.docx": {
-      "sha256": "b684d27021f1d61672330e922fd95eb13abc8fc538512d99fe95cdeca970a3bb",
+      "sha256": "20a11cb544855bc3e076331cd17fd4e8edc61323617e731d147ac63ce60d5d95",
       "bytes": 36990
     },
     "data/corpus/synthetic/IC_memo_2026-10-07.docx": {
-      "sha256": "8c9e55726b235cd0a2e7ebd7c455ba2331238488487731f56fe8b909a745c3a4",
+      "sha256": "11eb608744c632c96729d1c00243f2ee748bf2bc5c4451f131388bbc337fdae9",
       "bytes": 36998
     },
     "data/corpus/synthetic/OP-001_settlement_exceptions_v1.docx": {
-      "sha256": "50ef05bb3b65c4b42f35efdbedbb80c2c4e31461a150f554e34db962594c3a34",
+      "sha256": "acbce50f077365b2d6d5de7acdfd8d4b278cf22d030f4d413d9a2e75fdd5c7ad",
       "bytes": 37082
     },
     "data/corpus/synthetic/OP-001_settlement_exceptions_v2.docx": {
-      "sha256": "dc853afa95e8d6594ffe5c95377d3cef281ec9d4c7d3728fd24d1d5aa7d850cc",
+      "sha256": "b24752310813ccb34960fa1e679ddb61bddbe8f1598fecabdd80da6bfdd94521",
       "bytes": 37174
     },
     "data/corpus/synthetic/OP-002_limit_breach_escalation.docx": {
-      "sha256": "dd7fe7200c382a651097b7d89c3623071f368b1920fe25a135e32b207b890379",
+      "sha256": "9901a9083fabb9042b5f7c7df55f47a30c09982c36555bbbdbcad87be26c7273",
       "bytes": 37152
     },
     "data/corpus/synthetic/OP-003_research_publication.docx": {
-      "sha256": "56219f948b8609d2998a5e573d4247ea619cefef455cef226b984571a27fd5ed",
+      "sha256": "8c74f23b1caed810485c61712b3cf6df1fb16ff8a319685c6b47d04fe26dc65e",
       "bytes": 37024
     },
     "data/corpus/synthetic/OP-004_model_use_change_management.docx": {
-      "sha256": "6505e689f9910ec85aecc2c64928a3fb2523bdda40cee2f035ea6a39719941e7",
+      "sha256": "07f31321726897e4cd6edc2a6069035a060ba0ddeef03625d1025874f58b4df2",
       "bytes": 37127
     },
     "data/corpus/synthetic/OP-005_pricing_challenge.docx": {
-      "sha256": "443823744656b82945ff216687cc26d79c760f5f37a326bcdfc9d4443802abe5",
+      "sha256": "9fec3fc9558476755327ede0fe47c8f632912cde2ddd94f038161d230cd29b89",
       "bytes": 36919
     },
     "data/corpus/synthetic/compliance_restricted_list.docx": {
-      "sha256": "324a7bfcb4fe0bc6fd062300407566318b459f433bfa83b459ef30b9af5b5afb",
+      "sha256": "dc0b56f25198e4c027de98ba05eb1221fe01699848591340b4cead381beb0533",
       "bytes": 36903
     },
     "data/corpus/synthetic/metadata.json": {
-      "sha256": "4935d46687f57a86e3e239bcb3fccc69766c043f50b1d2c3dac47a0a250152ac",
-      "bytes": 13452
+      "sha256": "b77a53ecda4cb42016187b084954cc5856f9427279c53e1035c1db46ea700c57",
+      "bytes": 19203
     },
     "data/corpus/synthetic/ops_contact_roster.csv": {
       "sha256": "f75b6f304c7bbe1136bc8789a074b88eba5d284fbd096929d438362977a2763e",
@@ -93,76 +177,284 @@
       "sha256": "dd1870953a285938d4c797817bb4cde8b0ddd0f0a81e1d09023e213a7ea718f0",
       "bytes": 1314
     },
+    "data/corpus/synthetic/research/broker_note_airlines_2026-09.pdf": {
+      "sha256": "adf4f0021dc0509e14786bdcf77f6536a6e60e9dc96eeb4e9bda8d0ba2a176a2",
+      "bytes": 2329
+    },
+    "data/corpus/synthetic/research/client_email_2026-10-03.docx": {
+      "sha256": "a4f4e21612d6fef07fee473d7444cc9473a5e64a1e24ed629f2de28c165efffb",
+      "bytes": 36879
+    },
+    "data/corpus/synthetic/research/credit_committee_watchlist_2026Q4.docx": {
+      "sha256": "c529ae8dfbd1a4162355559323e31c3ae0278e0b097c0dcc5d2b937c07470c12",
+      "bytes": 36919
+    },
+    "data/corpus/synthetic/research/deepdive_AAL_2026-06-30.pdf": {
+      "sha256": "fe25b37be5304dfb0c762252ea6407e9c1a7d933319b94c6fc6547c29e932df7",
+      "bytes": 4568
+    },
+    "data/corpus/synthetic/research/deepdive_AMC_2026-06-30.pdf": {
+      "sha256": "946879ab10f39e4c039f76bcc09404dbfe1e0b1ce9b814515ffe4e493d3168ba",
+      "bytes": 4618
+    },
+    "data/corpus/synthetic/research/deepdive_BA_2026-06-30.pdf": {
+      "sha256": "5d88c88d9ec7f672cf96da474b9db5f7e212872b375de431de2188c7979bbdcf",
+      "bytes": 4652
+    },
+    "data/corpus/synthetic/research/deepdive_CCL_2026-06-30.pdf": {
+      "sha256": "b899e569951d685dd6ed8de3b51398d53f1d7106ff89f7b89489e826a32db637",
+      "bytes": 4623
+    },
+    "data/corpus/synthetic/research/deepdive_CVS_2026-06-30.pdf": {
+      "sha256": "c9f23c8fa1498db1cf3498834438544f752ec1690325cb73c5ac413439096022",
+      "bytes": 4636
+    },
+    "data/corpus/synthetic/research/deepdive_CZR_2026-06-30.pdf": {
+      "sha256": "33cccae57ab0e59d319dc1785111ba4096b3e3a05444b3f6858ef9881710f122",
+      "bytes": 4646
+    },
+    "data/corpus/synthetic/research/deepdive_DAL_2026-06-30.pdf": {
+      "sha256": "b9b952187a51b389eeca58d11a61819a90755281e37badb92ff6d9d045b6ccd5",
+      "bytes": 4590
+    },
+    "data/corpus/synthetic/research/deepdive_F_2026-06-30.pdf": {
+      "sha256": "fc3da450f48ef632b52fb625b7e7abd4a351b838b9cf80ceb8090d26781517ad",
+      "bytes": 4594
+    },
+    "data/corpus/synthetic/research/deepdive_KSS_2026-06-30.pdf": {
+      "sha256": "c29b61c6ea290d814cf7a119ea7b7904ee8f7df67509e0a146c70835bf7af2b0",
+      "bytes": 4575
+    },
+    "data/corpus/synthetic/research/deepdive_LUMN_2026-06-30.pdf": {
+      "sha256": "88b10ae38279a58d81948f47727b036dadd5d1372efcab5b26b962a447368ed8",
+      "bytes": 4613
+    },
+    "data/corpus/synthetic/research/deepdive_M_2026-06-30.pdf": {
+      "sha256": "c1b0d74872567e0441fb11ede15ba8f5996c6fd9cc55800b8991adabc2bf4326",
+      "bytes": 4563
+    },
+    "data/corpus/synthetic/research/deepdive_NCLH_2026-06-30.pdf": {
+      "sha256": "42842c0554692299048cb6415171d7eb5abb6a295eebb831147d1b738b05ac01",
+      "bytes": 4626
+    },
+    "data/corpus/synthetic/research/deepdive_NWL_2026-06-30.pdf": {
+      "sha256": "0ce20b05e0ec1faa86f4059735214780ef730da8534b3204c7eccb98da7e6ca8",
+      "bytes": 4530
+    },
+    "data/corpus/synthetic/research/deepdive_UAL_2026-06-30.pdf": {
+      "sha256": "a94ee820ef738f47b0dc723821da2ff241cf32bc0b0d206fdbca26fa196e03bc",
+      "bytes": 4632
+    },
+    "data/corpus/synthetic/research/deepdive_XRX_2026-06-30.pdf": {
+      "sha256": "e1d69fce0f877c9060566a31a87606af78c6e78fc3793d49610f15a105992170",
+      "bytes": 4555
+    },
+    "data/corpus/synthetic/research/metadata.json": {
+      "sha256": "085d117c035f9b2519914efafb9f84ff29251eb0acbe2d6045427954492c735b",
+      "bytes": 24046
+    },
+    "data/corpus/synthetic/research/sector_airlines_2026-07-15.pdf": {
+      "sha256": "4cac10e963a3761d074e99103b305628284b5010873d28875cfcb52f7706e159",
+      "bytes": 3416
+    },
+    "data/corpus/synthetic/research/sector_cruise_2026-07-15.pdf": {
+      "sha256": "9dfbb8a9b0b22118f7c8ff9d77db67663c61559741dfd2422ea0275356b0d0ca",
+      "bytes": 3578
+    },
+    "data/corpus/synthetic/research/sector_department_2026-07-15.pdf": {
+      "sha256": "2dcd5310c937a2bfcbe916cf06c135ed009986ac65f15525a9a351e867bc3f36",
+      "bytes": 3254
+    },
+    "data/corpus/synthetic/research/trade_ideas_2026-10.csv": {
+      "sha256": "b36fc5c756f50dfc6f2df12e923fcd6e81763ea63020493eb111d083d1073515",
+      "bytes": 279
+    },
+    "data/corpus/synthetic/research/update_AAL_v1_2025-11-14.docx": {
+      "sha256": "7ee0f1c88f2b1d5293ddefc789674f8f3c22231374412b09b8cc8fd4e569a327",
+      "bytes": 36918
+    },
+    "data/corpus/synthetic/research/update_AAL_v2_2026-08-21.docx": {
+      "sha256": "7fa952c1c28d41ebb94e6a99fc127f55ce87906c79a6195b74b9bcda122652f4",
+      "bytes": 36941
+    },
+    "data/corpus/synthetic/research/update_CCL_v1_2025-11-14.docx": {
+      "sha256": "16850c07c814bbac5dadecb0be8cc62c29dcf3bee65f2e66dc920a5842d7b8f9",
+      "bytes": 36906
+    },
+    "data/corpus/synthetic/research/update_CCL_v2_2026-08-21.docx": {
+      "sha256": "4afe2e63f8073f8d1e427742fcf226aa4a7df24109a4d0ec6568d870c1c471c2",
+      "bytes": 36931
+    },
+    "data/corpus/synthetic/research/update_DAL_v1_2025-11-14.docx": {
+      "sha256": "555b0c9778fe6c6a724e527d8f60e97e608c714cf17095b1af2252d5658f8dff",
+      "bytes": 36914
+    },
+    "data/corpus/synthetic/research/update_DAL_v2_2026-08-21.docx": {
+      "sha256": "5d0e1352499de043f07769615bc449dc79af2a48baec662b073f2440eaa73359",
+      "bytes": 36930
+    },
+    "data/corpus/synthetic/research/update_KSS_v1_2025-11-14.docx": {
+      "sha256": "4ec659a220250180220bbdbe71841f5aa4e0bc5493cb59529324ffaf1d82d277",
+      "bytes": 36913
+    },
+    "data/corpus/synthetic/research/update_KSS_v2_2026-08-21.docx": {
+      "sha256": "891fea961a16373328d7b96e62aa967dc3cd3d34857485a6f1e272ebfd7c22f9",
+      "bytes": 36924
+    },
+    "data/corpus/synthetic/research/update_LUMN_v1_2025-11-14.docx": {
+      "sha256": "a8f38f34dfde62f530c734c3829f0a9f82bc444290f641b68b22437718db7be7",
+      "bytes": 36918
+    },
+    "data/corpus/synthetic/research/update_LUMN_v2_2026-08-21.docx": {
+      "sha256": "be9ad896325bfbeeb1bc43af3c6b67f97ebe5f5f822967bac9a9ad170238a41a",
+      "bytes": 36950
+    },
+    "data/corpus/synthetic/research/update_M_v1_2025-11-14.docx": {
+      "sha256": "75111ebc3b79fc06c197f8af265525ac53da1e0d8de927ac9a71891e3d11aaa5",
+      "bytes": 36908
+    },
+    "data/corpus/synthetic/research/update_M_v2_2026-08-21.docx": {
+      "sha256": "e9f37028b234ae0b148e6f1ccd99e9bbc86b78b0c75619b7d8e10b50d3953b07",
+      "bytes": 36932
+    },
+    "data/corpus/synthetic/research/update_NCLH_v1_2025-11-14.docx": {
+      "sha256": "a56f4f62921a0aabd042bc0cf53e340a522561dd30a64b020250f7c4fa568efc",
+      "bytes": 36927
+    },
+    "data/corpus/synthetic/research/update_NCLH_v2_2026-08-21.docx": {
+      "sha256": "47b94e3245407ad369093af6d032d99f518d785058ff7845ec66e4ef5078f8f2",
+      "bytes": 36955
+    },
+    "data/corpus/synthetic/research/update_UAL_v1_2025-11-14.docx": {
+      "sha256": "19d5fc3cd3e6f3be9a9a9be4af6569d24b6f39492ceef3afc163c3e0e3688d83",
+      "bytes": 36917
+    },
+    "data/corpus/synthetic/research/update_UAL_v2_2026-08-21.docx": {
+      "sha256": "d7f129be20cd0d34d4fc2bd49891bbb0f1e58c40b9cebb0bf6ac7fb9ac0ec06e",
+      "bytes": 36950
+    },
+    "data/corpus/synthetic/research/wall_crossing_log_2026-11.docx": {
+      "sha256": "ef7d69c4c24e1b5dad79884ee824b863af535a7b40d677ad9b222e062a284767",
+      "bytes": 36963
+    },
+    "data/corpus/synthetic/research_AAL_v1_2025-04-15.pdf": {
+      "sha256": "efbfd3d802edfb1e319cf2fd0d9635c12ff9f156bc3170854a8048870f4f1f50",
+      "bytes": 3981
+    },
+    "data/corpus/synthetic/research_AAL_v2_2026-04-15.pdf": {
+      "sha256": "c6f09b854df9d91ae4366c3e30472505512fd6da2327ad584aa85b2796beb62b",
+      "bytes": 4080
+    },
     "data/corpus/synthetic/research_AMC_v1_2025-04-15.pdf": {
-      "sha256": "dd35670e818aae2420b02e5cd744df09c04d51ed552bd42284a18fdec026618c",
+      "sha256": "f30a9ffe3952cfdbcbb788a4e46a4dca7c4637d613c621371830ed5b4bb0977d",
       "bytes": 4087
     },
     "data/corpus/synthetic/research_AMC_v2_2026-04-15.pdf": {
-      "sha256": "a7b1b086f9137d8becc0e58c8936af773381e5a8185c7844de0d83fc39bc6613",
+      "sha256": "e0ee05fd9bbc3c2622506c2c9504dc2d45d96e1da59c2ed2f983d8f9c8f1bf1e",
       "bytes": 4166
     },
     "data/corpus/synthetic/research_BA_v1_2025-04-15.pdf": {
-      "sha256": "692257b6d70e83cd3c87ed4d6b39db1f454dc0e4774e31ccd2fd1af4e2029e1f",
+      "sha256": "16b4e168a94510225dc1eb4855eda40f44a0bfae0f4d6e38780042fecdc3230d",
       "bytes": 4158
     },
     "data/corpus/synthetic/research_BA_v2_2026-04-15.pdf": {
-      "sha256": "e2c7c2d4336ac33e810fbc8ae8808e09b0f183fad95830a052e92b0b52e4a7b9",
+      "sha256": "555771b553054e63eff3387fe5517973de15e6877d216e7364629ba3ed94583e",
       "bytes": 4009
     },
     "data/corpus/synthetic/research_CCL_v1_2025-04-15.pdf": {
-      "sha256": "10c38f691637fcc2fc1af576dd4178a4adbd5f1b3b880e17ed636198f197db77",
+      "sha256": "b5b4f14e09eb765e6cd2b2b7974ab1009ce12c3fc0a30d05d0b9286e165e0ca7",
       "bytes": 3997
     },
     "data/corpus/synthetic/research_CCL_v2_2026-04-15.pdf": {
-      "sha256": "200ef43225e64ebc3cfe28184fe008116225bdef283d9278ff4734dc7f9544d1",
+      "sha256": "cea9d65382d15c91caa280bf0232335e7a910f57dfe3490ced1ad35e9bfaf7c0",
       "bytes": 3998
     },
+    "data/corpus/synthetic/research_CVS_v1_2025-04-15.pdf": {
+      "sha256": "8261f149f43b09b7a22c5cedefde052a27af18c7ca129fdc0a7259523937e209",
+      "bytes": 3957
+    },
+    "data/corpus/synthetic/research_CVS_v2_2026-04-15.pdf": {
+      "sha256": "cceae1c2ee6dc1455f96152495ed0b4bf2d06a9c42a606b35d6f5db3146f1233",
+      "bytes": 3954
+    },
+    "data/corpus/synthetic/research_CZR_v1_2025-04-15.pdf": {
+      "sha256": "9c87cfab4226e0a2af1db0f8d634fefc486a44254800120a0c68f139615b490b",
+      "bytes": 3993
+    },
+    "data/corpus/synthetic/research_CZR_v2_2026-04-15.pdf": {
+      "sha256": "31de170bd59c72544ed3658bfbbf70f0faf1912862a8f53cf49f031f8ad1936f",
+      "bytes": 3949
+    },
+    "data/corpus/synthetic/research_DAL_v1_2025-04-15.pdf": {
+      "sha256": "7285cce6eda25191fd8697a224d30b3d72f753e83c6b6256bf357cc94ef53c48",
+      "bytes": 3960
+    },
+    "data/corpus/synthetic/research_DAL_v2_2026-04-15.pdf": {
+      "sha256": "e246d618084ad0b90e1ee4bc618c9e723eb7ce03347d56d16ba0f831b1ec2ce4",
+      "bytes": 3985
+    },
     "data/corpus/synthetic/research_F_v1_2025-04-15.pdf": {
-      "sha256": "a910ab777353a5ad539cf0182a068422212b5783a913a7c17297042d372b44dc",
+      "sha256": "93fae8ffe6e6b6bd8563ba133384b362ecdbe51e65c2f432c06f22c85e48be51",
       "bytes": 3904
     },
     "data/corpus/synthetic/research_F_v2_2026-04-15.pdf": {
-      "sha256": "d39d00833dbd702df786bee25e4557dceaddabe1d63e36d2a40998dbfcbd8fb8",
+      "sha256": "d5e57a6b0f49ddc7525b05f608bbfd644a93d589ef348d88ec70488d726ae017",
       "bytes": 4006
     },
     "data/corpus/synthetic/research_KSS_v1_2025-04-15.pdf": {
-      "sha256": "57c00fc10a0386bfef862c129d5f8ef7596004204c912d780c4ad98b8816a9d7",
+      "sha256": "dc4ae6e3c66254f90bb98d24fd867d2ce3e682fb7ac2c24e1a92280d8fa6f2ce",
       "bytes": 3937
     },
     "data/corpus/synthetic/research_KSS_v2_2026-04-15.pdf": {
-      "sha256": "1d6b6ec44e0d4e5fbbdbfbf146ebb08a5f104d4d72147385a9963e4a2019521e",
+      "sha256": "ba13b7dadfe880c793f10bd12a9bb07dfa746b1c745ff29c7e880d744f1648a7",
       "bytes": 3972
     },
     "data/corpus/synthetic/research_LUMN_v1_2025-04-15.pdf": {
-      "sha256": "aa93154342abd1b71c6de47e3340295617520441584e097edc38c6df8499aad6",
+      "sha256": "786a79ad5c0ef9c6edf69fcc91e02d210282f7e364feb98d6767ef9278a22aa7",
       "bytes": 3983
     },
     "data/corpus/synthetic/research_LUMN_v2_2026-04-15.pdf": {
-      "sha256": "ae2867ac4afca9f0c1df90f9f1b83000dd513a0ed0c4afb5aef64eee4d0e6a7b",
+      "sha256": "1c892e2970e0462b7a6d9d5742712d186ef2ed27c1b091f9ff8bfe085efe9d29",
       "bytes": 4162
     },
     "data/corpus/synthetic/research_M_v1_2025-04-15.pdf": {
-      "sha256": "b0128f79bc67caeaeb154ab2ed455f3de5b8ca59672895bd85bb387cca40c22a",
+      "sha256": "881be5c05c462fe7171da2a7d0f4bcec425d2e994233f2b321161edb37393dea",
       "bytes": 3963
     },
     "data/corpus/synthetic/research_M_v2_2026-04-15.pdf": {
-      "sha256": "3a22606a5f75881e0ffc29916890848e6b11f9aad15427a30a05bb3a8ad70f28",
+      "sha256": "d212f68abe4766d83ce89a2cc17fb06861cd67db3e3f9abd01ffabc3e7d38ca7",
       "bytes": 3932
     },
+    "data/corpus/synthetic/research_NCLH_v1_2025-04-15.pdf": {
+      "sha256": "a162bf7a99cf195ab0a8cca5769fe31bc475813c8a85d472f5d12fe23f8e4d51",
+      "bytes": 4031
+    },
+    "data/corpus/synthetic/research_NCLH_v2_2026-04-15.pdf": {
+      "sha256": "143dd011200df09fa989385320a0826f3411756d97b41595c0a0339e936ff33e",
+      "bytes": 4024
+    },
     "data/corpus/synthetic/research_NWL_v1_2025-04-15.pdf": {
-      "sha256": "7fd68d5e8962c194e1d2eaebcfa22995e6ce83ddfa6a023f3c43ca92f97313d8",
+      "sha256": "bd3bda22f9db572c84db541aa5783abfd1a02365f6e472ca1cd2cf5cdff0ba5c",
       "bytes": 3937
     },
     "data/corpus/synthetic/research_NWL_v2_2026-04-15.pdf": {
-      "sha256": "31dd559c226b4f6c8a713a2bc249f093df3d18f65132c124d6de91ccad73238e",
+      "sha256": "0224a547b7febbc99fea011386e7f0afd828347d61489f81f9eab67d89465815",
       "bytes": 3960
     },
+    "data/corpus/synthetic/research_UAL_v1_2025-04-15.pdf": {
+      "sha256": "8194eeb6963f74bd4c5de35ec4703475fc33fc48f52608805146ce667dec3d88",
+      "bytes": 3987
+    },
+    "data/corpus/synthetic/research_UAL_v2_2026-04-15.pdf": {
+      "sha256": "c1dae5a9d37a4bc40d5c845face59fe76d49e6d4e12205da70f498ab0c9b2046",
+      "bytes": 3991
+    },
     "data/corpus/synthetic/research_XRX_v1_2025-04-15.pdf": {
-      "sha256": "39729fb5bda08810e3c4112cdae41f3512663384f1a693507e6d3b37e37dbc76",
+      "sha256": "191c8f8e7a9965af0f82f4e0779d13e9cf13d2ca4b09600f60090d9495b2b4e4",
       "bytes": 4045
     },
     "data/corpus/synthetic/research_XRX_v2_2026-04-15.pdf": {
-      "sha256": "6a8ca35a20ec603ecc4801e23eaa8f2bf87d91392055595fb38babf2d147f543",
+      "sha256": "ffeecd5c3fda44b4997a4807da96bd2bab21bb1c82ab3d4eca8bc2df868a2f3d",
       "bytes": 4007
     },
     "data/corpus/synthetic/vendor_note_retail_sector.md": {

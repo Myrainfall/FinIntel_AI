@@ -33,7 +33,10 @@ ISSUERS = {  # ticker: (cik, display name, sector)
     "CCL": (815097, "Carnival Corp", "Leisure & Travel"), "AMC": (1411579, "AMC Entertainment", "Leisure & Travel"),
     "M": (794367, "Macy's Inc", "Retail"), "KSS": (885639, "Kohl's Corp", "Retail"),
     "LUMN": (18926, "Lumen Technologies", "Telecom & Media"), "XRX": (1770450, "Xerox Holdings Corp", "Technology"),
-    "NWL": (814453, "Newell Brands", "Consumer Products"),
+    "NWL": (814453, "Newell Brands", "Consumer Products"), "DAL": (27904, "Delta Air Lines", "Airlines"),
+    "UAL": (100517, "United Airlines Holdings", "Airlines"), "AAL": (6201, "American Airlines Group", "Airlines"),
+    "NCLH": (1513761, "Norwegian Cruise Line", "Leisure & Travel"), "CZR": (1590895, "Caesars Entertainment", "Leisure & Travel"),
+    "CVS": (64803, "CVS Health Corp", "Healthcare"),
 }
 
 

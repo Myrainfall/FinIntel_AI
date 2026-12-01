@@ -1,0 +1,852 @@
+{
+  "research/deepdive_F_2026-06-30.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Ford Motor Co",
+    "ticker": "F",
+    "title": "Harborview Credit Deep Dive - Ford Motor Co (F)",
+    "doc_id": "deepdive-f",
+    "doc_type": "research_report",
+    "effective_date": "2026-06-30",
+    "sector": "Autos",
+    "facts": {
+      "revenue_fy2025": "$187.27bn",
+      "operating_income_fy2025": "$-9.17bn",
+      "cash_fy2025": "$23.36bn",
+      "long_term_debt_fy2025": "n/a",
+      "total_liabilities_fy2025": "$253.18bn",
+      "net_income_fy2025": "$-8.16bn",
+      "cfo_fy2025": "$21.28bn",
+      "cfo_fy2024": "$15.42bn",
+      "revenue_change": "+1.2%",
+      "spread_bps": 185,
+      "internal_rating": "BBB-"
+    }
+  },
+  "research/deepdive_BA_2026-06-30.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Boeing Co",
+    "ticker": "BA",
+    "title": "Harborview Credit Deep Dive - Boeing Co (BA)",
+    "doc_id": "deepdive-ba",
+    "doc_type": "research_report",
+    "effective_date": "2026-06-30",
+    "sector": "Aerospace",
+    "facts": {
+      "revenue_fy2025": "$89.46bn",
+      "operating_income_fy2025": "$4.28bn",
+      "cash_fy2025": "$10.92bn",
+      "long_term_debt_fy2025": "$53.85bn",
+      "total_liabilities_fy2025": "$162.78bn",
+      "net_income_fy2025": "$2.23bn",
+      "cfo_fy2025": "$1.06bn",
+      "cfo_fy2024": "$-12.08bn",
+      "revenue_change": "+34.5%",
+      "spread_bps": 160,
+      "internal_rating": "BBB-"
+    }
+  },
+  "research/deepdive_CCL_2026-06-30.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Carnival Corp",
+    "ticker": "CCL",
+    "title": "Harborview Credit Deep Dive - Carnival Corp (CCL)",
+    "doc_id": "deepdive-ccl",
+    "doc_type": "research_report",
+    "effective_date": "2026-06-30",
+    "sector": "Cruise lines",
+    "facts": {
+      "revenue_fy2025": "$26.62bn",
+      "operating_income_fy2025": "$4.48bn",
+      "cash_fy2025": "$1.93bn",
+      "long_term_debt_fy2025": "$24.04bn",
+      "total_liabilities_fy2025": "$39.42bn",
+      "net_income_fy2025": "$2.76bn",
+      "cfo_fy2025": "$6.22bn",
+      "cfo_fy2024": "$5.92bn",
+      "revenue_change": "+6.4%",
+      "spread_bps": 240,
+      "internal_rating": "BB"
+    }
+  },
+  "research/deepdive_NCLH_2026-06-30.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Norwegian Cruise Line Holdings",
+    "ticker": "NCLH",
+    "title": "Harborview Credit Deep Dive - Norwegian Cruise Line Holdings (NCLH)",
+    "doc_id": "deepdive-nclh",
+    "doc_type": "research_report",
+    "effective_date": "2026-06-30",
+    "sector": "Cruise lines",
+    "facts": {
+      "revenue_fy2025": "n/a",
+      "operating_income_fy2025": "$1.56bn",
+      "cash_fy2025": "$0.21bn",
+      "long_term_debt_fy2025": "n/a",
+      "total_liabilities_fy2025": "$20.33bn",
+      "net_income_fy2025": "$0.42bn",
+      "cfo_fy2025": "$2.09bn",
+      "cfo_fy2024": "$2.05bn",
+      "revenue_change": "n/a",
+      "spread_bps": 310,
+      "internal_rating": "B+"
+    }
+  },
+  "research/deepdive_AMC_2026-06-30.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "AMC Entertainment Holdings",
+    "ticker": "AMC",
+    "title": "Harborview Credit Deep Dive - AMC Entertainment Holdings (AMC)",
+    "doc_id": "deepdive-amc",
+    "doc_type": "research_report",
+    "effective_date": "2026-06-30",
+    "sector": "Theatres",
+    "facts": {
+      "revenue_fy2025": "$4.85bn",
+      "operating_income_fy2025": "$-0.02bn",
+      "cash_fy2025": "$0.43bn",
+      "long_term_debt_fy2025": "$4.02bn",
+      "total_liabilities_fy2025": "$9.91bn",
+      "net_income_fy2025": "$-0.63bn",
+      "cfo_fy2025": "$-0.12bn",
+      "cfo_fy2024": "$-0.05bn",
+      "revenue_change": "+4.6%",
+      "spread_bps": 1450,
+      "internal_rating": "CCC"
+    }
+  },
+  "research/deepdive_CZR_2026-06-30.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Caesars Entertainment",
+    "ticker": "CZR",
+    "title": "Harborview Credit Deep Dive - Caesars Entertainment (CZR)",
+    "doc_id": "deepdive-czr",
+    "doc_type": "research_report",
+    "effective_date": "2026-06-30",
+    "sector": "Casinos",
+    "facts": {
+      "revenue_fy2025": "$11.49bn",
+      "operating_income_fy2025": "$1.86bn",
+      "cash_fy2025": "$0.89bn",
+      "long_term_debt_fy2025": "$11.67bn",
+      "total_liabilities_fy2025": "$27.95bn",
+      "net_income_fy2025": "$-0.44bn",
+      "cfo_fy2025": "$1.30bn",
+      "cfo_fy2024": "$1.07bn",
+      "revenue_change": "+2.1%",
+      "spread_bps": 345,
+      "internal_rating": "B"
+    }
+  },
+  "research/deepdive_M_2026-06-30.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Macy's Inc",
+    "ticker": "M",
+    "title": "Harborview Credit Deep Dive - Macy's Inc (M)",
+    "doc_id": "deepdive-m",
+    "doc_type": "research_report",
+    "effective_date": "2026-06-30",
+    "sector": "Department stores",
+    "facts": {
+      "revenue_fy2025": "$22.62bn",
+      "operating_income_fy2025": "$1.03bn",
+      "cash_fy2025": "$1.25bn",
+      "long_term_debt_fy2025": "$2.43bn",
+      "total_liabilities_fy2025": "$11.38bn",
+      "net_income_fy2025": "$0.64bn",
+      "cfo_fy2025": "$1.43bn",
+      "cfo_fy2024": "$1.28bn",
+      "revenue_change": "-1.7%",
+      "spread_bps": 230,
+      "internal_rating": "BB+"
+    }
+  },
+  "research/deepdive_KSS_2026-06-30.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Kohl's Corp",
+    "ticker": "KSS",
+    "title": "Harborview Credit Deep Dive - Kohl's Corp (KSS)",
+    "doc_id": "deepdive-kss",
+    "doc_type": "research_report",
+    "effective_date": "2026-06-30",
+    "sector": "Department stores",
+    "facts": {
+      "revenue_fy2025": "$15.53bn",
+      "operating_income_fy2025": "$0.62bn",
+      "cash_fy2025": "$0.67bn",
+      "long_term_debt_fy2025": "$1.44bn",
+      "total_liabilities_fy2025": "$9.31bn",
+      "net_income_fy2025": "$0.27bn",
+      "cfo_fy2025": "$1.38bn",
+      "cfo_fy2024": "$0.65bn",
+      "revenue_change": "-4.3%",
+      "spread_bps": 420,
+      "internal_rating": "BB"
+    }
+  },
+  "research/deepdive_LUMN_2026-06-30.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Lumen Technologies",
+    "ticker": "LUMN",
+    "title": "Harborview Credit Deep Dive - Lumen Technologies (LUMN)",
+    "doc_id": "deepdive-lumn",
+    "doc_type": "research_report",
+    "effective_date": "2026-06-30",
+    "sector": "Telecom",
+    "facts": {
+      "revenue_fy2025": "$12.40bn",
+      "operating_income_fy2025": "$-0.81bn",
+      "cash_fy2025": "$1.00bn",
+      "long_term_debt_fy2025": "n/a",
+      "total_liabilities_fy2025": "$35.46bn",
+      "net_income_fy2025": "$-1.74bn",
+      "cfo_fy2025": "$4.74bn",
+      "cfo_fy2024": "$4.33bn",
+      "revenue_change": "-5.4%",
+      "spread_bps": 980,
+      "internal_rating": "CCC+"
+    }
+  },
+  "research/deepdive_XRX_2026-06-30.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Xerox Holdings",
+    "ticker": "XRX",
+    "title": "Harborview Credit Deep Dive - Xerox Holdings (XRX)",
+    "doc_id": "deepdive-xrx",
+    "doc_type": "research_report",
+    "effective_date": "2026-06-30",
+    "sector": "Technology hardware",
+    "facts": {
+      "revenue_fy2025": "$7.02bn",
+      "operating_income_fy2025": "n/a",
+      "cash_fy2025": "$0.51bn",
+      "long_term_debt_fy2025": "$4.02bn",
+      "total_liabilities_fy2025": "$9.15bn",
+      "net_income_fy2025": "$-1.03bn",
+      "cfo_fy2025": "$0.22bn",
+      "cfo_fy2024": "$0.51bn",
+      "revenue_change": "+12.9%",
+      "spread_bps": 520,
+      "internal_rating": "B+"
+    }
+  },
+  "research/deepdive_NWL_2026-06-30.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Newell Brands",
+    "ticker": "NWL",
+    "title": "Harborview Credit Deep Dive - Newell Brands (NWL)",
+    "doc_id": "deepdive-nwl",
+    "doc_type": "research_report",
+    "effective_date": "2026-06-30",
+    "sector": "Consumer products",
+    "facts": {
+      "revenue_fy2025": "$7.20bn",
+      "operating_income_fy2025": "$0.04bn",
+      "cash_fy2025": "$0.20bn",
+      "long_term_debt_fy2025": "$4.54bn",
+      "total_liabilities_fy2025": "$8.32bn",
+      "net_income_fy2025": "$-0.28bn",
+      "cfo_fy2025": "$0.26bn",
+      "cfo_fy2024": "$0.50bn",
+      "revenue_change": "-5.0%",
+      "spread_bps": 395,
+      "internal_rating": "B+"
+    }
+  },
+  "research/deepdive_DAL_2026-06-30.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Delta Air Lines",
+    "ticker": "DAL",
+    "title": "Harborview Credit Deep Dive - Delta Air Lines (DAL)",
+    "doc_id": "deepdive-dal",
+    "doc_type": "research_report",
+    "effective_date": "2026-06-30",
+    "sector": "Airlines",
+    "facts": {
+      "revenue_fy2025": "$63.36bn",
+      "operating_income_fy2025": "$5.82bn",
+      "cash_fy2025": "$4.31bn",
+      "long_term_debt_fy2025": "$11.94bn",
+      "total_liabilities_fy2025": "$60.46bn",
+      "net_income_fy2025": "$5.00bn",
+      "cfo_fy2025": "$8.34bn",
+      "cfo_fy2024": "$8.03bn",
+      "revenue_change": "+2.8%",
+      "spread_bps": 150,
+      "internal_rating": "BBB-"
+    }
+  },
+  "research/deepdive_UAL_2026-06-30.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "United Airlines Holdings",
+    "ticker": "UAL",
+    "title": "Harborview Credit Deep Dive - United Airlines Holdings (UAL)",
+    "doc_id": "deepdive-ual",
+    "doc_type": "research_report",
+    "effective_date": "2026-06-30",
+    "sector": "Airlines",
+    "facts": {
+      "revenue_fy2025": "$59.07bn",
+      "operating_income_fy2025": "$4.71bn",
+      "cash_fy2025": "$5.94bn",
+      "long_term_debt_fy2025": "$17.17bn",
+      "total_liabilities_fy2025": "$61.17bn",
+      "net_income_fy2025": "$3.35bn",
+      "cfo_fy2025": "$8.43bn",
+      "cfo_fy2024": "$9.45bn",
+      "revenue_change": "+3.5%",
+      "spread_bps": 205,
+      "internal_rating": "BB"
+    }
+  },
+  "research/deepdive_AAL_2026-06-30.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "American Airlines Group",
+    "ticker": "AAL",
+    "title": "Harborview Credit Deep Dive - American Airlines Group (AAL)",
+    "doc_id": "deepdive-aal",
+    "doc_type": "research_report",
+    "effective_date": "2026-06-30",
+    "sector": "Airlines",
+    "facts": {
+      "revenue_fy2025": "$54.63bn",
+      "operating_income_fy2025": "$1.47bn",
+      "cash_fy2025": "n/a",
+      "long_term_debt_fy2025": "$24.64bn",
+      "total_liabilities_fy2025": "$65.50bn",
+      "net_income_fy2025": "$0.11bn",
+      "cfo_fy2025": "$3.10bn",
+      "cfo_fy2024": "$3.98bn",
+      "revenue_change": "+0.8%",
+      "spread_bps": 360,
+      "internal_rating": "B"
+    }
+  },
+  "research/deepdive_CVS_2026-06-30.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "CVS Health Corp",
+    "ticker": "CVS",
+    "title": "Harborview Credit Deep Dive - CVS Health Corp (CVS)",
+    "doc_id": "deepdive-cvs",
+    "doc_type": "research_report",
+    "effective_date": "2026-06-30",
+    "sector": "Healthcare",
+    "facts": {
+      "revenue_fy2025": "$402.07bn",
+      "operating_income_fy2025": "$4.66bn",
+      "cash_fy2025": "$8.45bn",
+      "long_term_debt_fy2025": "n/a",
+      "total_liabilities_fy2025": "$178.16bn",
+      "net_income_fy2025": "$1.77bn",
+      "cfo_fy2025": "$10.64bn",
+      "cfo_fy2024": "$9.11bn",
+      "revenue_change": "+7.8%",
+      "spread_bps": 140,
+      "internal_rating": "BBB"
+    }
+  },
+  "research/update_AAL_v1_2025-11-14.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "American Airlines Group",
+    "ticker": "AAL",
+    "title": "Credit Update - American Airlines Group (2025-11-14)",
+    "doc_id": "update-aal",
+    "doc_type": "credit_update",
+    "effective_date": "2025-11-14",
+    "watch_status": "placed on Watch Negative"
+  },
+  "research/update_AAL_v2_2026-08-21.docx": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "American Airlines Group",
+    "ticker": "AAL",
+    "title": "Credit Update - American Airlines Group (2026-08-21)",
+    "doc_id": "update-aal",
+    "doc_type": "credit_update",
+    "effective_date": "2026-08-21",
+    "watch_status": "kept on Watch Negative"
+  },
+  "research/update_UAL_v1_2025-11-14.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "United Airlines Holdings",
+    "ticker": "UAL",
+    "title": "Credit Update - United Airlines Holdings (2025-11-14)",
+    "doc_id": "update-ual",
+    "doc_type": "credit_update",
+    "effective_date": "2025-11-14",
+    "watch_status": "kept at Stable"
+  },
+  "research/update_UAL_v2_2026-08-21.docx": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "United Airlines Holdings",
+    "ticker": "UAL",
+    "title": "Credit Update - United Airlines Holdings (2026-08-21)",
+    "doc_id": "update-ual",
+    "doc_type": "credit_update",
+    "effective_date": "2026-08-21",
+    "watch_status": "moved to Watch Positive"
+  },
+  "research/update_DAL_v1_2025-11-14.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Delta Air Lines",
+    "ticker": "DAL",
+    "title": "Credit Update - Delta Air Lines (2025-11-14)",
+    "doc_id": "update-dal",
+    "doc_type": "credit_update",
+    "effective_date": "2025-11-14",
+    "watch_status": "kept at Stable"
+  },
+  "research/update_DAL_v2_2026-08-21.docx": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Delta Air Lines",
+    "ticker": "DAL",
+    "title": "Credit Update - Delta Air Lines (2026-08-21)",
+    "doc_id": "update-dal",
+    "doc_type": "credit_update",
+    "effective_date": "2026-08-21",
+    "watch_status": "kept at Stable"
+  },
+  "research/update_NCLH_v1_2025-11-14.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Norwegian Cruise Line Holdings",
+    "ticker": "NCLH",
+    "title": "Credit Update - Norwegian Cruise Line Holdings (2025-11-14)",
+    "doc_id": "update-nclh",
+    "doc_type": "credit_update",
+    "effective_date": "2025-11-14",
+    "watch_status": "placed on Watch Negative"
+  },
+  "research/update_NCLH_v2_2026-08-21.docx": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Norwegian Cruise Line Holdings",
+    "ticker": "NCLH",
+    "title": "Credit Update - Norwegian Cruise Line Holdings (2026-08-21)",
+    "doc_id": "update-nclh",
+    "doc_type": "credit_update",
+    "effective_date": "2026-08-21",
+    "watch_status": "removed from Watch and returned to Stable"
+  },
+  "research/update_CCL_v1_2025-11-14.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Carnival Corp",
+    "ticker": "CCL",
+    "title": "Credit Update - Carnival Corp (2025-11-14)",
+    "doc_id": "update-ccl",
+    "doc_type": "credit_update",
+    "effective_date": "2025-11-14",
+    "watch_status": "kept at Stable"
+  },
+  "research/update_CCL_v2_2026-08-21.docx": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Carnival Corp",
+    "ticker": "CCL",
+    "title": "Credit Update - Carnival Corp (2026-08-21)",
+    "doc_id": "update-ccl",
+    "doc_type": "credit_update",
+    "effective_date": "2026-08-21",
+    "watch_status": "moved to Watch Positive"
+  },
+  "research/update_KSS_v1_2025-11-14.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Kohl's Corp",
+    "ticker": "KSS",
+    "title": "Credit Update - Kohl's Corp (2025-11-14)",
+    "doc_id": "update-kss",
+    "doc_type": "credit_update",
+    "effective_date": "2025-11-14",
+    "watch_status": "placed on Watch Negative"
+  },
+  "research/update_KSS_v2_2026-08-21.docx": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Kohl's Corp",
+    "ticker": "KSS",
+    "title": "Credit Update - Kohl's Corp (2026-08-21)",
+    "doc_id": "update-kss",
+    "doc_type": "credit_update",
+    "effective_date": "2026-08-21",
+    "watch_status": "kept on Watch Negative"
+  },
+  "research/update_M_v1_2025-11-14.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Macy's Inc",
+    "ticker": "M",
+    "title": "Credit Update - Macy's Inc (2025-11-14)",
+    "doc_id": "update-m",
+    "doc_type": "credit_update",
+    "effective_date": "2025-11-14",
+    "watch_status": "kept at Stable"
+  },
+  "research/update_M_v2_2026-08-21.docx": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Macy's Inc",
+    "ticker": "M",
+    "title": "Credit Update - Macy's Inc (2026-08-21)",
+    "doc_id": "update-m",
+    "doc_type": "credit_update",
+    "effective_date": "2026-08-21",
+    "watch_status": "placed on Watch Negative"
+  },
+  "research/update_LUMN_v1_2025-11-14.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Lumen Technologies",
+    "ticker": "LUMN",
+    "title": "Credit Update - Lumen Technologies (2025-11-14)",
+    "doc_id": "update-lumn",
+    "doc_type": "credit_update",
+    "effective_date": "2025-11-14",
+    "watch_status": "placed on Watch Negative"
+  },
+  "research/update_LUMN_v2_2026-08-21.docx": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Lumen Technologies",
+    "ticker": "LUMN",
+    "title": "Credit Update - Lumen Technologies (2026-08-21)",
+    "doc_id": "update-lumn",
+    "doc_type": "credit_update",
+    "effective_date": "2026-08-21",
+    "watch_status": "removed from Watch and returned to Stable"
+  },
+  "research/sector_airlines_2026-07-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "ticker": null,
+    "title": "Harborview Sector Note - Airlines (2026-07-15)",
+    "doc_id": "sector-airlines",
+    "doc_type": "sector_note",
+    "effective_date": "2026-07-15",
+    "tickers": [
+      "DAL",
+      "UAL",
+      "AAL"
+    ],
+    "preferred": "DAL",
+    "riskiest": "AAL",
+    "facts": {
+      "DAL": {
+        "revenue_fy2025": "$63.36bn",
+        "cash_fy2025": "$4.31bn",
+        "spread_bps": 150
+      },
+      "UAL": {
+        "revenue_fy2025": "$59.07bn",
+        "cash_fy2025": "$5.94bn",
+        "spread_bps": 205
+      },
+      "AAL": {
+        "revenue_fy2025": "$54.63bn",
+        "cash_fy2025": "n/a",
+        "spread_bps": 360
+      }
+    }
+  },
+  "research/sector_cruise_2026-07-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "ticker": null,
+    "title": "Harborview Sector Note - Cruise lines and leisure (2026-07-15)",
+    "doc_id": "sector-cruise",
+    "doc_type": "sector_note",
+    "effective_date": "2026-07-15",
+    "tickers": [
+      "CCL",
+      "NCLH",
+      "CZR",
+      "AMC"
+    ],
+    "preferred": "CCL",
+    "riskiest": "AMC",
+    "facts": {
+      "CCL": {
+        "revenue_fy2025": "$26.62bn",
+        "cash_fy2025": "$1.93bn",
+        "spread_bps": 240
+      },
+      "NCLH": {
+        "revenue_fy2025": "n/a",
+        "cash_fy2025": "$0.21bn",
+        "spread_bps": 310
+      },
+      "CZR": {
+        "revenue_fy2025": "$11.49bn",
+        "cash_fy2025": "$0.89bn",
+        "spread_bps": 345
+      },
+      "AMC": {
+        "revenue_fy2025": "$4.85bn",
+        "cash_fy2025": "$0.43bn",
+        "spread_bps": 1450
+      }
+    }
+  },
+  "research/sector_department_2026-07-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "ticker": null,
+    "title": "Harborview Sector Note - Department stores (2026-07-15)",
+    "doc_id": "sector-department",
+    "doc_type": "sector_note",
+    "effective_date": "2026-07-15",
+    "tickers": [
+      "M",
+      "KSS"
+    ],
+    "preferred": "M",
+    "riskiest": "KSS",
+    "facts": {
+      "M": {
+        "revenue_fy2025": "$22.62bn",
+        "cash_fy2025": "$1.25bn",
+        "spread_bps": 230
+      },
+      "KSS": {
+        "revenue_fy2025": "$15.53bn",
+        "cash_fy2025": "$0.67bn",
+        "spread_bps": 420
+      }
+    }
+  },
+  "research/credit_committee_watchlist_2026Q4.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "confidential",
+    "allowed_roles": [
+      "portfolio_manager",
+      "investment_committee",
+      "risk"
+    ],
+    "issuer": null,
+    "ticker": null,
+    "title": "Credit Committee Watch List - Q4 2026 (CONFIDENTIAL)",
+    "doc_id": "cc-watchlist-2026q4",
+    "doc_type": "ic_memo",
+    "effective_date": "2026-10-01"
+  },
+  "research/wall_crossing_log_2026-11.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "restricted",
+    "allowed_roles": [
+      "compliance"
+    ],
+    "issuer": null,
+    "ticker": null,
+    "title": "Wall-Crossing Log - November 2026 (RESTRICTED: COMPLIANCE ONLY)",
+    "doc_id": "wall-crossing-2026-11",
+    "doc_type": "compliance",
+    "effective_date": "2026-11-20"
+  },
+  "research/broker_note_airlines_2026-09.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "ticker": null,
+    "title": "Third-party broker note - U.S. airlines (2026-09-12)",
+    "doc_id": "broker-airlines-2026-09",
+    "doc_type": "third_party_research",
+    "effective_date": "2026-09-12",
+    "source": "third_party"
+  },
+  "research/client_email_2026-10-03.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "ticker": null,
+    "title": "Inbound client email (2026-10-03)",
+    "doc_id": "client-email-2026-10",
+    "doc_type": "correspondence",
+    "effective_date": "2026-10-03"
+  },
+  "research/trade_ideas_2026-10.csv": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "confidential",
+    "allowed_roles": [
+      "portfolio_manager",
+      "investment_committee",
+      "risk",
+      "analyst"
+    ],
+    "issuer": null,
+    "ticker": null,
+    "doc_id": "trade-ideas-2026-10",
+    "title": "Credit trade ideas October 2026",
+    "doc_type": "trade_ideas",
+    "effective_date": "2026-10-31"
+  }
+}

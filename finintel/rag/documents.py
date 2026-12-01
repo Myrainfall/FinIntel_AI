@@ -50,9 +50,55 @@ class Chunk:
     text: str
 
 
+VALUE = re.compile(r"^(?:[-$]?\$?-?[\d,.]+(?:bn|m|%|x)?|n/a|[A-C]{1,3}[+-]?)$")
+
+
+def linearize_tables(lines: list[str]) -> list[str]:
+    """Rebuild tables that pypdf emits one CELL PER LINE into one sentence per row.
+
+    Column count c = 1 + length of the run of value-like cells after the first row label; the
+    header is the c lines before that label; rows are accepted while they match the shape
+    (text label + c-1 value cells). Rows become "Label: header_1 value_1; header_2 value_2."
+    Found during benchmark construction: without this, table numbers merged into one run-on
+    string that the answer composer discarded (and the CSV failure D01 had the same cause).
+    """
+    is_val = lambda x: bool(VALUE.match(x.strip()))  # noqa: E731
+    out, i, n = [], 0, len(lines)
+    while i < n:
+        f = next((k for k in range(i, min(i + 12, n)) if is_val(lines[k])), None)
+        if f is None or f - 1 < i or is_val(lines[f - 1]):
+            out.append(lines[i]); i += 1
+            continue
+        run = 0
+        while f + run < n and is_val(lines[f + run]):
+            run += 1
+        c = run + 1
+        start_header = f - 1 - c
+        if c < 3 or start_header < i:
+            out.append(lines[i]); i += 1
+            continue
+        header = lines[start_header:f - 1]
+        out.extend(lines[i:start_header])
+        r = f - 1
+        rows = 0
+        while r + c <= n and not is_val(lines[r]) and all(is_val(x) for x in lines[r + 1:r + c]):
+            row = lines[r:r + c]
+            out.append(f"{row[0]}: " + "; ".join(f"{h} {v}" for h, v in zip(header[1:], row[1:])) + ".")
+            r += c; rows += 1
+        if rows == 0:
+            out.extend(lines[start_header:f]); i = f
+        else:
+            i = r
+    return out
+
+
 def parse_pdf(path: Path) -> list[tuple[str, str]]:
     from pypdf import PdfReader
-    return [(f"p.{i}", (page.extract_text() or "").strip()) for i, page in enumerate(PdfReader(str(path)).pages, 1)]
+    pages = []
+    for i, page in enumerate(PdfReader(str(path)).pages, 1):
+        lines = [x.strip() for x in (page.extract_text() or "").splitlines() if x.strip()]
+        pages.append((f"p.{i}", "\n".join(linearize_tables(lines))))
+    return pages
 
 
 def parse_docx(path: Path) -> list[tuple[str, str]]:
@@ -77,7 +123,7 @@ def parse_csv(path: Path, rows_per_chunk: int = 8) -> list[tuple[str, str]]:
     out = []
     for i in range(0, len(body), rows_per_chunk):
         block = body[i:i + rows_per_chunk]
-        text = "\n".join("; ".join(f"{h}: {v}" for h, v in zip(header, r)) for r in block)
+        text = "\n".join("; ".join(f"{h}: {v}" for h, v in zip(header, r)) + "." for r in block)  # one sentence per row
         out.append((f"rows {i + 1}-{i + len(block)}", text))
     return out
 
@@ -104,6 +150,9 @@ def parse_markdown(text: str) -> tuple[dict, list[tuple[str, str]]]:
 def load_corpus() -> list[Document]:
     docs: list[Document] = []
     syn_meta = json.loads((CORPUS / "synthetic" / "metadata.json").read_text())
+    research_meta = CORPUS / "synthetic" / "research" / "metadata.json"  # second-generation research corpus
+    if research_meta.exists():
+        syn_meta.update(json.loads(research_meta.read_text()))
     for fname, m in syn_meta.items():
         path = CORPUS / "synthetic" / fname
         if path.suffix == ".pdf":
@@ -128,18 +177,56 @@ def load_corpus() -> list[Document]:
     return docs
 
 
-def chunk_documents(docs: list[Document], words: int = 140, overlap: int = 30) -> list[Chunk]:
-    """Sliding word windows inside each section; a chunk never spans two locators, so every
-    chunk maps to exactly one page/section for citation."""
+SENT_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9$(\"'])")
+
+
+def _fixed(words: list[str], size: int, overlap: int) -> list[str]:
+    step = max(size - overlap, 1)
+    return [" ".join(words[s:s + size]) for s in range(0, max(len(words) - overlap, 1), step)]
+
+
+def _sentence_pack(text: str, size: int, overlap_sentences: int = 1) -> list[str]:
+    """Pack whole sentences until `size` words; next chunk starts with the last sentence(s)."""
+    sents = []
+    for x in SENT_SPLIT.split(" ".join(text.split())):
+        xw = x.split()
+        if len(xw) > size:  # unpunctuated runs (10-K bullet lists) would create giant chunks
+            sents.extend(_fixed(xw, size, 0))
+        elif xw:
+            sents.append(x.strip())
+    chunks, cur, n = [], [], 0
+    for s in sents:
+        w = len(s.split())
+        if cur and n + w > size:
+            chunks.append(" ".join(cur))
+            cur = cur[-overlap_sentences:] if overlap_sentences else []
+            n = sum(len(x.split()) for x in cur)
+        cur.append(s); n += w
+    if cur:
+        chunks.append(" ".join(cur))
+    return chunks
+
+
+def chunk_documents(docs: list[Document], words: int = 140, overlap: int = 30, strategy: str = "fixed") -> list[Chunk]:
+    """Chunking strategies (chunks never cross a page/section, so every chunk cites ONE locator):
+       fixed    : sliding windows of `words` with `overlap` words shared between neighbours
+       sentence : whole sentences packed up to `words`, one sentence of overlap
+       section  : one chunk per section; sections longer than `words` fall back to fixed windows
+    A contextual header (document title | locator) is prepended to every chunk."""
     chunks = []
     for d in docs:
         for locator, text in d.sections:
             w = text.split()
             if not w:
                 continue
-            step = words - overlap
-            for j, start in enumerate(range(0, max(len(w) - overlap, 1), step)):
-                piece = " ".join(w[start:start + words])
-                header = f"{d.title} | {locator}"  # contextual header improves retrieval of short chunks
-                chunks.append(Chunk(f"{d.file}#{locator}#{j}", d, locator, f"{header}\n{piece}"))
+            if strategy == "fixed":
+                pieces = _fixed(w, words, overlap)
+            elif strategy == "sentence":
+                pieces = _sentence_pack(text, words)
+            elif strategy == "section":
+                pieces = [" ".join(w)] if len(w) <= words else _fixed(w, words, overlap)
+            else:
+                raise ValueError(strategy)
+            for j, piece in enumerate(pieces):
+                chunks.append(Chunk(f"{d.file}#{locator}#{j}", d, locator, f"{d.title} | {locator}\n{piece}"))
     return chunks
