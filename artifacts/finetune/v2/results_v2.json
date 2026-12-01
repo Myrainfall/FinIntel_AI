@@ -403,7 +403,24 @@
       }
     }
   },
-  "rag": null,
+  "rag": {
+    "system": "ft_lora_rag",
+    "split": "real_test(positives)",
+    "n": 34,
+    "top_k": 3,
+    "metrics": {
+      "item_recall": 0.11904761904761904,
+      "item_precision_vs_annotated": 0.043859649122807015,
+      "item_f1": 0.0641025641025641,
+      "gold_evidence_retrieved_rate": 0.19047619047619047,
+      "items_dropped_as_ungrounded": 64
+    },
+    "latency": {
+      "retrieval_seconds_per_query": 1.47,
+      "extraction_seconds_per_query": 25.93
+    },
+    "note": "Precision is measured against items annotated on the gold passage only; retrieved chunks can contain other genuine but unannotated risks, so precision is a lower bound."
+  },
   "bench": null,
   "forgetting": null,
   "training": {
