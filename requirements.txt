@@ -22,4 +22,6 @@ transformers==5.24.1
 peft==0.22.0
 torch==2.15.0
 accelerate==1.16.0
+jsonschema==4.26.0
+bitsandbytes==0.50.2
 pytest==9.1.1
