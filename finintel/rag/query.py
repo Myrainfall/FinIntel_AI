@@ -59,7 +59,10 @@ def parse_as_of(q: str) -> str | None:
     m = re.search(r"\bas of (\d{4}-\d{2}-\d{2})", ql)
     if m:
         return m.group(1)
-    m = re.search(r"\b(?:as of|in|during|at) (" + "|".join(MONTHS) + r")\s+(\d{4})", ql)
+    # Only explicit point-in-time phrasing sets an as-of date. "in January 2024" usually names
+    # the date of an EVENT, not the date of the view wanted (bug found by eval case S03: the
+    # Boeing 737-9 question filtered out the 2026 10-K that describes the January 2024 event).
+    m = re.search(r"\b(?:as of|as at|at the time of) (" + "|".join(MONTHS) + r")\s+(\d{4})", ql)
     if m:
         month, year = MONTHS[m.group(1)], int(m.group(2))
         return f"{year}-{month:02d}-28"

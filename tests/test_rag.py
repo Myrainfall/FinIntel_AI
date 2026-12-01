@@ -62,3 +62,9 @@ def test_citations_have_locators():
     assert not a["abstained"]
     for c in a["citations"]:
         assert c["locator"] and c["effective_date"] and c["doc_id"]
+
+
+def test_event_date_is_not_an_as_of_date():
+    """Regression (eval case S03): 'in January 2024' names an event, not a point-in-time view."""
+    assert rewrite("What happened to the Boeing 737-9 in January 2024?").as_of is None
+    assert rewrite("What was the view as of March 2025?").as_of == "2025-03-28"

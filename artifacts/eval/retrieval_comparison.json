@@ -3,13 +3,14 @@
     "method": "keyword",
     "embedder": "bge",
     "rerank": false,
+    "filters": true,
     "k": 5,
     "n": 34,
     "recall@5": 0.9705882352941176,
     "precision@5": 0.388235294117647,
     "mrr@10": 0.9558823529411765,
-    "ndcg@5": 1.4121829568254152,
-    "p50_latency_s": 0.00024116039276123047,
+    "ndcg@5": 0.9597332280462193,
+    "p50_latency_s": 0.0002372264862060547,
     "misses": [
       "S03"
     ]
@@ -18,13 +19,14 @@
     "method": "bm25",
     "embedder": "bge",
     "rerank": false,
+    "filters": true,
     "k": 5,
     "n": 34,
     "recall@5": 0.9705882352941176,
     "precision@5": 0.388235294117647,
     "mrr@10": 0.9558823529411765,
-    "ndcg@5": 1.4121829568254152,
-    "p50_latency_s": 0.0006031990051269531,
+    "ndcg@5": 0.9597332280462193,
+    "p50_latency_s": 0.0005556344985961914,
     "misses": [
       "S03"
     ]
@@ -33,13 +35,14 @@
     "method": "vector",
     "embedder": "lsa",
     "rerank": false,
+    "filters": true,
     "k": 5,
     "n": 34,
     "recall@5": 0.9705882352941176,
     "precision@5": 0.38235294117647056,
     "mrr@10": 0.9411764705882353,
-    "ndcg@5": 1.3832942086138271,
-    "p50_latency_s": 0.006798744201660156,
+    "ndcg@5": 0.9488782207983211,
+    "p50_latency_s": 0.008320450782775879,
     "misses": [
       "S03"
     ]
@@ -48,13 +51,14 @@
     "method": "vector",
     "embedder": "bge",
     "rerank": false,
+    "filters": true,
     "k": 5,
     "n": 34,
     "recall@5": 0.9411764705882353,
     "precision@5": 0.3470588235294118,
     "mrr@10": 0.8848039215686274,
-    "ndcg@5": 1.280595933002852,
-    "p50_latency_s": 1.4054890871047974,
+    "ndcg@5": 0.8988707738719074,
+    "p50_latency_s": 1.091265082359314,
     "misses": [
       "R07",
       "S03"
@@ -64,13 +68,14 @@
     "method": "hybrid",
     "embedder": "bge",
     "rerank": false,
+    "filters": true,
     "k": 5,
     "n": 34,
     "recall@5": 0.9705882352941176,
     "precision@5": 0.3764705882352941,
     "mrr@10": 0.9338235294117647,
-    "ndcg@5": 1.3622127403502335,
-    "p50_latency_s": 1.1037471294403076,
+    "ndcg@5": 0.9450645761445102,
+    "p50_latency_s": 1.0996719598770142,
     "misses": [
       "S03"
     ]
@@ -79,13 +84,14 @@
     "method": "bm25",
     "embedder": "bge",
     "rerank": true,
+    "filters": true,
     "k": 5,
     "n": 34,
     "recall@5": 0.9705882352941176,
     "precision@5": 0.388235294117647,
     "mrr@10": 0.9558823529411765,
-    "ndcg@5": 1.4196839190390071,
-    "p50_latency_s": 1.8478072881698608,
+    "ndcg@5": 0.9615713648122726,
+    "p50_latency_s": 1.9222767353057861,
     "misses": [
       "S03"
     ]
@@ -94,13 +100,14 @@
     "method": "vector",
     "embedder": "bge",
     "rerank": true,
+    "filters": true,
     "k": 5,
     "n": 34,
     "recall@5": 0.9705882352941176,
     "precision@5": 0.388235294117647,
     "mrr@10": 0.9558823529411765,
-    "ndcg@5": 1.4196839190390071,
-    "p50_latency_s": 2.8491677045822144,
+    "ndcg@5": 0.9615713648122726,
+    "p50_latency_s": 2.808948278427124,
     "misses": [
       "S03"
     ]
@@ -109,13 +116,143 @@
     "method": "hybrid",
     "embedder": "bge",
     "rerank": true,
+    "filters": true,
     "k": 5,
     "n": 34,
     "recall@5": 0.9705882352941176,
     "precision@5": 0.388235294117647,
     "mrr@10": 0.9558823529411765,
-    "ndcg@5": 1.4196839190390071,
-    "p50_latency_s": 2.8495393991470337,
+    "ndcg@5": 0.9615713648122726,
+    "p50_latency_s": 2.7916693687438965,
+    "misses": [
+      "S03"
+    ]
+  },
+  {
+    "method": "keyword",
+    "embedder": "bge",
+    "rerank": false,
+    "filters": false,
+    "k": 5,
+    "n": 34,
+    "recall@5": 0.9705882352941176,
+    "precision@5": 0.34117647058823536,
+    "mrr@10": 0.9411764705882353,
+    "ndcg@5": 0.9488782207983211,
+    "p50_latency_s": 0.00020062923431396484,
+    "misses": [
+      "S03"
+    ]
+  },
+  {
+    "method": "bm25",
+    "embedder": "bge",
+    "rerank": false,
+    "filters": false,
+    "k": 5,
+    "n": 34,
+    "recall@5": 0.9705882352941176,
+    "precision@5": 0.3352941176470589,
+    "mrr@10": 0.9215686274509804,
+    "ndcg@5": 0.9341723384453798,
+    "p50_latency_s": 0.0005189180374145508,
+    "misses": [
+      "S03"
+    ]
+  },
+  {
+    "method": "vector",
+    "embedder": "lsa",
+    "rerank": false,
+    "filters": false,
+    "k": 5,
+    "n": 34,
+    "recall@5": 0.9705882352941176,
+    "precision@5": 0.3235294117647059,
+    "mrr@10": 0.9117647058823529,
+    "ndcg@5": 0.9271682063025244,
+    "p50_latency_s": 0.00473475456237793,
+    "misses": [
+      "S03"
+    ]
+  },
+  {
+    "method": "vector",
+    "embedder": "bge",
+    "rerank": false,
+    "filters": false,
+    "k": 5,
+    "n": 34,
+    "recall@5": 0.9411764705882353,
+    "precision@5": 0.3470588235294118,
+    "mrr@10": 0.8848039215686274,
+    "ndcg@5": 0.8988707738719074,
+    "p50_latency_s": 0.3271327018737793,
+    "misses": [
+      "R07",
+      "S03"
+    ]
+  },
+  {
+    "method": "hybrid",
+    "embedder": "bge",
+    "rerank": false,
+    "filters": false,
+    "k": 5,
+    "n": 34,
+    "recall@5": 0.9705882352941176,
+    "precision@5": 0.3764705882352941,
+    "mrr@10": 0.9338235294117647,
+    "ndcg@5": 0.9450645761445102,
+    "p50_latency_s": 1.015744924545288,
+    "misses": [
+      "S03"
+    ]
+  },
+  {
+    "method": "bm25",
+    "embedder": "bge",
+    "rerank": true,
+    "filters": false,
+    "k": 5,
+    "n": 34,
+    "recall@5": 0.9705882352941176,
+    "precision@5": 0.3764705882352941,
+    "mrr@10": 0.9558823529411765,
+    "ndcg@5": 0.9615713648122726,
+    "p50_latency_s": 1.834869384765625,
+    "misses": [
+      "S03"
+    ]
+  },
+  {
+    "method": "vector",
+    "embedder": "bge",
+    "rerank": true,
+    "filters": false,
+    "k": 5,
+    "n": 34,
+    "recall@5": 0.9705882352941176,
+    "precision@5": 0.3764705882352941,
+    "mrr@10": 0.9558823529411765,
+    "ndcg@5": 0.9615713648122726,
+    "p50_latency_s": 2.667574167251587,
+    "misses": [
+      "S03"
+    ]
+  },
+  {
+    "method": "hybrid",
+    "embedder": "bge",
+    "rerank": true,
+    "filters": false,
+    "k": 5,
+    "n": 34,
+    "recall@5": 0.9705882352941176,
+    "precision@5": 0.3764705882352941,
+    "mrr@10": 0.9558823529411765,
+    "ndcg@5": 0.9615713648122726,
+    "p50_latency_s": 2.74135422706604,
     "misses": [
       "S03"
     ]
