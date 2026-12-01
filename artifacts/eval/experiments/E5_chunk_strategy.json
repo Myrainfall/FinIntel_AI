@@ -1,0 +1,96 @@
+{
+  "variable": "chunking strategy",
+  "split": "dev",
+  "results": {
+    "fixed-140-30 (base)": {
+      "recall@5": 0.7674,
+      "precision@5": 0.1953,
+      "mrr@10": 0.6193,
+      "ndcg@5": 0.6425,
+      "doc_recall@5": 0.9302,
+      "n": 43,
+      "latency_p50_s": 0.5366,
+      "latency_p95_s": 1.1654,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.3333,
+        "numerical": 0.6471,
+        "single_doc": 1.0,
+        "time_sensitive": 1.0
+      },
+      "misses": [
+        "NU02",
+        "NU04",
+        "NU08",
+        "NU12",
+        "NU15",
+        "NU25",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 26.3114,
+      "n_chunks": 1436
+    },
+    "sentence-140": {
+      "recall@5": 0.7442,
+      "precision@5": 0.2233,
+      "mrr@10": 0.6359,
+      "ndcg@5": 0.6491,
+      "doc_recall@5": 0.9302,
+      "n": 43,
+      "latency_p50_s": 0.5452,
+      "latency_p95_s": 1.1408,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.3333,
+        "numerical": 0.5882,
+        "single_doc": 1.0,
+        "time_sensitive": 1.0
+      },
+      "misses": [
+        "NU02",
+        "NU04",
+        "NU08",
+        "NU12",
+        "NU15",
+        "NU20",
+        "NU25",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 79.5603,
+      "n_chunks": 1686
+    },
+    "section-400": {
+      "recall@5": 0.8721,
+      "precision@5": 0.2326,
+      "mrr@10": 0.6483,
+      "ndcg@5": 0.6964,
+      "doc_recall@5": 0.9302,
+      "n": 43,
+      "latency_p50_s": 0.6144,
+      "latency_p95_s": 1.2351,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.4167,
+        "numerical": 0.8824,
+        "single_doc": 1.0,
+        "time_sensitive": 1.0
+      },
+      "misses": [
+        "NU02",
+        "NU12",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 57.4372,
+      "n_chunks": 647
+    }
+  }
+}

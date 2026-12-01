@@ -1,0 +1,68 @@
+{
+  "variable": "issuer metadata filter from query rewriting",
+  "split": "dev",
+  "results": {
+    "filters-on (base)": {
+      "recall@5": 0.7674,
+      "precision@5": 0.1953,
+      "mrr@10": 0.6193,
+      "ndcg@5": 0.6425,
+      "doc_recall@5": 0.9302,
+      "n": 43,
+      "latency_p50_s": 0.5359,
+      "latency_p95_s": 1.1447,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.3333,
+        "numerical": 0.6471,
+        "single_doc": 1.0,
+        "time_sensitive": 1.0
+      },
+      "misses": [
+        "NU02",
+        "NU04",
+        "NU08",
+        "NU12",
+        "NU15",
+        "NU25",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 25.6274,
+      "n_chunks": 1436
+    },
+    "filters-off": {
+      "recall@5": 0.7674,
+      "precision@5": 0.1953,
+      "mrr@10": 0.6218,
+      "ndcg@5": 0.6435,
+      "doc_recall@5": 0.9302,
+      "n": 43,
+      "latency_p50_s": 0.5386,
+      "latency_p95_s": 1.1445,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.3333,
+        "numerical": 0.6471,
+        "single_doc": 1.0,
+        "time_sensitive": 1.0
+      },
+      "misses": [
+        "NU02",
+        "NU04",
+        "NU08",
+        "NU12",
+        "NU15",
+        "NU25",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 25.5946,
+      "n_chunks": 1436
+    }
+  }
+}

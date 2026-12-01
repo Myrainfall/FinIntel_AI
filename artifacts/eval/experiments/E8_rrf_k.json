@@ -1,0 +1,115 @@
+{
+  "variable": "RRF constant k (hybrid, no rerank)",
+  "split": "dev",
+  "results": {
+    "k=1": {
+      "recall@5": 0.8372,
+      "precision@5": 0.214,
+      "mrr@10": 0.6634,
+      "ndcg@5": 0.6925,
+      "doc_recall@5": 0.9186,
+      "n": 43,
+      "latency_p50_s": 0.0318,
+      "latency_p95_s": 0.1561,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.4167,
+        "numerical": 0.8824,
+        "single_doc": 0.9091,
+        "time_sensitive": 0.9375
+      },
+      "misses": [
+        "SD11",
+        "TS03",
+        "NU02",
+        "NU08",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 3.2545,
+      "n_chunks": 1436
+    },
+    "k=10": {
+      "recall@5": 0.9186,
+      "precision@5": 0.2372,
+      "mrr@10": 0.6876,
+      "ndcg@5": 0.7345,
+      "doc_recall@5": 0.9302,
+      "n": 43,
+      "latency_p50_s": 0.0299,
+      "latency_p95_s": 0.1469,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.5833,
+        "numerical": 0.9412,
+        "single_doc": 1.0,
+        "time_sensitive": 1.0
+      },
+      "misses": [
+        "NU02",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 2.6238,
+      "n_chunks": 1436
+    },
+    "k=60": {
+      "recall@5": 0.8953,
+      "precision@5": 0.2326,
+      "mrr@10": 0.6851,
+      "ndcg@5": 0.7251,
+      "doc_recall@5": 0.907,
+      "n": 43,
+      "latency_p50_s": 0.0237,
+      "latency_p95_s": 0.1478,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.5833,
+        "numerical": 0.8824,
+        "single_doc": 1.0,
+        "time_sensitive": 1.0
+      },
+      "misses": [
+        "NU02",
+        "NU12",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 2.4508,
+      "n_chunks": 1436
+    },
+    "k=200": {
+      "recall@5": 0.8953,
+      "precision@5": 0.2326,
+      "mrr@10": 0.6841,
+      "ndcg@5": 0.7251,
+      "doc_recall@5": 0.907,
+      "n": 43,
+      "latency_p50_s": 0.1303,
+      "latency_p95_s": 0.1811,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.5833,
+        "numerical": 0.8824,
+        "single_doc": 1.0,
+        "time_sensitive": 1.0
+      },
+      "misses": [
+        "NU02",
+        "NU12",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 4.2171,
+      "n_chunks": 1436
+    }
+  }
+}
