@@ -232,10 +232,117 @@ async function ops() {
   try { $("#memo").innerHTML = `<pre>${esc(await api("/api/ops/ic-memo"))}</pre>`; } catch (e) { $("#memo").innerHTML = `<span class="muted">${esc(e.message)} (requires PM, IC or risk role)</span>`; }
 }
 
-const SECTIONS = { copilot, portfolio, quant, finetune, mrm, aigov, mlops, ops };
+// ------------------------------------------------------------------ Asset management (round 4): /api/am/*
+const trig = (a) => (a || []).map((x) => `<div>• ${esc(x)}</div>`).join("");
+async function workbench() {
+  main.innerHTML = `<h2>Portfolio Manager Scenario</h2>
+  <div class="sub">One workflow: identify deteriorating issuers → investigate evidence → quantify impact → generate the memorandum → review the models it relied on. Synthetic fund; human decision required.</div>
+  <div class="card"><button id="run">Run scenario</button> <span class="muted">(~20 s; requires PM, IC or risk role)</span></div><div id="out"></div>`;
+  $("#run").onclick = async () => {
+    $("#out").innerHTML = "<p class='muted'>Running five steps…</p>";
+    try {
+      const r = await api("/api/am/demo");
+      const [s1, s2, s3, s4, s5] = r.steps.map((s) => s.result);
+      $("#out").innerHTML = `
+      <div class="step card"><h3>1 · Deteriorating issuers (IPS-002 triggers)</h3>${kpis([["Holdings with triggers", s1.holdings_with_triggers], ["IC memo required", s1.ic_memo_required.join(", ")], ["NAV under review", pct(s3.weight_under_review, 2)]])}
+        ${table(s1.top, [["ticker", "Ticker"], ["issuer", "Issuer"], ["weight", "Weight", (v) => pct(v, 2), "n"], ["n_triggers", "Triggers", null, "n"], ["triggers", "Why", trig]])}</div>
+      <div class="step card"><h3>2 · Research evidence</h3>${table(s2.comparison.issuers, [["ticker", "Issuer"], ["liabilities_to_assets", "Liab./assets", pct, "n"], ["interest_coverage", "Int. cover", (v) => num(v, 2), "n"], ["operating_margin", "Op. margin", pct, "n"], ["cfo_to_liabilities", "CFO/liab.", pct, "n"], ["current_ratio", "Current", (v) => num(v, 2), "n"], ["revenue_growth", "Rev. growth", pct, "n"]])}
+        <p class="muted">FY${s2.comparison.fiscal_year} SEC XBRL. n/a = tag not reported by the filer.</p>
+        <b>${esc(s2.example_question)}</b><div class="answer">${esc(s2.example_answer)}</div>${s2.citations.map((c) => `<div class="cite"><b>[${c.n}]</b> ${esc(c.title)} — ${esc(c.locator)} (${esc(c.effective_date)})</div>`).join("")}</div>
+      <div class="step card"><h3>3 · Portfolio impact</h3>${kpis([["2-notch downgrade P&L", usd(s3.migration_2_notches.pnl_musd)], ["% NAV", pct(s3.migration_2_notches.pnl_pct_nav, 2)], ["Jump-to-default loss", usd(s3.default.loss_musd)], ["% NAV", pct(s3.default.loss_pct_nav, 2)]])}
+        ${table(s3.restrictions, [["rule", "Rule"], ["subject", "Subject"], ["value", "Value", (v) => num(v, 4), "n"], ["limit", "Limit", (v) => esc(v ?? "-"), "n"], ["status", "Status", st], ["source", "Source"]])}</div>
+      <div class="step card"><h3>4 · Memorandum (draft, evidence-audited)</h3>${kpis([["Statements", s4.audit.statements], ["Cited", s4.audit.cited], ["Calculated", s4.audit.calculated], ["Removed (unsupported)", s4.audit.unsupported_removed], ["Sources", s4.citations]])}
+        <details><summary>Show memorandum</summary><pre>${esc(r.memo_markdown)}</pre></details></div>
+      <div class="step card"><h3>5 · Models relied on — validation status</h3>${table(s5, [["model_id", "Model"], ["name", "Name"], ["status", "Status", st], ["used_for", "Used for"], ["reliance", "Reliance"], ["concerns", "Concerns", trig]])}
+        <div class="warnbox">${esc(r.human_decision_required)}</div></div>`;
+    } catch (e) { $("#out").innerHTML = `<div class="warnbox">${esc(e.message)}</div>`; }
+  };
+}
+async function research() {
+  main.innerHTML = `<h2>Research Desk</h2><div class="sub">Cross-company comparison (public SEC data), analyst outlook changes, IPS-002 distress alerts, risk factors and IC memoranda.</div>
+  <div class="card"><div class="row"><label>Compare <input type="text" id="tk" value="LUMN,AMC,AAL,XRX,F,GM"></label><button id="cmp">Compare</button></div><div id="cmpo"></div></div>
+  <div class="two"><div class="card"><h3>Distress alerts (IPS-002)</h3><div id="al">Loading…</div></div><div class="card"><h3>Outlook changes (latest vs previous note)</h3><div id="ol">Loading…</div></div></div>
+  <div class="card"><h3>Risk factors from 10-K</h3><div class="row"><input type="text" id="rft" value="LUMN" size="6"><button id="rf" class="sec">Extract</button><span class="muted">keyword tagging by default; the fine-tuned extractor is experimental</span></div><div id="rfo"></div></div>
+  <div class="card"><h3>IC distress memorandum</h3><button id="memo">Draft for issuers with ≥ 2 triggers</button><div id="memoo"></div></div>`;
+  const cmp = async () => {
+    try {
+      const r = await api("/api/am/research/compare?tickers=" + encodeURIComponent($("#tk").value));
+      $("#cmpo").innerHTML = table(r.issuers, [["ticker", "Issuer"], ["sector", "Sector"], ["liabilities_to_assets", "Liab./assets", pct, "n"], ["interest_coverage", "Int. cover", (v) => num(v, 2), "n"], ["operating_margin", "Op. margin", pct, "n"], ["return_on_assets", "ROA", pct, "n"], ["cfo_to_liabilities", "CFO/liab.", pct, "n"], ["current_ratio", "Current", (v) => num(v, 2), "n"], ["revenue_growth", "Rev. growth", pct, "n"], ["dm001_percentile", "DM-001 pct", (v) => num(v, 0), "n"]]) + `<p class="muted">${esc(r.source)}</p>`;
+    } catch (e) { $("#cmpo").innerHTML = `<div class="warnbox">${esc(e.message)}</div>`; }
+  };
+  $("#cmp").onclick = cmp; cmp();
+  try { $("#al").innerHTML = table(await api("/api/am/research/alerts"), [["ticker", "Ticker"], ["weight", "Weight", (v) => pct(v, 2), "n"], ["n_triggers", "#", null, "n"], ["ic_memo_required", "IC memo", (v) => st(v ? "High" : "OK")], ["triggers", "Triggers", trig]]); } catch (e) { $("#al").innerHTML = esc(e.message); }
+  try {
+    const o = await api("/api/am/research/outlook");
+    $("#ol").innerHTML = table(o.latest_changes, [["ticker", "Ticker"], ["previous", "Previous"], ["latest", "Latest"], ["change", "Change", (v) => st(v === "downgrade" ? "BREACH" : v === "upgrade" ? "OK" : "-")], ["latest_date", "Date"]]) + `<p class="muted">Persistence rate ${pct(o.persistence_rate)}. ${esc(o.method)}</p>`;
+  } catch (e) { $("#ol").innerHTML = esc(e.message); }
+  $("#rf").onclick = async () => {
+    $("#rfo").innerHTML = "<p class='muted'>Retrieving…</p>";
+    try { const r = await api("/api/am/research/risk-factors/" + encodeURIComponent($("#rft").value)); $("#rfo").innerHTML = `<p class="muted">${esc(r.method)}</p>` + table(r.risks, [["category", "Category"], ["evidence", "Evidence"], ["citation", "Source"]]); } catch (e) { $("#rfo").innerHTML = `<div class="warnbox">${esc(e.message)}</div>`; }
+  };
+  $("#memo").onclick = async () => {
+    $("#memoo").innerHTML = "<p class='muted'>Drafting…</p>";
+    try { const m = await api("/api/am/research/ic-memo", { method: "POST", body: "{}" }); $("#memoo").innerHTML = kpis([["Statements", m.audit.statements], ["Cited", m.audit.cited], ["Calculated", m.audit.calculated], ["Removed", m.audit.unsupported_removed], ["Seconds", m.seconds]]) + `<pre>${esc(m.markdown)}</pre>`; }
+    catch (e) { $("#memoo").innerHTML = `<div class="warnbox">${esc(e.message)} (requires PM, IC or risk role)</div>`; }
+  };
+}
+async function pmrisk() {
+  loading("risk and compliance");
+  const o = await api("/api/am/overview"), s = await api("/api/am/portfolio/stress");
+  if (stale("pmrisk")) return;
+  const ri = o.risk_indicators, cq = o.credit_quality, ex = o.exposures;
+  const sectors = Object.keys(ex.active_sector_weights).map((k) => ({ sector: k, fund: ex.sector_weights[k] || 0, bench: ex.benchmark_sector_weights[k] || 0, active: ex.active_sector_weights[k] }));
+  main.innerHTML = `<h2>Portfolio Risk &amp; Compliance</h2><div class="sub">${esc(o.fund.name)} · ${esc(o.fund.label)}</div>
+  ${kpis([["NAV", "$" + num(ri.nav_musd, 1) + "m"], ["Mod. duration", num(ri.modified_duration, 2)], ["DV01", "$" + Math.round(ri.dv01_usd).toLocaleString()], ["Avg rating", esc(cq.average_rating)], ["Sub-IG", pct(ri.high_yield_weight)], ["Spread", num(ri.weighted_spread_bp, 0) + "bp"], ["DTS", num(ri.dts_bp_years, 0)], ["VaR95 1m (illus.)", "$" + num(ri.var95_1m_parametric_musd, 2) + "m"], ["Distress-flag weight", pct(ri.distress_flag_weight)], ["Effective issuers", num(ex.concentration.effective_number_of_issuers, 1)]])}
+  <div class="card"><h3>Restriction monitoring (IPS-001)</h3>${table(o.restrictions, [["rule", "Rule"], ["subject", "Subject"], ["value", "Value", (v) => num(v, 4), "n"], ["limit", "Limit", (v) => esc(v ?? "-"), "n"], ["warning_level", "Warning", (v) => esc(v ?? "-"), "n"], ["status", "Status", st], ["source", "Source"]])}</div>
+  <div class="two"><div class="card"><h3>Sector weights vs benchmark</h3>${table(sectors, [["sector", "Sector"], ["fund", "Fund", pct, "n"], ["bench", "Benchmark", pct, "n"], ["active", "Active", pct, "n"]])}<p class="muted">Sector active share ${pct(ex.sector_active_share)}</p></div>
+  <div class="card"><h3>Credit quality</h3>${table(Object.entries(cq.by_rating).map(([k, v]) => ({ r: k, w: v })), [["r", "Rating"], ["w", "Weight", pct, "n"], ["w", "", (v) => `<div class="barbg"><div class="bar" style="width:${Math.round(400 * v)}%"></div></div>`]])}<p class="muted">${esc(cq.rating_scale)}</p></div></div>
+  <div class="card"><h3>Stress tests</h3>${table(s.scenarios, [["description", "Scenario"], ["pnl_musd", "P&L $m", (v) => num(v, 2), "n"], ["pnl_pct_nav", "% NAV", (v) => pct(v, 2), "n"], ["ips003_status", "IPS-003", (v) => (v ? st(v) : "-")]])}
+    ${kpis([["Migration (2 notches, flagged)", pct(s.migration.pnl_pct_nav, 2)], ["Jump-to-default (40% rec.)", pct(s.default.loss_pct_nav, 2)], ["Reverse stress: spread for −10% NAV", num(s.reverse.uniform_spread_widening_bp, 0) + "bp"]])}
+    <p class="muted">${esc(s.migration.assumption)} Passive breaches after migration: ${esc(JSON.stringify(s.migration.passive_breaches_after))}</p></div>
+  <div class="card"><h3>Pre-trade check</h3><div class="row"><select id="side"><option>BUY</option><option>SELL</option></select><input type="text" id="ptk" value="CCL" size="6"><label>Face $m <input type="text" id="pf" value="5" size="4"></label><label>Price <input type="text" id="pp" value="100.8" size="5"></label><button id="chk">Check</button></div><div id="pto"></div></div>
+  <div class="card"><h3>Quantitative model integration (DM-001)</h3><p class="muted">Model ${esc(o.quant.model.model_id)} status ${st(o.quant.model.status)} · ${esc(o.quant.use)}</p>${table(o.quant.positions.slice(0, 10), [["ticker", "Ticker"], ["internal_rating", "Rating"], ["weight", "Weight", (v) => pct(v, 2), "n"], ["dm001_status", "Status"], ["dm001_percentile", "Percentile", (v) => num(v, 0), "n"], ["distress_flag", "Flag", (v) => st(v ? "WARNING" : "OK")]])}</div>`;
+  $("#chk").onclick = async () => {
+    try {
+      const r = await api("/api/am/portfolio/pretrade", { method: "POST", body: JSON.stringify({ trades: [{ trade_id: "UI1", side: $("#side").value, ticker: $("#ptk").value, face_musd: +$("#pf").value, price: +$("#pp").value }] }) });
+      $("#pto").innerHTML = table(r, [["trade_id", "Trade"], ["side", "Side"], ["ticker", "Ticker"], ["status", "Status", (v) => st(v === "PASS" ? "OK" : v === "REVIEW" ? "WARNING" : "BREACH") + " " + esc(v)], ["rules", "Rules", (v) => esc((v || []).join(", "))], ["new_warnings", "New warnings", (v) => esc((v || []).join(", "))]]);
+    } catch (e) { $("#pto").innerHTML = `<div class="warnbox">${esc(e.message)} (requires PM, compliance or risk role)</div>`; }
+  };
+}
+async function opscenter() {
+  main.innerHTML = `<h2>Operations Center</h2><div class="sub">Policy assistant, exception register, policy-to-system reconciliation, document classification, automated reporting and workflow summary.</div>
+  <div class="card"><h3>Policy &amp; procedure assistant</h3><textarea id="pq">What happens if a limit is breached because of a rating downgrade?</textarea><button id="pa">Ask</button><div id="pao"></div></div>
+  <div class="card"><h3>Exception register</h3><div id="ex">Loading…</div></div>
+  <div class="two"><div class="card"><h3>Policy (IPS-001) vs monitoring system</h3><div id="rc">Loading…</div></div><div class="card"><h3>Weekly workflow summary</h3><div id="wf">Loading…</div></div></div>
+  <div class="card"><h3>Document classification (leave-one-document-out)</h3><div id="cl">Loading…</div></div>
+  <div class="card"><h3>Automated monthly risk report</h3><button id="rp" class="sec">Prepare report</button><div id="rpo"></div></div>`;
+  $("#pa").onclick = async () => {
+    try { const r = await api("/api/am/ops/policy", { method: "POST", body: JSON.stringify({ question: $("#pq").value }) }); $("#pao").innerHTML = `<div class="answer">${esc(r.answer)}</div>` + (r.citations || []).filter((c) => (r.cited_sources || []).includes(c.n)).map((c) => `<div class="cite"><b>[${c.n}]</b> ${esc(c.title)} — ${esc(c.locator)} v${c.version}</div>`).join(""); }
+    catch (e) { $("#pao").innerHTML = `<div class="warnbox">${esc(e.message)}</div>`; }
+  };
+  try { const r = await api("/api/am/ops/exceptions"); $("#ex").innerHTML = table(r.items, [["severity", "Severity", st], ["type", "Type"], ["count", "Count", null, "n"], ["owner", "Owner"], ["due", "Due"], ["rule", "Rule"], ["detail", "Detail"]]); } catch (e) { $("#ex").innerHTML = `<span class="muted">${esc(e.message)}</span>`; }
+  try { const r = await api("/api/am/ops/reconciliation"); $("#rc").innerHTML = `<p class="muted">Extraction field accuracy ${pct(r.extraction.field_accuracy)} (${r.extraction.fields_correct}/${r.extraction.fields_expected})</p>` + table(r.reconciliation, [["rule", "Rule"], ["policy", "Policy", (v) => esc(v ?? "-")], ["system", "System", (v) => esc(Array.isArray(v) ? v.join(", ") : v ?? "-")], ["status", "Status", (v) => st(v === "MATCH" ? "OK" : "WARNING") + " " + esc(v)]]); } catch (e) { $("#rc").innerHTML = esc(e.message); }
+  try { const r = await api("/api/am/ops/workflow"); $("#wf").innerHTML = r.summary.map((x) => `<div>• ${esc(x)}</div>`).join("") + `<p class="muted">${esc(r.method)}</p>`; } catch (e) { $("#wf").innerHTML = esc(e.message); }
+  try { const r = await api("/api/am/ops/classification"); $("#cl").innerHTML = kpis([["Documents", r.n_documents], ["Majority baseline", pct(r.majority_baseline_accuracy)], ["TF-IDF + LR accuracy", pct(r.tfidf_logreg.accuracy)], ["TF-IDF + LR macro-F1", num(r.tfidf_logreg.macro_f1, 3)], ["Embedding centroid accuracy", pct(r.embedding_centroid_bge_small.accuracy)]]) + `<p class="muted">${esc(r.note)}</p>`; } catch (e) { $("#cl").innerHTML = esc(e.message); }
+  $("#rp").onclick = async () => { try { $("#rpo").innerHTML = `<pre>${esc(await api("/api/am/ops/report"))}</pre>`; } catch (e) { $("#rpo").innerHTML = `<div class="warnbox">${esc(e.message)} (requires risk, PM, IC or compliance)</div>`; } };
+}
+async function bizcase() {
+  loading("business case");
+  const r = await api("/api/am/business-case");
+  if (stale("bizcase")) return;
+  main.innerHTML = `<h2>Business Case</h2><div class="warnbox">${esc(r.caveat)}</div>
+  ${kpis(Object.entries(r.hours_saved_per_month_by_function).map(([k, v]) => [k + " hours/month", v]).concat([["Total hours/month", r.hours_saved_per_month_total]]))}
+  <div class="card">${table(r.workflows, [["id", "ID"], ["function", "Function"], ["name", "Workflow"], ["manual_minutes_assumed", "Manual min (assumed)", null, "n"], ["review_minutes_assumed", "Review min (assumed)", null, "n"], ["automated_runtime_seconds_measured", "Runtime s (measured)", null, "n"], ["time_saved_minutes_per_unit", "Saved min/unit", null, "n"], ["hours_saved_per_month", "Hours/month", null, "n"], ["accuracy", "Accuracy (measured)", (v) => Object.entries(v || {}).map(([k, x]) => `${esc(k)}: ${typeof x.value === "number" ? num(x.value, 3) : esc(x.value)}`).join("<br>")], ["oversight", "Human oversight"], ["controls", "Controls", (v) => esc((v || []).join(", "))]])}</div>`;
+}
+
+let CUR = null; // current section: async pages must not render after the user navigated away (race found in screenshot review)
+const stale = (name) => CUR !== name;
+const usd = (v, d = 2) => (v == null ? "n/a" : (v < 0 ? "-$" : "$") + Math.abs(v).toFixed(d) + "m");
+const SECTIONS = { copilot, portfolio, quant, finetune, mrm, aigov, mlops, ops, workbench, research, pmrisk, opscenter, bizcase };
 async function show(s) {
+  CUR = s;
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("active", a.dataset.s === s));
-  try { await SECTIONS[s](); } catch (e) { fail(e); }
+  try { await SECTIONS[s](); } catch (e) { if (!stale(s)) fail(e); } // a section left mid-load must not write into the next one
   location.hash = s;
 }
 $("#nav").onclick = (e) => { if (e.target.dataset.s) show(e.target.dataset.s); };

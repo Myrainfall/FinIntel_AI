@@ -1,5 +1,5 @@
 PY ?= python
-.PHONY: data train validate governance corpus finetune finetune-v2 eval gate test test-fast run manifest all
+.PHONY: data train validate governance corpus finetune finetune-v2 am demo eval gate test test-fast run manifest all
 
 data:        ## download SEC XBRL frames (public) and build the panel
 	$(PY) -m finintel.quant.sec_data
@@ -18,6 +18,10 @@ finetune-v2: ## v2 risk extractor: data, LoRA + QLoRA training, five-way evaluat
 	HF_HUB_OFFLINE=1 $(PY) -m finintel.finetune.train_v2 --method lora && \
 	HF_HUB_OFFLINE=1 $(PY) -m finintel.finetune.train_v2 --method qlora && \
 	HF_HUB_OFFLINE=1 $(PY) -m finintel.finetune.eval_v2 all
+am:          ## asset-management data, business case (runs and times every workflow)
+	$(PY) scripts/build_am_data.py && HF_HUB_OFFLINE=1 $(PY) -m finintel.am.business_case
+demo:        ## portfolio-manager scenario (writes artifacts/am/demo/)
+	HF_HUB_OFFLINE=1 $(PY) -m finintel.am.demo
 eval:        ## retrieval comparison + end-to-end RAG evaluation
 	$(PY) -m finintel.genai_eval.rag_eval retrieval && $(PY) -m finintel.genai_eval.rag_eval
 gate:        ## release gates (non-zero exit on failure)

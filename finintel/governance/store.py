@@ -201,6 +201,7 @@ CHANGE_RULES = {  # change type -> (materiality, revalidation required)
     "recalibration": ("Medium", True), "new_features": ("High", True), "new_data_source": ("High", True),
     "methodology": ("High", True), "threshold_policy": ("Medium", True), "code_refactor_no_output_change": ("Low", False),
     "documentation": ("Low", False), "infrastructure": ("Low", False),
+    "new_use": ("Medium", True),  # a new business use of an existing model needs (re)validation for that use
 }
 
 
@@ -225,6 +226,11 @@ def record_approval(approver: str, model_id: str, decision: str, restrictions: s
         c.execute("INSERT INTO approvals (model_id, decision, restrictions, approver, rationale, created_at) VALUES (?,?,?,?,?,?)",
                   (model_id, decision, restrictions, approver, rationale, now()))
         c.execute("UPDATE models SET use_restrictions=? WHERE model_id=?", (restrictions, model_id))
+        if decision in ("approved", "approved_with_restrictions"):
+            # An approval closes the change requests it covers: the change to the approved version is revalidated,
+            # older pending changes are superseded (bug fix: they used to stay 'pending_revalidation' forever).
+            c.execute("UPDATE changes SET status=CASE WHEN to_version=? THEN 'revalidated' ELSE 'superseded' END "
+                      "WHERE model_id=? AND status='pending_revalidation'", (m["version"], model_id))
     transition(approver, model_id, decision, rationale)
 
 

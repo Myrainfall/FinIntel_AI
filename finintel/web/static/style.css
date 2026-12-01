@@ -28,3 +28,5 @@ button.sec{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
 pre{white-space:pre-wrap;font-size:12px;background:var(--chip);padding:10px;border-radius:4px;max-height:520px;overflow:auto}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:900px){.two{grid-template-columns:1fr}nav{width:160px}}
 .warnbox{border-left:3px solid var(--warn);padding:6px 10px;background:var(--chip);margin:6px 0}
+.navh{padding:10px 16px 3px;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.step{border-left:3px solid var(--accent);padding-left:10px;margin:10px 0}.step h3{margin-top:0}

@@ -1,0 +1,97 @@
+note_date,ticker,issuer,sector,based_on_fiscal_year,outlook,recommendation,drivers,analyst,synthetic
+2023-04-15,MSFT,Microsoft Corp,Technology,2022,Positive,Overweight,leverage (liabilities/assets) fell from 53.0% to 49.8%; return on assets improved from 18.0% to 20.0%,Harborview credit team (fictional),True
+2024-04-15,MSFT,Microsoft Corp,Technology,2023,Negative,Underweight,return on assets declined from 20.0% to 15.4%,Harborview credit team (fictional),True
+2025-04-15,MSFT,Microsoft Corp,Technology,2024,Positive,Overweight,leverage (liabilities/assets) fell from 49.4% to 43.3%; return on assets improved from 15.4% to 16.5%,Harborview credit team (fictional),True
+2026-04-15,MSFT,Microsoft Corp,Technology,2025,Stable,Market weight,leverage (liabilities/assets) fell from 43.3% to 41.2%; return on assets declined from 16.5% to 15.3%,Harborview credit team (fictional),True
+2023-04-15,ORCL,Oracle Corp,Technology,2022,Negative,Underweight,leverage (liabilities/assets) fell from 109.4% to 103.3%; book equity is negative ($-4.25bn),Harborview credit team (fictional),True
+2024-04-15,ORCL,Oracle Corp,Technology,2023,Positive,Overweight,leverage (liabilities/assets) fell from 103.3% to 97.1%; return on assets improved from 6.6% to 7.8%,Harborview credit team (fictional),True
+2025-04-15,ORCL,Oracle Corp,Technology,2024,Positive,Overweight,leverage (liabilities/assets) fell from 97.1% to 90.7%,Harborview credit team (fictional),True
+2026-04-15,ORCL,Oracle Corp,Technology,2025,Positive,Overweight,leverage (liabilities/assets) fell from 90.7% to 85.4%,Harborview credit team (fictional),True
+2023-04-15,XRX,Xerox Holdings Corp,Technology,2022,Negative,Underweight,leverage (liabilities/assets) rose from 64.7% to 69.0%,Harborview credit team (fictional),True
+2024-04-15,XRX,Xerox Holdings Corp,Technology,2023,Stable,Market weight,leverage (liabilities/assets) rose from 69.0% to 72.3%; return on assets improved from -2.8% to 0.0%,Harborview credit team (fictional),True
+2025-04-15,XRX,Xerox Holdings Corp,Technology,2024,Negative,Underweight,leverage (liabilities/assets) rose from 72.3% to 84.4%; return on assets declined from 0.0% to -15.8%,Harborview credit team (fictional),True
+2026-04-15,XRX,Xerox Holdings Corp,Technology,2025,Stable,Market weight,leverage (liabilities/assets) rose from 84.4% to 93.1%; return on assets improved from -15.8% to -10.5%,Harborview credit team (fictional),True
+2023-04-15,T,AT&T Inc,Telecom & Media,2022,Negative,Underweight,leverage (liabilities/assets) rose from 66.7% to 73.6%; return on assets declined from 3.6% to -2.1%,Harborview credit team (fictional),True
+2024-04-15,T,AT&T Inc,Telecom & Media,2023,Positive,Overweight,leverage (liabilities/assets) fell from 73.6% to 71.1%; return on assets improved from -2.1% to 3.5%,Harborview credit team (fictional),True
+2025-04-15,T,AT&T Inc,Telecom & Media,2024,Stable,Market weight,key credit metrics were broadly unchanged,Harborview credit team (fictional),True
+2026-04-15,T,AT&T Inc,Telecom & Media,2025,Positive,Overweight,return on assets improved from 2.8% to 5.2%,Harborview credit team (fictional),True
+2023-04-15,VZ,Verizon Communications,Telecom & Media,2022,Stable,Market weight,key credit metrics were broadly unchanged,Harborview credit team (fictional),True
+2024-04-15,VZ,Verizon Communications,Telecom & Media,2023,Negative,Underweight,return on assets declined from 5.7% to 3.2%,Harborview credit team (fictional),True
+2025-04-15,VZ,Verizon Communications,Telecom & Media,2024,Positive,Overweight,return on assets improved from 3.2% to 4.7%,Harborview credit team (fictional),True
+2026-04-15,VZ,Verizon Communications,Telecom & Media,2025,Stable,Market weight,key credit metrics were broadly unchanged,Harborview credit team (fictional),True
+2023-04-15,CHTR,Charter Communications,Telecom & Media,2022,Negative,Underweight,leverage (liabilities/assets) rose from 90.1% to 93.7%,Harborview credit team (fictional),True
+2024-04-15,CHTR,Charter Communications,Telecom & Media,2023,Stable,Market weight,key credit metrics were broadly unchanged,Harborview credit team (fictional),True
+2025-04-15,CHTR,Charter Communications,Telecom & Media,2024,Positive,Overweight,leverage (liabilities/assets) fell from 92.5% to 89.6%,Harborview credit team (fictional),True
+2026-04-15,CHTR,Charter Communications,Telecom & Media,2025,Stable,Market weight,key credit metrics were broadly unchanged,Harborview credit team (fictional),True
+2023-04-15,LUMN,Lumen Technologies,Telecom & Media,2022,Stable,Market weight,leverage (liabilities/assets) fell from 79.7% to 77.3%; return on assets declined from 3.5% to -3.4%,Harborview credit team (fictional),True
+2024-04-15,LUMN,Lumen Technologies,Telecom & Media,2023,Negative,Underweight,leverage (liabilities/assets) rose from 77.3% to 98.8%; return on assets declined from -3.4% to -30.3%,Harborview credit team (fictional),True
+2025-04-15,LUMN,Lumen Technologies,Telecom & Media,2024,Positive,Overweight,return on assets improved from -30.3% to -0.2%,Harborview credit team (fictional),True
+2026-04-15,LUMN,Lumen Technologies,Telecom & Media,2025,Negative - Watch,Underweight; enhanced monitoring,leverage (liabilities/assets) rose from 98.6% to 103.3%; return on assets declined from -0.2% to -5.1%; book equity is negative ($-1.12bn),Harborview credit team (fictional),True
+2023-04-15,SIRI,Sirius XM Holdings,Telecom & Media,2022,Negative - Watch,Underweight; enhanced monitoring,leverage (liabilities/assets) rose from 125.5% to 133.4%; return on assets declined from 13.0% to 11.2%; book equity is negative ($-3.35bn),Harborview credit team (fictional),True
+2024-04-15,SIRI,Sirius XM Holdings,Telecom & Media,2023,Stable,Market weight,leverage (liabilities/assets) fell from 133.4% to 56.4%; return on assets declined from 11.2% to 3.3%,Harborview credit team (fictional),True
+2025-04-15,SIRI,Sirius XM Holdings,Telecom & Media,2024,Negative,Underweight,leverage (liabilities/assets) rose from 56.4% to 59.8%; return on assets declined from 3.3% to -7.5%,Harborview credit team (fictional),True
+2026-04-15,SIRI,Sirius XM Holdings,Telecom & Media,2025,Positive,Overweight,leverage (liabilities/assets) fell from 59.8% to 57.5%; return on assets improved from -7.5% to 3.0%,Harborview credit team (fictional),True
+2023-04-15,F,Ford Motor Co,Autos,2022,Negative,Underweight,leverage (liabilities/assets) rose from 81.1% to 83.1%; return on assets declined from 7.0% to -0.8%,Harborview credit team (fictional),True
+2024-04-15,F,Ford Motor Co,Autos,2023,Positive,Overweight,return on assets improved from -0.8% to 1.6%,Harborview credit team (fictional),True
+2025-04-15,F,Ford Motor Co,Autos,2024,Stable,Market weight,key credit metrics were broadly unchanged,Harborview credit team (fictional),True
+2026-04-15,F,Ford Motor Co,Autos,2025,Negative,Underweight,leverage (liabilities/assets) rose from 84.3% to 87.6%; return on assets declined from 2.1% to -2.8%,Harborview credit team (fictional),True
+2023-04-15,GM,General Motors Co,Autos,2022,Stable,Market weight,key credit metrics were broadly unchanged,Harborview credit team (fictional),True
+2024-04-15,GM,General Motors Co,Autos,2023,Negative,Underweight,leverage (liabilities/assets) rose from 72.6% to 75.0%,Harborview credit team (fictional),True
+2025-04-15,GM,General Motors Co,Autos,2024,Negative,Underweight,return on assets declined from 3.6% to 2.1%,Harborview credit team (fictional),True
+2026-04-15,GM,General Motors Co,Autos,2025,Negative,Underweight,return on assets declined from 2.1% to 1.0%,Harborview credit team (fictional),True
+2023-04-15,BA,Boeing Co,Aerospace & Defense,2022,Negative,Underweight,book equity is negative ($-15.88bn),Harborview credit team (fictional),True
+2024-04-15,BA,Boeing Co,Aerospace & Defense,2023,Negative,Underweight,return on assets improved from -3.6% to -1.6%; book equity is negative ($-17.23bn),Harborview credit team (fictional),True
+2025-04-15,BA,Boeing Co,Aerospace & Defense,2024,Negative - Watch,Underweight; enhanced monitoring,leverage (liabilities/assets) fell from 112.6% to 102.5%; return on assets declined from -1.6% to -7.6%; book equity is negative ($-3.91bn); operating cash flow was negative ($-12.08bn),Harborview credit team (fictional),True
+2026-04-15,BA,Boeing Co,Aerospace & Defense,2025,Positive,Overweight,leverage (liabilities/assets) fell from 102.5% to 96.8%; return on assets improved from -7.6% to 1.3%,Harborview credit team (fictional),True
+2023-04-15,CCL,Carnival Corp,Leisure & Travel,2022,Negative,Underweight,leverage (liabilities/assets) rose from 77.2% to 86.3%; return on assets improved from -17.8% to -11.8%; operating cash flow was negative ($-1.67bn),Harborview credit team (fictional),True
+2024-04-15,CCL,Carnival Corp,Leisure & Travel,2023,Positive,Overweight,return on assets improved from -11.8% to -0.2%,Harborview credit team (fictional),True
+2025-04-15,CCL,Carnival Corp,Leisure & Travel,2024,Positive,Overweight,leverage (liabilities/assets) fell from 86.0% to 81.1%; return on assets improved from -0.2% to 3.9%,Harborview credit team (fictional),True
+2026-04-15,CCL,Carnival Corp,Leisure & Travel,2025,Positive,Overweight,leverage (liabilities/assets) fell from 81.1% to 76.3%; return on assets improved from 3.9% to 5.3%,Harborview credit team (fictional),True
+2023-04-15,NCLH,Norwegian Cruise Line,Leisure & Travel,2022,Stable,Market weight,leverage (liabilities/assets) rose from 87.0% to 99.6%; return on assets improved from -24.1% to -12.2%,Harborview credit team (fictional),True
+2024-04-15,NCLH,Norwegian Cruise Line,Leisure & Travel,2023,Positive,Overweight,return on assets improved from -12.2% to 0.9%,Harborview credit team (fictional),True
+2025-04-15,NCLH,Norwegian Cruise Line,Leisure & Travel,2024,Positive,Overweight,leverage (liabilities/assets) fell from 98.5% to 92.9%; return on assets improved from 0.9% to 4.6%,Harborview credit team (fictional),True
+2026-04-15,NCLH,Norwegian Cruise Line,Leisure & Travel,2025,Stable,Market weight,leverage (liabilities/assets) fell from 92.9% to 90.2%; return on assets declined from 4.6% to 1.9%,Harborview credit team (fictional),True
+2023-04-15,CZR,Caesars Entertainment,Leisure & Travel,2022,Stable,Market weight,key credit metrics were broadly unchanged,Harborview credit team (fictional),True
+2024-04-15,CZR,Caesars Entertainment,Leisure & Travel,2023,Positive,Overweight,leverage (liabilities/assets) fell from 88.8% to 85.9%; return on assets improved from -2.7% to 2.5%,Harborview credit team (fictional),True
+2025-04-15,CZR,Caesars Entertainment,Leisure & Travel,2024,Negative,Underweight,return on assets declined from 2.5% to -0.6%,Harborview credit team (fictional),True
+2026-04-15,CZR,Caesars Entertainment,Leisure & Travel,2025,Stable,Market weight,key credit metrics were broadly unchanged,Harborview credit team (fictional),True
+2023-04-15,AMC,AMC Entertainment,Leisure & Travel,2022,Negative - Watch,Underweight; enhanced monitoring,leverage (liabilities/assets) rose from 116.5% to 128.7%; return on assets improved from -11.7% to -10.7%; book equity is negative ($-2.62bn); operating cash flow was negative ($-0.63bn),Harborview credit team (fictional),True
+2024-04-15,AMC,AMC Entertainment,Leisure & Travel,2023,Negative,Underweight,leverage (liabilities/assets) fell from 128.7% to 120.5%; return on assets improved from -10.7% to -4.4%; book equity is negative ($-1.85bn); operating cash flow was negative ($-0.22bn),Harborview credit team (fictional),True
+2025-04-15,AMC,AMC Entertainment,Leisure & Travel,2024,Negative - Watch,Underweight; enhanced monitoring,book equity is negative ($-1.76bn); operating cash flow was negative ($-0.05bn),Harborview credit team (fictional),True
+2026-04-15,AMC,AMC Entertainment,Leisure & Travel,2025,Negative - Watch,Underweight; enhanced monitoring,leverage (liabilities/assets) rose from 121.3% to 123.6%; return on assets declined from -4.3% to -7.9%; book equity is negative ($-1.89bn); operating cash flow was negative ($-0.12bn),Harborview credit team (fictional),True
+2023-04-15,DAL,Delta Air Lines,Airlines,2022,Positive,Overweight,leverage (liabilities/assets) fell from 94.6% to 90.9%; return on assets improved from 0.4% to 1.8%,Harborview credit team (fictional),True
+2024-04-15,DAL,Delta Air Lines,Airlines,2023,Positive,Overweight,leverage (liabilities/assets) fell from 90.9% to 84.9%; return on assets improved from 1.8% to 6.3%,Harborview credit team (fictional),True
+2025-04-15,DAL,Delta Air Lines,Airlines,2024,Stable,Market weight,leverage (liabilities/assets) fell from 84.9% to 79.7%; return on assets declined from 6.3% to 4.6%,Harborview credit team (fictional),True
+2026-04-15,DAL,Delta Air Lines,Airlines,2025,Positive,Overweight,leverage (liabilities/assets) fell from 79.7% to 74.4%; return on assets improved from 4.6% to 6.2%,Harborview credit team (fictional),True
+2023-04-15,UAL,United Airlines Holdings,Airlines,2022,Positive,Overweight,leverage (liabilities/assets) fell from 92.6% to 89.8%; return on assets improved from -2.9% to 1.1%,Harborview credit team (fictional),True
+2024-04-15,UAL,United Airlines Holdings,Airlines,2023,Positive,Overweight,leverage (liabilities/assets) fell from 89.8% to 86.9%; return on assets improved from 1.1% to 3.7%,Harborview credit team (fictional),True
+2025-04-15,UAL,United Airlines Holdings,Airlines,2024,Positive,Overweight,leverage (liabilities/assets) fell from 86.9% to 82.9%,Harborview credit team (fictional),True
+2026-04-15,UAL,United Airlines Holdings,Airlines,2025,Positive,Overweight,leverage (liabilities/assets) fell from 82.9% to 80.0%,Harborview credit team (fictional),True
+2023-04-15,AAL,American Airlines Group,Airlines,2022,Stable,Market weight,leverage (liabilities/assets) fell from 111.0% to 109.0%; return on assets improved from -3.0% to 0.2%; book equity is negative ($-5.80bn),Harborview credit team (fictional),True
+2024-04-15,AAL,American Airlines Group,Airlines,2023,Negative,Underweight,return on assets improved from 0.2% to 1.3%; book equity is negative ($-5.20bn),Harborview credit team (fictional),True
+2025-04-15,AAL,American Airlines Group,Airlines,2024,Negative,Underweight,book equity is negative ($-3.98bn),Harborview credit team (fictional),True
+2026-04-15,AAL,American Airlines Group,Airlines,2025,Negative - Watch,Underweight; enhanced monitoring,return on assets declined from 1.4% to 0.2%; book equity is negative ($-3.73bn),Harborview credit team (fictional),True
+2023-04-15,M,Macy's Inc,Retail,2022,Stable,Market weight,leverage (liabilities/assets) fell from 79.4% to 76.0%; return on assets declined from 8.1% to 6.8%,Harborview credit team (fictional),True
+2024-04-15,M,Macy's Inc,Retail,2023,Negative,Underweight,return on assets declined from 6.8% to 0.3%,Harborview credit team (fictional),True
+2025-04-15,M,Macy's Inc,Retail,2024,Positive,Overweight,leverage (liabilities/assets) fell from 75.2% to 72.2%; return on assets improved from 0.3% to 3.5%,Harborview credit team (fictional),True
+2026-04-15,M,Macy's Inc,Retail,2025,Positive,Overweight,leverage (liabilities/assets) fell from 72.2% to 70.1%,Harborview credit team (fictional),True
+2023-04-15,KSS,Kohl's Corp,Retail,2022,Negative,Underweight,leverage (liabilities/assets) rose from 69.0% to 73.8%; return on assets declined from 6.2% to -0.1%,Harborview credit team (fictional),True
+2024-04-15,KSS,Kohl's Corp,Retail,2023,Positive,Overweight,return on assets improved from -0.1% to 2.3%,Harborview credit team (fictional),True
+2025-04-15,KSS,Kohl's Corp,Retail,2024,Negative,Underweight,return on assets declined from 2.3% to 0.8%,Harborview credit team (fictional),True
+2026-04-15,KSS,Kohl's Corp,Retail,2025,Positive,Overweight,leverage (liabilities/assets) fell from 72.0% to 69.7%; return on assets improved from 0.8% to 2.0%,Harborview credit team (fictional),True
+2023-04-15,BBWI,Bath & Body Works,Retail,2022,Negative - Watch,Underweight; enhanced monitoring,leverage (liabilities/assets) rose from 125.2% to 140.2%; return on assets declined from 22.1% to 14.6%; book equity is negative ($-2.21bn),Harborview credit team (fictional),True
+2024-04-15,BBWI,Bath & Body Works,Retail,2023,Stable,Market weight,leverage (liabilities/assets) fell from 140.2% to 129.8%; return on assets improved from 14.6% to 16.1%; book equity is negative ($-1.63bn),Harborview credit team (fictional),True
+2025-04-15,BBWI,Bath & Body Works,Retail,2024,Negative,Underweight,book equity is negative ($-1.39bn),Harborview credit team (fictional),True
+2026-04-15,BBWI,Bath & Body Works,Retail,2025,Negative,Underweight,leverage (liabilities/assets) fell from 128.4% to 125.3%; return on assets declined from 16.4% to 12.8%; book equity is negative ($-1.28bn),Harborview credit team (fictional),True
+2023-04-15,CVS,CVS Health Corp,Healthcare,2022,Negative,Underweight,return on assets declined from 3.4% to 1.9%,Harborview credit team (fictional),True
+2024-04-15,CVS,CVS Health Corp,Healthcare,2023,Positive,Overweight,return on assets improved from 1.9% to 3.3%,Harborview credit team (fictional),True
+2025-04-15,CVS,CVS Health Corp,Healthcare,2024,Negative,Underweight,return on assets declined from 3.3% to 1.8%,Harborview credit team (fictional),True
+2026-04-15,CVS,CVS Health Corp,Healthcare,2025,Negative,Underweight,return on assets declined from 1.8% to 0.7%,Harborview credit team (fictional),True
+2023-04-15,OXY,Occidental Petroleum,Energy,2022,Positive,Overweight,leverage (liabilities/assets) fell from 72.9% to 58.6%; return on assets improved from 3.1% to 18.3%,Harborview credit team (fictional),True
+2024-04-15,OXY,Occidental Petroleum,Energy,2023,Negative,Underweight,return on assets declined from 18.3% to 6.3%,Harborview credit team (fictional),True
+2025-04-15,OXY,Occidental Petroleum,Energy,2024,Negative,Underweight,return on assets declined from 6.3% to 3.6%,Harborview credit team (fictional),True
+2026-04-15,OXY,Occidental Petroleum,Energy,2025,Positive,Overweight,leverage (liabilities/assets) fell from 60.0% to 57.2%,Harborview credit team (fictional),True
+2023-04-15,NWL,Newell Brands,Consumer Products,2022,Negative - Watch,Underweight; enhanced monitoring,leverage (liabilities/assets) rose from 70.9% to 73.5%; return on assets declined from 4.4% to 1.5%; operating cash flow was negative ($-0.27bn),Harborview credit team (fictional),True
+2024-04-15,NWL,Newell Brands,Consumer Products,2023,Negative,Underweight,return on assets declined from 1.5% to -3.2%,Harborview credit team (fictional),True
+2025-04-15,NWL,Newell Brands,Consumer Products,2024,Positive,Overweight,return on assets improved from -3.2% to -2.0%,Harborview credit team (fictional),True
+2026-04-15,NWL,Newell Brands,Consumer Products,2025,Negative,Underweight,leverage (liabilities/assets) rose from 75.0% to 77.7%,Harborview credit team (fictional),True

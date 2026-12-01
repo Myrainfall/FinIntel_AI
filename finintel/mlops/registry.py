@@ -51,6 +51,9 @@ def promote(name: str, actor: str, reason: str, check_governance: bool = True) -
         m = store.get_model(MODEL_IDS[name])
         if m is None or m["status"] not in ("approved", "approved_with_restrictions", "in_use", "under_review"):
             raise PermissionError(f"{MODEL_IDS[name]} status {m and m['status']} does not permit production use")
+    if (Q / "CHAMPION").exists() and champion() == name:
+        # Idempotent: re-running the governance seed must not append duplicate promotions to the history.
+        return {"action": "noop", "to": name, "reason": "already champion"}
     return _write(name, actor, "promote", reason)
 
 

@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WEB = ROOT / "finintel" / "web" / "static"
 AUTH_MODE = "demo"
 
-app = FastAPI(title="FinIntel AI", version="0.3.0",
+app = FastAPI(title="FinIntel AI", version="0.4.0",
               description="Investment research, portfolio analytics, model risk management and AI governance platform "
                           "for a fictional asset manager. Synthetic + public data only.")
 
@@ -394,3 +394,9 @@ def ops_ic_memo(user: User = Depends(require("portfolio_manager", "investment_co
 @app.exception_handler(PermissionError)
 def perm_handler(request: Request, exc: PermissionError):
     return JSONResponse(status_code=403, content={"detail": str(exc)})
+
+
+# ------------------------------------------------------------------ 9. Asset management (research / portfolio / operations)
+from finintel.api.am_routes import router as am_router  # noqa: E402  (imported last: it uses require/current_user above)
+
+app.include_router(am_router)

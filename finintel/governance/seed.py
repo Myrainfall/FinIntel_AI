@@ -97,6 +97,25 @@ INVENTORY = [
          intended_use="Classify internal documents by type.", prohibited_use="Not for access-control decisions.",
          methodology="TF-IDF + logistic regression.", vendor=None, exposure=1, purpose=1, inherent_risk=2, status="in_development",
          dependencies=[], artifacts=["finintel/ops/workflows.py"]),
+    # ---- fourth round: asset-management functions (finintel/am/)
+    dict(model_id="TL-002", name="Pre-trade compliance rules engine", version="1.0.0", model_class="Deterministic rule-based tool",
+         sr26_2_scope="Not a model under SR 26-2",
+         scope_rationale="Deterministic IPS-001 rule checks with no statistical or financial theory (SR 26-2 §II exclusion); governed as an end-user tool with change control and regression tests.",
+         owner="chief.compliance", developer="dev.risk", business_use="Pre-trade restriction checks for proposed trades",
+         intended_use="Block or route for review trades that breach IPS-001 or compliance lists; risk-reducing trades allowed during a passive breach.",
+         prohibited_use="Not a substitute for Compliance pre-clearance; never discloses compliance-list membership to non-compliance users.",
+         methodology="Universe, compliance lists, enhanced monitoring, oversell, post-trade limit recomputation via PA-001 weights.",
+         vendor=None, exposure=3, purpose=3, inherent_risk=1, status="in_development", dependencies=["PA-001", "TL-001", "DM-001"],
+         artifacts=["finintel/am/portfolio.py::pretrade_check", "data/am/proposed_trades.csv"]),
+    dict(model_id="OPS-002", name="Document type classifier (document-level TF-IDF + logistic regression)", version="1.0.0",
+         model_class="Traditional ML (non-generative)", sr26_2_scope="In scope (principles apply)",
+         scope_rationale="Statistical classifier; low materiality (routing only), so lighter-touch MRM proportional to risk.",
+         owner="head.investment.ops", developer="dev.genai", business_use="Route incoming documents to the right library and workflow",
+         intended_use="Suggest a document type; low-confidence documents go to a person.",
+         prohibited_use="Never used for access-control or entitlement decisions (ACL is set by the document owner).",
+         methodology="Leave-one-document-out evaluated TF-IDF (1-2 grams) + balanced logistic regression; embedding-centroid challenger.",
+         vendor=None, exposure=1, purpose=1, inherent_risk=2, status="in_development", dependencies=[],
+         artifacts=["finintel/am/operations.py::classify_documents", "artifacts/am/doc_classification.json"]),
 ]
 
 
@@ -194,7 +213,19 @@ def run() -> dict:
     store.complete_validation("rita.risk", pv, "Approved with restrictions", "docs/models/VR_PA-001.md")
     store.record_approval("ic.chair", "PA-001", "approved_with_restrictions", "Fixed-rate bullet bonds only; scenario P&L by full repricing", f"Max Taylor error at 200bp {pa['max_taylor_err_200bp_pct']:.3f}% of price")
     store.transition("ic.chair", "PA-001", "in_use")
+    am_lifecycle()
     return store.dashboard()
+
+
+def am_lifecycle() -> None:
+    """Fourth round: new uses and methods added by finintel/am are recorded as change requests."""
+    store.request_change("dev.risk", "PA-001", "1.0.0", "1.1.0", "methodology",
+                         "Adds rating-migration stress (illustrative spread table), jump-to-default, reverse stress (Brent root-finding), "
+                         "DTS and VaR on synthetic history (finintel/am/portfolio.py). New methods require revalidation before reliance.")
+    store.request_change("dev.genai", "GA-001", "1.2.0", "1.2.0", "new_use",
+                         "New use: policy and procedure assistant restricted to doc_type policy/procedure; same retrieval and ACL pre-filter.")
+    store.request_change("dev.genai", "GA-001", "1.2.0", "1.2.0", "new_use",
+                         "New use: evidence sections of IC distress memoranda (IPS-002 §3); fragments below an 8-word floor are dropped.")
 
 
 def v2_lifecycle() -> None:

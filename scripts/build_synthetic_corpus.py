@@ -177,6 +177,51 @@ def procedures() -> None:
     ], doc_id="op-005", doc_type="procedure", effective_date="2025-03-01", version=1, workflow="valuation")
 
 
+def policies() -> None:
+    """Investment policy documents. Numbers here are the POLICY; data/portfolio/limits.csv is the monitoring system."""
+    docx_doc("IPS-001_investment_policy_statement.docx", "IPS-001 Harborview Credit Fund Investment Policy Statement", [
+        ("1. Objective", "The Harborview Credit Fund seeks total return from U.S. dollar corporate bonds while preserving capital "
+         "over a full credit cycle. The benchmark is a hypothetical multi-sector credit index."),
+        ("2. Eligible instruments", "Fixed-rate senior unsecured corporate bonds of issuers that file with the SEC. Derivatives, "
+         "structured products and equity securities are not permitted."),
+        ("3. Concentration limits", "Exposure to any single issuer must not exceed 7.5% of net asset value. Exposure to any single "
+         "sector must not exceed 20% of net asset value. Risk reports a warning when utilisation reaches 90% of a limit."),
+        ("4. Credit quality", "Sub-investment-grade exposure (internal rating below BBB-) must not exceed 40% of net asset value. "
+         "Exposure rated CCC+ or below must not exceed 5% of net asset value. The market-value-weighted average internal rating "
+         "of the portfolio must be BBB- or better."),
+        ("5. Interest-rate risk", "Portfolio modified duration must not exceed 7.0 years."),
+        ("6. Restricted and watch lists", "No purchase may be executed in a security on the compliance restricted list without "
+         "written Compliance pre-clearance. New purchases of issuers on enhanced monitoring are prohibited until the research "
+         "update required by IPS-002 has been approved."),
+        ("7. Models and AI tools", "Quantitative model outputs may be used only within the uses approved in the model inventory. "
+         "Distress-proxy scores are research triage signals and must not be used as probabilities of default or for position sizing. "
+         "Generative AI outputs are drafts that require analyst review against cited sources."),
+    ], doc_id="ips-001", doc_type="policy", effective_date="2026-01-15", version=1, workflow="investment_policy")
+    docx_doc("IPS-002_watchlist_distress_review.docx", "IPS-002 Watch List and Distressed Issuer Review Procedure", [
+        ("1. Triggers", "An issuer enters distress review when any of the following occurs: the distress-proxy model places it in "
+         "the top quintile or flags it above the policy threshold; it is in a distress-proxy state (negative equity or interest "
+         "coverage failure); the bond price falls below 85; the internal rating falls to CCC+ or below; or the research outlook "
+         "is downgraded to Negative or Negative - Watch."),
+        ("2. Required actions", "Credit Research completes an updated research note within 10 business days of the trigger. "
+         "The portfolio manager records a hold, reduce or exit decision with rationale. Issuers with two or more triggers are "
+         "presented to the investment committee with an evidence-backed memorandum."),
+        ("3. Evidence standard", "Every factual statement in a distress review memorandum must cite a filing, an internal research "
+         "report or a calculation produced by an approved system. Unsupported statements must be removed."),
+        ("4. Human oversight", "Automated alerts and AI-drafted memoranda never trigger trades. A named portfolio manager and the "
+         "Head of Credit Research sign off every distress review."),
+    ], doc_id="ips-002", doc_type="policy", effective_date="2026-01-15", version=1, workflow="distress_review")
+    docx_doc("IPS-003_stress_testing_policy.docx", "IPS-003 Portfolio Stress Testing Policy", [
+        ("1. Frequency", "Risk runs the standard scenario set monthly and after any market move of more than 50 basis points in "
+         "credit spreads within a week."),
+        ("2. Loss tolerance", "The recession scenario loss must not exceed 8% of net asset value; Risk escalates to the investment "
+         "committee when the modelled loss exceeds 6% of net asset value."),
+        ("3. Methods", "Scenario profit and loss uses full repricing of each bond at shocked yields. Rating-migration stress applies "
+         "illustrative downgrade and spread assumptions; default stress assumes a 40% recovery rate unless research provides an "
+         "issuer-specific estimate."),
+        ("4. Reverse stress test", "Risk reports the uniform credit-spread widening that would produce a loss of 10% of net asset value."),
+    ], doc_id="ips-003", doc_type="policy", effective_date="2026-01-15", version=1, workflow="stress_testing")
+
+
 def ic_memos() -> None:
     kw = dict(doc_type="ic_memo", classification="confidential", allowed_roles=RESTRICTED_ROLES)
     docx_doc("IC_memo_2025-06-18.docx", "Investment Committee Memorandum - 18 June 2025", [
@@ -238,7 +283,7 @@ def main() -> None:
     for t in ISSUERS:
         research_report(t, panel, 2024, "2025-04-15", 1)
         research_report(t, panel, 2025, "2026-04-15", 2)
-    procedures(); ic_memos(); special_docs()
+    procedures(); policies(); ic_memos(); special_docs()
     (OUT / "metadata.json").write_text(json.dumps(META, indent=2))
     print(f"{len(META)} synthetic documents written")
     for k, v in META.items():

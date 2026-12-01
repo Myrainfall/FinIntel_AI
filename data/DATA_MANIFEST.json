@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-01T12:57:15+00:00",
+  "generated_utc": "2026-12-01T18:29:41+00:00",
   "files": {
     "data/processed/fundamentals_panel.csv": {
       "sha256": "4e71529592d70dd031f63f374bcde462664e7d6d740eafa98ac6836a17ce77de",
@@ -137,6 +137,18 @@
       "sha256": "11eb608744c632c96729d1c00243f2ee748bf2bc5c4451f131388bbc337fdae9",
       "bytes": 36998
     },
+    "data/corpus/synthetic/IPS-001_investment_policy_statement.docx": {
+      "sha256": "2277ba1524a55fa782983265413c34e6431bad7a5defa13d1ee2c1e732356cf6",
+      "bytes": 37509
+    },
+    "data/corpus/synthetic/IPS-002_watchlist_distress_review.docx": {
+      "sha256": "75e3935c94a1b284e1f6dbc677f0bdfd8d33c4f4119891f9c6d9b8c21edf1a91",
+      "bytes": 37282
+    },
+    "data/corpus/synthetic/IPS-003_stress_testing_policy.docx": {
+      "sha256": "7b4d670fac3b0ab0db9e0edad548b3ef3c2ab32ad846aaf8a87adf15d3dbf2fa",
+      "bytes": 37107
+    },
     "data/corpus/synthetic/OP-001_settlement_exceptions_v1.docx": {
       "sha256": "acbce50f077365b2d6d5de7acdfd8d4b278cf22d030f4d413d9a2e75fdd5c7ad",
       "bytes": 37082
@@ -166,8 +178,8 @@
       "bytes": 36903
     },
     "data/corpus/synthetic/metadata.json": {
-      "sha256": "b77a53ecda4cb42016187b084954cc5856f9427279c53e1035c1db46ea700c57",
-      "bytes": 19203
+      "sha256": "bdee36de000384a69fcb09c8074d631192a7016f3bc134e7974cdfa74af176f5",
+      "bytes": 20334
     },
     "data/corpus/synthetic/ops_contact_roster.csv": {
       "sha256": "f75b6f304c7bbe1136bc8789a074b88eba5d284fbd096929d438362977a2763e",
@@ -512,6 +524,30 @@
     "data/portfolio/price_history_synthetic.csv": {
       "sha256": "a0032c864bf78be365b5241a2e1df5f4690986567c4e79955c439f00a7e71c8e",
       "bytes": 6791
+    },
+    "data/am/compliance_lists.json": {
+      "sha256": "b403a575eabbf097ed3cab22371be2932f0dad9101fe84361cc740d974316d66",
+      "bytes": 293
+    },
+    "data/am/fund.json": {
+      "sha256": "79f64375999021a83a551219bf8fffd22994287be04286c2e2b24debcebc8b0b",
+      "bytes": 889
+    },
+    "data/am/proposed_trades.csv": {
+      "sha256": "2e03982fdcb66239bddf9e7d5da09edb255a5e4a9bcd33b8a9d756f18eaaaca1",
+      "bytes": 722
+    },
+    "data/am/research_notes.csv": {
+      "sha256": "72adad77a0dcd05beb88a09aa33c8fb8ce625e3d12f4e5e87fad08743d291551",
+      "bytes": 18747
+    },
+    "data/am/workflow_events.csv": {
+      "sha256": "af4668d462f6fa8240f0b59d7b292f1cfef6e1a8557745e7995a94eb99893eec",
+      "bytes": 6965
+    },
+    "config/am_workflows.yaml": {
+      "sha256": "d4178b3271085e279ec88b90d71e439d638c1e7c95542502b00ffd6f2dc83224",
+      "bytes": 11190
     },
     "prompts/rag_answer.yaml": {
       "sha256": "7a6012a7cd4b54a2be6ba38be8e7ec1c48ded1fdfde0952a2afc553098047e51",

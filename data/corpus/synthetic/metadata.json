@@ -698,5 +698,47 @@
     "title": "Harborview Credit Fund holdings report October 2026",
     "doc_type": "portfolio_report",
     "effective_date": "2026-10-31"
+  },
+  "IPS-001_investment_policy_statement.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "IPS-001 Harborview Credit Fund Investment Policy Statement",
+    "doc_id": "ips-001",
+    "doc_type": "policy",
+    "effective_date": "2026-01-15",
+    "workflow": "investment_policy"
+  },
+  "IPS-002_watchlist_distress_review.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "IPS-002 Watch List and Distressed Issuer Review Procedure",
+    "doc_id": "ips-002",
+    "doc_type": "policy",
+    "effective_date": "2026-01-15",
+    "workflow": "distress_review"
+  },
+  "IPS-003_stress_testing_policy.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "IPS-003 Portfolio Stress Testing Policy",
+    "doc_id": "ips-003",
+    "doc_type": "policy",
+    "effective_date": "2026-01-15",
+    "workflow": "stress_testing"
   }
 }

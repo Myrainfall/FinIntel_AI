@@ -1,0 +1,120 @@
+{
+  "n_documents": 115,
+  "classes": {
+    "research_report": 45,
+    "sec_filing": 30,
+    "credit_update": 16,
+    "other": 8,
+    "procedure": 6,
+    "ic_memo": 4,
+    "policy": 3,
+    "sector_note": 3
+  },
+  "protocol": "leave-one-document-out",
+  "majority_baseline_accuracy": 0.391304347826087,
+  "tfidf_logreg": {
+    "accuracy": 0.9478260869565217,
+    "macro_f1": 0.8553427419354838,
+    "errors": [
+      {
+        "doc_id": "op-003",
+        "true": "procedure",
+        "pred": "policy"
+      },
+      {
+        "doc_id": "op-004",
+        "true": "procedure",
+        "pred": "sec_filing"
+      },
+      {
+        "doc_id": "ic-2026-10",
+        "true": "ic_memo",
+        "pred": "sec_filing"
+      },
+      {
+        "doc_id": "ops-roster",
+        "true": "other",
+        "pred": "procedure"
+      },
+      {
+        "doc_id": "ips-002",
+        "true": "policy",
+        "pred": "procedure"
+      },
+      {
+        "doc_id": "cc-watchlist-2026q4",
+        "true": "ic_memo",
+        "pred": "other"
+      }
+    ],
+    "seconds_total": 63.04
+  },
+  "embedding_centroid_bge_small": {
+    "accuracy": 0.8956521739130435,
+    "macro_f1": 0.7480421956016449,
+    "errors": [
+      {
+        "doc_id": "op-002",
+        "true": "procedure",
+        "pred": "policy"
+      },
+      {
+        "doc_id": "op-003",
+        "true": "procedure",
+        "pred": "policy"
+      },
+      {
+        "doc_id": "ic-2026-02",
+        "true": "ic_memo",
+        "pred": "sec_filing"
+      },
+      {
+        "doc_id": "ic-2026-10",
+        "true": "ic_memo",
+        "pred": "research_report"
+      },
+      {
+        "doc_id": "compliance-restricted-list",
+        "true": "other",
+        "pred": "credit_update"
+      },
+      {
+        "doc_id": "vendor-retail-2026",
+        "true": "other",
+        "pred": "policy"
+      },
+      {
+        "doc_id": "ops-roster",
+        "true": "other",
+        "pred": "sec_filing"
+      },
+      {
+        "doc_id": "portfolio-report-2026-10",
+        "true": "other",
+        "pred": "research_report"
+      },
+      {
+        "doc_id": "wall-crossing-2026-11",
+        "true": "other",
+        "pred": "credit_update"
+      },
+      {
+        "doc_id": "broker-airlines-2026-09",
+        "true": "other",
+        "pred": "research_report"
+      },
+      {
+        "doc_id": "client-email-2026-10",
+        "true": "other",
+        "pred": "sec_filing"
+      },
+      {
+        "doc_id": "trade-ideas-2026-10",
+        "true": "other",
+        "pred": "research_report"
+      }
+    ],
+    "seconds_total": 10.78
+  },
+  "note": "Document-level (OPS-001 v1 classified 400-word chunks and reached macro-F1 0.28). Corpus is mostly synthetic and template-generated, so these scores overstate accuracy on real, messier documents."
+}

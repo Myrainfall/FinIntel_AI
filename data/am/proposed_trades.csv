@@ -1,0 +1,15 @@
+trade_id,side,ticker,face_musd,price,expected_status,expected_rule,synthetic
+T01,BUY,MSFT,1.0,95.4,PASS,,True
+T02,BUY,XRX,0.5,81.0,BLOCK,restricted_list,True
+T03,BUY,AMC,0.5,72.5,BLOCK,enhanced_monitoring,True
+T04,BUY,LUMN,0.5,78.0,BLOCK,enhanced_monitoring,True
+T05,BUY,GM,20.0,100.4,BLOCK,issuer_weight,True
+T06,BUY,CVS,3.0,86.0,PASS,,True
+T07,SELL,AMC,3.0,72.5,PASS,,True
+T08,BUY,CCL,15.0,100.8,BLOCK,issuer_weight,True
+T09,BUY,NWL,0.5,96.0,BLOCK,average_rating,True
+T10,BUY,VZ,2.0,96.2,PASS,,True
+T11,SELL,MSFT,50.0,95.4,BLOCK,position_oversold,True
+T12,BUY,AAPL,1.0,99.0,BLOCK,not_in_issuer_universe,True
+T13,SELL,NWL,1.0,96.0,REVIEW,watch_list,True
+T14,BUY,BBWI,5.0,101.5,BLOCK,high_yield_weight,True
