@@ -93,7 +93,7 @@ def synthetic_cre_transactions(n: int = 6000, seed: int = 26) -> pd.DataFrame:
     kinds = rng.choice(list(TYPE_SPREAD_BP), n, p=[0.3, 0.3, 0.2, 0.2])
     metros = rng.choice(METROS, n)
     rows = []
-    for d, k, mt in zip(dates, kinds, metros):
+    for d, k, mt in zip(dates, kinds, metros, strict=True):
         age = float(rng.gamma(2.2, 12))
         occ = float(np.clip(rng.beta(12, 1.3), 0.55, 1.0))
         lease = float(np.clip(rng.gamma(2.5, 2.0), 0.5, 15) if k != "multifamily" else rng.uniform(0.5, 1.5))
