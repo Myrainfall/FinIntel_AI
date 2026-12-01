@@ -2,11 +2,9 @@
 
 Run locally:  uvicorn finintel.api.main:app --port 8000   then open http://localhost:8000
 
-Authentication modes (FININTEL_AUTH_MODE):
-  demo   (default) — the caller picks a demo user via the X-User header; for local development only.
-  entra  — expects an Entra ID access token validated at the ingress (Azure Container Apps built-in
-           authentication / Easy Auth), which forwards the principal in X-MS-CLIENT-PRINCIPAL-NAME;
-           roles are mapped from app roles. Not exercised live in this repository.
+Authentication: demo mode only — the caller picks a demo user via the X-User header (local use).
+A production deployment would put a real identity provider (OIDC/SAML SSO) in front of the app and
+map its group/role claims onto the same role names used by `require()`.
 """
 from __future__ import annotations
 
@@ -31,10 +29,7 @@ from finintel.rag.security import DEMO_USERS, ROLES, User
 
 ROOT = Path(__file__).resolve().parents[2]
 WEB = ROOT / "finintel" / "web" / "static"
-AUTH_MODE = os.environ.get("FININTEL_AUTH_MODE", "demo")
-ENTRA_ROLE_MAP = {"FinIntel.Analyst": "analyst", "FinIntel.PM": "portfolio_manager", "FinIntel.Risk": "risk",
-                  "FinIntel.Compliance": "compliance", "FinIntel.Ops": "operations", "FinIntel.IC": "investment_committee",
-                  "FinIntel.Validator": "model_validator"}
+AUTH_MODE = "demo"
 
 app = FastAPI(title="FinIntel AI", version="0.3.0",
               description="Investment research, portfolio analytics, model risk management and AI governance platform "
@@ -54,13 +49,7 @@ async def timing(request: Request, call_next):
     return resp
 
 
-def current_user(x_user: str | None = Header(default=None), x_ms_client_principal_name: str | None = Header(default=None),
-                 x_ms_client_roles: str | None = Header(default=None)) -> User:
-    if AUTH_MODE == "entra":
-        if not x_ms_client_principal_name:
-            raise HTTPException(401, "missing authenticated principal")
-        roles = [ENTRA_ROLE_MAP[r] for r in (x_ms_client_roles or "").split(",") if r in ENTRA_ROLE_MAP]
-        return User(x_ms_client_principal_name, roles)
+def current_user(x_user: str | None = Header(default=None)) -> User:
     u = DEMO_USERS.get(x_user or "ana.analyst")
     if u is None:
         raise HTTPException(401, "unknown demo user")
@@ -123,11 +112,11 @@ class AskBody(BaseModel):
 @app.post("/api/copilot/ask")
 def copilot_ask(body: AskBody, user: User = Depends(current_user)):
     from finintel.rag.pipeline import RAGConfig, answer
-    if body.generator not in ("extractive", "local_hf", "azure"):
+    if body.generator not in ("extractive", "local_hf"):
         raise HTTPException(400, "unknown generator")
     try:
         return answer(body.question, user, RAGConfig(generator=body.generator, method=body.method, rerank=body.rerank), as_of=body.as_of)
-    except RuntimeError as e:  # e.g. Azure not configured
+    except RuntimeError as e:
         raise HTTPException(503, str(e))
 
 
@@ -291,10 +280,7 @@ def mlops_status(user: User = Depends(current_user)):
             "data_manifest_changed_files": verify_manifest(),
             "prompt": {k: v for k, v in load_prompt("rag_answer").items() if k in ("id", "version", "sha256")},
             "embedding_index": get_index("bge").version, "audit_chain": audit.verify_chain(),
-            "environment": {"name": os.environ.get("FININTEL_ENV", "local"), "auth_mode": AUTH_MODE,
-                            "azure_openai_configured": bool(os.environ.get("AZURE_OPENAI_ENDPOINT")),
-                            "azure_search_configured": bool(os.environ.get("AZURE_SEARCH_ENDPOINT")),
-                            "app_insights_configured": bool(os.environ.get("APPLICATIONINSIGHTS_CONNECTION_STRING"))}}
+            "environment": {"name": os.environ.get("FININTEL_ENV", "local"), "auth_mode": AUTH_MODE}}
 
 
 @app.get("/api/mlops/audit")

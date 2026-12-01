@@ -94,12 +94,6 @@ INVENTORY = [
          intended_use="Classify internal documents by type.", prohibited_use="Not for access-control decisions.",
          methodology="TF-IDF + logistic regression.", vendor=None, exposure=1, purpose=1, inherent_risk=2, status="in_development",
          dependencies=[], artifacts=["finintel/ops/workflows.py"]),
-    dict(model_id="GA-005", name="Azure OpenAI chat deployment (configured, not deployed)", version="n/a", model_class="Third-party generative AI",
-         sr26_2_scope="Out of scope - separate AI governance", scope_rationale="Generative model; third-party.",
-         owner="head.investment.ops", developer="Microsoft / OpenAI (third party)", business_use="Optional generator for GA-001",
-         intended_use="Answer synthesis from retrieved sources.", prohibited_use="Not enabled until evaluated against release gates.",
-         methodology="Proprietary LLM via Azure OpenAI v1 API.", vendor="Microsoft Azure", exposure=3, purpose=2, inherent_risk=5,
-         status="proposed", dependencies=[], artifacts=["finintel/llm/providers.py"]),
 ]
 
 

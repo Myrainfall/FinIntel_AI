@@ -7,8 +7,8 @@
    (`artifacts/**`, `docs/models/*` are generated). If a run fails or a target is missed, report it.
 3. **Do not tune test sets to hit targets.** Ground truth (`data/eval/rag_ground_truth.yaml`) and thresholds
    (`config/release_gates.yaml`) change only with a documented reason in `docs/TECHNICAL_DECISIONS.md`.
-4. **Status labels matter:** "implemented & tested locally" vs "configured integration" (mocked HTTP only) vs
-   "authored, not deployed". No Azure resource has been provisioned; do not claim otherwise.
+4. **Local-only scope.** The owner dropped Azure on 2026-12-01 (no Azure account). Do not add cloud
+   integrations or claim any deployment; everything runs locally (optionally in the Docker image).
 5. **No billable cloud resources** without the owner's explicit authorisation. No secrets in git.
 6. **Financial calculations are deterministic Python.** LLMs retrieve, quote and explain; they never compute.
 7. **SR 26-2** is the active MRM reference (SR 11-7 is superseded). Generative/agentic AI is outside SR 26-2

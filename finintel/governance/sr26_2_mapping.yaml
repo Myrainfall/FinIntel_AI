@@ -21,7 +21,7 @@ mappings:
   - id: M02
     section: "II. Purpose and Scope — footnote 3 (generative and agentic AI)"
     quote: "Generative AI and agentic AI models are novel and rapidly evolving. As such, they are not within the scope of this guidance."
-    implementation: "GA-001 (RAG copilot), GA-004 (LoRA model) and GA-005 (Azure OpenAI) are flagged 'Out of scope - separate AI governance' and evaluated by the GenAI evaluation harness and release gates instead of SR 26-2 validation."
+    implementation: "GA-001 (RAG copilot) and GA-004 (LoRA model) are flagged 'Out of scope - separate AI governance' and evaluated by the GenAI evaluation harness and release gates instead of SR 26-2 validation."
     evidence: ["finintel/governance/seed.py::INVENTORY", "finintel/genai_eval/rag_eval.py", "config/release_gates.yaml"]
     gaps: "Treatment of non-generative components inside a GenAI system (embedding model GA-002, reranker GA-003) is a judgement call; recorded explicitly."
   - id: M03
@@ -117,7 +117,7 @@ mappings:
   - id: M18
     section: "VII. Vendor and Other Third-Party Products"
     quote: "Sound practice includes developing an understanding of the vendor model, including its conceptual soundness, design, development data, and performance ... conducting ongoing monitoring and outcome analysis"
-    implementation: "Third-party models (GA-002 embeddings, GA-003 reranker, Qwen base, Azure OpenAI) inventoried with vendor, licence and pinned revision; their performance is measured in our own retrieval and extraction evaluations."
+    implementation: "Third-party models (GA-002 embeddings, GA-003 reranker, Qwen base model) inventoried with vendor, licence and pinned revision; their performance is measured in our own retrieval and extraction evaluations."
     evidence: ["finintel/governance/seed.py (GA-002, GA-003, GA-005)", "artifacts/eval/retrieval_comparison.json"]
     gaps: "No vendor due-diligence questionnaire or contract review; development data of third-party models not independently assessed."
   - id: M19

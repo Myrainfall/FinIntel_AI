@@ -1,9 +1,9 @@
 """Tamper-evident audit trail (Modules D / H).
 
 Append-only JSONL where every record carries the SHA-256 of the previous record
-(hash chain). Editing or deleting any historical line breaks verify_chain(). In Azure the
-same events are also emitted to Application Insights / Log Analytics (see azure/clients.py);
-an immutable (WORM) Blob container is the production store.
+(hash chain). Editing or deleting any historical line breaks verify_chain(). In production
+the same events would also go to a central log platform, with an immutable (WORM) store as the
+system of record.
 """
 from __future__ import annotations
 

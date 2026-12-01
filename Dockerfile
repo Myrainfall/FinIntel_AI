@@ -1,5 +1,5 @@
 # FinIntel AI API + UI. CPU-only image. Model weights are downloaded at build time so the
-# container runs offline (no outbound calls at runtime except configured Azure endpoints).
+# container runs fully offline (no outbound calls at runtime).
 FROM python:3.13-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HF_HOME=/opt/hf MLFLOW_DISABLE_AGENT_HINT=1
 WORKDIR /app

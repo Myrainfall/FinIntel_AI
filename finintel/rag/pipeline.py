@@ -39,7 +39,7 @@ class RAGConfig:
     method: str = "hybrid"
     k: int = 6
     rerank: bool = True
-    generator: str = "extractive"  # extractive | local_hf | azure
+    generator: str = "extractive"  # extractive | local_hf
     embedder: str = "bge"
     abstain_threshold: float = ABSTAIN_THRESHOLD
 

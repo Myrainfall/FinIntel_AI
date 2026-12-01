@@ -5,8 +5,8 @@ Parsers keep a *locator* for every passage so answers can cite evidence precisel
   DOCX -> section heading ("§ 3. Escalation") via python-docx
   CSV  -> row range ("rows 1-10")
   MD   -> "## " section heading           (SEC 10-K excerpts, vendor notes)
-Azure AI Document Intelligence is the production alternative for layout-aware PDF parsing
-(finintel/azure/clients.py); the local parsers are the zero-cost development mode.
+A layout-aware OCR/parsing service would be the production upgrade for scanned or complex PDFs;
+the local parsers are sufficient for the text-based documents used here.
 """
 from __future__ import annotations
 

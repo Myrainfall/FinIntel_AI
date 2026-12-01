@@ -1,6 +1,6 @@
 # Demo script (≈10 minutes)
 
-Start: `make run` → http://localhost:8000. User selector is top-right (demo authentication; Entra ID in Azure).
+Start: `make run` → http://localhost:8000. User selector is top-right (demo authentication).
 
 ## 0. Framing (30 s)
 "One integrated platform for a fictional asset manager. Public SEC data and real 10-K text; everything internal is
@@ -45,6 +45,5 @@ Procedure summaries + extracted rules; exception engine (recall 10% → 100% on 
 classifier negative result (macro-F1 0.28). Switch to `pat.pm` to generate the IC memo draft.
 
 ## Close
-"Everything runs locally for free; the Azure path is coded and specified in Bicep but not deployed without
-authorisation. What I'd do next with real data: default labels from 8-K bankruptcy filings, Azure AI Search for the
-index, and a stronger judge model calibrated against human labels."
+"Everything runs locally for free. What I'd do next with real data: default labels from 8-K bankruptcy filings,
+a held-out evaluation set reviewed by humans, and a stronger judge model calibrated against human labels."

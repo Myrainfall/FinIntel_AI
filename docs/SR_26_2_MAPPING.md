@@ -30,7 +30,7 @@ Every quote below is verified against the downloaded official text by `tests/tes
 
 > Generative AI and agentic AI models are novel and rapidly evolving. As such, they are not within the scope of this guidance.
 
-**Implementation:** GA-001 (RAG copilot), GA-004 (LoRA model) and GA-005 (Azure OpenAI) are flagged 'Out of scope - separate AI governance' and evaluated by the GenAI evaluation harness and release gates instead of SR 26-2 validation.
+**Implementation:** GA-001 (RAG copilot) and GA-004 (LoRA model) are flagged 'Out of scope - separate AI governance' and evaluated by the GenAI evaluation harness and release gates instead of SR 26-2 validation.
 
 **Evidence:** `finintel/governance/seed.py::INVENTORY`, `finintel/genai_eval/rag_eval.py`, `config/release_gates.yaml`
 
@@ -190,7 +190,7 @@ Every quote below is verified against the downloaded official text by `tests/tes
 
 > Sound practice includes developing an understanding of the vendor model, including its conceptual soundness, design, development data, and performance ... conducting ongoing monitoring and outcome analysis
 
-**Implementation:** Third-party models (GA-002 embeddings, GA-003 reranker, Qwen base, Azure OpenAI) inventoried with vendor, licence and pinned revision; their performance is measured in our own retrieval and extraction evaluations.
+**Implementation:** Third-party models (GA-002 embeddings, GA-003 reranker, Qwen base model) inventoried with vendor, licence and pinned revision; their performance is measured in our own retrieval and extraction evaluations.
 
 **Evidence:** `finintel/governance/seed.py (GA-002, GA-003, GA-005)`, `artifacts/eval/retrieval_comparison.json`
 

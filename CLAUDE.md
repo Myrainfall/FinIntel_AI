@@ -6,7 +6,8 @@ Read `AGENTS.md` first — its rules apply to Claude. Then `docs/PROJECT_STATUS.
 - App: `finintel/api/main.py` (FastAPI) + `finintel/web/static/` (UI). Run: `make run` → http://localhost:8000
 - Quant: `finintel/quant/` · Validation: `finintel/validation/` · Governance: `finintel/governance/`
 - RAG: `finintel/rag/` · Evaluation: `finintel/genai_eval/` · Fine-tuning: `finintel/finetune/`
-- Portfolio: `finintel/portfolio/` · Ops: `finintel/ops/` · MLOps: `finintel/mlops/` · Azure: `finintel/azure/`, `infra/bicep/`
+- Portfolio: `finintel/portfolio/` · Ops: `finintel/ops/` · MLOps: `finintel/mlops/`
+- Scope: local-only. Azure was dropped by the owner on 2026-12-01 (no Azure account); do not add cloud code.
 
 ## Conventions
 - Python 3.13, CPU only. Models cached under `~/.cache/huggingface` (bge-small, MiniLM cross-encoder, Qwen2.5-0.5B).

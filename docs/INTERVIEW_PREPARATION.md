@@ -34,7 +34,7 @@ against pre-declared criteria, including where it fell short."
 7. Is a deterministic rules engine a model under SR 26-2? (03)
 8. How do you version prompts and embeddings? (07)
 9. Prompt engineering vs fine-tuning — when is each worth it? (05)
-10. How would you deploy this on Azure with no keys anywhere? (07)
+10. How would you take this from a single machine to production — identity, secrets, logging, rollback? (07)
 
 ## Advanced bank (failure analysis from this repo)
 1. Your OOT calibration ratio is 1.94×. Diagnose and remediate; what use restrictions apply meanwhile? (03)
@@ -52,7 +52,7 @@ against pre-declared criteria, including where it fell short."
 - How does the firm currently separate MRM for traditional models from AI governance for GenAI tools?
 - Where do RAG systems sit today: pilot, production, or blocked by evaluation/access-control concerns?
 - What document estates matter most (research, IC memos, operational procedures), and how are entitlements modelled?
-- Is the Azure stack AI Search + Azure OpenAI, or Foundry-based agents?
+- Which cloud and model platform do the AI teams use, and how are model and prompt changes promoted?
 
 ## Evidence-based resume bullet suggestions
 Not written to any resume (per instructions). Suggestions are listed in `docs/PROJECT_STATUS.md` → "Verified

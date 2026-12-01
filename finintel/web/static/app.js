@@ -32,7 +32,7 @@ async function copilot() {
   <div class="sub">Hybrid retrieval (BM25 + dense embeddings, RRF) with cross-encoder reranking over documents you are entitled to. Answers quote and cite sources or abstain.</div>
   <div class="card"><textarea id="q">What are the principal credit risks for AMC Entertainment?</textarea>
   <div class="row"><label>As-of date <input type="date" id="asof"></label>
-  <label>Generator <select id="gen"><option value="extractive">Extractive (deterministic, free)</option><option value="local_hf">Local Qwen2.5-0.5B (slow)</option><option value="azure">Azure OpenAI (if configured)</option></select></label>
+  <label>Generator <select id="gen"><option value="extractive">Extractive (deterministic, free)</option><option value="local_hf">Local Qwen2.5-0.5B (slow)</option></select></label>
   <button id="ask">Ask</button></div>
   <div class="chips" id="examples"></div></div><div id="ans"></div>
   <h3>Research alerts — issuers requiring additional research</h3><div class="card" id="alerts">Loading…</div>`;
@@ -152,7 +152,7 @@ async function aigov() {
 async function mlops() {
   loading("MLOps status");
   const d = await api("/api/mlops/status");
-  main.innerHTML = `<h2>MLOps / LLMOps Monitoring</h2><div class="sub">Environment: ${esc(d.environment.name)} · auth ${esc(d.environment.auth_mode)} · Azure OpenAI configured: ${d.environment.azure_openai_configured} · Azure AI Search configured: ${d.environment.azure_search_configured} · App Insights configured: ${d.environment.app_insights_configured}</div>
+  main.innerHTML = `<h2>MLOps / LLMOps Monitoring</h2><div class="sub">Environment: ${esc(d.environment.name)} · auth ${esc(d.environment.auth_mode)} · runs fully locally, no cloud services</div>
   ${kpis([["Release gate", st(d.release_gate.pass ? "pass" : "fail")], ["Champion", esc(d.registry.champion)], ["Drift status", st(d.drift.status)], ["Score PSI", num(d.drift.score_psi)], ["Audit chain", st(d.audit_chain.ok ? "OK" : "BREACH") + " " + d.audit_chain.records], ["Changed data files", d.data_manifest_changed_files.length]])}
   <h3>Release gates</h3><div class="card">${table(d.release_gate.checks, [["check", "Check"], ["value", "Value", (v) => (typeof v === "number" ? num(v) : esc(v))], ["op", "Op"], ["threshold", "Threshold"], ["pass", "Result", (v) => st(v ? "pass" : "fail")]])}</div>
   <div class="two"><div class="card"><h3>Feature drift (PSI) — ${esc(d.drift.current)} vs ${esc(d.drift.reference)}</h3>${table(Object.entries(d.drift.feature_psi).map(([f, v]) => ({ f, v, s: v > 0.25 ? "ALERT" : v > 0.1 ? "WATCH" : "STABLE" })), [["f", "Feature"], ["v", "PSI", num, "n"], ["s", "Status", st]])}</div>
@@ -194,6 +194,6 @@ $("#nav").onclick = (e) => { if (e.target.dataset.s) show(e.target.dataset.s); }
   const me = await api("/api/me");
   $("#user").innerHTML = Object.entries(me.demo_users).map(([u, r]) => `<option value="${u}" ${u === USER ? "selected" : ""}>${u} (${r.join(", ")})</option>`).join("");
   $("#user").onchange = (e) => { USER = e.target.value; localStorage.setItem("fi_user", USER); show(location.hash.slice(1) || "copilot"); };
-  $("#envbadge").textContent = me.auth_mode === "demo" ? "LOCAL · DEMO AUTH" : "ENTRA ID";
+  $("#envbadge").textContent = "LOCAL · DEMO AUTH";
   show(location.hash.slice(1) || "copilot");
 })();

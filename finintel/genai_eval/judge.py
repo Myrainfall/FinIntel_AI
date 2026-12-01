@@ -13,7 +13,8 @@ order consistency (same verdict under both orders), and agreement with the deter
 token-containment checker used in rag_eval.py.
 
 Judge: Qwen2.5-0.5B-Instruct running locally (free). A 0.5B judge is deliberately weak; the
-point is to demonstrate how judge validity is tested. Swap in Azure OpenAI with --judge azure.
+point is to demonstrate how judge validity is tested; a stronger judge can be plugged in via
+llm/providers.py.
 """
 from __future__ import annotations
 

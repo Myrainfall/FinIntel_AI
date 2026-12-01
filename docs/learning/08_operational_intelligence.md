@@ -18,7 +18,7 @@ where rules are impractical (classification), and generation only drafts text th
   so chunks of one document never appear in both train and test.
 
 ## 4. Alternatives
-LLM zero-shot classification; layout-aware extraction with Azure Document Intelligence custom models; process
+LLM zero-shot classification; layout-aware document-AI extraction models; process
 mining on OMS logs; anomaly detection for unknown exception types.
 
 ## 5. Evaluation (measured)
