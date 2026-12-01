@@ -111,16 +111,53 @@ async function quant() {
 }
 
 // ------------------------------------------------------------------ 4. Fine-tuning
+function lossChart(log) {
+  // Inline SVG of training loss (every step) and validation loss (every evaluation).
+  const tr = log.filter((x) => x.train_loss != null), va = log.filter((x) => x.val_loss != null);
+  if (!tr.length) return "<p class='muted'>No training log.</p>";
+  const W = 640, H = 200, P = 30, maxS = Math.max(...log.map((x) => x.step)), maxL = Math.max(...tr.map((x) => x.train_loss), ...va.map((x) => x.val_loss));
+  const X = (s) => P + (W - 2 * P) * s / maxS, Y = (l) => H - P - (H - 2 * P) * Math.log1p(l * 20) / Math.log1p(maxL * 20);
+  const line = (pts, k, c) => `<polyline fill="none" stroke="${c}" stroke-width="1.6" points="${pts.map((x) => `${X(x.step).toFixed(1)},${Y(x[k]).toFixed(1)}`).join(" ")}"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;background:#fff;border:1px solid #ddd">
+    ${line(tr, "train_loss", "#5b8def")}${line(va, "val_loss", "#d9534f")}
+    ${va.map((x) => `<circle cx="${X(x.step)}" cy="${Y(x.val_loss)}" r="2.5" fill="#d9534f"/>`).join("")}
+    <text x="${P}" y="14" font-size="11">loss (log scale) — blue: train (per step), red: validation · x: optimizer step (0–${maxS})</text></svg>`;
+}
+
 async function finetune() {
   loading("fine-tuning results");
-  const d = await api("/api/finetune/results");
-  const r = d.results;
-  const fields = ["json_valid_rate", "issuer_accuracy", "risk_category_accuracy", "risk_severity_accuracy", "financial_driver_accuracy", "direction_accuracy", "evidence_token_f1", "all_fields_exact", "macro_field_accuracy", "seconds_per_example"];
-  main.innerHTML = `<h2>Fine-tuning Laboratory — structured risk extraction</h2><div class="sub">Qwen2.5-0.5B-Instruct (Apache-2.0) + LoRA (PEFT), CPU training on synthetic, template-disjoint data. Comparison: base model, prompt-engineered base model, fine-tuned model.</div>
-  <div class="card"><b>Dataset:</b> ${esc(JSON.stringify(d.dataset_card?.counts))} · near-duplicates removed: ${esc(JSON.stringify(d.dataset_card?.leakage))}<br><span class="muted">${esc(d.dataset_card?.note || "")}</span></div>
-  ${d.train_meta ? `<div class="card"><b>Training:</b> rank ${d.train_meta.lora_rank}, lr ${d.train_meta.lr}, epochs ${d.train_meta.epochs}, trainable params ${d.train_meta.trainable_params.toLocaleString()} (${num(d.train_meta.trainable_pct, 2)}%), ${num(d.train_meta.train_seconds / 60, 1)} min on CPU.<br>Validation loss: ${d.train_meta.log.filter((x) => x.val_loss != null).map((x) => `step ${x.step}: ${num(x.val_loss, 4)}`).join(" → ")}</div>` : "<div class='warnbox'>Training artifacts not present.</div>"}
-  ${r ? `<h3>Held-out test results (n=${Object.values(r)[0].n})</h3><div class="card">${table(fields.map((f) => ({ f, ...Object.fromEntries(Object.entries(r).map(([k, v]) => [k, v[f]])) })), [["f", "Metric"], ...Object.keys(r).map((k) => [k, k, (v) => num(v, 3), "n"])])}</div>
-  <h3>Sample outputs</h3>${Object.entries(r).map(([k, v]) => `<div class="card"><b>${esc(k)}</b><pre>${esc(v.sample_outputs.map((s) => "TEXT: " + s.text + "\nOUTPUT: " + s.raw_output).join("\n\n"))}</pre></div>`).join("")}` : "<div class='warnbox'>Evaluation results not yet available.</div>"}`;
+  const [d, v1] = await Promise.all([api("/api/finetune/v2"), api("/api/finetune/results")]);
+  const R = d.results || {}, sys = R.systems || {}, card = d.dataset_card || {}, lora = d.runs?.lora_r16 || {};
+  const mc = lora.model_card || {};
+  const names = { base_minimal: "1 Base, minimal prompt", base_engineered: "2 Base, engineered prompt", base_fewshot: "3 Base, few-shot (3)", ft_lora: "4 LoRA fine-tuned", ft_qlora: "4b QLoRA fine-tuned" };
+  const rowsFor = (split) => Object.entries(sys[split] || {}).sort().map(([k, x]) => ({ k: names[k] || k, ...x.metrics, p: x.metrics.item.precision, r: x.metrics.item.recall, f1: x.metrics.item.f1, f1all: x.metrics.item_all_fields.f1, spd: x.throughput.seconds_per_doc_batched, tok: x.throughput.mean_input_tokens }));
+  const cols = [["k", "System"], ["schema_valid_rate", "Schema valid", pct, "n"], ["exact_match", "Exact match", pct, "n"], ["p", "Item P", num, "n"], ["r", "Item R", num, "n"], ["f1", "Item F1", num, "n"], ["f1all", "F1 all fields", num, "n"], ["extraction_accuracy", "Extraction acc.", num, "n"], ["groundedness", "Grounded", pct, "n"], ["hallucination_rate", "Halluc.", pct, "n"], ["false_risk_rate_on_negative_docs", "False risk on no-risk docs", pct, "n"], ["spd", "s/doc", (x) => num(x, 2), "n"], ["tok", "Prompt tokens", (x) => num(x, 0), "n"]];
+  const rag = R.rag, bench = R.bench || {}, fg = R.forgetting || {}, dec = d.decision;
+  main.innerHTML = `<h2>Fine-tuning Laboratory — structured financial-risk extraction (v2)</h2>
+  <div class="sub">Qwen2.5-0.5B-Instruct (Apache-2.0) fine-tuned with LoRA / QLoRA (PEFT) on CPU. Training data are <b>synthetic</b>; the real-text test set is verbatim SEC 10-K excerpts annotated by one annotator (AI-assisted, pending human review) and used <b>only</b> for testing.</div>
+  ${dec ? `<div class="card"><b>Decision:</b> ${esc(dec.decision)}<br><span class="muted">${esc(dec.rationale)}</span></div>` : ""}
+  <div class="card"><h3>Try it — extract risks</h3><textarea id="xtext">Excerpt from a credit note on Ridgeview Logistics. Net debt to EBITDA at Ridgeview Logistics rose sharply to 4.9x in 2025 from 3.6x. The company opened 12 new depots. Variable-rate borrowings represented 46.0% of its total debt at the end of 2025.</textarea>
+  <div class="row"><button id="xrun">Extract from text</button> <input id="xq" style="flex:1" value="American Airlines interest rate risks"> <button id="xrag">Retrieve + extract (RAG)</button></div>
+  <div id="xout" class="muted">${d.extractor_available ? "Model loads on first request (~10 s)." : "Fine-tuned adapter not present on this server (run make finetune-v2)."}</div></div>
+  <h3>Data</h3><div class="card">${table(Object.entries(card.splits || {}).map(([k, x]) => ({ k, ...x })), [["k", "Split"], ["docs", "Passages", null, "n"], ["items", "Risk items", null, "n"], ["docs_without_risk", "No-risk passages", null, "n"], ["mean_words", "Mean words", null, "n"]])}
+  <p class="muted">Separation: ${esc(Object.values(card.separation || {}).join(" · "))}. De-duplication: ${esc(JSON.stringify(card.dedup || {}))}</p></div>
+  <h3>Training (${esc(mc.version || "")}, ${esc(mc.method || "")})</h3><div class="card">${lossChart(lora.log || [])}
+  <p>Trainable parameters ${(mc.trainable_params || 0).toLocaleString()} (${num(mc.trainable_pct, 2)}%), ${mc.optimizer_steps} steps, ${num((mc.train_seconds || 0) / 60, 1)} min on 4 CPU threads, peak RSS ${num((mc.peak_rss_mb || 0) / 1024, 1)} GB. Selected checkpoint ${esc(mc.selected_checkpoint)} (lowest validation loss ${num(mc.selected_val_loss, 4)}).</p></div>
+  ${["test", "real_test", "train_sample"].filter((s) => sys[s]).map((s) => `<h3>${s === "test" ? "Synthetic test (unseen templates and issuers)" : s === "real_test" ? "Real SEC 10-K passages (domain shift)" : "Training sample (memorisation check)"}</h3><div class="card">${table(rowsFor(s), cols)}</div>`).join("") || "<div class='warnbox'>Evaluation not yet run.</div>"}
+  ${rag ? `<h3>Fine-tuned model + RAG (real passages, analyst question → retrieval → extraction)</h3><div class="card">${kpis([["Item recall", num(rag.metrics.item_recall)], ["Precision vs annotated", num(rag.metrics.item_precision_vs_annotated)], ["Gold evidence retrieved", pct(rag.metrics.gold_evidence_retrieved_rate)], ["Ungrounded items dropped", rag.metrics.items_dropped_as_ungrounded], ["Retrieval s/query", num(rag.latency.retrieval_seconds_per_query, 2)], ["Extraction s/query", num(rag.latency.extraction_seconds_per_query, 2)]])}<p class="muted">${esc(rag.note)}</p></div>` : ""}
+  ${Object.keys(bench).length ? `<h3>Inference benchmark</h3><div class="card">${table(Object.entries(bench).filter(([k]) => !k.startsWith("_")).map(([k, x]) => ({ k, ...x })), [["k", "Variant"], ["param_memory_mb", "Param MB", (x) => num(x, 0), "n"], ["latency_p50_s", "p50 s", (x) => num(x, 2), "n"], ["latency_p95_s", "p95 s", (x) => num(x, 2), "n"], ["output_tokens_per_second_batch1", "tok/s", (x) => num(x, 1), "n"], ["batched_seconds_per_doc", "Batched s/doc", (x) => num(x, 2), "n"], ["item_f1_on_subset", "Item F1", num, "n"]])}<p class="muted">${esc(bench._note)}</p></div>` : ""}
+  ${fg.base ? `<h3>Catastrophic forgetting probe</h3><div class="card">${table(["base", "lora"].map((k) => ({ k, ...fg[k] })), [["k", "Model"], ["general_probe_accuracy", "General questions", pct, "n"], ["general_text_perplexity", "General-text perplexity", (x) => num(x, 2), "n"], ["answers_in_risk_schema", "Answers in risk JSON", null, "n"]])}<p class="muted">${esc(fg._note)}</p></div>` : ""}
+  <details><summary>v1 experiment (single-risk, template data)</summary><div class="card">${v1.results ? table(Object.entries(v1.results).map(([k, x]) => ({ k, ...x })), [["k", "System"], ["json_valid_rate", "JSON valid", pct, "n"], ["macro_field_accuracy", "Macro field acc.", num, "n"], ["all_fields_exact", "All fields exact", num, "n"], ["seconds_per_example", "s/example", (x) => num(x, 2), "n"]]) : ""}</div></details>`;
+  const show = (x) => {
+    if (!x.available) return ($("#xout").innerHTML = `<div class="warnbox">${esc(x.reason)}</div>`);
+    if (x.blocked) return ($("#xout").innerHTML = `<div class="warnbox">Request blocked (prompt-injection pattern); logged.</div>`);
+    $("#xout").innerHTML = `${table(x.risks, [["category", "Category"], ["driver", "Driver"], ["direction", "Direction", st], ["severity", "Severity", st], ["values", "Values", (v) => esc((v || []).join(", "))], ["evidence", "Evidence (verified in source)"], ["source", "Src", null, "n"]])}
+      ${x.rejected_ungrounded?.length ? `<div class="warnbox">${x.rejected_ungrounded.length} item(s) rejected: evidence or numbers not found in the source.</div>` : ""}
+      ${x.sources ? `<p class="muted">Sources: ${x.sources.map((s) => `[${s.n}] ${esc(s.title)} ${esc(s.locator)}`).join("; ")}</p>` : ""}
+      <p class="muted">${x.schema_valid === false ? "Schema errors: " + esc(x.schema_errors.join("; ")) + " · " : ""}latency ${num(x.latency_s, 2)} s</p>`;
+  };
+  $("#xrun").onclick = async () => { $("#xout").textContent = "Extracting…"; try { show(await api("/api/extract", { method: "POST", body: JSON.stringify({ text: $("#xtext").value }) })); } catch (e) { $("#xout").innerHTML = `<div class="warnbox">${esc(e.message)}</div>`; } };
+  $("#xrag").onclick = async () => { $("#xout").textContent = "Retrieving and extracting…"; try { show(await api("/api/extract", { method: "POST", body: JSON.stringify({ question: $("#xq").value }) })); } catch (e) { $("#xout").innerHTML = `<div class="warnbox">${esc(e.message)}</div>`; } };
 }
 
 // ------------------------------------------------------------------ 5. MRM

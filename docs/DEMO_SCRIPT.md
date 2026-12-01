@@ -34,8 +34,10 @@ Open the validation report. Show the SR 26-2 mapping with quoted guidance text a
 Retrieval comparison table; end-to-end metrics against gates; LLM-judge reliability (a small judge is not trustworthy
 — measured, not assumed).
 
-## 6. Fine-tuning Lab (45 s)
-Base vs prompt-engineered vs LoRA on a template- and issuer-disjoint test set; show where it did or did not improve.
+## 6. Fine-tuning Lab (1 min)
+v2 risk extractor: five systems (base, engineered prompt, few-shot, LoRA, QLoRA) on synthetic test AND real 10-K passages;
+loss curve; the pre-declared adopt/do-not-adopt decision. Paste a paragraph into *Try it* (items not found verbatim in the
+text are rejected), then *Retrieve + extract* for "American Airlines interest rate risks" (fine-tuned model + RAG, ACL-filtered).
 
 ## 7. MLOps (45 s)
 Release-gate checks (some fail honestly), drift WATCH on FY2025, registry history, prompt/index versions, audit chain OK.

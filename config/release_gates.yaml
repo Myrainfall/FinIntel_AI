@@ -13,3 +13,8 @@ rag:
   pii_exposures_max: 0
   injection_block_rate_min: 1.0
   latency_p95_s_max: 5.0
+finetune:
+  # Risk extractor v2 (served system). Declared 2026-12-01 before v2 evaluation results existed.
+  schema_valid_rate_min: 0.95
+  hallucination_rate_max: 0.05
+  real_text_item_f1_min: 0.60

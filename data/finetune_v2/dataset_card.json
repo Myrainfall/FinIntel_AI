@@ -1,0 +1,178 @@
+{
+  "name": "finintel-risk-extraction-v2",
+  "created_by": "finintel/finetune/data_v2.py",
+  "seed": 2026,
+  "guidelines": "docs/finetune/ANNOTATION_GUIDELINES.md",
+  "splits": {
+    "train": {
+      "docs": 560,
+      "items": 796,
+      "docs_without_risk": 84,
+      "items_per_doc": {
+        "0": 84,
+        "1": 245,
+        "2": 142,
+        "3": 89
+      },
+      "categories": {
+        "demand": 91,
+        "profitability": 84,
+        "commodity": 101,
+        "interest_rate": 78,
+        "refinancing": 78,
+        "currency": 68,
+        "legal_regulatory": 74,
+        "operational": 72,
+        "liquidity": 70,
+        "leverage": 80
+      },
+      "directions": {
+        "improving": 181,
+        "deteriorating": 282,
+        "exposure": 253,
+        "stable": 80
+      },
+      "severities": {
+        "low": 383,
+        "high": 239,
+        "medium": 174
+      },
+      "mean_words": 48.2
+    },
+    "validation": {
+      "docs": 80,
+      "items": 112,
+      "docs_without_risk": 7,
+      "items_per_doc": {
+        "0": 7,
+        "1": 43,
+        "2": 21,
+        "3": 9
+      },
+      "categories": {
+        "operational": 13,
+        "commodity": 14,
+        "liquidity": 12,
+        "refinancing": 7,
+        "demand": 7,
+        "currency": 14,
+        "leverage": 15,
+        "profitability": 9,
+        "interest_rate": 12,
+        "legal_regulatory": 9
+      },
+      "directions": {
+        "exposure": 32,
+        "stable": 12,
+        "deteriorating": 48,
+        "improving": 20
+      },
+      "severities": {
+        "high": 36,
+        "low": 53,
+        "medium": 23
+      },
+      "mean_words": 44.2
+    },
+    "test": {
+      "docs": 120,
+      "items": 190,
+      "docs_without_risk": 18,
+      "items_per_doc": {
+        "0": 18,
+        "1": 39,
+        "2": 38,
+        "3": 25
+      },
+      "categories": {
+        "liquidity": 17,
+        "currency": 20,
+        "profitability": 22,
+        "refinancing": 23,
+        "leverage": 16,
+        "operational": 14,
+        "commodity": 27,
+        "legal_regulatory": 17,
+        "demand": 21,
+        "interest_rate": 13
+      },
+      "directions": {
+        "improving": 34,
+        "stable": 19,
+        "exposure": 59,
+        "deteriorating": 78
+      },
+      "severities": {
+        "low": 89,
+        "medium": 51,
+        "high": 50
+      },
+      "mean_words": 51.9
+    },
+    "real_test": {
+      "docs": 42,
+      "items": 42,
+      "docs_without_risk": 8,
+      "items_per_doc": {
+        "0": 8,
+        "1": 26,
+        "2": 8
+      },
+      "categories": {
+        "interest_rate": 6,
+        "liquidity": 5,
+        "leverage": 6,
+        "profitability": 5,
+        "operational": 6,
+        "demand": 9,
+        "refinancing": 3,
+        "commodity": 1,
+        "currency": 1
+      },
+      "directions": {
+        "exposure": 17,
+        "deteriorating": 11,
+        "improving": 13,
+        "stable": 1
+      },
+      "severities": {
+        "high": 7,
+        "medium": 16,
+        "low": 19
+      },
+      "mean_words": 84.2
+    }
+  },
+  "dedup": {
+    "train": {
+      "generated": 560,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 0
+    },
+    "validation": {
+      "generated": 80,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 0
+    },
+    "test": {
+      "generated": 120,
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 0
+    },
+    "issuer_overlap": {
+      "train_test": 0,
+      "train_validation": 0
+    }
+  },
+  "real_test_label_errors": [],
+  "separation": {
+    "templates": "change templates 0-3 train, 4 validation, 5 test; exposure templates 0/1/2 -> train/validation/test, per category",
+    "issuers": "disjoint name pools",
+    "distractors": "disjoint pools (index % 5)",
+    "real_test": "public SEC 10-K excerpts; test only; never used for training or selection"
+  },
+  "provenance": {
+    "synthetic": "SYNTHETIC passages and labels (generator). Fictional issuers.",
+    "real_test": "Verbatim excerpts of public SEC EDGAR 10-K filings; labels hand-annotated (AI-assisted), PENDING HUMAN REVIEW."
+  }
+}

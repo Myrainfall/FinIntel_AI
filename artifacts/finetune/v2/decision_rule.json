@@ -1,0 +1,14 @@
+{
+  "declared_at_utc": "2026-12-01T12:50:52Z",
+  "declared_before": "any v2 evaluation output existed (training step 3 of 140 running)",
+  "question": "Does fine-tuning add enough value over prompting to justify its complexity?",
+  "best_prompting_baseline": "the better of base_engineered and base_fewshot on each metric set (chosen per split by item F1)",
+  "adopt_fine_tuned_as_default_if_all": [
+    "real_test item F1 >= best prompting item F1 + 0.05 (real text is what users will send)",
+    "synthetic test item F1 >= best prompting item F1 + 0.05",
+    "schema_valid_rate >= 0.95 and hallucination_rate <= 0.05 on both test sets",
+    "batched seconds per document <= best prompting baseline (fine-tuning must not cost more to serve)"
+  ],
+  "otherwise": "keep the best prompting system as default; keep the adapter as an experimental option",
+  "notes": "QLoRA is adopted over LoRA only if its real_test item F1 is within 0.02 of LoRA. RAG+FT is recommended for question-driven use only if its item recall on real positives is >= 0.8x the oracle-passage recall."
+}

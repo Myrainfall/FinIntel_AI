@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-01T04:20:19+00:00",
+  "generated_utc": "2026-12-01T12:57:15+00:00",
   "files": {
     "data/processed/fundamentals_panel.csv": {
       "sha256": "4e71529592d70dd031f63f374bcde462664e7d6d740eafa98ac6836a17ce77de",
@@ -472,6 +472,22 @@
     "data/finetune/validation.jsonl": {
       "sha256": "28f7a1b3e2b55b9c4fceb5340c87285bc0c14087d5dd957712b78492ccadd7bb",
       "bytes": 32104
+    },
+    "data/finetune_v2/real_test.jsonl": {
+      "sha256": "b3d75b117d270f9ae8c720ffbf0f24b6ccf1208340428a17aca5b68b1fc24ce6",
+      "bytes": 55140
+    },
+    "data/finetune_v2/test.jsonl": {
+      "sha256": "f39e5dbd8afd822596e6c81d90231e41e122d777dfc5407f510d3272dc25f692",
+      "bytes": 107346
+    },
+    "data/finetune_v2/train.jsonl": {
+      "sha256": "70b82f6a81e712c354185b9bb70f1c0afc2ca033d1f31b6a47a528fa27c63f04",
+      "bytes": 457806
+    },
+    "data/finetune_v2/validation.jsonl": {
+      "sha256": "2f741ebb015a020b152ca11051423bccdaf24d6819376bc6a24bf7068ac44246",
+      "bytes": 63865
     },
     "data/eval/rag_benchmark.yaml": {
       "sha256": "c9d458137d687d18ef6bbe36e122c83846167ed3488000ccf9cbc4d6567f1c3f",

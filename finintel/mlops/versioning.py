@@ -28,7 +28,7 @@ def text_sha256(text: str) -> str:
 
 
 def build_manifest(patterns: tuple[str, ...] = ("data/processed/*.csv", "data/corpus/**/*.*",
-                                                "data/finetune/*.jsonl", "data/eval/*.yaml", "data/ops/*.csv", "data/portfolio/*.csv",
+                                                "data/finetune/*.jsonl", "data/finetune_v2/*.jsonl", "data/eval/*.yaml", "data/ops/*.csv", "data/portfolio/*.csv",
                                                 "prompts/*.yaml")) -> dict:
     entries = {}
     for pat in patterns:

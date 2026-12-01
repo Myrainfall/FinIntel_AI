@@ -79,6 +79,19 @@ Each entry: decision · alternatives · why · consequences. Dated 2026-12-01 un
   of first-stage and reranker ranks (RRF k = 10) was selected on dev by a pre-declared rule and confirmed on held-out
   (Recall@5 0.784 → 0.864); answer correctness unchanged (0.795) — composition is now the bottleneck.
 
+## TD-18 Fine-tuning v2: risk extractor (2026-12-01)
+- **Model:** Qwen2.5-0.5B-Instruct (Apache-2.0). Smallest instruction model with a reliable chat template that trains on
+  4 CPU cores in about an hour. Larger Qwen2.5 sizes were rejected on CPU time (the 3B also has a different licence).
+- **Task v2** replaces v1's single-sentence, evaluative-verb task (which v1 nearly saturated) with multi-risk passages,
+  no-risk passages, neutral verbs whose credit direction depends on the metric, numeric severity rules and exposures.
+- **Real-text test set:** 42 verbatim 10-K excerpts, annotated against written guidelines (AI-assisted, single annotator,
+  pending human review), never used for training or selection; synthetic data alone is not evidence of real-world value.
+- **Loss on answer tokens only, vocabulary projection only at answer positions** (full logits caused an OOM).
+- **Checkpoint chosen by validation loss**; decision on task metrics against a rule declared before evaluation
+  (`artifacts/finetune/v2/decision_rule.json`).
+- **QLoRA** (bitsandbytes 0.50 CPU NF4) is run as a measured comparison; memory was not the binding constraint here.
+- **Serving:** merged adapter; every item grounded against its source; RAG mode reuses the copilot's ACL pre-filter.
+
 ## Acceptance criteria
 Provisional project targets from the brief (`config/release_gates.yaml`) are **not** regulatory or industry standards:
 - **ROC-AUC ≥ 0.75**: published accounting-ratio distress models typically report AUC 0.75–0.90; 0.75 is a minimum for useful *ranking*. Evaluated on both 2021–22 test and 2023–24 OOT windows.
@@ -88,3 +101,6 @@ Provisional project targets from the brief (`config/release_gates.yaml`) are **n
 - **RAG recall@5 ≥ 0.90, groundedness ≥ 0.95, citation correctness ≥ 0.95, answer correctness ≥ 0.85**: chosen because analysts act on cited evidence; groundedness/citations matter more than fluency.
 - **Zero unauthorised retrievals / PII exposures** in the defined suite: any failure is a release blocker, but zero observed failures in 44 cases is not proof of absence.
 - **P95 latency ≤ 5 s**: interactive research use; measured on 4 shared CPU cores.
+- **Risk extractor (fine-tuned): schema validity ≥ 0.95, hallucination ≤ 0.05 on both test sets, real-text item F1 ≥ 0.60**:
+  declared before v2 results; validity and hallucination are what make outputs safe to display after grounding; 0.60 F1
+  is a usefulness floor for analyst triage with human review, not an industry benchmark.

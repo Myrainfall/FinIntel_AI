@@ -91,6 +91,17 @@ def release_gate() -> dict:
         vv = json.loads(v2.read_text())
         chk("quant.v2.implementation_replicated", float(vv["V1_implementation"]["pass"] and vv["V2_replication"]["pass"]), ">=", 1.0)
         chk("quant.v2.oot_auc", vv["V4_outcomes"]["oot"]["auc"], ">=", GATES["quant"]["champion_oot_auc_min"])
+    ft = ROOT / "artifacts" / "finetune" / "v2" / "results_v2.json"
+    if ft.exists() and "finetune" in GATES:  # risk extractor v2 (fine-tuned, served via /api/extract)
+        sysm, G = json.loads(ft.read_text())["systems"], GATES["finetune"]
+        for split in ("test", "real_test"):
+            m = sysm.get(split, {}).get("ft_lora", {}).get("metrics")
+            if m:
+                chk(f"finetune.{split}.schema_valid_rate", m["schema_valid_rate"], ">=", G["schema_valid_rate_min"])
+                chk(f"finetune.{split}.hallucination_rate", m["hallucination_rate"], "<=", G["hallucination_rate_max"])
+        m = sysm.get("real_test", {}).get("ft_lora", {}).get("metrics")
+        if m:
+            chk("finetune.real_test.item_f1", m["item"]["f1"], ">=", G["real_text_item_f1_min"])
     return {"pass": all(c["pass"] for c in checks), "checks": checks}
 
 

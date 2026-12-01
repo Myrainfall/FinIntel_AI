@@ -207,6 +207,40 @@ def finetune_results(user: User = Depends(current_user)):
             "results": _json(d / "results.json")}
 
 
+@app.get("/api/finetune/v2")
+def finetune_v2(user: User = Depends(current_user)):
+    """v2 experiment: dataset card, training runs (loss curves), evaluation of the five systems."""
+    d = ROOT / "artifacts" / "finetune" / "v2"
+    runs = {}
+    for run in ("lora_r16", "qlora_r16"):
+        log = d / run / "train_log.jsonl"
+        runs[run] = {"model_card": _json(d / run / "model_card.json"),
+                     "log": [json.loads(l) for l in log.read_text().splitlines()] if log.exists() else []}
+    from finintel.finetune import extractor
+    return {"dataset_card": _json(ROOT / "data" / "finetune_v2" / "dataset_card.json"), "runs": runs,
+            "results": _json(d / "results_v2.json"), "decision": _json(d / "decision.json"),
+            "extractor_available": extractor.available()}
+
+
+class ExtractBody(BaseModel):
+    text: str | None = Field(default=None, max_length=4000)
+    question: str | None = Field(default=None, max_length=500)
+
+
+@app.post("/api/extract")
+def extract_risks(body: ExtractBody, user: User = Depends(current_user)):
+    """Structured risk extraction with the fine-tuned model. `text`: extract from pasted text.
+    `question`: retrieve entitlement-filtered passages first (fine-tuned model + RAG)."""
+    from finintel.finetune import extractor
+    if body.question:
+        return extractor.extract_rag(body.question, user)
+    if not body.text:
+        raise HTTPException(422, "provide text or question")
+    res = extractor.extract(body.text)
+    audit.log_event(user.user_id, "extract.text", "finetune", {"chars": len(body.text), "items": len(res.get("risks", []))})
+    return res
+
+
 # ------------------------------------------------------------------ 5. Model risk management
 @app.get("/api/mrm/dashboard")
 def mrm_dashboard(user: User = Depends(current_user)):
