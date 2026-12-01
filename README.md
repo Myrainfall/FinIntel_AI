@@ -13,6 +13,10 @@ One integrated web application for a **fictional** institutional asset manager (
 6. **AI Governance & Evaluation** — retrieval and end-to-end GenAI metrics, release gates, LLM-judge reliability.
 7. **MLOps Monitoring** — registry/rollback, drift (PSI), versioning, audit chain.
 8. **Operational Intelligence** — procedure summaries, rule extraction, settlement exceptions, memo drafting.
+9. **Asset-management workbench** — investment research, portfolio management and operations for the fictional
+   Harborview Credit Fund: IPS-002 distress alerts, evidence-audited IC memos, IPS-001 restriction monitoring and
+   pre-trade checks, migration/default/reverse stress, policy assistant, exception register, measured business case,
+   and one end-to-end PM scenario ([docs/ASSET_MANAGEMENT.md](docs/ASSET_MANAGEMENT.md), [demo](docs/DEMO_PM_SCENARIO.md)).
 
 > **Data:** public SEC data and synthetic documents only — no employer information. Distress scores are relative
 > rankings, **not probabilities of default**. Not investment advice. Runs entirely locally; no cloud services.
@@ -26,6 +30,7 @@ One integrated web application for a **fictional** institutional asset manager (
 | RAG end-to-end (44 cases) | correctness 0.939, citation correctness 0.859 (target 0.95 **not met**), 0 unauthorised retrievals, 0 PII leaks, p95 0.57 s |
 | Ops | exception recall 10% (manual sample) → 100% (rules, synthetic data) |
 | Fine-tuning v2 (LoRA, 0.5B) | item F1 0.73 synthetic / 0.40 real 10-K vs ≤ 0.08 best prompting; real hallucination 0.20 → **not adopted as default** by pre-declared rule ([report](docs/FINETUNING_EXPERIMENT_REPORT.md)) |
+| Asset management | pre-trade engine 14/14 hand-labelled cases; document classifier 94.8% (LOO); every workflow < 5 s; ~142 analyst-hours/month released under labelled assumptions |
 | LLM judge | order-sensitive (75% consistency); token-overlap checker blind to fact swaps → fixed |
 
 ## Quick start

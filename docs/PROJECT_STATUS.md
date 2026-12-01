@@ -33,6 +33,17 @@ _Last updated 2026-12-01. Scope: local-only (Azure dropped by owner decision, TD
 | Integration | Done: `/api/extract` (text and entitlement-filtered RAG mode), Fine-tuning Lab UI, grounding guard, GA-004 v2.0.0 in inventory, release-gate checks | `finintel/finetune/extractor.py`, `tests/test_finetune_v2.py` |
 | Teaching + interviews | Done: 12-part module, 45 interview questions | `docs/learning/11_llm_finetuning_v2.md`, `docs/INTERVIEW_FINETUNING_GENAI.md` |
 
+## Fourth development round (2026-12-01): asset-management functions
+| Area | Status | Evidence |
+|---|---|---|
+| Synthetic institution | Done: fund mandate + benchmark, IPS-001/002/003 in the RAG corpus, 96 rule-derived analyst notes, compliance lists (compliance-only), 14 trade test cases, ops log | `data/am/`, `scripts/build_am_data.py` |
+| Investment research | Done: SEC comparison, Q&A, outlook changes, risk factors, IPS-002 alerts, evidence-audited IC memo, evidence summaries | `finintel/am/research.py` |
+| Portfolio management | Done: exposures, active weights, concentration, credit quality, IPS-001 restrictions, pre-trade engine, scenarios, migration/default/reverse stress, risk indicators, DM-001 integration | `finintel/am/portfolio.py` |
+| Operations | Done: policy assistant, document classification, policy extraction + reconciliation, exception register, automated report, workflow summary | `finintel/am/operations.py` |
+| Business case | Done: per workflow manual vs automated, measured runtime, assumed minutes, measured accuracy, risks, oversight, controls | `docs/ASSET_MANAGEMENT_BUSINESS_CASE.md` |
+| Demo + interview | Done: PM scenario (5 steps), 35 business-value questions | `docs/DEMO_PM_SCENARIO.md`, `docs/INTERVIEW_AM_BUSINESS_VALUE.md` |
+| Governance | TL-002 and OPS-002 registered; PA-001 under review (new stress methods); GA-001 new-use change requests; two store bugs fixed | `finintel/governance/seed.py` |
+
 ## Targets not met (reported, not hidden)
 - Fine-tuning v2 on real 10-K text: item F1 0.396 (< 0.60 gate), schema validity 0.905 (< 0.95), raw hallucination
   0.204 (> 0.05) → pre-declared rule says **do not adopt as default**. RAG mode recall 0.12 vs 0.43 with the correct

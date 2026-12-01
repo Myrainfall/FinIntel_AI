@@ -43,6 +43,13 @@ zero cost, optionally packaged as a Docker image.
    GenAI evaluation outputs and applies `config/release_gates.yaml`; CI runs it.
 6. **Everything is audited.** Copilot answers, blocked queries, governance transitions, registry actions and
    drafted documents write hash-chained audit events.
+7. **Asset-management layer (`finintel/am/`, `/api/am/*`).** `am.portfolio.book()` joins PA-001 bond analytics with
+   DM-001 flags; restriction monitoring and the pre-trade engine (TL-002) share one `restriction_status()` function;
+   `am.research` reuses the RAG engine for evidence and `governance.store` for the model-status table of each memo;
+   `am.operations` reuses the RAG engine (policy assistant), the corpus (classification, policy extraction) and the
+   ops exception rules; `am.business_case` times every workflow and reads accuracy from the evaluation artifacts;
+   `am.demo` chains them into the PM scenario. Compliance-list reasons and restricted document ids are redacted by
+   role in `api/am_routes.py`.
 
 ## 3. RAG request path
 

@@ -50,9 +50,8 @@ _Prepared 2026-12-01 by FinIntel for pat.pm. SYNTHETIC business data (fictional 
 | DM-001 Corporate distress-proxy model (XGBoost, v2) | 2.0.0 | in_use | {'Low': 1, 'Medium': 6} | Research triage and ranking only; scores are not probabilities of default and must not be used for sizing, pricing, capi |
 | PA-001 Bond analytics and scenario engine | 1.0.0 | under_review | none | Fixed-rate bullet bonds only; scenario P&L by full repricing |
 | TL-001 Investment limit monitoring rules | 1.0.0 | in_use | none | - |
-| GA-001 Investment Research Copilot (RAG) | 1.2.0 | pending_validation | none | - |
-| GA-004 Risk extractor (Qwen2.5-0.5B-Instruct + LoRA) | 2.0.0 | pending_validation | none | - |
 | TL-002 Pre-trade compliance rules engine | 1.0.0 | in_development | none | - |
+| GA-001 Investment Research Copilot (RAG) | 1.2.0 | pending_validation | none | - |
 
 ## 7. Decision options for the portfolio manager (not a recommendation)
 - Hold with enhanced monitoring; - Reduce to below the IPS-002 review threshold; - Exit.

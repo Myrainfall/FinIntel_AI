@@ -538,7 +538,7 @@
           "unsupported_removed": 1,
           "support_rate": 1.0
         },
-        "seconds": 4.64,
+        "seconds": 4.33,
         "citations": 10
       }
     },
@@ -559,10 +559,9 @@
           },
           "use_restrictions": "Research triage and ranking only; scores are not probabilities of default and must not be used for sizing, pricing, capital, provisioning or automated decisions; Non-financial corporates with a classified balance sheet only; issuers already in the distress-proxy state are routed to analyst review; Display scores as percentiles with the 'not a PD' caveat; no absolute-probability thresholds in policy; Quarterly monitoring of score PSI and annual back-test; recalibration review before 2027-06-30",
           "used_for": "Distress triage flags and IPS-002 triggers (ranking only, not PDs)",
-          "pending_changes": 2,
-          "reliance": "RELY WITH CAUTION - disclose in memo",
+          "pending_changes": 0,
+          "reliance": "OK within restrictions",
           "concerns": [
-            "2 change(s) pending revalidation: Refit Platt calibration on 2021-2023 to address OOT level drift (finding); v2: champion xgboost_challenger|ttc (XGBoost, TTC calibration) replaces random forest; log",
             "open findings {'Low': 1, 'Medium': 6}"
           ]
         },
@@ -598,6 +597,22 @@
           "concerns": []
         },
         {
+          "model_id": "TL-002",
+          "name": "Pre-trade compliance rules engine",
+          "version": "1.0.0",
+          "status": "in_development",
+          "tier": 3,
+          "last_validated": null,
+          "open_findings": {},
+          "use_restrictions": null,
+          "used_for": "Restriction status and pre-trade logic",
+          "pending_changes": 0,
+          "reliance": "RELY WITH CAUTION - disclose in memo",
+          "concerns": [
+            "status 'in_development' is not an approved production status"
+          ]
+        },
+        {
           "model_id": "GA-001",
           "name": "Investment Research Copilot (RAG)",
           "version": "1.2.0",
@@ -613,49 +628,15 @@
             "status 'pending_validation' is not an approved production status",
             "2 change(s) pending revalidation: New use: policy and procedure assistant restricted to doc_type policy/procedure; same retr; New use: evidence sections of IC distress memoranda (IPS-002 \u00a73); fragments below an 8-wor"
           ]
-        },
-        {
-          "model_id": "GA-004",
-          "name": "Risk extractor (Qwen2.5-0.5B-Instruct + LoRA)",
-          "version": "2.0.0",
-          "status": "pending_validation",
-          "tier": 2,
-          "last_validated": null,
-          "open_findings": {},
-          "use_restrictions": null,
-          "used_for": "Not used by default (experimental extractor)",
-          "pending_changes": 0,
-          "reliance": "RELY WITH CAUTION - disclose in memo",
-          "concerns": [
-            "status 'pending_validation' is not an approved production status"
-          ]
-        },
-        {
-          "model_id": "TL-002",
-          "name": "Pre-trade compliance rules engine",
-          "version": "1.0.0",
-          "status": "in_development",
-          "tier": 3,
-          "last_validated": null,
-          "open_findings": {},
-          "use_restrictions": null,
-          "used_for": "Restriction status and pre-trade logic",
-          "pending_changes": 0,
-          "reliance": "RELY WITH CAUTION - disclose in memo",
-          "concerns": [
-            "status 'in_development' is not an approved production status"
-          ]
         }
       ]
     }
   ],
   "models_needing_caution": [
-    "DM-001",
     "PA-001",
-    "GA-001",
-    "GA-004",
-    "TL-002"
+    "TL-002",
+    "GA-001"
   ],
-  "seconds": 17.2,
+  "seconds": 16.51,
   "human_decision_required": "The PM records hold / reduce / exit with rationale; the system does not decide (IPS-002 \u00a74)."
 }
