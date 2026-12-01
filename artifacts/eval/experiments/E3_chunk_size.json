@@ -1,0 +1,128 @@
+{
+  "variable": "fixed chunk size (overlap = 25%)",
+  "split": "dev",
+  "results": {
+    "fixed-64-16": {
+      "recall@5": 0.7326,
+      "precision@5": 0.186,
+      "mrr@10": 0.5725,
+      "ndcg@5": 0.6076,
+      "doc_recall@5": 0.8837,
+      "n": 43,
+      "latency_p50_s": 0.4087,
+      "latency_p95_s": 0.8093,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.4167,
+        "numerical": 0.5294,
+        "single_doc": 1.0,
+        "time_sensitive": 1.0
+      },
+      "misses": [
+        "NU02",
+        "NU04",
+        "NU08",
+        "NU12",
+        "NU15",
+        "NU16",
+        "NU21",
+        "NU25",
+        "MD04",
+        "MD07",
+        "MD08",
+        "MD23"
+      ],
+      "wall_s": 82.596,
+      "n_chunks": 3053
+    },
+    "fixed-140-30 (base)": {
+      "recall@5": 0.7674,
+      "precision@5": 0.1953,
+      "mrr@10": 0.6193,
+      "ndcg@5": 0.6425,
+      "doc_recall@5": 0.9302,
+      "n": 43,
+      "latency_p50_s": 0.5507,
+      "latency_p95_s": 1.1677,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.3333,
+        "numerical": 0.6471,
+        "single_doc": 1.0,
+        "time_sensitive": 1.0
+      },
+      "misses": [
+        "NU02",
+        "NU04",
+        "NU08",
+        "NU12",
+        "NU15",
+        "NU25",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 25.9362,
+      "n_chunks": 1436
+    },
+    "fixed-256-64": {
+      "recall@5": 0.7907,
+      "precision@5": 0.214,
+      "mrr@10": 0.6418,
+      "ndcg@5": 0.6631,
+      "doc_recall@5": 0.9302,
+      "n": 43,
+      "latency_p50_s": 0.5368,
+      "latency_p95_s": 1.164,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.3333,
+        "numerical": 0.7647,
+        "single_doc": 0.9091,
+        "time_sensitive": 1.0
+      },
+      "misses": [
+        "SD11",
+        "NU02",
+        "NU12",
+        "NU15",
+        "NU25",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 71.266,
+      "n_chunks": 933
+    },
+    "fixed-512-128": {
+      "recall@5": 0.8605,
+      "precision@5": 0.214,
+      "mrr@10": 0.6419,
+      "ndcg@5": 0.6852,
+      "doc_recall@5": 0.9419,
+      "n": 43,
+      "latency_p50_s": 0.6267,
+      "latency_p95_s": 1.2654,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.4167,
+        "numerical": 0.8824,
+        "single_doc": 1.0,
+        "time_sensitive": 0.9375
+      },
+      "misses": [
+        "TS03",
+        "NU02",
+        "NU12",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 56.1626,
+      "n_chunks": 600
+    }
+  }
+}
