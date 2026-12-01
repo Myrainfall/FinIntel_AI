@@ -1,0 +1,344 @@
+topic: system_design
+title: System design for regulated research, portfolio and GenAI workloads
+questions:
+  - id: system_design-01
+    level: 1
+    kind: system_design
+    question: "Sketch the current FinIntel architecture in one minute."
+    answer: |
+      One FastAPI application with one vanilla-JS UI, running locally (optionally in a Docker image); there is
+      no cloud deployment. All sections share the same data, models, governance store and audit trail, and
+      modules talk through Python calls rather than network services.
+
+      Inside: a quant module builds a firm-year panel from public SEC XBRL data and serves the DM-001
+      distress-proxy model; a portfolio module does deterministic bond maths, limits and full-repricing
+      stress (PA-001); a RAG module ingests PDF, DOCX, CSV and Markdown, chunks them and retrieves with BM25
+      plus bge-small vectors fused by RRF, a cross-encoder reranker, an entitlement pre-filter, version and
+      as-of filters and abstention; an asset-management layer composes these into research, portfolio and
+      operations workflows. Governance is a SQLite inventory rebuilt from evidence; MLOps is MLflow,
+      content-hash versioning, a champion registry with rollback, PSI drift and release gates run in GitHub
+      Actions CI; audit events go to a hash-chained JSONL file. The design choice is a single integrated app
+      over microservices: simpler and coherent, at the cost of scaling as one unit.
+    rubric:
+      - point: "Single FastAPI app + UI, local only"
+        keywords: ["fastapi", "single", "one app", "local"]
+      - point: "Quant / portfolio deterministic modules"
+        keywords: ["dm-001", "bond", "portfolio", "quant", "pa-001"]
+      - point: "RAG pipeline components (BM25, vectors, RRF, reranker, ACL)"
+        keywords: ["bm25", "rrf", "rerank", "pre-filter", "hybrid"]
+      - point: "Governance store, MLOps, audit chain"
+        keywords: ["sqlite", "governance", "mlflow", "audit", "release gate"]
+      - point: "Trade-off of monolith vs microservices"
+        keywords: ["microservice", "monolith", "trade-off", "scal"]
+    follow_up: "Which module would you split out first into its own service, and what interface would it expose?"
+    evidence: ["docs/ARCHITECTURE.md", "docs/TECHNICAL_DECISIONS.md", "docs/PROJECT_STATUS.md"]
+
+  - id: system_design-02
+    level: 3
+    kind: system_design
+    question: "Design a multi-tenant research copilot with document entitlements for several investment teams."
+    answer: |
+      I would extend what FinIntel does for roles to tenants and teams, keeping one rule: authorisation is
+      enforced before retrieval scoring. Locally each document has allowed roles and the candidate mask drops
+      unauthorised chunks before BM25, vectors or reranking see them.
+
+      Identity: an identity provider issues tokens with tenant, team and role claims; the API derives a
+      principal and never accepts a user-chosen identity (the local demo header must not exist here).
+      Entitlements: each document gets an ACL set at ingestion by its owner, plus attributes such as
+      classification, tenant, deal-team or wall-crossing status, evaluated as attribute-based rules.
+      Classification by a model may route, never grant access. Index: one shared index with a mandatory
+      tenant filter and ACL filter injected server-side into every query, or per-tenant indexes when data
+      residency or contractual isolation requires it; per-role indexes multiply storage, which is why I
+      rejected them locally. Caches are keyed by principal, so one team never sees another's cached answer.
+      Leakage tests: an evaluation suite of questions that must not cite forbidden documents, checked
+      independently of the ACL code, as FinIntel's evaluation does, run on every release. Audit every query
+      with principal and cited ids; entitlement changes are themselves audited and reviewed.
+    rubric:
+      - point: "Pre-retrieval enforcement of entitlements"
+        keywords: ["before retrieval", "pre-filter", "before scoring", "candidate mask"]
+      - point: "Identity from IdP claims, no user-chosen identity"
+        keywords: ["identity provider", "claims", "token", "tenant"]
+      - point: "Document ACL/ABAC attributes set at ingestion; classification never grants access"
+        keywords: ["acl", "attribute", "abac", "ingestion", "never grant"]
+      - point: "Index isolation choice: shared index with mandatory filter vs per-tenant"
+        keywords: ["per-tenant", "shared index", "mandatory filter", "isolation"]
+      - point: "Caches keyed by principal; independent leakage tests; audit"
+        keywords: ["cache", "leakage test", "independent", "audit"]
+    follow_up: "A deal team is wall-crossed for two weeks. How do you grant and then revoke access to their documents without reindexing?"
+    evidence: ["finintel/rag/index.py", "finintel/rag/security.py", "docs/TECHNICAL_DECISIONS.md", "docs/ARCHITECTURE.md", "finintel/api/main.py"]
+
+  - id: system_design-03
+    level: 3
+    kind: system_design
+    question: "Design the evaluation and release-gate pipeline for the GenAI and model components."
+    answer: |
+      FinIntel already has the skeleton: thresholds in `config/release_gates.yaml` (for example Recall@5 at
+      least 0.90, answer correctness at least 0.85, zero unauthorised retrievals, p95 latency at most 5
+      seconds, extractor hallucination at most 0.05), a `release_gate()` that reads metric artifacts, and a CI
+      job that fails when any check fails. Thresholds change only with a documented reason.
+
+      The design principles: separate dev and held-out sets; tune on dev, run held-out once per candidate (the
+      RAG benchmark has 129 questions split this way, and the selected configuration was confirmed on 64
+      held-out questions). Declare decision rules before results. Gate on safety metrics as hard blockers
+      (entitlements, PII, injection) and on quality metrics with thresholds. Version everything that changes
+      behaviour: corpus hash, prompt hash, model revisions, config. Check the evaluator too: I found a
+      token-overlap groundedness checker could not detect altered facts and an LLM judge was order-sensitive,
+      so judges need their own reliability tests.
+
+      Today the gate fails (several RAG and fine-tuning checks), and the honest design keeps it failing
+      until the metrics improve, with any exception recorded and approved rather than a threshold lowered.
+    rubric:
+      - point: "Thresholds in config; gate reads artifacts; CI blocks"
+        keywords: ["release_gates.yaml", "config", "ci", "block", "release_gate"]
+      - point: "Dev vs held-out; tune on dev, test once"
+        keywords: ["held-out", "dev", "once", "split"]
+      - point: "Pre-declared decision rules; thresholds not tuned"
+        keywords: ["pre-declared", "before results", "documented reason", "not tuned"]
+      - point: "Safety metrics as hard blockers"
+        keywords: ["unauthori", "pii", "injection", "hard block", "zero"]
+      - point: "Evaluate the evaluator (judge reliability)"
+        keywords: ["judge", "checker", "order-sensitive", "evaluator", "reliability"]
+      - point: "Honest about current failing gate"
+        keywords: ["fails", "failing", "exception", "not lower"]
+    follow_up: "How would you stop the held-out set slowly becoming a dev set after many release cycles?"
+    evidence: ["config/release_gates.yaml", "finintel/mlops/monitoring.py", "docs/RAG_EXPERIMENT_REPORT.md", "docs/PROJECT_STATUS.md", "AGENTS.md"]
+
+  - id: system_design-04
+    level: 4
+    kind: system_design
+    question: "Design pre-trade compliance for 10,000 trades a day."
+    answer: |
+      Today's engine (TL-002) is a correct-but-simple prototype: for each trade it copies the pandas book,
+      applies the trade, reprices and re-evaluates every IPS-001 rule; the business case measures 0.127
+      seconds for all 14 test trades. It checks trades independently against the current book. 10,000 a day
+      is a modest average rate, so the design problem is correctness under concurrency and bursts, not raw
+      throughput.
+
+      Design: an in-memory position service holding the authoritative intraday book, including executed and
+      pending orders, updated by events from the OMS; checks compute incremental deltas (an issuer weight
+      changes only for that issuer and NAV) instead of recomputing the book. Rules are data: each IPS rule
+      as a versioned rule definition with its policy reference, so the policy reconciliation can compare
+      them. Order checks serialise per portfolio (or use optimistic versioning) so two concurrent buys
+      cannot both pass against the same headroom. Results: PASS, BLOCK, REVIEW with reasons, redacted by role
+      as today. Latency target in milliseconds, with a fail-closed rule (no answer means block or manual
+      review). Every decision and override is audited with rule version and book snapshot id. Testing:
+      the hand-labelled cases become a regression suite, plus property tests and replay of historical order
+      days. Governance: deterministic rules outside SR 26-2's model definition, but still inventoried and
+      change-controlled.
+    rubric:
+      - point: "Diagnoses current engine: per-trade copy/reprice, independent checks"
+        keywords: ["copy", "independent", "0.127", "prototype", "recompute"]
+      - point: "Intraday position state with pending orders, event-driven"
+        keywords: ["pending", "intraday", "position service", "event", "oms"]
+      - point: "Incremental computation rather than full recompute"
+        keywords: ["incremental", "delta", "only that issuer", "not recompute"]
+      - point: "Concurrency control so concurrent trades cannot share headroom"
+        keywords: ["concurren", "serialis", "serializ", "optimistic", "headroom"]
+      - point: "Fail-closed, audit with rule version, role redaction"
+        keywords: ["fail-closed", "fail closed", "audit", "rule version", "redact"]
+      - point: "Testing and governance (regression, replay, change control)"
+        keywords: ["regression", "replay", "property", "change control", "inventor"]
+    follow_up: "Price feeds move every minute. Do you re-check already-approved orders, and what happens to an order that passed but would now fail?"
+    evidence: ["finintel/am/portfolio.py", "docs/ASSET_MANAGEMENT_BUSINESS_CASE.md", "finintel/am/business_case.py", "data/am/proposed_trades.csv", "docs/ARCHITECTURE.md"]
+
+  - id: system_design-05
+    level: 3
+    kind: system_design
+    question: "Design document ingestion with versioning and point-in-time retrieval."
+    answer: |
+      FinIntel's model: every document has a stable doc_id, an integer version, an effective date, a
+      document type, an optional issuer ticker and allowed roles, read from metadata at ingestion. Retrieval
+      builds a mask: drop documents not yet effective at the as-of date, keep only the latest version
+      effective by then unless the question asks for history, then apply entitlements and issuer filters.
+      So 'as of January 2026' returns OP-001 v1 and today's question returns v2. Embeddings are cached under a
+      key of model name plus corpus hash, so a stale index can never be served.
+
+      At scale I would keep that model and add: an ingestion pipeline with an explicit registration step
+      (owner, doc_id, supersedes, effective date), so a new version cannot appear under a new id by accident;
+      immutable storage of every version with its content hash; incremental indexing per changed document
+      instead of rebuilding in process; an is_latest flag or effective-date range (valid_from, valid_to)
+      in the index so point-in-time filters are cheap; and a knowledge-date as well as an effective date,
+      so we can answer both 'what did the policy say on date X' and 'what did we know on date X'. Every
+      citation shows version and effective date to the reader.
+    rubric:
+      - point: "Metadata: doc_id, version, effective_date, allowed roles"
+        keywords: ["doc_id", "version", "effective", "metadata"]
+      - point: "Point-in-time mask: not-yet-effective dropped, latest version by as-of, history opt-in"
+        keywords: ["as-of", "as of", "latest", "history", "not yet effective"]
+      - point: "Cache keyed by corpus hash / no stale index"
+        keywords: ["corpus hash", "stale", "cache", "content hash"]
+      - point: "Registration with supersedes to prevent id errors; immutable versions"
+        keywords: ["supersede", "registration", "immutable", "owner"]
+      - point: "Incremental indexing and validity ranges; knowledge vs effective date"
+        keywords: ["incremental", "valid_from", "validity", "knowledge date", "bitemporal"]
+    follow_up: "A policy is withdrawn without replacement. How should point-in-time retrieval treat it?"
+    evidence: ["finintel/rag/index.py", "finintel/rag/documents.py", "data/corpus/synthetic/metadata.json", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: system_design-06
+    level: 3
+    kind: system_design
+    question: "Design LLM serving for the copilot with cost controls."
+    answer: |
+      Start from the evidence: the default generator is extractive and costs nothing; the local Qwen2.5-0.5B
+      ignored citation instructions (an answer correctness of 0.000 after verification) and took p95 14.8
+      seconds on CPU, which is why it is off. The pipeline already estimates tokens and cost per query,
+      about 800 tokens and an illustrative $0.12 per 1,000 queries at a small hosted model's assumed prices.
+
+      Design: a provider interface with routing. Cheap path first: extractive answers for single-fact
+      questions, LLM generation only for synthesis questions (multi-document, comparison) where the extractive
+      composer is weakest. Cost controls: retrieved-context budgets (top-k and per-chunk truncation), max
+      output tokens, per-user and per-team quotas and rate limits, caching of answers keyed by question,
+      principal and corpus version, batching for offline jobs such as memos, and budget alerts. Quality
+      controls stay: every generated sentence must cite a retrieved chunk and pass verification, or the
+      answer becomes an abstention. Serving: a separate inference service so model choice and scaling are
+      independent of the app; pinned model revisions; fallback to extractive when the LLM is slow or down.
+      Measure cost per correct answer, not cost per query.
+    rubric:
+      - point: "Uses evidence: extractive default, Qwen failed citations / latency"
+        keywords: ["extractive", "qwen", "14.8", "0.000", "citation"]
+      - point: "Routing: LLM only where synthesis is needed"
+        keywords: ["rout", "only for", "synthesis", "multi-document", "cheap path"]
+      - point: "Cost controls: token budgets, quotas, caching, batching"
+        keywords: ["budget", "quota", "cach", "rate limit", "batch"]
+      - point: "Keep citation verification; fallback"
+        keywords: ["verif", "fallback", "abstention"]
+      - point: "Metric: cost per correct answer; token tracking"
+        keywords: ["cost per correct", "token", "per query"]
+    follow_up: "Caching answers keyed by question is dangerous in a permissioned system. Why, and how do you key it safely?"
+    evidence: ["docs/RAG_EXPERIMENT_REPORT.md", "finintel/rag/pipeline.py", "docs/TECHNICAL_DECISIONS.md", "finintel/llm/revisions.py"]
+
+  - id: system_design-07
+    level: 4
+    kind: system_design
+    question: "Design audit logging that a regulator could trust."
+    answer: |
+      The local version is a good kernel: each event (timestamp, actor, action, resource, details) carries the
+      SHA-256 of the previous record, so editing or deleting a historical line breaks `verify_chain()`.
+      Copilot answers, blocked queries, governance transitions, registry promotions and authorization
+      denials are logged. Its limits are equally clear: a single local file, a thread lock that only
+      serialises writers inside one process, and the operator can rewrite the whole chain consistently.
+
+      For trust I would add: completeness by design, with logging in shared middleware and the service layer
+      so no code path skips it, and alerts on gaps. A single ordered writer, for example a queue feeding one
+      appender per stream, because multiple processes appending concurrently would fork the chain.
+      Immutable storage (WORM) with a retention policy, and periodic anchoring of the latest hash in a
+      separate system the operators do not control. Enough content to reproduce decisions: user, entitlements
+      at the time, query, retrieved and cited ids, corpus, index, prompt and model versions, and outputs, with
+      sensitive fields protected and PII minimised. Synchronised timestamps. Separation of duties: engineers
+      cannot delete logs and log access is itself logged. And regular independent verification of the chain
+      and sample replays of decisions.
+    rubric:
+      - point: "Describes the hash chain and verify_chain"
+        keywords: ["hash chain", "hash-chain", "previous record", "verify_chain", "sha-256"]
+      - point: "Identifies local limits: single file, in-process lock, operator can rewrite"
+        keywords: ["single file", "thread lock", "one process", "rewrite", "local file"]
+      - point: "Single writer / ordering to avoid forked chains"
+        keywords: ["single writer", "queue", "order", "fork"]
+      - point: "WORM storage, retention, external anchoring"
+        keywords: ["worm", "immutable", "retention", "anchor"]
+      - point: "Reproducibility content and completeness"
+        keywords: ["reproduc", "versions", "completeness", "every code path"]
+      - point: "Separation of duties / access logging"
+        keywords: ["separation of duties", "access", "cannot delete"]
+    follow_up: "How do you reconcile an immutable audit log with a data-subject request to erase personal data?"
+    evidence: ["finintel/audit.py", "docs/ARCHITECTURE.md", "finintel/api/main.py", "finintel/rag/pipeline.py"]
+
+  - id: system_design-08
+    level: 2
+    kind: system_design
+    question: "Design model monitoring for DM-001 and the copilot."
+    answer: |
+      Two different problems. For DM-001, labels mature a year late, so monitoring has leading and lagging
+      parts. Leading: population stability of the score and of each feature against the training
+      population, with the project's thresholds of 0.10 (watch) and 0.25 (alert), plus missing-rate drift,
+      which the validation showed matters (interest coverage missing 34.68% in training versus 58.41% out of
+      time). Lagging: an annual back-test of discrimination and calibration once outcomes are known, and the
+      recalibration review the use restrictions require. Use monitoring: confirm scores are used only for
+      triage and limit L6.
+
+      For the copilot there is no single label, so I would monitor operational metrics (p50 and p95 latency,
+      error rate, abstention and clarification rates, blocked injections), safety invariants checked
+      continuously (unauthorised citations must be zero), and quality by sampling answers for human review
+      plus re-running the frozen benchmark whenever the corpus, prompts or models change. User feedback and
+      overrides are signals too. Every alert has an owner and a documented action, and results feed the
+      governance record, not just a dashboard.
+    rubric:
+      - point: "DM-001 PSI on score and features with thresholds"
+        keywords: ["psi", "0.10", "0.25", "population stability"]
+      - point: "Missingness drift and lagging back-tests"
+        keywords: ["missing", "back-test", "backtest", "calibration", "lag"]
+      - point: "Copilot operational metrics (latency, abstention, errors)"
+        keywords: ["latency", "abstention", "error rate", "p95"]
+      - point: "Safety invariants and benchmark re-runs / human sampling"
+        keywords: ["unauthori", "benchmark", "sampl", "re-run"]
+      - point: "Owners and actions; feeds governance"
+        keywords: ["owner", "action", "governance", "finding"]
+    follow_up: "The copilot's abstention rate doubles overnight. List three causes in order of likelihood."
+    evidence: ["finintel/mlops/monitoring.py", "docs/models/VR_DM-001_v2.md", "docs/TECHNICAL_DECISIONS.md", "config/release_gates.yaml"]
+
+  - id: system_design-09
+    level: 2
+    kind: system_design
+    question: "Design the IC memorandum generator so its output is checkable."
+    answer: |
+      The memo is assembled, not free-written. Inputs are computed by deterministic code: IPS-002 triggers,
+      an SEC-XBRL comparison table, outlook history, migration and default stress, restriction status. Evidence
+      comes from the copilot restricted to the issuers and to documents the requesting user may read. Every
+      statement is either cited to a document chunk or tagged as a calculation; retrieved fragments under
+      eight words or that look like table-of-contents lines are dropped. An evidence audit counts statements,
+      cited, calculated and removed; the demo memo had 27 statements, 10 cited, 17 calculated, 1 removed.
+
+      Two sections are about trust rather than content: a model-status table read from the governance store
+      at generation time (DM-001 within restrictions; PA-001, TL-002 and GA-001 'rely with caution'), and a
+      decision section listing hold, reduce or exit with a sign-off block and no recommendation. Only roles
+      entitled to memos can generate one. It takes about 5 seconds because retrieval runs several times; at
+      scale it becomes an asynchronous job. The key weakness to design around is citation placement, so the
+      reviewer must check each cited sentence.
+    rubric:
+      - point: "Deterministic inputs; retrieval restricted by issuer and entitlement"
+        keywords: ["deterministic", "entitle", "restricted", "triggers", "computed"]
+      - point: "Every statement cited or tagged calc; fragments removed"
+        keywords: ["cited", "calculation", "fragment", "tagged"]
+      - point: "Evidence audit counts (27/10/17/1)"
+        keywords: ["27", "evidence audit", "17"]
+      - point: "Model-status table and no recommendation / sign-off"
+        keywords: ["model-status", "model status", "no recommendation", "sign-off", "hold"]
+      - point: "Async at scale; citation weakness requires review"
+        keywords: ["async", "5 seconds", "citation", "review"]
+    follow_up: "How would you test that the model-status table can never show a stale status?"
+    evidence: ["finintel/am/research.py", "docs/DEMO_PM_SCENARIO.md", "docs/ASSET_MANAGEMENT.md", "finintel/api/am_routes.py"]
+
+  - id: system_design-10
+    level: 4
+    kind: system_design
+    question: "What would break if usage increased 100 times?"
+    answer: |
+      Specific bottlenecks, roughly in the order they would hit. The app runs as a single uvicorn process;
+      model inference holds the CPU, so concurrent requests queue. Reranking uses a CPU MiniLM cross-encoder
+      on the top-20 candidates per query, which TD-07 puts at 1 to 2 seconds; that dominates copilot latency
+      and would blow the 5-second p95 gate first. The retrieval index is in process: each worker would load
+      its own BM25, vectors and models, multiplying memory, and corpus updates need a restart. Exact vector
+      search is fine at 1,436 vectors but grows linearly; HNSW was tested and gave 98.3% neighbour recall at
+      about 15 times lower latency on 100,000 vectors. The governance store is SQLite, a single-writer file
+      database. Artifacts, the embedding cache and the audit chain are local files; the audit lock works only
+      within one process, so several workers would corrupt the chain. Request metrics are an in-memory deque
+      per process, so monitoring would be wrong. The IC memo takes about 5 seconds synchronously.
+
+      Fixes in order: a separate retrieval and reranking service (batched, GPU or managed search with ANN),
+      stateless API replicas, PostgreSQL for governance, object storage for artifacts, a single-writer audit
+      pipeline, centralised metrics, async jobs for memos, and caching of the deterministic analytics.
+    rubric:
+      - point: "Single uvicorn process"
+        keywords: ["uvicorn", "single process", "one process"]
+      - point: "CPU cross-encoder reranking dominates latency"
+        keywords: ["cross-encoder", "rerank", "cpu", "1 to 2 seconds"]
+      - point: "In-process index per worker; exact search scaling / HNSW"
+        keywords: ["in-process", "in process", "hnsw", "exact search", "memory"]
+      - point: "SQLite governance store single writer"
+        keywords: ["sqlite", "single-writer", "single writer"]
+      - point: "Local file artifacts and audit chain lock per process; metrics deque"
+        keywords: ["local file", "audit", "lock", "deque", "artifact"]
+      - point: "Ordered remedies"
+        keywords: ["separate service", "stateless", "postgres", "async", "replica"]
+    follow_up: "If you could load-test only one endpoint before launch, which one and with what traffic pattern?"
+    evidence: ["Makefile", "Dockerfile", "docs/ARCHITECTURE.md", "finintel/rag/index.py", "finintel/governance/store.py", "finintel/audit.py", "finintel/mlops/monitoring.py", "docs/TECHNICAL_DECISIONS.md", "docs/RAG_EXPERIMENT_REPORT.md", "docs/DEMO_PM_SCENARIO.md", "config/release_gates.yaml"]

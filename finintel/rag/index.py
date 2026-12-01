@@ -23,6 +23,7 @@ from functools import lru_cache
 import numpy as np
 
 from finintel.rag.documents import ROOT, Chunk, chunk_documents, load_corpus
+from finintel.llm.revisions import RERANKER, REV
 
 TOKEN = re.compile(r"[a-z0-9]+(?:[.'][a-z0-9]+)*")
 STOP = set("the a an of to and or in on for is are was were be by with as at from that this it its which what how has have "
@@ -54,7 +55,7 @@ class BGEEmbedder:
 
     def __init__(self):
         from sentence_transformers import SentenceTransformer
-        self.model = SentenceTransformer(self.name, device="cpu")
+        self.model = SentenceTransformer(self.name, device="cpu", revision=REV.get(self.name))
 
     def encode(self, texts: list[str], query: bool = False) -> np.ndarray:
         if query:
@@ -66,7 +67,7 @@ class BGEEmbedder:
 def get_cross_encoder():
     try:
         from sentence_transformers import CrossEncoder
-        return CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2", device="cpu")
+        return CrossEncoder(RERANKER, device="cpu", revision=REV[RERANKER])
     except Exception:  # pragma: no cover
         return None
 

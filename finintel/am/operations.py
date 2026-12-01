@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 import re
 import time
-from datetime import date, timedelta
+from datetime import date
 
 import numpy as np
 import pandas as pd
@@ -200,7 +200,7 @@ def portfolio_report(month: str = "2026-11") -> dict:
         L.append(f"| {s} | {ex['sector_weights'].get(s, 0):.1%} | {ex['benchmark_sector_weights'].get(s, 0):.1%} | {a:+.1%} |")
     L += ["", "## Scenarios (full repricing; hypothetical shocks)", "| Scenario | P&L $m | % NAV | IPS-003 |", "|---|---|---|---|"]
     L += [f"| {s['description']} | {s['pnl_musd']:+.2f} | {s['pnl_pct_nav']:+.2%} | {s.get('ips003_status', '-')} |" for s in sc]
-    L += [f"", f"Reverse stress: a uniform {rv['uniform_spread_widening_bp']:.0f}bp spread widening produces a 10% NAV loss.", "",
+    L += ["", f"Reverse stress: a uniform {rv['uniform_spread_widening_bp']:.0f}bp spread widening produces a 10% NAV loss.", "",
           "## Concentration", f"- Top-5 issuers {ex['concentration']['top5_weight']:.1%}; effective number of issuers "
           f"{ex['concentration']['effective_number_of_issuers']:.1f}; sector active share {ex['sector_active_share']:.1%}."]
     md = "\n".join(L) + "\n"

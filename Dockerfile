@@ -6,14 +6,17 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu \
  && grep -v '^torch==' requirements.txt > /tmp/req.txt && pip install --no-cache-dir -r /tmp/req.txt
-RUN python -c "from sentence_transformers import SentenceTransformer, CrossEncoder; SentenceTransformer('BAAI/bge-small-en-v1.5'); CrossEncoder('cross-encoder/ms-marco-MiniLM-L-6-v2')"
+COPY finintel/llm/revisions.py /tmp/revisions.py
+RUN cd /tmp && python -c "from revisions import BGE, RERANKER, REV; from sentence_transformers import SentenceTransformer, CrossEncoder; SentenceTransformer(BGE, revision=REV[BGE]); CrossEncoder(RERANKER, revision=REV[RERANKER])"
 COPY finintel ./finintel
 COPY data ./data
 COPY artifacts ./artifacts
 COPY prompts ./prompts
 COPY config ./config
 COPY docs ./docs
-ENV HF_HUB_OFFLINE=1 FININTEL_ENV=container
+# The container listens on all interfaces, so it defaults to bearer-token auth (fails closed without a tokens file):
+#   docker run -e FININTEL_TOKENS_FILE=/run/secrets/tokens.json -v $PWD/tokens.json:/run/secrets/tokens.json:ro ...
+ENV HF_HUB_OFFLINE=1 FININTEL_ENV=container FININTEL_AUTH=token
 RUN useradd -m appuser && chown -R appuser /app
 USER appuser
 EXPOSE 8000

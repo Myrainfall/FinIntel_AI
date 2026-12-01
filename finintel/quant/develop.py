@@ -25,7 +25,6 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from scipy.special import expit, logit
 from sklearn.calibration import calibration_curve
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer

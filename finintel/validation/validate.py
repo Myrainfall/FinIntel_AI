@@ -25,7 +25,7 @@ from scipy import stats
 from sklearn.metrics import average_precision_score, roc_auc_score
 
 from finintel.quant.features import FEATURES, build_model_frame
-from finintel.quant.train import SPLITS, ks_stat, split_frame
+from finintel.quant.train import ks_stat, split_frame
 
 ROOT = Path(__file__).resolve().parents[2]
 QDIR = ROOT / "artifacts" / "quant"

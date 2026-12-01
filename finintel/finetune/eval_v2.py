@@ -24,7 +24,6 @@ import os
 import statistics
 import sys
 import time
-from pathlib import Path
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
@@ -32,6 +31,7 @@ os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 from finintel.finetune import data_v2  # noqa: E402
 from finintel.finetune.schema import RISK_KEYS, build_messages, grounded_item, parse_json, score, coerce  # noqa: E402
 from finintel.finetune.train_v2 import BASE_MODEL, OUT, load_rows  # noqa: E402
+from finintel.llm.revisions import REV  # noqa: E402
 
 EVAL = OUT / "eval"
 MAX_NEW = 448  # generous: the base model pretty-prints JSON (~1.5x the tokens of the compact target)
@@ -86,15 +86,15 @@ def load_model(kind: str):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     torch.set_num_threads(4)
-    tok = AutoTokenizer.from_pretrained(BASE_MODEL)
+    tok = AutoTokenizer.from_pretrained(BASE_MODEL, revision=REV[BASE_MODEL])
     tok.padding_side = "left"
     if kind == "qlora":
         from transformers import BitsAndBytesConfig
         q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
                                bnb_4bit_compute_dtype=torch.float32)
-        model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, quantization_config=q, device_map="cpu")
+        model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, revision=REV[BASE_MODEL], quantization_config=q, device_map="cpu")
     else:
-        model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, dtype=torch.float32)
+        model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, revision=REV[BASE_MODEL], dtype=torch.float32)
     if kind in ("lora", "lora_unmerged", "lora_int8"):
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, OUT / "lora_r16" / "adapter")

@@ -10,7 +10,13 @@ const num = (v, d) => (v == null ? "n/a" : Number(v).toFixed(typeof d === "numbe
 const st = (s) => `<span class="st ${esc(s)}">${esc(s)}</span>`;
 
 async function api(path, opts = {}) {
-  const r = await fetch(path, { ...opts, headers: { "X-User": USER, "Content-Type": "application/json", ...(opts.headers || {}) } });
+  const tok = localStorage.getItem("fi_token");  // token mode (FININTEL_AUTH=token): bearer token instead of X-User
+  const auth = tok ? { Authorization: "Bearer " + tok } : { "X-User": USER };
+  const r = await fetch(path, { ...opts, headers: { ...auth, "Content-Type": "application/json", ...(opts.headers || {}) } });
+  if (r.status === 401 && (await fetch("/api/health").then((h) => h.json())).auth_mode === "token") {
+    const t = prompt("This server uses token authentication. Paste your access token:");
+    if (t) { localStorage.setItem("fi_token", t.trim()); location.reload(); }
+  }
   const ct = r.headers.get("content-type") || "";
   const body = ct.includes("json") ? await r.json() : await r.text();
   if (!r.ok) throw new Error((body && body.detail) || body || r.status);

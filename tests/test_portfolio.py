@@ -1,4 +1,3 @@
-import numpy as np
 
 from finintel.portfolio import analytics as pa
 

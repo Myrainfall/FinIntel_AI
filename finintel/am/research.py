@@ -205,7 +205,7 @@ def ic_memo(tickers: list[str], user: User) -> dict:
     mig, dflt = pm.rating_migration_stress(tickers, 2), pm.default_stress(tickers)
     lim = pm.restriction_status()
     gov = _governance_rows()
-    cites, sections, audit = [], [], {"statements": 0, "cited": 0, "calculated": 0, "unsupported_removed": 0}
+    cites, audit = [], {"statements": 0, "cited": 0, "calculated": 0, "unsupported_removed": 0}
 
     def add_cite(c) -> int:
         for i, x in enumerate(cites, 1):

@@ -30,6 +30,7 @@ import shutil
 import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
+from finintel.llm.revisions import REV  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "finetune_v2"
@@ -128,16 +129,16 @@ def answer_loss(model, ids, att, lab):
 def load_base(method: str):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    tok = AutoTokenizer.from_pretrained(BASE_MODEL)
+    tok = AutoTokenizer.from_pretrained(BASE_MODEL, revision=REV[BASE_MODEL])
     if method == "qlora":
         from transformers import BitsAndBytesConfig
         q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
                                bnb_4bit_compute_dtype=torch.float32)
-        model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, quantization_config=q, device_map="cpu")
+        model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, revision=REV[BASE_MODEL], quantization_config=q, device_map="cpu")
         from peft import prepare_model_for_kbit_training
         model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=False)
     else:
-        model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, dtype=torch.float32)
+        model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, revision=REV[BASE_MODEL], dtype=torch.float32)
     return tok, model
 
 
@@ -172,7 +173,9 @@ def train(cfg: TrainConfig) -> dict:
     latest = sorted(ck_dir.glob("step-*"), key=lambda p: int(p.name.split("-")[1]))
     if latest:
         model = PeftModel.from_pretrained(model, latest[-1], is_trainable=True)
-        state = torch.load(latest[-1] / "trainer_state.pt", weights_only=False)
+        # nosec B614: loads only checkpoints this trainer wrote into its own (gitignored) run directory; the state holds
+        # numpy/python RNG objects that weights_only=True rejects. Never point this at a downloaded checkpoint.
+        state = torch.load(latest[-1] / "trainer_state.pt", weights_only=False)  # nosec B614
     else:
         lcfg = LoraConfig(r=cfg.rank, lora_alpha=cfg.alpha, lora_dropout=cfg.dropout, task_type="CAUSAL_LM",
                           target_modules=cfg.target_modules)

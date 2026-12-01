@@ -1,0 +1,383 @@
+topic: quant_modeling
+title: Quantitative credit modelling (DM-001 distress-proxy model)
+questions:
+  - id: quant_modeling-01
+    level: 1
+    kind: reasoning
+    question: "What exactly does DM-001 predict, and why do you insist on calling it a distress proxy rather than a default model?"
+    answer: |
+      DM-001 ranks U.S. non-financial issuers by the relative risk of moving into an accounting distress state within one
+      fiscal year. The state is D(t) = 1 if book equity <= 0, or if EBIT / interest expense < 1 and operating cash flow is
+      negative. The label is a transition: y(t) = 1 only if D(t) = 0 and D(t+1) = 1, so firms already distressed are outside
+      the population. On my sample of 37,921 firm-years from 5,791 firms (fiscal 2010-2024) the event rate is 5.12%.
+
+      It is a proxy because public SEC XBRL data does not contain reliable default or bankruptcy labels. Negative equity and
+      failed interest coverage with cash burn are economically close to credit deterioration, but they are not a missed
+      payment or a bankruptcy filing. That has two consequences I always state: the scores are relative rankings for research
+      triage, not probabilities of default, and every score in the app carries a 'not a PD' caveat. The use restrictions
+      (no sizing, pricing, capital or provisioning) follow directly from the label choice. The obvious upgrade is labelling
+      exits with 8-K Item 1.03 bankruptcy filings.
+    rubric:
+      - point: "States the label definition: negative equity, or coverage below 1 with negative operating cash flow"
+        keywords: ["equity", "coverage", "interest", "cash flow", "cfo"]
+      - point: "Label is a one-year transition into distress, already-distressed firms excluded"
+        keywords: ["transition", "t+1", "next year", "one year", "already distressed"]
+      - point: "Explains why it is a proxy: no public default labels in XBRL"
+        keywords: ["proxy", "no default label", "not available", "xbrl", "not observed"]
+      - point: "Scores are not probabilities of default; use restricted to ranking/triage"
+        keywords: ["not a pd", "not a probability", "ranking", "triage", "not default"]
+      - point: "Names a remedy such as bankruptcy filings (8-K Item 1.03)"
+        keywords: ["8-k", "1.03", "bankruptcy filing", "real default"]
+    follow_up: "If you replaced the proxy with bankruptcy filings, which of your current results would you expect to change most, and why?"
+    evidence: ["docs/models/MDD_DM-001_v2.md", "finintel/quant/features.py", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: quant_modeling-02
+    level: 1
+    kind: reasoning
+    question: "Which parts of the DM-001 data are real, which are derived and which are synthetic?"
+    answer: |
+      I keep a provenance table in the model development document because mixing these up is the easiest way to overstate a
+      portfolio project.
+
+      Real: balance-sheet, income-statement and cash-flow values for 16 us-gaap concepts, fiscal 2010-2025, pulled from the
+      public SEC EDGAR XBRL frames API, as reported (I coalesce alternative tags for the same concept).
+
+      Derived from real data: the 18 model features (ratios, year-over-year changes and two missing-value indicators), computed
+      deterministically in features.py, and the target itself, which is a derived proxy label, not an observed default.
+
+      Synthetic: everything about the fictional fund - positions, prices, internal ratings, spreads and limits - and the
+      research reports and IC memos, which use real figures but fictional opinions. The issuers are real companies; the
+      holdings are hypothetical.
+
+      So the model development and validation run entirely on real public data with a derived label; the portfolio use of
+      the score (for example limit L6) is a demonstration on synthetic holdings. No synthetic data enters model training.
+    rubric:
+      - point: "Financial statement inputs are real public SEC XBRL data"
+        keywords: ["sec", "xbrl", "edgar", "public filing", "real"]
+      - point: "Features are deterministic transformations of the real data"
+        keywords: ["derived", "ratio", "deterministic", "feature"]
+      - point: "Target is a derived proxy label, not observed default"
+        keywords: ["proxy", "derived label", "not observed", "not default"]
+      - point: "Portfolio positions, ratings, limits and memos are synthetic / fictional"
+        keywords: ["synthetic", "fictional", "hypothetical", "holdings"]
+    follow_up: "What specific data-quality problems come from coalescing XBRL tags, and how would you test whether they bias the model?"
+    evidence: ["docs/models/MDD_DM-001_v2.md", "finintel/quant/develop.py"]
+
+  - id: quant_modeling-03
+    level: 1
+    kind: design
+    question: "Which issuers is DM-001 allowed to score, and what does the application do with an issuer outside that population?"
+    answer: |
+      The population is defined in code, not just in the document. build_model_frame keeps only firms with a classified
+      balance sheet (current assets and current liabilities reported), which removes banks and insurers whose distress
+      mechanics differ. It then keeps firm-years that are not already in the distress state and that file again in the next
+      consecutive fiscal year, because only those have a defined label.
+
+      At scoring time score_issuer applies the same logic. If the latest firm-year is already distressed (negative equity, or
+      coverage below 1 with negative cash flow), the function does not return a number: it returns the status
+      'already_in_distress_state' with a message to route the issuer to analyst review. Every scored result carries the
+      caveat that it is a relative distress-proxy score and not a probability of default, and it is shown with a percentile
+      within that year's scoring population.
+
+      The validator also flagged a softer boundary: firms not seen in training have weaker discrimination (test AUC 0.751 vs
+      0.856), so new issuers are flagged and analyst review is mandatory.
+    rubric:
+      - point: "Population limited to non-financial firms with a classified balance sheet"
+        keywords: ["classified balance sheet", "non-financial", "current assets", "banks", "insurer"]
+      - point: "Firms already in distress are not scored but routed to analyst review"
+        keywords: ["already_in_distress", "already in distress", "analyst review", "not scored", "route"]
+      - point: "Label requires a consecutive next-year filing"
+        keywords: ["consecutive", "file again", "next year", "next filing"]
+      - point: "Scores shown with not-a-PD caveat / percentile"
+        keywords: ["caveat", "not a probability", "percentile", "not a pd"]
+      - point: "Mentions weaker performance on new firms as a softer population limit"
+        keywords: ["new firm", "unseen", "0.751", "not seen in training"]
+    follow_up: "A PM wants scores for a regional bank holding. What do you tell them, and what would it take to extend the model?"
+    evidence: ["finintel/quant/features.py", "finintel/quant/predict.py", "docs/models/VR_DM-001_v2.md"]
+
+  - id: quant_modeling-04
+    level: 2
+    kind: math
+    question: "Show what class weighting does to predicted probabilities, and explain why weighting barely changed the logistic model but changed XGBoost."
+    answer: |
+      With weight w on positives the weighted log-likelihood is L_w = sum_i [w*y_i*log p_i + (1-y_i)*log(1-p_i)]. For a
+      correctly specified logistic model, maximising L_w is equivalent to fitting data in which positives are replicated w
+      times, so the fitted log-odds become logit p_w(x) = logit p(x) + ln w. Weighting is essentially an intercept shift: the
+      slopes, and therefore the ranking, hardly move, but the probabilities are inflated. That is why weighting must be
+      followed by recalibration - I fit Platt scaling on the validation years afterwards.
+
+      My results match this. The class-balanced logistic baseline and the unweighted one have test AUC 0.782 vs 0.778. For
+      trees the story differs. In XGBoost scale_pos_weight (20.8, the training imbalance ratio) multiplies both the gradient
+      and the Hessian of every positive row, so split gains, leaf weights and the min_child_weight constraint all change; the
+      tree structure itself changes, not only the level. Unweighted XGBoost reached test AUC 0.856 vs 0.840 for the weighted
+      challenger. I kept the pre-declared weighted challenger because switching on test evidence would be selection, and
+      logged it as finding V2-F8 for v3.
+    rubric:
+      - point: "Writes the weighted log-likelihood with weight on positives"
+        keywords: ["weighted log-likelihood", "w*y", "weight on positive", "log p", "likelihood"]
+      - point: "For logistic, weighting shifts the intercept by ln w; ranking roughly unchanged"
+        keywords: ["intercept", "ln w", "log w", "shift", "offset"]
+      - point: "Weighting inflates probabilities so recalibration is needed"
+        keywords: ["recalibrat", "platt", "inflate", "over-predict"]
+      - point: "In XGBoost scale_pos_weight scales gradient and Hessian, changing tree structure"
+        keywords: ["hessian", "gradient", "scale_pos_weight", "split", "structure"]
+      - point: "Cites the evidence: logistic AUC nearly identical, unweighted XGBoost higher, kept by rule (V2-F8)"
+        keywords: ["0.778", "0.856", "v2-f8", "pre-declared", "selection"]
+    follow_up: "If the model is misspecified, is the ln w intercept result still exact? What does Platt scaling fix that a pure intercept shift would not?"
+    evidence: ["docs/models/MDD_DM-001_v2.md", "finintel/quant/develop.py", "docs/models/VR_DM-001_v2.md"]
+
+  - id: quant_modeling-05
+    level: 2
+    kind: reasoning
+    question: "Read me the logistic baseline coefficients. Are any signs counter-intuitive, and how stable are they?"
+    answer: |
+      The standardised coefficients are led by size (log_assets -0.582: bigger firms are safer), leverage (tl_ta +0.449),
+      interest coverage (log_icr -0.351) and the missing-interest indicator (-0.289), then EBIT/assets (-0.217) and retained
+      earnings/assets (-0.204). These match credit intuition.
+
+      Two signs look wrong in isolation: current_ratio +0.157 and cash_ta +0.088, i.e. more liquidity appears to raise risk.
+      I do not read that causally. Both are strongly correlated with wc_ta (Spearman +0.88 and +0.64 in training), whose
+      coefficient is -0.113, so each coefficient is a conditional effect holding the correlated partners fixed. The
+      combination can be sensible even when an individual sign is not.
+
+      Stability is the other check. I refit the logistic model on rolling 5-year windows and four features flipped sign:
+      sales_ta, cfo_tl, rev_growth and miss_ltd. Their effects are small and regime-dependent, so I would not explain
+      decisions with them. That is one reason the logistic model is kept as an interpretable benchmark and fallback (DM-003)
+      rather than relied on coefficient by coefficient, and why I dropped eq_tl (rho -0.98 with tl_ta) from it.
+    rubric:
+      - point: "Identifies the main drivers with correct economic signs (size, leverage, coverage)"
+        keywords: ["log_assets", "size", "tl_ta", "leverage", "log_icr"]
+      - point: "Flags counter-intuitive positive liquidity coefficients (current_ratio, cash_ta)"
+        keywords: ["current_ratio", "cash_ta", "counter-intuitive", "wrong sign", "liquidity"]
+      - point: "Explains them as conditional effects under collinearity (wc_ta)"
+        keywords: ["collinear", "correlated", "conditional", "wc_ta", "holding"]
+      - point: "Reports rolling-window sign flips (sales_ta, cfo_tl, rev_growth, miss_ltd)"
+        keywords: ["rolling", "sign flip", "flipped", "stability", "5-year"]
+      - point: "Draws the governance consequence: benchmark/fallback, not causal explanation"
+        keywords: ["benchmark", "fallback", "not causal", "interpretab", "dm-003"]
+    follow_up: "How would you decide whether to drop current_ratio, constrain its sign, or leave it, and what evidence would you show the validator?"
+    evidence: ["docs/models/MDD_DM-001_v2.md", "finintel/governance/seed.py"]
+
+  - id: quant_modeling-06
+    level: 3
+    kind: math
+    question: "Derive the XGBoost leaf weight and split gain, and explain what your chosen hyper-parameters do in those formulas."
+    answer: |
+      XGBoost takes a second-order Taylor expansion of the loss around the current prediction. For each row, g_i is the first
+      derivative and h_i the second; for log-loss g_i = p_i - y_i and h_i = p_i(1-p_i). For a leaf with row set I, let G and H
+      be the sums of g_i and h_i. The regularised objective for that leaf is G*w + (1/2)(H + lambda)w^2 + gamma, minimised at
+      w* = -G / (H + lambda). Plugging back, a split of a parent into L and R has gain
+      (1/2)[G_L^2/(H_L+lambda) + G_R^2/(H_R+lambda) - (G_L+G_R)^2/(H_L+H_R+lambda)] - gamma.
+
+      My tuned setting from the expanding-window CV grid of 12 was max_depth 6, learning_rate 0.03, 400 trees and
+      min_child_weight 5, with reg_lambda 1.0 and 0.8 row and column subsampling. lambda shrinks leaf weights; the learning
+      rate scales each tree's contribution; min_child_weight is a floor on H in a child. Because h = p(1-p) is small for rare
+      events, that floor is much harder to meet in low-risk regions than a row-count floor would suggest, and
+      scale_pos_weight (20.8) raises the Hessian of positives, which changes which splits are allowed - one reason weighting
+      altered the trees.
+    rubric:
+      - point: "Uses second-order Taylor expansion with gradient and Hessian"
+        keywords: ["second-order", "taylor", "hessian", "newton", "gradient"]
+      - point: "Log-loss gradient p - y and Hessian p(1-p)"
+        keywords: ["p - y", "p-y", "p(1-p)", "p(1 - p)"]
+      - point: "Optimal leaf weight -G/(H+lambda)"
+        keywords: ["-g/(h", "-g / (h", "leaf weight", "w*"]
+      - point: "Split gain formula with lambda and gamma"
+        keywords: ["gain", "gamma", "g_l", "lambda"]
+      - point: "Interprets min_child_weight as a Hessian floor and links to imbalance/weighting"
+        keywords: ["min_child_weight", "hessian floor", "sum of hessian", "scale_pos_weight"]
+    follow_up: "Why does a second-order method need min_child_weight at all when lambda already regularises the leaf weight?"
+    evidence: ["docs/models/MDD_DM-001_v2.md", "finintel/quant/develop.py"]
+
+  - id: quant_modeling-07
+    level: 3
+    kind: math
+    question: "Derive Platt scaling as you implemented it, and use the first-order conditions to explain why the point-in-time version over-predicted later."
+    answer: |
+      My Calibrated class computes the raw model score r, clips it to [1e-6, 1 - 1e-6], and fits p = sigma(a*logit(r) + b) by
+      maximum likelihood on the validation years 2019-2020 (LogisticRegression with C = 1e6, effectively unpenalised). The
+      log-likelihood is sum[y log p + (1-y) log(1-p)], and because sigma' = sigma(1-sigma) the score equations are
+      sum_i (y_i - p_i) = 0 for b and sum_i (y_i - p_i)*logit(r_i) = 0 for a.
+
+      The first equation is the key insight: at the MLE the mean predicted probability equals the observed event rate on the
+      calibration sample. The validation years had a 7.39% event rate, a stress period, so the point-in-time calibration is
+      anchored there by construction. When OOT years 2023-2024 had a 3.59% event rate, the PIT champion over-predicted with
+      pred/obs 1.86.
+
+      With a > 0 the map is strictly increasing, so ranking and AUC are unchanged - the PIT and TTC champion both have test
+      AUC 0.840. I chose Platt over isotonic because isotonic produced tied score plateaus that hurt issuer ranking for
+      triage. The cost is that a two-parameter sigmoid cannot fix a non-sigmoid miscalibration shape, which is why
+      Hosmer-Lemeshow still rejects.
+    rubric:
+      - point: "States the Platt form sigma(a*logit(s)+b) fitted by MLE on held-out validation years"
+        keywords: ["sigma(a", "logit", "a*", "maximum likelihood", "mle"]
+      - point: "Derives first-order condition sum(y - p) = 0: mean prediction equals calibration-sample event rate"
+        keywords: ["sum(y", "score equation", "first-order", "mean predicted", "calibration-in-the-large"]
+      - point: "Links anchoring to the 2019-20 stress rate to the OOT over-prediction"
+        keywords: ["7.39", "1.86", "anchor", "stress", "over-predict"]
+      - point: "Monotone map preserves ranking / AUC"
+        keywords: ["monotone", "ranking", "auc unchanged", "preserve", "increasing"]
+      - point: "Notes limitation vs isotonic: ties, cannot fix shape (HL rejects)"
+        keywords: ["isotonic", "ties", "plateau", "shape", "hosmer"]
+    follow_up: "Why calibrate on validation years rather than training years, and what happens to the score equations if you calibrate on the training data?"
+    evidence: ["finintel/quant/calibration.py", "docs/models/MDD_DM-001_v2.md", "docs/TECHNICAL_DECISIONS.md", "docs/models/VR_DM-001_v2.md"]
+
+  - id: quant_modeling-08
+    level: 3
+    kind: math
+    question: "Derive your through-the-cycle intercept shift. Why is the solution unique, and what can and can't it fix?"
+    answer: |
+      After Platt scaling each firm has z_i = a*logit(r_i) + b. The TTC version adds a common shift delta and solves
+      f(delta) = (1/N) sum_i sigma(z_i + delta) = p_bar, where p_bar is the long-run event rate on the development sample
+      2010-2020, 5.08%. Since f'(delta) = (1/N) sum sigma(1 - sigma) > 0, f is strictly increasing, ranging from 0 to 1, so
+      there is exactly one root; fit_ttc finds it by bisection on [-5, 5] with 60 halvings.
+
+      What it fixes: the level anchor. Instead of the 2019-2020 stress rate, predictions centre on a cycle average. The OOT
+      champion pred/obs fell from 1.86 (PIT) to 1.46 (TTC). It does not change ranking (test AUC stays 0.840) and, because
+      the slope a is untouched, it cannot fix dispersion or shape errors.
+
+      It also has costs. On the 2021-2022 test window, a high-event period at 6.84%, the TTC champion under-predicts (pred/obs
+      0.75) and test ECE rises from 0.0144 to 0.0202. That is the TTC trade-off: it is designed not to track each year. 1.46
+      is still outside the 0.75-1.33 tolerance, so finding V2-F1 stays open, with percentile-only display as the compensating
+      control.
+    rubric:
+      - point: "Sets up mean sigma(z + delta) = long-run rate"
+        keywords: ["sigma(z", "long-run", "mean predicted", "delta", "5.08"]
+      - point: "Uniqueness from strict monotonicity (derivative sigma(1-sigma) > 0); bisection"
+        keywords: ["monoton", "unique", "derivative", "bisection", "increasing"]
+      - point: "Effect on OOT over-prediction 1.86 to 1.46"
+        keywords: ["1.86", "1.46", "over-predict"]
+      - point: "Intercept shift cannot change ranking or fix shape/slope"
+        keywords: ["ranking", "auc", "slope", "shape", "dispersion"]
+      - point: "Acknowledges trade-off: test under-prediction / worse ECE; still outside tolerance (V2-F1)"
+        keywords: ["0.75", "ece", "0.0202", "tolerance", "v2-f1"]
+    follow_up: "Your long-run anchor includes the training years the model was fitted on. Is 2010-2020 a full cycle, and how would you choose the anchor window defensibly?"
+    evidence: ["finintel/quant/calibration.py", "finintel/quant/develop.py", "docs/models/MDD_DM-001_v2.md", "docs/models/VR_DM-001_v2.md"]
+
+  - id: quant_modeling-09
+    level: 3
+    kind: reasoning
+    question: "Why a signed log transform for interest coverage, and what is the risk in relying on the interest-expense missing indicator?"
+    answer: |
+      Interest coverage, EBIT / interest expense, explodes when interest is tiny and changes sign when EBIT is negative.
+      In code I clip it to [-100, 100] and use log_icr = sign(icr) * log(1 + |icr|). That keeps the sign, so loss-making
+      firms are separated from profitable ones; it is continuous through zero; and it compresses the long right tail so a
+      firm with almost no debt does not dominate. It works: log_icr has the highest univariate AUC of any feature, 0.732.
+
+      Missingness is informative here. Interest expense is missing in 34.45% of raw rows, and the event rate is 3.72% when it
+      is missing vs 5.86% when observed - plausibly firms with little debt simply do not tag it. Hence the miss_interest
+      indicator: its logistic coefficient is -0.289 and it sits in the XGBoost top-10 by mean |SHAP| (0.230).
+
+      The risk is that the indicator measures tagging behaviour, not economics. The validator found log_icr missingness rose
+      from 34.68% in training to 58.41% out of time. If more firms stop tagging interest for reporting reasons, the model
+      reads them as safer. I would monitor missing rates as a drift metric and test whether the indicator's event-rate gap
+      persists by year.
+    rubric:
+      - point: "Explains the problem: ratio explodes near zero interest and changes sign"
+        keywords: ["explode", "tiny", "denominator", "sign", "negative ebit"]
+      - point: "Describes the transform: clip, signed log1p, keeps sign, compresses tail"
+        keywords: ["log1p", "log(1", "signed log", "clip", "compress"]
+      - point: "Shows missingness is informative with event rates"
+        keywords: ["3.72", "5.86", "informative", "missing"]
+      - point: "Indicator effect: negative coefficient / SHAP importance"
+        keywords: ["-0.289", "miss_interest", "shap", "indicator"]
+      - point: "Risk: missingness drift (34.68% to 58.41%) reflects tagging, not economics; monitor it"
+        keywords: ["58.41", "drift", "tagging", "reporting", "monitor"]
+    follow_up: "How would you distinguish 'no debt' from 'debt but untagged interest' using the data you already have?"
+    evidence: ["finintel/quant/features.py", "docs/models/MDD_DM-001_v2.md", "docs/models/VR_DM-001_v2.md"]
+
+  - id: quant_modeling-10
+    level: 4
+    kind: scenario
+    question: "A reviewer says: 'Your FY2018 training rows are labelled with FY2019 financials, and FY2019 is your validation period. That is leakage.' Defend or concede."
+    answer: |
+      I partly defend and partly concede. The fact is recorded as leakage test T4: the label of an FY2018 row uses FY2019 data.
+
+      The defence is about information sets. When I score a firm-year t, its features come from the fiscal-year-t filings.
+      At that moment the FY t filings of other firms are also known, so the distress state D(t) - and hence the labels of
+      all t-1 rows - is legitimately available. Training on rows up to t-1 to score t uses no information a real user would
+      not have. The validation split is not used to fit model parameters; it is used for Platt calibration, and the
+      hyper-parameter tuning is expanding-window CV inside the training years. The same argument covers calibration on
+      2019-2020 and testing on 2021-2022.
+
+      What I concede: the argument assumes fiscal years map cleanly to calendar frames, which is a stated assumption, and
+      firms file at different times. In real use a firm-year label is only complete once the next filings arrive, so I would
+      add an explicit reporting-lag buffer. There is a second issue the reviewer did not raise: my champion rule used both
+      test PR-AUC and OOT AUC, so no window is completely untouched by selection; I would keep a later year sealed for v3.
+    rubric:
+      - point: "Acknowledges the fact (test T4) rather than denying it"
+        keywords: ["t4", "label horizon", "fy2019", "uses next-year", "acknowledge"]
+      - point: "Information-set argument: D(t) is known when scoring year t, so t-1 labels are available"
+        keywords: ["information set", "available at", "known when", "real time", "at scoring"]
+      - point: "Validation years used for calibration, not parameter fitting; tuning is CV within training"
+        keywords: ["calibration", "not used for training", "expanding-window", "within training", "platt"]
+      - point: "Concedes timing risk: fiscal-calendar mapping / filing lag; proposes lag buffer"
+        keywords: ["filing lag", "reporting lag", "calendar", "timing", "buffer"]
+      - point: "Notes selection used test and OOT, so a sealed holdout is needed"
+        keywords: ["sealed", "untouched", "holdout", "champion rule", "selection"]
+    follow_up: "Design the v3 data split so that at least one window is never used for any selection decision, and say what you lose by doing so."
+    evidence: ["docs/models/MDD_DM-001_v2.md", "finintel/quant/develop.py", "finintel/quant/features.py"]
+
+  - id: quant_modeling-11
+    level: 3
+    kind: reasoning
+    question: "Your SHAP ranking puts eq_tl fifth but leverage (tl_ta) is absent from the top ten. Does the XGBoost model ignore leverage?"
+    answer: |
+      No - it is a correlated-features artefact. eq_tl (book equity / liabilities) and tl_ta (liabilities / assets) are almost
+      deterministic transforms of each other, eq_tl = 1/tl_ta - 1, with Spearman rho -0.98 in training. A tree model can use
+      either for the same split, and TreeSHAP divides credit according to which one the trees actually used. In this model
+      leverage mostly enters through eq_tl, with mean |SHAP| 0.333, so tl_ta looks unimportant. The logistic baseline, where I
+      dropped eq_tl, shows the other side: tl_ta has the second-largest coefficient, +0.449.
+
+      The sensitivity table shows the same thing. Shifting eq_tl by -1 s.d. moves the mean XGBoost score by +0.0423, while
+      shifting tl_ta by +1 s.d. moves it by only +0.0032. Reading the code, the directional shocks move one feature and do not
+      recompute eq_tl, so a pure tl_ta shock understates the leverage response. The scenario stress does recompute eq_tl from
+      tl_ta to keep the accounting identity.
+
+      For explanation I would group correlated features (leverage, profitability: ebit_ta and roa have rho +0.89) and report
+      group SHAP, and I record attribution splitting as a model limitation.
+    rubric:
+      - point: "Identifies near-deterministic relation eq_tl = 1/tl_ta - 1 / rho -0.98"
+        keywords: ["1/tl_ta", "-0.98", "deterministic", "transform", "eq_tl"]
+      - point: "SHAP splits credit between correlated features depending on tree usage"
+        keywords: ["split", "share", "attribution", "correlated", "credit"]
+      - point: "Cross-checks with logistic coefficient or sensitivity numbers"
+        keywords: ["+0.449", "0.0423", "0.0032", "sensitivity", "coefficient"]
+      - point: "Notes single-feature shocks break the identity unless eq_tl is recomputed"
+        keywords: ["recompute", "identity", "single-feature", "understate", "shock"]
+      - point: "Remedy: grouped SHAP / document as limitation"
+        keywords: ["group", "grouped", "limitation", "family"]
+    follow_up: "Would interventional versus observational (path-dependent) TreeSHAP change this picture, and which would you show a credit committee?"
+    evidence: ["docs/models/MDD_DM-001_v2.md", "finintel/quant/develop.py", "finintel/validation/validate_v2.py"]
+
+  - id: quant_modeling-12
+    level: 4
+    kind: challenge
+    question: "Why did you select XGBoost?"
+    answer: |
+      Strictly, I did not pick XGBoost because it looked best - a rule did. Before seeing results I declared: XGBoost becomes
+      champion only if its test PR-AUC is at least the logistic baseline's + 0.01 and its OOT AUC is no worse than logistic
+      - 0.01; otherwise the more interpretable logistic model wins. Observed: PR-AUC 0.301 vs 0.247, OOT AUC 0.840 vs 0.806.
+      The validator's bootstrap CI of the OOT AUC difference over the baseline, [+0.013, +0.055], excludes zero.
+
+      The reasons to make XGBoost the challenger were technical: non-linear thresholds in coverage and profitability ratios,
+      native missing-value handling (interest expense is missing for about 40% of rows), monotone constraints if needed, and
+      exact TreeSHAP on the champion itself, which closed the v1 finding that explanations came from a surrogate.
+
+      What I would not claim: it is not distinguishable from the random-forest benchmark (CI [-0.020, +0.005] OOT), the
+      unweighted XGBoost scored higher on test, and the monotone variant had the best OOT AUC (0.855) and fixes the cash
+      anomaly. I did not switch to either, because choosing on test evidence would be selection bias; both are v3
+      candidates. Also, the rule used test and OOT windows, so v3 needs a sealed holdout.
+    rubric:
+      - point: "Selection came from a pre-declared champion rule against the logistic baseline"
+        keywords: ["pre-declared", "declared before", "rule", "+ 0.01", "margin"]
+      - point: "Quotes the evidence: PR-AUC 0.301 vs 0.247, OOT AUC 0.840 vs 0.806, CI excludes zero"
+        keywords: ["0.301", "0.247", "0.806", "excludes zero", "+0.013"]
+      - point: "Technical rationale: non-linearity, missing handling, TreeSHAP / monotone option"
+        keywords: ["non-linear", "missing", "treeshap", "shap", "monotone"]
+      - point: "Honest that it is not better than RF; CI spans zero"
+        keywords: ["random forest", "rf", "not distinguishable", "spans zero", "-0.020"]
+      - point: "Did not switch to unweighted/monotone variants to avoid test-set selection"
+        keywords: ["unweighted", "monotone", "selection bias", "test-set selection", "v3"]
+    follow_up: "If the monotone variant had been the declared challenger, would it have won under the same rule, and would you be comfortable promoting it?"
+    evidence: ["docs/models/MDD_DM-001_v2.md", "docs/models/VR_DM-001_v2.md", "docs/TECHNICAL_DECISIONS.md", "finintel/quant/develop.py"]

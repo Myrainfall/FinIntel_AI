@@ -1,0 +1,203 @@
+topic: python_code_quality
+title: Python code quality, API design and testability
+questions:
+  - id: python_code_quality-01
+    level: 1
+    kind: reasoning
+    question: "Why do your FastAPI endpoints use Pydantic request models with Field constraints instead of plain dicts?"
+    answer: |
+      The request models are the validation boundary of the app. In finintel/api/main.py the copilot question is
+      `Field(min_length=3, max_length=1000)` and pasted extraction text is capped at 4000 characters. In
+      finintel/api/am_routes.py a pre-trade `Trade` must have `side` matching `^(BUY|SELL)$`, `face_musd` greater than 0
+      and at most 1000, and a request holds at most 50 trades. Because of that, bad input never gets into the portfolio
+      engine or the language models. FastAPI rejects it with a 422 before any of my code runs, and
+      tests/test_am.py checks that a `HOLD` trade gets a 422.
+      There are three more benefits. The types document themselves in the OpenAPI schema. The length caps limit how
+      much work one request can trigger, which matters when a request can start CPU inference. And the code inside an
+      endpoint can trust the field types it receives. The costs are some duplication between Pydantic models and
+      internal dataclasses, and the risk that the limits are arbitrary. For example, 1000 characters for a question
+      was a judgement call, not a measured value.
+    rubric:
+      - point: "Validation happens at the boundary, before business logic runs"
+        keywords: ["boundary", "before", "validation", "reject", "422"]
+      - point: "Gives concrete constraints from the code (length caps, BUY/SELL pattern, numeric bounds)"
+        keywords: ["max_length", "pattern", "buy", "sell", "1000", "50 trades"]
+      - point: "Length caps bound the cost of expensive requests such as CPU inference"
+        keywords: ["cost", "inference", "bound", "resource", "denial"]
+      - point: "Schema doubles as documentation (OpenAPI) and typed contract"
+        keywords: ["openapi", "schema", "documentation", "typed", "contract"]
+    follow_up: "Which of these limits would you change if the extractor ran on a GPU, and how would you choose the new values?"
+    evidence: ["finintel/api/main.py", "finintel/api/am_routes.py", "tests/test_am.py"]
+
+  - id: python_code_quality-02
+    level: 2
+    kind: design
+    question: "How is role-based access control implemented in the code, and what are the trade-offs of that design?"
+    answer: |
+      `current_user` reads the `X-User` header and maps it to one of the demo users in finintel/rag/security.py. An
+      unknown name gets a 401. `require(*roles)` is a dependency factory. It returns a FastAPI dependency that compares
+      the user's roles with the allowed roles, writes an `authz.denied` audit event and raises a 403 when they don't
+      overlap. Each endpoint states its policy in its signature, for example
+      `Depends(require("risk", "investment_committee"))` on registry promotion. Shared tuples such as `READ_PORTFOLIO`
+      and `MRM_WRITE` keep the policies consistent. tests/test_api.py checks that otto.ops is denied portfolio scenarios
+      and that an analyst can't change a model's status.
+      I chose this over middleware because the policy sits next to the endpoint and stays easy to review. The main
+      weaknesses are these. Authentication is demo-only. A missing header falls back to `ana.analyst`, so anyone who can
+      reach the port gets analyst rights. The policy is spread across decorators instead of a central matrix. Some
+      endpoints use plain `current_user` with no role check. In production an identity provider would supply the role
+      claims, and I would generate a policy table that tests could enumerate.
+    rubric:
+      - point: "Describes the dependency-factory pattern: require(*roles) returning a FastAPI dependency"
+        keywords: ["depends", "dependency", "require", "factory"]
+      - point: "Denials return 403 and are audited; unknown users get 401"
+        keywords: ["403", "401", "audit", "denied"]
+      - point: "Admits demo-only auth and the default-user fallback when the header is missing"
+        keywords: ["demo", "x-user", "default", "header", "ana.analyst"]
+      - point: "Trade-off: policy is local and reviewable but decentralised; proposes central matrix or identity provider"
+        keywords: ["central", "matrix", "decentral", "identity provider", "sso", "oidc"]
+    follow_up: "Write the test that would catch a new endpoint added without any role check."
+    evidence: ["finintel/api/main.py", "finintel/rag/security.py", "tests/test_api.py", "docs/PROJECT_STATUS.md"]
+
+  - id: python_code_quality-03
+    level: 2
+    kind: reasoning
+    question: "Many endpoints import their modules inside the function body. Why, and what does it cost?"
+    answer: |
+      The app is one process covering eight sections, and some of those sections pull in heavy dependencies:
+      sentence-transformers, torch and the fine-tuned extractor. Importing them inside the endpoint, as in
+      `from finintel.rag.pipeline import RAGConfig, answer`, keeps startup fast. It also means the portfolio and model
+      risk pages work even when no model weights are present. A second reason is circular imports. am_routes.py imports
+      `require` and `current_user` from main.py, so main.py includes that router at the very end of the file with a
+      `noqa: E402`.
+      The costs are real. An import error shows up on the first request instead of at startup. The dependency graph is
+      harder to see by reading the file. The first call to the copilot pays the model-loading time. I offset this
+      partly with tests that call the endpoints through TestClient, and with the `slow` marker for tests that load
+      models. A cleaner design would move the shared auth helpers into their own module to remove the circular import.
+      It would also warm up the models in a lifespan handler when a deployment needs predictable latency.
+    rubric:
+      - point: "Lazy imports keep startup fast and avoid loading heavy ML libraries for unrelated endpoints"
+        keywords: ["startup", "heavy", "torch", "lazy", "load"]
+      - point: "Also used to break a circular import between main.py and am_routes.py"
+        keywords: ["circular", "am_routes", "e402", "import last"]
+      - point: "Cost: import errors and model-loading latency appear at request time, not at startup"
+        keywords: ["first request", "runtime", "latency", "hidden", "request time"]
+      - point: "Mitigation: endpoint tests, a separate auth module, or warm-up in a lifespan handler"
+        keywords: ["testclient", "lifespan", "warm", "separate module", "refactor"]
+    follow_up: "How would you detect, in CI, that an endpoint's lazy import is broken without loading the models?"
+    evidence: ["finintel/api/main.py", "finintel/api/am_routes.py", "pyproject.toml"]
+
+  - id: python_code_quality-04
+    level: 3
+    kind: reasoning
+    question: "What design choices make this codebase testable, and where do your tests check artifacts rather than code?"
+    answer: |
+      I kept the decision logic in pure functions. `postprocess(raw, text)` in the extractor parses, validates and
+      grounds model output without loading a model, so tests/test_finetune_v2.py can check that it rejects ungrounded
+      numbers and categories outside the schema. `psi`, `redact_pii`, `sanitize_context` and the bond maths are pure
+      in the same way. Configuration that tests need to override is read at call time. The audit log path comes from
+      `FININTEL_AUDIT_LOG` on every call, and an autouse fixture in tests/conftest.py points it at `tmp_path`, so no
+      test writes to the real audit trail. Tests that load models carry the `slow` marker, so `pytest -m "not slow"`
+      runs in seconds.
+      Some tests are evidence-consistency checks rather than code tests. For example,
+      `test_reported_metrics_meet_provisional_target_and_are_reproducible` reads the committed
+      artifacts/quant/v2/metrics.json and the CHAMPION file. That catches documents drifting away from artifacts. It
+      doesn't prove that the training code still produces those numbers. I would add a small fixed-seed training run on
+      a sample, with tolerance bands, so CI exercises the code path itself.
+    rubric:
+      - point: "Business logic isolated in pure functions that can be tested without models"
+        keywords: ["pure function", "postprocess", "without model", "isolated", "deterministic"]
+      - point: "Environment-variable configuration plus autouse fixture isolates side effects (audit log)"
+        keywords: ["fixture", "autouse", "tmp_path", "monkeypatch", "environment variable"]
+      - point: "Slow marker separates model-loading tests from fast checks"
+        keywords: ["slow", "marker", "not slow", "fast"]
+      - point: "Admits some tests verify committed artifacts, not that code reproduces them; proposes a fixed-seed run"
+        keywords: ["artifact", "committed", "consistency", "fixed seed", "sample"]
+    follow_up: "Which single module would you most like to put under property-based testing, and what property would you assert?"
+    evidence: ["finintel/finetune/extractor.py", "tests/test_finetune_v2.py", "tests/conftest.py", "finintel/audit.py", "tests/test_quant.py", "pyproject.toml"]
+
+  - id: python_code_quality-05
+    level: 3
+    kind: scenario
+    question: "A reviewer flags `store.rows(f\"SELECT * FROM {t} WHERE model_id=?\")` in the model-risk endpoint and the documents endpoint that reads files by name. Are these vulnerabilities?"
+    answer: |
+      As written, neither one can be exploited, but the first is a fragile pattern. In `mrm_model` the table name `t`
+      only ever comes from string literals passed to a local lambda: validations, findings, challenges, changes and
+      approvals. The user-supplied `model_id` is bound as a `?` parameter, so the user has no way to inject SQL. The
+      risk is a future edit that passes a request value as `t`. SQL parameters can't bind identifiers, so the fix is an
+      explicit allow-list check before formatting. I would also drop the `noqa` lambda for a named helper.
+      `/api/mrm/documents/{name}` resolves the path and then checks that its parent is exactly `docs/models`. It
+      returns 404 otherwise. tests/test_api.py sends `..%2F..%2FREADME.md` and expects a 404. Checking the resolved
+      parent is stronger than looking for `..` in the string, because it also handles symlinks and encoded separators.
+      In general I parameterise values, allow-list identifiers and write a regression test for every guard. That
+      matters more here because this is a public repository, where someone can read the code before attacking it.
+    rubric:
+      - point: "Table name comes from hard-coded literals; user input (model_id) is a bound parameter"
+        keywords: ["literal", "hard-coded", "parameter", "bound", "placeholder"]
+      - point: "Identifiers cannot be parameterised, so an allow-list is the robust fix"
+        keywords: ["allow-list", "allowlist", "whitelist", "identifier"]
+      - point: "Path traversal guard resolves the path and checks the parent directory, with a test"
+        keywords: ["resolve", "parent", "traversal", "404", "test"]
+      - point: "Distinguishes exploitable now from fragile under future change"
+        keywords: ["future", "fragile", "refactor", "regression", "not exploitable"]
+    follow_up: "What other input in this API reaches the filesystem or a subprocess, and how is it constrained?"
+    evidence: ["finintel/api/main.py", "tests/test_api.py"]
+
+  - id: python_code_quality-06
+    level: 4
+    kind: challenge
+    question: "The registry module's docstring says promotion requires passing quant release gates. Does the code actually enforce that, and what else would a careful reviewer find?"
+    answer: |
+      No, it doesn't. `registry.promote` checks two things: the `.joblib` file exists, and the governance inventory
+      status is one of approved, approved_with_restrictions, in_use or under_review. It never calls
+      `monitoring.release_gate()`. So the docstring overstates the control. That kind of gap is easy to miss when one
+      developer writes both the code and the documentation. Two more findings. First, `under_review` counts as
+      permitting production use, which is a policy choice I would have to defend or remove. Second, `rollback` skips
+      the governance check completely, so it can restore a model whose status has since changed.
+      On the positive side, promotion is idempotent. Re-promoting the current champion returns a noop, and
+      tests/test_am.py asserts that the history length doesn't change. But artifacts/quant/registry_history.json still
+      holds a self-promotion record from before that fix, with `from` and `to` both set to v2/xgboost_challenger_ttc.
+      The fix I would make: call the gate inside `promote` (with an audited override for emergencies), correct the
+      docstring, and add tests that assert each documented control. A docstring that claims a control is itself
+      governance evidence, so it should be tested like code.
+    rubric:
+      - point: "States plainly that promote checks governance status and file existence but not release gates"
+        keywords: ["does not", "no gate", "release_gate", "governance status", "docstring"]
+      - point: "Notes under_review is accepted as permitting use and rollback skips governance"
+        keywords: ["under_review", "under review", "rollback", "skip", "no check"]
+      - point: "Mentions idempotency fix and the legacy self-promotion record in history"
+        keywords: ["idempot", "noop", "self-promotion", "duplicate", "history"]
+      - point: "Proposes enforcing the gate in code with tests that assert documented controls"
+        keywords: ["enforce", "test", "assert", "override", "fix"]
+      - point: "Connects to single-developer risk: documentation and code written by the same person"
+        keywords: ["single developer", "same author", "review", "independen", "overstate"]
+    follow_up: "If an emergency rollback must bypass a failing gate, how do you make that bypass safe and visible?"
+    evidence: ["finintel/mlops/registry.py", "finintel/mlops/monitoring.py", "artifacts/quant/registry_history.json", "tests/test_am.py"]
+
+  - id: python_code_quality-07
+    level: 2
+    kind: reasoning
+    question: "If you had one day to improve code quality across the repository, what would you do first and why?"
+    answer: |
+      First I would add linting and type checks to CI. pyproject.toml configures ruff with a line length of 140, but
+      .github/workflows/ci.yml never runs it, and there is no mypy step. So style and type errors only get caught if I
+      remember to run the tools myself. That single CI step pays off across every module.
+      Second, I would remove the import-time side effects. finintel/mlops/monitoring.py reads release_gates.yaml when
+      the module is imported, and it keeps request metrics in a module-level deque. main.py caches drift with
+      `lru_cache` for the whole life of the process, so the MLOps page never shows new drift until a restart. These
+      make behaviour depend on import order and process lifetime, and they make tests harder to isolate.
+      Third, smaller items. Replace the deprecated `@app.on_event("startup")` with a lifespan handler. Split the
+      semicolon-joined statements in `request_metrics`. Move the auth helpers into their own module to break the
+      main.py and am_routes.py cycle.
+      I would deliberately not do a large refactor. The code is readable, typed at the API boundary and well tested
+      where it matters. Cheap automated checks are worth more than reshaping modules.
+    rubric:
+      - point: "Notes ruff is configured but not run in CI; no type checking"
+        keywords: ["ruff", "lint", "mypy", "type check", "ci"]
+      - point: "Identifies module-level side effects and process-lifetime caches as a design smell"
+        keywords: ["import time", "side effect", "global", "lru_cache", "module-level"]
+      - point: "Names concrete small fixes (lifespan, semicolons, circular import)"
+        keywords: ["lifespan", "on_event", "semicolon", "circular"]
+      - point: "Prioritises cheap automated checks over a large refactor"
+        keywords: ["priorit", "cheap", "automat", "refactor", "first"]
+    follow_up: "Which type errors do you expect mypy to find first in this codebase, and would you fix or ignore them?"
+    evidence: ["pyproject.toml", ".github/workflows/ci.yml", "finintel/mlops/monitoring.py", "finintel/api/main.py"]

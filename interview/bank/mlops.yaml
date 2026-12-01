@@ -1,0 +1,250 @@
+topic: mlops
+title: MLOps - registry, release gates, drift monitoring and CI
+questions:
+  - id: mlops-01
+    level: 1
+    kind: reasoning
+    question: "Give me a tour of the MLOps layer in FinIntel. What is in it and what is deliberately not?"
+    answer: |
+      Everything runs locally. The owner dropped Azure, so I claim no cloud deployment.
+      - Versioning: a SHA-256 manifest of datasets, corpus and prompts (finintel/mlops/versioning.py), with dataset
+        hashes logged to MLflow.
+      - Registry: a CHAMPION alias file plus append-only history, a promotion that checks governance status, and
+        one-call audited rollback (registry.py).
+      - Monitoring: PSI drift for features and scores, plus in-memory request latency and error metrics
+        (monitoring.py).
+      - Release gates: config/release_gates.yaml applied by `release_gate()`, which exits non-zero on failure.
+      - Audit: a hash-chained JSONL audit trail (finintel/audit.py).
+      - CI: GitHub Actions runs the manifest check, the full test suite and a gate report. A gate job on main blocks
+        when any gate fails.
+      - Packaging: a CPU Docker image with a non-root user and a health check.
+      Not built: a model-serving framework, a scheduler with alert routing, central logging, a real identity provider
+      and any cloud deployment. The MLOps page shows all of this in one call to /api/mlops/status.
+    rubric:
+      - point: "Lists versioning, registry/rollback, drift, release gates, audit chain"
+        keywords: ["manifest", "registry", "rollback", "psi", "audit"]
+      - point: "CI and Docker packaging described"
+        keywords: ["ci", "github actions", "docker", "image", "pipeline"]
+      - point: "States local-only scope; no cloud deployment claimed"
+        keywords: ["local", "no cloud", "azure", "dropped"]
+      - point: "Names what is missing (scheduler, alerting, serving framework, identity provider)"
+        keywords: ["scheduler", "alert", "serving", "identity", "not built"]
+    follow_up: "Which missing piece would you add first if a second person started using the app daily?"
+    evidence: ["docs/learning/07_mlops.md", "docs/ARCHITECTURE.md", "finintel/mlops/registry.py", "finintel/mlops/monitoring.py", "finintel/audit.py", ".github/workflows/ci.yml", "Dockerfile", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: mlops-02
+    level: 2
+    kind: reasoning
+    question: "Your release gate currently fails. Why haven't you fixed it, and what does it actually check?"
+    answer: |
+      The gate runs 17 checks and 11 pass. The six failures are real missed targets:
+      - held-out RAG Recall@5: 0.864 against 0.90
+      - answer correctness: 0.795 against 0.85
+      - strict citation accuracy: 0.375 against 0.95
+      - fine-tuned extractor on real 10-K text: schema validity 0.905 against 0.95, hallucination 0.204 against 0.05,
+        item F1 0.396 against 0.60.
+      The quant checks pass: test and out-of-time AUC, score PSI, and the replication check.
+      I could make it green by lowering thresholds or swapping in an easier test set, and that is exactly what the gate
+      exists to prevent. The thresholds were declared before the results. They only change with a documented reason in
+      TECHNICAL_DECISIONS.md, and the extractor isn't adopted as a default because of the failures. In CI the test job
+      runs the gate with `--report-only` so results stay visible on every push. The release-gate job on main runs it
+      for real, so a merge to main would fail. One limitation: the gate reads committed artifacts and doesn't
+      recompute anything. If code changed and nobody reran the evaluations, the gate could pass on stale evidence.
+    rubric:
+      - point: "Gives the check count and which checks fail with values vs thresholds"
+        keywords: ["17", "11", "recall", "citation", "hallucination"]
+      - point: "Refuses to tune thresholds or test sets to pass; thresholds pre-declared and changed only with reason"
+        keywords: ["not tune", "pre-declared", "documented reason", "threshold", "before"]
+      - point: "Explains CI behaviour: report-only on push, blocking job on main"
+        keywords: ["report-only", "main", "block", "exit", "non-zero"]
+      - point: "Limitation: gate reads committed artifacts, can pass on stale evidence"
+        keywords: ["artifact", "stale", "recompute", "committed", "does not rerun"]
+    follow_up: "How would you stop the gate from passing on artifacts that were produced by an older version of the code?"
+    evidence: ["finintel/mlops/monitoring.py", "config/release_gates.yaml", "docs/PROJECT_STATUS.md", "docs/EVALUATION_RESULTS.md", ".github/workflows/ci.yml", "AGENTS.md"]
+
+  - id: mlops-03
+    level: 3
+    kind: challenge
+    question: "How would you detect drift?"
+    answer: |
+      Distress labels arrive a year late, so I watch inputs and outputs now and check performance later.
+      `feature_drift()` computes PSI for every continuous feature and for the model score. It compares the training
+      population (FY2010-2018) with the latest scoring year, excluding firms already in distress. Status is WATCH above
+      0.10 and ALERT above 0.25. Performance drift is tracked with out-of-time back-tests once labels mature. The
+      validation report gives score PSI of 0.028 on test, 0.018 out of time and 0.046 for the FY2025 scoring
+      population. Only `ebit_ta`, at 0.103, crosses WATCH out of time.
+      This monitor has blind spots. `psi()` drops NaNs, and the `miss_` indicator features are excluded. So the
+      validator's manual finding, that the log_icr missing rate rose from 34.68% to 58.41%, is invisible to it. The
+      result is computed on request and then held in an `lru_cache` until the process restarts. Nothing is scheduled
+      and nothing alerts. And the copilot has no drift monitoring at all: query mix, abstention rate and reranker score
+      distribution aren't tracked.
+      What I would add: missing-rate and category-share checks next to PSI, a scheduled job that writes dated drift
+      artifacts and raises alerts, and GenAI telemetry built from the audit events I already log.
+    rubric:
+      - point: "Input (feature) and output (score) PSI against a training reference; thresholds 0.10/0.25"
+        keywords: ["psi", "feature", "score", "0.10", "0.25"]
+      - point: "Label lag: performance drift via OOT back-tests when labels mature"
+        keywords: ["label", "lag", "mature", "back-test", "out-of-time"]
+      - point: "Quotes current values from validation (score PSI small; ebit_ta near watch)"
+        keywords: ["0.046", "0.018", "ebit_ta", "0.103", "stable"]
+      - point: "Blind spot: PSI ignores missingness; missing-rate drift found only manually"
+        keywords: ["nan", "missing", "miss_", "34.68", "58.41"]
+      - point: "Operational gaps: cached on request, no schedule/alerts, no GenAI drift monitoring"
+        keywords: ["lru_cache", "schedul", "alert", "abstention", "query mix"]
+    follow_up: "PSI of 0.046 says stable, yet a key feature went from one-third missing to more than half missing. Which number would you take to the model owner, and what would you recommend?"
+    evidence: ["finintel/mlops/monitoring.py", "finintel/validation/validate.py", "docs/models/VR_DM-001_v2.md", "finintel/api/main.py", "docs/learning/07_mlops.md", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: mlops-04
+    level: 2
+    kind: math
+    question: "Explain how your PSI implementation computes the index, and identify an input for which it silently returns a misleading answer."
+    answer: |
+      PSI = Σ (aᵢ − eᵢ)·ln(aᵢ/eᵢ). Here eᵢ and aᵢ are the shares of the reference and current samples in bin i. My
+      `psi()` in finintel/validation/validate.py puts the bin edges at 10 quantiles of the reference sample. Each bin
+      then holds roughly equal reference mass, so the index is sensitive to shifts wherever the reference data actually
+      sits. Values outside the reference range are clipped into the end bins. Shares are floored at 1e-4 so an empty
+      bin doesn't give ln(0). Every term is non-negative, because (a−e) and ln(a/e) always have the same sign.
+      Two inputs give misleading answers. First, if a feature is heavily tied or nearly discrete, `np.unique` on the
+      quantile edges can leave fewer than three edges, and the function returns 0.0. That reads as perfectly stable
+      whatever the current data looks like. Second, NaNs are removed before binning, so a jump in missingness doesn't
+      count. Also, with 10 bins the 1e-4 floor caps how much one empty bin can contribute, but that changes extreme
+      values, not the conclusion. I would return NaN with a reason instead of 0.0, and report missing share as its own
+      bin.
+    rubric:
+      - point: "States the formula and that bins come from reference quantiles"
+        keywords: ["ln", "log", "quantile", "bin", "(a - e)"]
+      - point: "Explains the epsilon floor to avoid log of zero and clipping to the reference range"
+        keywords: ["1e-4", "floor", "log(0)", "clip", "empty bin"]
+      - point: "Each term is non-negative (same sign of difference and log ratio)"
+        keywords: ["non-negative", "same sign", "positive", "symmetric"]
+      - point: "Finds the tied/discrete-feature case that returns 0.0, and the dropped-NaN case"
+        keywords: ["tied", "discrete", "0.0", "unique", "nan"]
+      - point: "Fix: return NaN or warning; treat missing as a separate bin"
+        keywords: ["return nan", "warning", "missing bin", "separate bin"]
+    follow_up: "How does PSI change if you double both sample sizes but keep the same shares, and what does that imply about using it as a significance test?"
+    evidence: ["finintel/validation/validate.py", "finintel/mlops/monitoring.py"]
+
+  - id: mlops-05
+    level: 4
+    kind: scenario
+    question: "It's Monday morning and the newly promoted distress model is producing obviously wrong scores. Walk me through the rollback, including what could go wrong with your current implementation."
+    answer: |
+      The intended path is one audited call. A user with the risk or investment_committee role posts to
+      /api/mlops/registry/rollback with a reason. `rollback()` finds the last promote or rollback record that has a
+      `from` field, rewrites CHAMPION to that model, appends to the history, clears the cached model so the next score
+      uses the restored file, and writes an audit event. At application level I would redeploy the previous image tag.
+      Reading the code carefully, I found two problems. The history file still contains a self-promotion record from
+      before promotion was made idempotent, with `from` and `to` both set to v2/xgboost_challenger_ttc. Rollback picks
+      `promos[-1]["from"]`, so today it would "restore" the model that is already champion. A second rollback would
+      just toggle between two models, because each rollback records the current model as `from`. There is no real
+      version stack. Rollback also skips the governance check, and none of this has a test.
+      The fix: keep an explicit stack of distinct previous champions, skip records where `from` equals `to`, check
+      governance status on rollback, and add a test that rolls back after a duplicate promotion. Operationally, I would
+      confirm the restored model's scores against a stored reference sample before declaring the incident closed.
+    rubric:
+      - point: "Describes the intended mechanism: role-restricted endpoint, CHAMPION rewrite, history, cache clear, audit"
+        keywords: ["champion", "history", "cache", "audit", "rollback"]
+      - point: "Identifies that the legacy self-promotion record makes rollback a no-op"
+        keywords: ["self-promotion", "from equals to", "same model", "no-op", "duplicate"]
+      - point: "Notes repeated rollback toggles rather than walking a version stack"
+        keywords: ["toggle", "stack", "second rollback", "previous version"]
+      - point: "Notes missing governance check and missing test on rollback"
+        keywords: ["governance", "no test", "untested", "check"]
+      - point: "Proposes fix and post-rollback verification against a reference sample"
+        keywords: ["fix", "verify", "reference sample", "smoke", "stack of"]
+    follow_up: "Should rollback be allowed when the previous champion has since been retired in the inventory? Who decides?"
+    evidence: ["finintel/mlops/registry.py", "artifacts/quant/registry_history.json", "finintel/api/main.py", "docs/ARCHITECTURE.md", "tests/test_am.py"]
+
+  - id: mlops-06
+    level: 2
+    kind: reasoning
+    question: "Why use a CHAMPION file plus JSON history as the source of truth instead of the MLflow model registry?"
+    answer: |
+      MLflow, backed by artifacts/mlflow.db, records the experiment runs: parameters including the dataset hash, plus
+      metrics and artifacts. I keep the question of which serialized model serves scores in a plain CHAMPION file with
+      an append-only JSON history. Registering in MLflow is optional. I made it that way for three reasons. The serving
+      path then has no dependency on a tracking server. A reviewer can read and diff both files in git. And promotion
+      can be tied directly to the governance inventory, which refuses a model whose status doesn't permit use.
+      The costs are real. There are two sources of truth to keep consistent. Writing the file isn't atomic, and there
+      is no lock, so two promotions at the same moment could interleave. The history is append-only by convention, not
+      by any enforcement, but every action also goes to the hash-chained audit log, which would show tampering. Once
+      several people or services promote models, I would move to a registry with aliases and transactional updates,
+      and keep the governance check as a precondition.
+    rubric:
+      - point: "MLflow tracks runs; CHAMPION file decides serving; registering in MLflow is optional"
+        keywords: ["mlflow", "runs", "champion", "serving", "optional"]
+      - point: "Benefits: no tracking-server dependency, diffable in git, tied to governance status"
+        keywords: ["dependency", "diff", "git", "governance", "simple"]
+      - point: "Costs: two sources of truth, non-atomic writes, no concurrency control"
+        keywords: ["two sources", "atomic", "concurren", "lock", "race"]
+      - point: "Audit chain provides tamper evidence; scale-up path to a transactional registry"
+        keywords: ["audit", "tamper", "transaction", "alias", "scale"]
+    follow_up: "Describe a concrete race between two simultaneous promotions and what the history would show afterwards."
+    evidence: ["finintel/mlops/registry.py", "finintel/quant/develop.py", "finintel/audit.py"]
+
+  - id: mlops-07
+    level: 3
+    kind: design
+    question: "Critique your own CI pipeline. What does it guarantee, and what does it not?"
+    answer: |
+      The test job runs on every push to main or claude/** branches and on pull requests. It installs pinned
+      requirements with the CPU build of torch, restores the Hugging Face model cache, asserts the data and prompt
+      manifest is unchanged, runs the whole pytest suite including the slow model-loading tests, and prints the release
+      gate in report-only mode. On main, a separate release-gate job runs the gate in blocking mode. Permissions are
+      read-only.
+      What it guarantees: the code passes its tests on a clean machine, governed inputs haven't changed silently, and
+      main can't go green while a gate fails.
+      What it doesn't guarantee:
+      - It doesn't rerun training or evaluation, so the gate judges committed artifacts.
+      - It doesn't lint or type-check, even though ruff is configured.
+      - The release-gate job installs unpinned packages.
+      - It doesn't build or scan the Docker image.
+      - The model cache key is a fixed string, so a model update upstream wouldn't invalidate it.
+      There is also a naming mismatch: a comment talks about blocking promotion to production, but the job uses a
+      staging environment and nothing deploys. Of these, I would first add a scheduled weekly job that reruns the fast
+      evaluations and diffs them against committed artifacts.
+    rubric:
+      - point: "Describes the steps: pinned install, HF cache, manifest check, full tests, report-only gate, blocking job on main"
+        keywords: ["manifest", "pytest", "report-only", "main", "cache"]
+      - point: "States what is guaranteed (tests pass on clean machine, inputs unchanged, no green main with failing gate)"
+        keywords: ["clean", "unchanged", "guarantee", "green", "block"]
+      - point: "Gaps: no retraining/eval rerun, no lint, unpinned gate deps, no image build/scan"
+        keywords: ["rerun", "lint", "unpinned", "image", "scan"]
+      - point: "Notices cache-key and staging/production naming inconsistencies"
+        keywords: ["cache key", "staging", "production", "naming", "no deploy"]
+    follow_up: "A full evaluation takes about 45 minutes on CPU. How do you decide which evaluations run on every push and which run nightly?"
+    evidence: [".github/workflows/ci.yml", "pyproject.toml", "docs/RAG_EXPERIMENT_REPORT.md"]
+
+  - id: mlops-08
+    level: 4
+    kind: system_design
+    question: "This MLOps stack was built by one developer. What breaks when ten people use it, and how would you redesign the control points?"
+    answer: |
+      Several things assume a single person on a single process.
+      1. Identity. The registry `actor`, the governance transitions and the audit events all take the user from the
+         `X-User` header, which anyone can set. Separation of duties is only as strong as authentication.
+      2. Independence. The test that a validator must be independent passes in the governance store, but in practice
+         I wrote both the development and the validation code. Independence is simulated, and I disclose that.
+      3. Concurrency. CHAMPION and the history file are rewritten with no locking. The audit log's `threading.Lock`
+         only protects one process, so several uvicorn workers could append records with the same `prev_hash` and
+         fork the chain. SQLite allows one writer at a time.
+      4. Observability. Request metrics are a 5000-entry deque held in memory per process, and drift is cached per
+         process.
+      The redesign: an identity provider whose group claims map to the existing roles. Four-eyes promotion, meaning
+      the promoter must differ from the approver, enforced in code. A transactional registry and database. Audit events
+      sent to a single writer or central log with immutable storage. Scheduled monitoring jobs that write dated
+      artifacts. ARCHITECTURE.md already lists these as production additions, so I'm not claiming any of them is
+      built.
+    rubric:
+      - point: "Identity: actor comes from a spoofable demo header, undermining separation of duties"
+        keywords: ["x-user", "spoof", "identity", "actor", "separation of duties"]
+      - point: "Validator independence is simulated by a single developer"
+        keywords: ["independen", "simulated", "same author", "single developer", "validator"]
+      - point: "Concurrency: file registry without locks, per-process audit lock can fork the chain, SQLite writer limits"
+        keywords: ["lock", "process", "fork", "worker", "sqlite"]
+      - point: "Per-process in-memory metrics and caches"
+        keywords: ["in-memory", "deque", "per process", "5000", "cache"]
+      - point: "Redesign: IdP role mapping, four-eyes promotion, transactional store, central immutable audit, scheduled monitoring"
+        keywords: ["four-eyes", "sso", "oidc", "central", "immutable", "schedul"]
+    follow_up: "How would you enforce four-eyes promotion so that the developer of DM-001 cannot also approve it?"
+    evidence: ["finintel/api/main.py", "finintel/mlops/registry.py", "finintel/audit.py", "finintel/mlops/monitoring.py", "tests/test_governance.py", "docs/PROJECT_STATUS.md", "docs/ARCHITECTURE.md", "docs/TECHNICAL_DECISIONS.md"]

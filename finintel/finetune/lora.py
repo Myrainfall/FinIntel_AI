@@ -28,6 +28,7 @@ ADAPTER_DIR = OUT / "lora_adapter"
 SEED = 13
 
 from finintel.finetune.dataset import CATEGORIES, SYSTEM_PROMPT_MINIMAL  # noqa: E402
+from finintel.llm.revisions import REV  # noqa: E402
 
 ENGINEERED_PROMPT = f"""You are a credit research analyst. Read the text and extract the ONE credit-relevant risk statement.
 Return ONLY a JSON object with exactly these keys:
@@ -108,8 +109,8 @@ def train(epochs: int = 2, lr: float = 2e-4, rank: int = 16, grad_accum: int = 4
     from peft import LoraConfig, get_peft_model
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    tok = AutoTokenizer.from_pretrained(BASE_MODEL)
-    model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, torch_dtype=torch.float32)
+    tok = AutoTokenizer.from_pretrained(BASE_MODEL, revision=REV[BASE_MODEL])
+    model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, revision=REV[BASE_MODEL], torch_dtype=torch.float32)
     cfg = LoraConfig(r=rank, lora_alpha=2 * rank, lora_dropout=0.05, task_type="CAUSAL_LM",
                      target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
     model = get_peft_model(model, cfg)
@@ -169,8 +170,8 @@ def train(epochs: int = 2, lr: float = 2e-4, rank: int = 16, grad_accum: int = 4
 def generate_all(rows: list[dict], mode: str, adapter: bool) -> tuple[list[dict | None], list[str], float]:
     torch = _torch_setup()
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    tok = AutoTokenizer.from_pretrained(BASE_MODEL)
-    model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, torch_dtype=torch.float32)
+    tok = AutoTokenizer.from_pretrained(BASE_MODEL, revision=REV[BASE_MODEL])
+    model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, revision=REV[BASE_MODEL], torch_dtype=torch.float32)
     if adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, ADAPTER_DIR)

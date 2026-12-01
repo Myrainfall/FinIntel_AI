@@ -29,7 +29,29 @@ from finintel.rag.security import DEMO_USERS, ROLES, User
 
 ROOT = Path(__file__).resolve().parents[2]
 WEB = ROOT / "finintel" / "web" / "static"
-AUTH_MODE = "demo"
+# Authentication (security review, round 5).
+#   demo  (default for `make run` on 127.0.0.1): the caller picks a demo user with the X-User header. Anyone who can
+#          reach the port can claim any role, so demo mode must never be exposed beyond localhost.
+#   token (default in the Docker image): `Authorization: Bearer <token>`; tokens are stored only as SHA-256 hashes in
+#          FININTEL_TOKENS_FILE ({"<sha256>": "<demo user id>"}; create with scripts/make_token.py). Fails closed:
+#          the app refuses to start in token mode without a readable, non-empty tokens file.
+AUTH_MODE = os.environ.get("FININTEL_AUTH", "demo")
+if AUTH_MODE not in ("demo", "token"):
+    raise RuntimeError(f"FININTEL_AUTH must be 'demo' or 'token', not {AUTH_MODE!r}")
+
+
+def _load_tokens() -> dict[str, str]:
+    path = os.environ.get("FININTEL_TOKENS_FILE", "")
+    try:
+        tokens = json.loads(Path(path).read_text()) if path else {}
+    except (OSError, ValueError) as e:
+        raise RuntimeError(f"cannot read FININTEL_TOKENS_FILE: {e}") from e
+    if not tokens or any(u not in DEMO_USERS for u in tokens.values()):
+        raise RuntimeError("token mode needs FININTEL_TOKENS_FILE mapping sha256(token) -> a known user id")
+    return tokens
+
+
+TOKENS = _load_tokens() if AUTH_MODE == "token" else {}
 
 app = FastAPI(title="FinIntel AI", version="0.4.0",
               description="Investment research, portfolio analytics, model risk management and AI governance platform "
@@ -49,7 +71,16 @@ async def timing(request: Request, call_next):
     return resp
 
 
-def current_user(x_user: str | None = Header(default=None)) -> User:
+def current_user(x_user: str | None = Header(default=None), authorization: str | None = Header(default=None)) -> User:
+    if AUTH_MODE == "token":
+        import hashlib
+        import hmac
+        tok = (authorization or "").removeprefix("Bearer ").strip()
+        digest = hashlib.sha256(tok.encode()).hexdigest() if tok else ""
+        uid = next((u for h, u in TOKENS.items() if hmac.compare_digest(h, digest)), None)
+        if uid is None:
+            raise HTTPException(401, "missing or invalid bearer token", headers={"WWW-Authenticate": "Bearer"})
+        return DEMO_USERS[uid]
     u = DEMO_USERS.get(x_user or "ana.analyst")
     if u is None:
         raise HTTPException(401, "unknown demo user")
@@ -96,8 +127,8 @@ def health():
 
 @app.get("/api/me")
 def me(user: User = Depends(current_user)):
-    return {"user_id": user.user_id, "roles": user.roles, "demo_users": {k: v.roles for k, v in DEMO_USERS.items()},
-            "role_descriptions": ROLES, "auth_mode": AUTH_MODE}
+    users = {k: v.roles for k, v in DEMO_USERS.items()} if AUTH_MODE == "demo" else {user.user_id: user.roles}
+    return {"user_id": user.user_id, "roles": user.roles, "demo_users": users, "role_descriptions": ROLES, "auth_mode": AUTH_MODE}
 
 
 # ------------------------------------------------------------------ 1. Investment Research Copilot
@@ -257,7 +288,7 @@ def mrm_model(model_id: str, user: User = Depends(current_user)):
     m = store.get_model(model_id)
     if not m:
         raise HTTPException(404)
-    q = lambda t: store.rows(f"SELECT * FROM {t} WHERE model_id=? ORDER BY 1", (model_id,))  # noqa: E731
+    q = lambda t: store.rows(f"SELECT * FROM {t} WHERE model_id=? ORDER BY 1", (model_id,))  # noqa: E731  # nosec B608: t is one of five literals below
     return {**m, "validations": q("validations"), "findings": q("findings"), "challenges": q("challenges"),
             "changes": q("changes"), "approvals": q("approvals")}
 

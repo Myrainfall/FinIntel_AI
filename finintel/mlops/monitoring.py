@@ -38,7 +38,7 @@ def request_metrics() -> dict:
 def feature_drift(current_year: int | None = None) -> dict:
     """PSI of each feature: training population vs the latest scoring population."""
     import pandas as pd
-    from finintel.quant.features import FEATURES, Winsorizer, build_model_frame
+    from finintel.quant.features import FEATURES, build_model_frame
     from finintel.quant.predict import load_model, scoring_frame
     from finintel.quant.train import split_frame
     from finintel.validation.validate import psi

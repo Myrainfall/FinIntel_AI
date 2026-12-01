@@ -134,3 +134,29 @@ def test_ic_memo_every_statement_supported():
     assert "Sign-off" in m["markdown"] and "does not trigger trades" in m["markdown"]
     for i in range(1, len(m["citations"]) + 1):
         assert f"[{i}]" in m["markdown"]
+
+
+def test_token_auth_mode_fails_closed_and_authenticates(tmp_path, monkeypatch):
+    import hashlib
+    import importlib
+    import finintel.api.main as m
+    monkeypatch.setenv("FININTEL_AUTH", "token")
+    monkeypatch.delenv("FININTEL_TOKENS_FILE", raising=False)
+    with pytest.raises(RuntimeError):
+        importlib.reload(m)                       # no tokens file -> refuses to start
+    f = tmp_path / "t.json"
+    f.write_text(json.dumps({hashlib.sha256(b"s3cret").hexdigest(): "carl.compliance"}))
+    monkeypatch.setenv("FININTEL_TOKENS_FILE", str(f))
+    import sys
+    sys.modules.pop("finintel.api.am_routes", None)  # routers must bind to the reloaded auth dependency
+    importlib.reload(m)
+    from fastapi.testclient import TestClient
+    c = TestClient(m.app)
+    assert c.get("/api/me", headers={"X-User": "carl.compliance"}).status_code == 401   # header alone is ignored
+    assert c.get("/api/me", headers={"Authorization": "Bearer wrong"}).status_code == 401
+    r = c.get("/api/me", headers={"Authorization": "Bearer s3cret"})
+    assert r.status_code == 200 and r.json()["user_id"] == "carl.compliance" and list(r.json()["demo_users"]) == ["carl.compliance"]
+    assert c.get("/api/am/overview", headers={"X-User": "pat.pm"}).status_code == 401              # router routes too
+    monkeypatch.setenv("FININTEL_AUTH", "demo")
+    sys.modules.pop("finintel.api.am_routes", None)
+    importlib.reload(m)

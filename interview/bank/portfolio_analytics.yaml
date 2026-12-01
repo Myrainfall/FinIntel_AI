@@ -1,0 +1,323 @@
+topic: portfolio_analytics
+title: Portfolio analytics, bond maths and stress testing
+questions:
+  - id: portfolio_analytics-01
+    level: 1
+    kind: reasoning
+    question: "What does the portfolio analytics layer in FinIntel compute, and why is none of it done by a language model?"
+    answer: |
+      The layer prices and aggregates the book of the fictional Harborview Credit Fund: a synthetic NAV of
+      $157.4m in 24 fixed-rate bonds of real SEC filers. For every bond it solves the yield from the clean
+      price, then computes Macaulay and modified duration, convexity and DV01; at book level it computes
+      market-value weights, sector weights against the benchmark, issuer concentration, credit-quality
+      distribution, IPS-001 restriction status, six hypothetical rate and spread scenarios with full
+      repricing, rating-migration, jump-to-default and reverse stress, and risk indicators such as CS01,
+      DTS and an illustrative VaR.
+
+      It is all deterministic Python (`finintel/portfolio/analytics.py` and `finintel/am/portfolio.py`)
+      because the project rule is that financial calculations are code: an LLM may retrieve, quote and
+      explain, but never compute. Deterministic maths is unit-tested, reproducible and validatable (it is
+      inventoried as PA-001); a generated number is none of those. The data are synthetic positions with
+      illustrative internal ratings, so the outputs demonstrate method, not a real portfolio.
+    rubric:
+      - point: "Lists the core per-bond measures: yield, duration, convexity, DV01"
+        keywords: ["duration", "convexity", "dv01", "yield"]
+      - point: "Lists book-level outputs: weights, concentration, limits, scenarios or stress"
+        keywords: ["concentration", "scenario", "stress", "weights", "limit"]
+      - point: "States calculations are deterministic code, never an LLM"
+        keywords: ["deterministic", "never compute", "no llm", "not an llm", "python"]
+      - point: "Links determinism to testing or validation (PA-001)"
+        keywords: ["pa-001", "unit test", "validat", "reproducib"]
+      - point: "Notes the data are synthetic / fictional fund"
+        keywords: ["synthetic", "fictional", "illustrative"]
+    follow_up: "If the copilot is asked 'what is the fund's duration?', where should that number come from and how would the answer show its provenance?"
+    evidence: ["finintel/portfolio/analytics.py", "finintel/am/portfolio.py", "docs/ASSET_MANAGEMENT.md", "AGENTS.md"]
+
+  - id: portfolio_analytics-02
+    level: 2
+    kind: math
+    question: "Derive modified duration and DV01 for a semi-annual fixed-rate bond, and explain how the fund-level DV01 is built."
+    answer: |
+      With semi-annual cash flows CF_t at times t (in half-years) and v = 1/(1 + y/2), price is
+      P = sum CF_t v^t. Macaulay duration is the PV-weighted average time, D_mac = sum (t/2) CF_t v^t / P,
+      in years. Modified duration is D_mod = D_mac / (1 + y/2); it is the first-order sensitivity
+      -(1/P) dP/dy. DV01 is the money change for a one-basis-point yield move: DV01 = D_mod x MV x 0.0001.
+
+      In FinIntel each bond's yield is solved from its price by Brent's method, the metrics are computed per
+      position and DV01 is summed across positions because DV01s are additive in dollars. Portfolio
+      modified duration is the market-value-weighted average. The committed risk report shows modified
+      duration 4.31 and DV01 $67,837 on the synthetic $157.4m book, so a 1bp parallel rise costs about
+      $68k before convexity. One subtlety: the cash-flow schedule is generated backwards from maturity in
+      six-month steps; an earlier ceil-based version created a phantom coupon and was caught by a par-bond
+      test.
+    rubric:
+      - point: "Macaulay duration as PV-weighted average time"
+        keywords: ["weighted average time", "pv-weighted", "present value weighted", "macaulay"]
+      - point: "Modified duration = Macaulay / (1 + y/2)"
+        keywords: ["1 + y/2", "1+y/2", "divide by", "(1 + y/2)"]
+      - point: "DV01 = modified duration x market value x 0.0001"
+        keywords: ["0.0001", "one basis point", "1bp", "basis point"]
+      - point: "Fund DV01 is the sum of position DV01s; duration is MV-weighted"
+        keywords: ["sum", "additive", "weighted average", "market-value-weighted"]
+      - point: "Quotes the project's figures (4.31, $67,837) or the phantom-coupon bug"
+        keywords: ["4.31", "67,837", "67.8", "phantom", "par bond"]
+    follow_up: "Why is DV01 a poor guide to the P&L of a +200bp move on a long bond, and what does the code use instead?"
+    evidence: ["finintel/portfolio/analytics.py", "artifacts/am/reports/portfolio_risk_report_2026-11.md"]
+
+  - id: portfolio_analytics-03
+    level: 2
+    kind: math
+    question: "What does the convexity term add to the duration approximation, and how is convexity computed in the code?"
+    answer: |
+      The second-order Taylor expansion of price in yield is dP/P ~ -D_mod dy + 0.5 C dy^2. Duration gives
+      the slope; convexity C corrects for the curvature of the price-yield relationship. For an option-free
+      fixed-rate bond C is positive, so the convexity term is always a gain: prices fall less than duration
+      predicts when yields rise and rise more when yields fall. The term grows with dy squared, so it is
+      negligible for a few basis points and material for hundreds.
+
+      The code computes C = sum t(t+1)/4 x CF_t x v^(t+2) / P with t in half-years, which is the second
+      derivative of price with respect to the annual yield, scaled by price, under semi-annual
+      compounding (the /4 and the extra v^2 come from differentiating twice with respect to y/2). Portfolio
+      convexity is the market-value-weighted average. In FinIntel the Taylor formula is reported only to
+      explain the result; scenario P&L uses full repricing, because the validation of PA-001 showed the
+      approximation was still wrong by a meaningful amount on long bonds at large shocks.
+    rubric:
+      - point: "States the second-order formula with the one-half convexity term"
+        keywords: ["0.5", "half", "dy^2", "dy squared", "second-order", "second order"]
+      - point: "Explains convexity as curvature and positive for option-free bonds"
+        keywords: ["curvature", "positive", "option-free", "always a gain"]
+      - point: "Term matters for large moves, negligible for small"
+        keywords: ["large", "squared", "small moves", "hundreds"]
+      - point: "Describes the code's discrete formula or semi-annual scaling"
+        keywords: ["t(t+1)", "t+2", "semi-annual", "/4", "half-years"]
+      - point: "Notes Taylor is explanatory only; scenarios use full repricing"
+        keywords: ["full repricing", "explanation", "explain", "reprice"]
+    follow_up: "For a callable bond the convexity can be negative. What would that do to this formula and to the scenario engine?"
+    evidence: ["finintel/portfolio/analytics.py", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: portfolio_analytics-04
+    level: 3
+    kind: math
+    question: "Why does FinIntel use full repricing for scenario P&L instead of the duration-plus-convexity approximation? Quantify the difference you found."
+    answer: |
+      Full repricing discounts every remaining cash flow at the shocked yield y + dy and compares with the
+      price at y: P(y+dy)/P(y) - 1. The Taylor approximation truncates after the second derivative, so its
+      error grows roughly with the cube of the shock and with maturity. During the PA-001 validation the
+      approximation erred by up to 0.485% of price at +200bp for long bonds. That is a closed finding: the
+      scenario engine now reprices exactly, and the Taylor estimate is still computed alongside so a
+      reviewer can see the gap and explain the result in duration terms.
+
+      The cost argument also favours repricing here: 24 bullet bonds with semi-annual coupons reprice in
+      milliseconds, so there is no reason to accept approximation error. The approximation remains useful
+      for intuition, hedging ratios and fast limit checks. The trade-off reverses for very large books or
+      path-dependent instruments, where sensitivities (or a grid of precomputed prices) are used for speed
+      and full revaluation is kept for end-of-day and stress runs.
+    rubric:
+      - point: "Defines full repricing as re-discounting cash flows at the shocked yield"
+        keywords: ["re-discount", "shocked yield", "p(y+dy)", "reprice", "every cash flow"]
+      - point: "Taylor error grows with shock size and maturity (higher-order terms)"
+        keywords: ["higher-order", "third", "cube", "truncat", "long bond", "maturity"]
+      - point: "Quotes the validation finding: 0.485% of price at +200bp"
+        keywords: ["0.485", "200bp", "+200"]
+      - point: "Notes it was a PA-001 validation finding that was remediated"
+        keywords: ["pa-001", "finding", "validation", "remediat"]
+      - point: "Discusses when approximation is still acceptable (speed, large books)"
+        keywords: ["speed", "large book", "intuition", "hedg", "fast"]
+    follow_up: "The recession scenario applies different spread shocks by rating bucket. How would you decompose its P&L into rate and spread contributions?"
+    evidence: ["finintel/portfolio/analytics.py", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: portfolio_analytics-05
+    level: 2
+    kind: math
+    question: "Define the issuer HHI and the effective number of issuers. FinIntel reports 20.3 effective issuers for 24 bonds: interpret it."
+    answer: |
+      The Herfindahl-Hirschman index is HHI = sum w_i^2 over issuer weights w_i (weights summing to one).
+      It ranges from 1/N for an equally weighted book of N issuers to 1 for a single issuer. The effective
+      number of issuers is its reciprocal, N_eff = 1/HHI: the number of equally weighted issuers that would
+      give the same concentration.
+
+      The synthetic fund holds 24 issuers but N_eff is 20.3, so it is about as concentrated as 20 equal
+      positions; the gap comes from unequal sizes (the largest issuer, Ford, is at 6.75% against a 7.5%
+      issuer limit, a warning). Top-5 issuers are 31.9% of NAV. N_eff is what diversification arguments
+      depend on: idiosyncratic default risk scales with the sum of squared weights, not with the position
+      count. It also moves when weights change even if the count does not. The code computes it in
+      `exposures()` from market-value weights, alongside a sector HHI. Its limitation is that it ignores
+      correlation: five airlines are five issuers but close to one risk.
+    rubric:
+      - point: "HHI = sum of squared weights"
+        keywords: ["sum of squared", "squared weights", "w_i^2", "sum w"]
+      - point: "Effective number = 1/HHI, equal-weight equivalent"
+        keywords: ["1/hhi", "reciprocal", "equal-weight", "equally weighted", "inverse"]
+      - point: "Interprets 20.3 vs 24 as concentration from unequal weights"
+        keywords: ["20.3", "unequal", "24"]
+      - point: "Links to idiosyncratic or default risk diversification"
+        keywords: ["idiosyncratic", "diversif", "default risk"]
+      - point: "Limitation: ignores correlation or sector clustering"
+        keywords: ["correlation", "sector", "cluster"]
+    follow_up: "How would you build a concentration measure that accounts for issuers in the same sector defaulting together?"
+    evidence: ["finintel/am/portfolio.py", "docs/ASSET_MANAGEMENT.md", "artifacts/am/reports/portfolio_risk_report_2026-11.md"]
+
+  - id: portfolio_analytics-06
+    level: 3
+    kind: math
+    question: "How is the reverse stress test solved, and how do you know the answer (253bp) is right?"
+    answer: |
+      IPS-003 section 4 asks for the uniform credit-spread widening that produces a 10% NAV loss. I define
+      f(s) = -sum_i MV_i (P_i(y_i + s)/P_i(y_i) - 1) / NAV - 0.10, where each bond is fully repriced at its
+      yield plus s with rates unchanged, and solve f(s) = 0 with Brent's method on the bracket 0 to 5,000bp.
+      Brent is a good choice because f is continuous and monotone in s (every bond loses value as spreads
+      widen), so a sign change guarantees a root and the method combines bisection's safety with faster
+      convergence.
+
+      The answer on the synthetic book is 253bp. It is verified two ways: a test reprices the book at the
+      root and checks the loss equals 10%, and the order of magnitude agrees with duration intuition
+      (roughly 10% divided by a duration of 4.31, adjusted for convexity). The value is a question about
+      risk appetite rather than a forecast: you compare 253bp with spread moves you consider plausible. The
+      method is recorded as a PA-001 change pending revalidation, and a uniform shift ignores that
+      high-yield spreads move far more than investment-grade spreads.
+    rubric:
+      - point: "Sets up the loss-minus-target function with full repricing"
+        keywords: ["f(s)", "target", "10%", "full repricing", "loss function"]
+      - point: "Uses root finding (Brent) with a bracket"
+        keywords: ["brent", "root", "bracket", "bisection"]
+      - point: "Justifies monotonicity or sign change"
+        keywords: ["monoton", "sign change", "continuous", "unique"]
+      - point: "Verification: reprice at the root / test, or duration sanity check"
+        keywords: ["test", "reprice at the root", "verified", "sanity", "duration"]
+      - point: "Limitation: uniform shift, or pending PA-001 revalidation"
+        keywords: ["uniform", "pa-001", "revalidat", "high-yield", "non-uniform"]
+    follow_up: "Design a reverse stress test that finds the most plausible scenario producing a 10% loss rather than the uniform one."
+    evidence: ["finintel/am/portfolio.py", "docs/ASSET_MANAGEMENT.md", "artifacts/am/reports/portfolio_risk_report_2026-11.md", "data/corpus/synthetic/IPS-003_stress_testing_policy.docx"]
+
+  - id: portfolio_analytics-07
+    level: 3
+    kind: math
+    question: "Explain the parametric VaR in FinIntel. Why is the $1.37m figure labelled illustrative?"
+    answer: |
+      Parametric (variance-covariance) VaR assumes returns are normal: VaR_95 = 1.645 x sigma x NAV, with
+      1.645 the one-sided 95% normal quantile. The code estimates the covariance matrix of monthly log
+      returns, annualises it (times 12), computes portfolio volatility sqrt(w' Sigma w) with
+      market-value weights, then converts back to one month by dividing by sqrt(12). It also reports a
+      historical VaR, the negative 5% quantile of portfolio returns.
+
+      The reported 1-month 95% parametric VaR is $1.37m. It is illustrative because the price history is
+      synthetic and has only 35 monthly returns: a 24-by-24 covariance matrix estimated from 35
+      observations is noisy, and a 5% historical quantile of 35 points rests on one or two observations.
+      Methodologically, normality understates credit tails, where losses come from jumps (defaults,
+      downgrades) rather than diffusion; that is why the jump-to-default and migration stresses exist next
+      to VaR. With real data I would use daily or weekly returns over a longer window, shrinkage of the
+      covariance, and back-test exceptions against the VaR level.
+    rubric:
+      - point: "Formula 1.645 x sigma x NAV under normality"
+        keywords: ["1.645", "normal", "z-score", "quantile"]
+      - point: "Portfolio sigma from covariance and weights (w' Sigma w), time scaling sqrt(12)"
+        keywords: ["covariance", "sqrt(12)", "w'", "weights", "annualis"]
+      - point: "Illustrative because synthetic and only 35 monthly returns"
+        keywords: ["35", "synthetic", "small sample", "few observations"]
+      - point: "Normality misses credit jump / tail risk; stress tests complement"
+        keywords: ["tail", "jump", "fat", "default", "non-normal"]
+      - point: "Improvements: longer history, shrinkage, back-testing"
+        keywords: ["back-test", "backtest", "shrinkage", "longer", "daily"]
+    follow_up: "How many VaR exceptions would you expect in a year of monthly back-tests at 95%, and how would you test whether the model is mis-specified?"
+    evidence: ["finintel/am/portfolio.py", "finintel/portfolio/analytics.py", "docs/ASSET_MANAGEMENT.md", "artifacts/am/reports/portfolio_risk_report_2026-11.md"]
+
+  - id: portfolio_analytics-08
+    level: 3
+    kind: reasoning
+    question: "The restriction monitor reports an average-rating breach of 10.31 against a limit of 10. What does that mean and why does the display not round it?"
+    answer: |
+      IPS-001 section 4 requires the market-value-weighted average internal rating to be BBB- or better. The
+      code maps ratings to a numeric scale (AAA = 1 ... BBB- = 10 ... CCC- = 19), so higher is worse, and
+      averages with market-value weights. The synthetic book averages 10.31: between BBB- and BB+, so the
+      policy floor is breached.
+
+      Rounding 10.31 to the nearest notch would print BBB- and hide the breach, so `num_to_rating` shows
+      the in-between value as BBB-/BB+ unless it is within 0.05 of a notch. Two further points make this
+      interesting. First, the rule is in the policy but was absent from the limit system (`limits.csv`),
+      so it was found by the policy-to-system reconciliation, not by the limit monitor. Second, averaging
+      notches is a convention with a known weakness: default risk is highly convex in rating, so a barbell
+      of AA and CCC can average BBB while carrying far more risk; a default-probability-weighted average
+      rating would be a stronger metric. The ratings are internal and illustrative.
+    rubric:
+      - point: "Explains the numeric scale where higher is worse and BBB- = 10"
+        keywords: ["bbb- = 10", "scale", "higher is worse", "numeric", "aaa = 1"]
+      - point: "MV-weighted average sits between BBB- and BB+"
+        keywords: ["between", "bbb-/bb+", "10.31", "weighted"]
+      - point: "Rounding would hide the breach"
+        keywords: ["round", "hide", "rounding"]
+      - point: "Rule missing from limit system, found by reconciliation"
+        keywords: ["limits.csv", "not monitored", "reconciliation", "limit system", "absent"]
+      - point: "Critique: notch averaging ignores convexity of default risk"
+        keywords: ["convex", "barbell", "default probability", "pd-weighted", "non-linear"]
+    follow_up: "The pre-trade engine still allows some buys during this breach. Which ones, and why is that the right rule?"
+    evidence: ["finintel/am/portfolio.py", "docs/ASSET_MANAGEMENT.md", "data/corpus/synthetic/IPS-001_investment_policy_statement.docx", "artifacts/am/reports/portfolio_risk_report_2026-11.md"]
+
+  - id: portfolio_analytics-09
+    level: 4
+    kind: challenge
+    question: "A risk manager says your stress testing is weak. Critique your own scenario, migration and default stresses."
+    answer: |
+      I would agree with much of it. The six scenarios are hypothetical shocks, not calibrated to any
+      historical episode. IPS-003 sets a tolerance only for the recession scenario (-4.98% of NAV, below
+      the 6% escalation and 8% tolerance), yet the stagflation scenario loses 10.88% and +200bp rates loses
+      8.04% with no policy threshold attached; I would raise that as a policy gap rather than claim the
+      fund is within appetite.
+
+      The migration stress uses an illustrative rating-to-spread table; a two-notch downgrade of the
+      DM-001-flagged issuers costs 0.46% of NAV and passively breaches the CCC limit. Jump-to-default at
+      40% recovery loses 4.75% (3.83% for the four memo issuers), with no correlation model and a fixed
+      recovery. The reverse stress is a uniform shift. Spread duration is proxied by modified duration.
+
+      None of this is validated: the new methods put PA-001 under review, and the PM scenario shows that
+      status. Improvements: historical and hypothetical scenarios with sector and rating-specific spread
+      paths, a spread table estimated from market data, correlated defaults and recovery ranges, and
+      back-testing migration spreads against observed downgrades.
+    rubric:
+      - point: "Scenarios are hypothetical and uncalibrated"
+        keywords: ["hypothetical", "uncalibrated", "not calibrated", "historical episode"]
+      - point: "Spots that only the recession scenario has a policy threshold while stagflation loses more"
+        keywords: ["stagflation", "10.88", "only the recession", "policy gap", "no threshold"]
+      - point: "Migration uses an illustrative spread table"
+        keywords: ["illustrative", "spread table", "rating-to-spread"]
+      - point: "Default stress lacks correlation and uses a fixed recovery"
+        keywords: ["correlation", "recovery", "40%", "jump-to-default"]
+      - point: "Notes PA-001 under review / not yet revalidated"
+        keywords: ["pa-001", "under review", "revalidat"]
+      - point: "Proposes concrete improvements"
+        keywords: ["market data", "back-test", "correlated", "historical scenario", "estimate"]
+    follow_up: "How would you choose recovery rates for senior unsecured bonds of the four memo issuers instead of a flat 40%?"
+    evidence: ["finintel/am/portfolio.py", "finintel/portfolio/analytics.py", "docs/ASSET_MANAGEMENT.md", "docs/DEMO_PM_SCENARIO.md", "artifacts/am/reports/portfolio_risk_report_2026-11.md", "data/corpus/synthetic/IPS-003_stress_testing_policy.docx"]
+
+  - id: portfolio_analytics-10
+    level: 4
+    kind: design
+    question: "The bond engine assumes fixed-rate bullets and approximates spread duration by modified duration. What would you change to support callable bonds and floating-rate notes?"
+    answer: |
+      The current assumptions are deliberate and documented: PA-001's use restriction is fixed-rate bullet
+      bonds only, spread duration is approximated by modified duration, and so CS01 equals DV01. For bullets
+      that is close to right because the same discounting drives both sensitivities.
+
+      For floating-rate notes the coupon resets with the index, so rate duration is roughly time to the next
+      reset while spread duration stays close to the time to maturity: the approximation breaks completely
+      and CS01 would be far larger than DV01. For callable bonds price depends on the call option: I would
+      price with an interest-rate tree or lattice calibrated to a curve, compute option-adjusted spread and
+      effective duration and convexity by bumping the curve and repricing, and accept that convexity can be
+      negative near the call price. Scenario P&L would still be full repricing, just through the option
+      model.
+
+      Governance-wise this is a material change: a new pricing method inside PA-001 needs a change request,
+      new tests (for example call price as a ceiling) and revalidation before its outputs feed limits or
+      memos, as happened when I added the new stress methods.
+    rubric:
+      - point: "States the current restriction and CS01 = DV01 approximation"
+        keywords: ["bullet", "cs01", "approximat", "use restriction"]
+      - point: "FRNs: rate duration ~ time to reset, spread duration ~ maturity"
+        keywords: ["reset", "floating", "frn", "spread duration"]
+      - point: "Callables: lattice/tree, OAS, effective duration"
+        keywords: ["oas", "option-adjusted", "lattice", "tree", "effective duration"]
+      - point: "Negative convexity near the call"
+        keywords: ["negative convexity", "call price", "negative"]
+      - point: "Governance: change request and revalidation of PA-001"
+        keywords: ["change request", "revalidat", "pa-001", "governance"]
+    follow_up: "How would you test a callable-bond pricer when you have no market prices to compare against?"
+    evidence: ["finintel/portfolio/analytics.py", "finintel/am/portfolio.py", "artifacts/am/demo/pm_scenario.json"]

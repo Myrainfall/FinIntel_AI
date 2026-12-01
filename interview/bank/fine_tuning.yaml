@@ -1,0 +1,347 @@
+topic: fine_tuning
+title: LLM fine-tuning (LoRA / QLoRA risk extractor)
+questions:
+  - id: fine_tuning-01
+    level: 4
+    kind: challenge
+    question: "Does fine-tuning justify its complexity?"
+    answer: |
+      I answered that with a rule I committed before any evaluation output existed. The adapter becomes the
+      default only if, on both the synthetic and the real 10-K test sets, item F1 beats the best prompting
+      baseline by 0.05, schema validity is at least 0.95, hallucination is at most 0.05, and it is no slower
+      per document. Five of six checks passed: F1 0.732 vs 0.079 synthetic and 0.396 vs 0.078 real, and it is
+      faster (7.46 vs 10.31 s per document on real text). The failing check was real-text validity and
+      hallucination: schema validity 0.905 and hallucination 0.204, above the 0.05 limit. So the outcome is: not
+      adopted as the default, shipped as an experimental, guarded extractor.
+      My own reading, kept separate from the rule: relative to prompting, yes, because prompting a 0.5B model
+      does not work (F1 at most 0.08) and training cost about one CPU-hour. For unattended use on real filings,
+      no: recall 0.43 means an analyst would miss more than half the annotated risks. A post-hoc serving guard
+      brings hallucination to 0, but I did not let that rescue the decision.
+    rubric:
+      - point: "A pre-declared decision rule decided it, committed before evaluation"
+        keywords: ["pre-declared", "before", "declared", "decision rule", "committed"]
+      - point: "Outcome: not adopted as default; experimental guarded extractor"
+        keywords: ["not adopted", "do not adopt", "experimental", "not the default", "not as default"]
+      - point: "Failing check: real-text hallucination 0.204 > 0.05 (schema 0.905)"
+        keywords: ["0.204", "0.05", "0.905", "hallucination"]
+      - point: "Passing evidence: large F1 gain over prompting and cheaper to serve"
+        keywords: ["0.396", "0.078", "0.732", "faster", "prompting"]
+      - point: "Post-hoc guard result not used to overturn the rule"
+        keywords: ["post-hoc", "guard", "not used", "rescue"]
+    follow_up: "If you re-declared the rule to score the guarded output, what would you have to do to make that new rule credible rather than goal-post moving?"
+    evidence: ["docs/FINETUNING_EXPERIMENT_REPORT.md", "artifacts/finetune/v2/decision.json", "artifacts/finetune/v2/decision_rule.json"]
+
+  - id: fine_tuning-02
+    level: 1
+    kind: reasoning
+    question: "What does your fine-tuned model do, and why not just prompt the base model?"
+    answer: |
+      It reads a research paragraph or a 10-K excerpt and returns JSON: issuer plus a list of risks, each with
+      one of 10 categories, a driver, one of 4 directions, one of 3 severities, the quoted values and the exact
+      evidence sentence. The schema sets additionalProperties to false, so outputs are checkable.
+      Extraction is a behaviour, not knowledge, which is the classic case for fine-tuning. I compared it fairly
+      against prompting the same Qwen2.5-0.5B-Instruct: a one-line instruction produced 0% schema-valid output;
+      an engineered prompt with the full rules reached item F1 0.079 on synthetic and 0.038 on real text and
+      invented risks in 38 to 44% of no-risk passages; three demonstrations made things worse, because the model
+      copied the demonstrations' values. The LoRA model with the one-line instruction reached F1 0.732
+      synthetic and 0.396 real. This is a capacity limit of a 0.5B model; a larger base model might prompt
+      well, which I did not test.
+    rubric:
+      - point: "Task: text to schema-constrained risk JSON with evidence"
+        keywords: ["json", "schema", "evidence", "category", "severity"]
+      - point: "Extraction is a behaviour/format, a fit for fine-tuning"
+        keywords: ["behaviour", "behavior", "format", "not knowledge"]
+      - point: "Prompting baselines failed (F1 <= 0.08; few-shot worse)"
+        keywords: ["0.079", "0.08", "few-shot", "prompt", "copied"]
+      - point: "Fine-tuned F1 0.732 synthetic, 0.396 real"
+        keywords: ["0.732", "0.396", "0.73", "0.40"]
+      - point: "Caveat: larger model prompting not tested"
+        keywords: ["larger", "capacity", "not tested", "0.5b"]
+    follow_up: "Why would few-shot demonstrations make a small model's schema validity worse rather than better?"
+    evidence: ["docs/FINETUNING_EXPERIMENT_REPORT.md", "finintel/finetune/schema.py", "docs/learning/11_llm_finetuning_v2.md"]
+
+  - id: fine_tuning-03
+    level: 2
+    kind: math
+    question: "Why does LoRA train r(d_in + d_out) parameters per matrix, and how does grouped-query attention change the count for your model?"
+    answer: |
+      LoRA replaces the update Delta W in R^(d_out x d_in) with a rank-r product B A, where B is d_out x r and A is
+      r x d_in. Counting entries gives r d_out + r d_in = r(d_in + d_out), instead of d_in d_out for full
+      fine-tuning. For Qwen's q_proj, 896 x 896 at r = 16, that is 16 x 1,792 = 28,672 parameters versus 802,816,
+      about 3.6%.
+      Grouped-query attention matters because 14 query heads share 2 key/value heads, so k_proj and v_proj map
+      896 to 128 rather than 896 to 896; their adapters are 16 x (896 + 128) = 16,384 each. The MLP matrices are
+      the largest (896 to 4,864). Summed over q, k, v, o, gate, up and down in 24 layers, the run printed
+      8,798,208 trainable parameters, 1.75% of the model. The saving is in optimizer state and checkpoint size
+      (a 35 MB adapter); the backward pass still flows through every frozen layer.
+    rubric:
+      - point: "B is d_out x r and A is r x d_in, so r(d_in + d_out) entries"
+        keywords: ["r(d_in", "r (d_in", "d_out x r", "r x d_in", "rank-r", "rank r"]
+      - point: "Worked example q_proj: 28,672 vs 802,816 (3.6%)"
+        keywords: ["28,672", "802,816", "3.6"]
+      - point: "GQA makes k/v projections 896 to 128, giving 16,384 each"
+        keywords: ["gqa", "grouped-query", "128", "16,384"]
+      - point: "Total 8,798,208 = 1.75%"
+        keywords: ["8,798,208", "1.75", "8.8 m", "trainable"]
+      - point: "Saves optimizer state and storage, not backward compute"
+        keywords: ["optimizer", "35 mb", "backward", "frozen"]
+    follow_up: "If you adapted only q_proj and v_proj, what fraction of these parameters would remain, and which capability would you expect to lose first for a schema-output task?"
+    evidence: ["docs/learning/11_llm_finetuning_v2.md", "docs/FINETUNING_EXPERIMENT_REPORT.md", "finintel/finetune/train_v2.py"]
+
+  - id: fine_tuning-04
+    level: 2
+    kind: math
+    question: "What does the alpha/r scaling do in LoRA, and why is B initialised to zero?"
+    answer: |
+      The adapted layer computes y = W x + (alpha / r) B A x. The factor alpha / r scales the adapter's
+      contribution. Because the gradients are also scaled by it, dL/dB = (alpha/r) (dL/dy)(A x)^T and
+      dL/dA = (alpha/r) B^T (dL/dy) x^T, alpha / r acts like a learning-rate multiplier for the adapter path.
+      With the common convention alpha = 2r the scale stays fixed when you change r, so you can compare ranks
+      without retuning the learning rate; rsLoRA uses alpha / sqrt(r) to keep it stable for large r. I used
+      r = 16, alpha = 32, dropout 0.05.
+      B starts at zero so B A = 0 at step 0: the fine-tuned model begins exactly at the base model and moves
+      only as far as the data pushes it. A is random so B's gradient is non-zero from the first step; if both
+      were zero, neither would ever receive a gradient.
+    rubric:
+      - point: "Forward pass y = Wx + (alpha/r) B A x"
+        keywords: ["alpha/r", "alpha / r", "wx +", "w x +", "scal"]
+      - point: "alpha/r acts as a learning-rate multiplier; alpha = 2r keeps scale fixed across r"
+        keywords: ["learning rate", "learning-rate", "2r", "fixed", "multiplier"]
+      - point: "Values used: r = 16, alpha = 32"
+        keywords: ["r = 16", "r=16", "alpha = 32", "32"]
+      - point: "B = 0 so training starts at the base model; A random so gradients flow"
+        keywords: ["b = 0", "b=0", "zero", "starts at the base", "random"]
+    follow_up: "You doubled r to 32 but kept alpha = 32. What happens to the effective step size, and how would it show in the loss curve?"
+    evidence: ["docs/learning/11_llm_finetuning_v2.md", "docs/FINETUNING_EXPERIMENT_REPORT.md"]
+
+  - id: fine_tuning-05
+    level: 2
+    kind: math
+    question: "Write the SFT loss you used. How did masking and the answer-only projection work in code?"
+    answer: |
+      L_SFT = -(1 / |A|) sum over t in A of log p(y_t | prompt, y_<t), where A is the set of answer positions.
+      In train_v2.encode the chat-template prompt tokens get label -100 and only the JSON answer plus EOS keeps
+      real labels, so the model is trained to produce the JSON given the passage, not to reproduce synthetic
+      passages. That matters: 44% of each training sequence was prompt.
+      The loss is a token-weighted mean over the whole accumulation group, so long answers are not
+      under-weighted relative to short ones. In answer_loss I also shift the labels by one and apply the
+      151,936-way lm_head only at positions where the target is not -100; computing full logits for every
+      prompt token cost about 0.7 GB per micro-batch and caused an out-of-memory error. Mean sequence length was
+      239 tokens, p95 430, with no truncation at 640. Low loss is not task success, though: one wrong enum token
+      costs little loss but fails the item, so I selected checkpoints on loss and decided on task metrics.
+    rubric:
+      - point: "Cross-entropy averaged over answer tokens only"
+        keywords: ["answer token", "answer position", "cross-entropy", "cross entropy", "-log"]
+      - point: "Prompt labels set to -100 (masked); 44% of tokens were prompt"
+        keywords: ["-100", "mask", "44%"]
+      - point: "Token-weighted mean across accumulation group"
+        keywords: ["token-weighted", "token weighted", "accumulation", "per token"]
+      - point: "Vocabulary projection only at answer positions to avoid OOM"
+        keywords: ["oom", "out-of-memory", "out of memory", "lm_head", "0.7 gb"]
+      - point: "Loss is not the task metric"
+        keywords: ["task metric", "not task", "enum", "f1"]
+    follow_up: "If you removed the prompt mask, what would you expect to happen to validation loss and to real-text F1, and why might the two move in opposite directions?"
+    evidence: ["finintel/finetune/train_v2.py", "docs/learning/11_llm_finetuning_v2.md", "docs/FINETUNING_EXPERIMENT_REPORT.md"]
+
+  - id: fine_tuning-06
+    level: 3
+    kind: math
+    question: "Explain NF4 quantisation and QLoRA, and what your QLoRA run actually showed on CPU."
+    answer: |
+      Affine int8 maps x to q = round(x / s) + z with error at most s / 2. NF4 instead uses 16 levels placed at
+      quantiles of a standard normal, because pretrained weights are roughly normal, so each level is used about
+      equally; each block of 64 weights stores an absmax scale, and double quantisation also quantises those
+      scales. In QLoRA the 4-bit base is frozen and de-quantised on the fly for each matmul, and gradients flow
+      through it into full-precision LoRA adapters.
+      I trained QLoRA with the same r = 16 adapter. Peak RSS was 8.3 GB vs 9.7 GB for LoRA, and parameter memory
+      at inference 486.5 MB vs 1,976 MB. Quality held on real text: item F1 0.400 vs 0.396, one item on 42, which
+      passed the pre-declared "within 0.02" rule; synthetic was lower (0.674 vs 0.732). But on CPU it was slower,
+      9.7 vs 7.6 s per document, because bitsandbytes has no optimised CPU kernels. Memory was not my binding
+      constraint, so this was a feasibility comparison; on a GPU the trade-off was not measured.
+    rubric:
+      - point: "NF4: 16 levels at normal quantiles, per-block (64) absmax scale"
+        keywords: ["16 levels", "quantile", "normal", "absmax", "block"]
+      - point: "Double quantisation quantises the scales"
+        keywords: ["double quant", "scales", "quantises those", "quantizes those"]
+      - point: "QLoRA: frozen 4-bit base de-quantised per matmul; adapters in full precision"
+        keywords: ["frozen", "de-quant", "dequant", "on the fly", "adapter"]
+      - point: "Measured: memory down, real F1 equivalent (0.400 vs 0.396)"
+        keywords: ["0.400", "0.396", "8.3", "486", "memory"]
+      - point: "Slower on CPU; memory not binding; GPU not measured"
+        keywords: ["slower", "cpu", "kernel", "not measured", "feasibility"]
+    follow_up: "The QLoRA run reported 2.716% trainable parameters versus 1.75% for LoRA with the same adapter. Explain the discrepancy."
+    evidence: ["docs/learning/11_llm_finetuning_v2.md", "docs/FINETUNING_EXPERIMENT_REPORT.md", "finintel/finetune/train_v2.py"]
+
+  - id: fine_tuning-07
+    level: 3
+    kind: scenario
+    question: "int8 quantisation made the model three times faster. Why is it not a serving option?"
+    answer: |
+      Because it broke the model. PyTorch dynamic int8 quantisation of the merged model's Linear layers gave the
+      fastest batched time, 2.62 s per document against 7.59 for merged fp32, but the outputs were generic English
+      prose instead of JSON: item F1 0.0 and schema validity 0.0 on the 16-passage benchmark subset. A follow-up
+      that kept lm_head in full precision and used per-channel weight scales still produced prose on 4 passages.
+      My working hypothesis, which I have not verified, is that dynamic quantisation's per-tensor uint8
+      activation quantisation cannot represent the large activation outliers of this model family, while
+      weight-only 4-bit NF4 in QLoRA preserved accuracy. The lesson is general: a speed number from a
+      compressed model is meaningless until task quality is re-measured on the same test, and compression
+      belongs under the same release gates as retraining. I would test weight-only int8 or keeping outlier
+      channels in higher precision before ruling int8 out entirely.
+    rubric:
+      - point: "Fastest (2.62 s/doc) but F1 0.0 and schema 0.0: outputs became prose"
+        keywords: ["2.62", "0.0", "prose", "broke", "broken"]
+      - point: "Follow-up with full-precision lm_head / per-channel scales also failed"
+        keywords: ["lm_head", "per-channel", "follow-up", "still"]
+      - point: "Hypothesis (unverified): activation outliers vs per-tensor activation quantisation"
+        keywords: ["outlier", "activation", "hypothes", "unverified", "not verified"]
+      - point: "Lesson: always re-evaluate quality after compression; same release gates"
+        keywords: ["re-evaluat", "re-measur", "release gate", "always"]
+    follow_up: "How would you test the activation-outlier hypothesis directly with a few forward passes?"
+    evidence: ["docs/FINETUNING_EXPERIMENT_REPORT.md", "docs/learning/11_llm_finetuning_v2.md"]
+
+  - id: fine_tuning-08
+    level: 3
+    kind: reasoning
+    question: "Read me your training curve. How did you decide which checkpoint to ship?"
+    answer: |
+      LoRA trained 140 optimizer steps in about an hour on 4 CPU cores: micro-batch 2, accumulation 4, AdamW at
+      2e-4 with 10 warm-up steps then linear decay, gradient clipping at 1.0. Validation loss fell from 0.950 at
+      step 0 to 0.1044 at step 70, the end of epoch 1, then rose to 0.114 to 0.118 while training loss kept falling
+      to about 0.001. That is overfitting in epoch 2. Checkpoints were saved every 20 steps and at each epoch end,
+      keeping the best by validation loss plus the last two, and the step-70 checkpoint was selected
+      automatically, before any test metric was computed.
+      The training-sample evaluation shows the remaining memorisation gap: item F1 0.932 on 40 training
+      passages against 0.732 on unseen synthetic. Early stopping limited overfitting to the generator, but it
+      cannot fix the larger gap to real text, because the validation set comes from the same generator. One
+      seed, one rank and one learning rate were run, so I cannot say how stable step 70 is.
+    rubric:
+      - point: "Validation loss minimum 0.1044 at step 70 then rising; train loss to ~0.001"
+        keywords: ["0.1044", "step 70", "step-70", "0.001", "rising"]
+      - point: "Diagnosed as overfitting in epoch 2"
+        keywords: ["overfit", "epoch 2", "second epoch"]
+      - point: "Checkpoint retention and automatic best-by-validation selection before test"
+        keywords: ["checkpoint", "best", "validation loss", "early stopping", "automatic"]
+      - point: "Memorisation gap: 0.932 train sample vs 0.732 unseen"
+        keywords: ["0.932", "0.93", "memoris", "memoriz", "train sample"]
+      - point: "Limits: same-generator validation; one seed/rank/lr"
+        keywords: ["one seed", "same generator", "single seed", "one rank"]
+    follow_up: "Validation and test come from the same generator. What would a validation set look like that could actually predict real-text performance, without touching the real test set?"
+    evidence: ["docs/FINETUNING_EXPERIMENT_REPORT.md", "docs/learning/11_llm_finetuning_v2.md", "finintel/finetune/train_v2.py"]
+
+  - id: fine_tuning-09
+    level: 3
+    kind: reasoning
+    question: "Your item F1 drops from 0.93 to 0.73 to 0.40 across three test sets. What does each step tell you?"
+    answer: |
+      The three tiers measure different things. 0.932 on a 40-passage training sample is memorisation. 0.732 on
+      the synthetic test, built from test-only templates, issuers and distractor sentences, is generalisation
+      to new phrasings of the same generator; issuer overlap across splits was tested at zero. 0.396 on 42 real
+      10-K passages is the domain shift, and it is the number that matters. Real passages are longer, hedge
+      more and mix several risks in one sentence; the typical errors were neighbouring categories (refinancing
+      vs leverage vs liquidity) and extra items on passages annotated as one risk.
+      So the model learned the generator better than the task. The training data are entirely template-
+      generated: 560 synthetic passages, no real text. The obvious lever is human-labelled real training text,
+      with agreement measured, and real sentence structures in the templates. I would never quote 0.73 as the
+      headline; the honest headline is 0.40 on a small real set with labels still pending human review.
+    rubric:
+      - point: "Training sample 0.932 = memorisation"
+        keywords: ["0.932", "0.93", "memoris", "memoriz"]
+      - point: "Synthetic test 0.732 with disjoint templates/issuers = phrasing generalisation"
+        keywords: ["0.732", "0.73", "disjoint", "template", "unseen"]
+      - point: "Real 0.396 = domain shift; real text longer, hedged, multi-risk"
+        keywords: ["0.396", "0.40", "domain shift", "distribution shift", "real"]
+      - point: "Root cause: synthetic template training data; fix with real human-labelled data"
+        keywords: ["synthetic", "template-generated", "human-labelled", "human-labeled", "real training"]
+      - point: "Headline should be the real-text number"
+        keywords: ["headline", "not quote", "matters"]
+    follow_up: "You can afford to label 200 real passages. How do you split them between training, validation and test, and why?"
+    evidence: ["docs/FINETUNING_EXPERIMENT_REPORT.md", "docs/learning/11_llm_finetuning_v2.md", "finintel/finetune/data_v2.py"]
+
+  - id: fine_tuning-10
+    level: 3
+    kind: design
+    question: "How do you define a hallucinated item, and what kind of hallucinations did the model actually produce?"
+    answer: |
+      An item is grounded if its evidence is at least 90% contained in the source passage and every value it
+      quotes appears in the source; hallucination rate is the share of predicted items that are not grounded.
+      Matching to gold is separate: same category and evidence token-F1 of at least 0.5, greedy one-to-one.
+      I also report the false-risk rate on passages that contain no risk.
+      On real text the hallucination rate was 0.204, 10 ungrounded items, and they were of a specific kind:
+      each quoted a real sentence from the passage but either added a number not in it or used a category
+      outside the schema, such as "competition" or "network". That is exactly what the serving guard,
+      extractor.postprocess, rejects, and rejected items are shown separately rather than hidden. Re-scoring
+      cached outputs after the guard gave real F1 0.395 with hallucination 0, but I label that post-hoc because
+      the guard was defined after I had seen the first results, so it did not enter the decision.
+    rubric:
+      - point: "Grounded = evidence >= 90% contained and every value present in source"
+        keywords: ["90%", "contain", "value", "number", "source"]
+      - point: "Hallucination rate = ungrounded / predicted items; plus false-risk rate"
+        keywords: ["ungrounded", "share of predicted", "false-risk", "false risk"]
+      - point: "Real-text pattern: real sentence plus invented number or off-schema category"
+        keywords: ["off-schema", "competition", "network", "extra number", "invented number", "not in it"]
+      - point: "Serving guard rejects them and shows them separately"
+        keywords: ["guard", "postprocess", "reject", "separately"]
+      - point: "Guarded result (0 hallucination) is post-hoc and not used for the decision"
+        keywords: ["post-hoc", "after", "not used", "0.395"]
+    follow_up: "Grounding cannot catch a correctly quoted sentence assigned the wrong severity. What control would you add for that?"
+    evidence: ["docs/FINETUNING_EXPERIMENT_REPORT.md", "finintel/finetune/schema.py", "finintel/finetune/extractor.py"]
+
+  - id: fine_tuning-11
+    level: 4
+    kind: scenario
+    question: "Fine-tuned extraction plus RAG got recall 0.119 when the model alone got 0.429. Debug it."
+    answer: |
+      First I separate retrieval from extraction, which is why the evaluation logs whether the gold evidence
+      was in the retrieved chunks. For each of the 34 real passages with risks, the query was
+      "{issuer}: {category} risks", the copilot's entitlement-filtered retrieval returned the top 3 chunks, and
+      the adapter extracted from each. Gold evidence was retrieved for only 19% of items; 7 of 34 queries
+      retrieved a chunk containing it, and 14 retrieved the synthetic analyst reports ahead of the 10-K. When
+      the right chunk was retrieved, extraction matched 4 of 8 items, the same rate as with the passage
+      supplied. So the extractor is fine and retrieval is the bottleneck.
+      The pre-declared rule required RAG recall of at least 0.8 times oracle recall, so RAG mode is not
+      recommended. Fixes I would try: restrict document type to filings for this use, rewrite the query with
+      the category's vocabulary, and raise top-k. I deliberately did not tune those against this real test set,
+      because it is the only real test I have; they need a separate real development set first.
+    rubric:
+      - point: "Separate retrieval from extraction using gold-evidence-retrieved rate"
+        keywords: ["separate", "gold evidence", "retrieved", "19%", "0.190"]
+      - point: "Retrieval failed: 7 of 34; synthetic reports outranked the 10-K"
+        keywords: ["7 of 34", "synthetic", "outrank", "analyst report"]
+      - point: "Extraction rate when the chunk was retrieved matched oracle (4 of 8)"
+        keywords: ["4 of 8", "same rate", "extraction is fine", "oracle"]
+      - point: "Pre-declared 0.8x oracle rule: RAG mode not recommended"
+        keywords: ["0.8", "not recommended", "rule"]
+      - point: "Fixes (filings filter, query rewrite) not tuned on the test set"
+        keywords: ["filter", "query rewrit", "not tune", "doc type", "development set"]
+    follow_up: "Your precision against annotated items was 0.044, but the note says it is a lower bound. Why, and how would you get a fair precision number?"
+    evidence: ["docs/FINETUNING_EXPERIMENT_REPORT.md", "finintel/finetune/eval_v2.py", "artifacts/finetune/v2/decision.json"]
+
+  - id: fine_tuning-12
+    level: 2
+    kind: reasoning
+    question: "How much would you trust your real-text numbers?"
+    answer: |
+      Not to two decimals. The real test set is 42 verbatim 10-K passages with 42 items, 8 of them no-risk
+      passages; a 95% interval on an F1 of 0.40 is roughly plus or minus 0.15. The labels were AI-assisted by a
+      single annotator against written guidelines and are pending human review, with no inter-annotator
+      agreement measured yet; severity in particular is a judgement call. One seed, one rank and one learning
+      rate were run.
+      I also found a labelling inconsistency: issuer accuracy on real text was 0.45, mostly because the model
+      copied "BOEING CO." from the header while the label omitted the period. It does not affect item scoring,
+      and I left it as is rather than relabel after seeing results. What the set does support is the large
+      gaps: 0.396 versus at most 0.078 for prompting is far outside the noise. Differences such as QLoRA 0.400
+      versus LoRA 0.396 are not. Next step: human review of labels and Cohen's kappa on category before
+      trusting finer comparisons.
+    rubric:
+      - point: "Small set: 42 passages / 42 items; interval about +/- 0.15"
+        keywords: ["42", "0.15", "small", "interval"]
+      - point: "AI-assisted single-annotator labels pending human review"
+        keywords: ["ai-assisted", "single annotator", "pending", "human review"]
+      - point: "Did not relabel after seeing results (issuer field 0.45 example)"
+        keywords: ["0.45", "relabel", "boeing", "issuer"]
+      - point: "Large gaps are reliable; small differences (QLoRA vs LoRA) are noise"
+        keywords: ["noise", "large gap", "0.400", "not significant", "within"]
+      - point: "Next: human review and agreement (kappa)"
+        keywords: ["kappa", "agreement", "inter-annotator"]
+    follow_up: "How would you compute a confidence interval for item F1 when items are clustered within passages?"
+    evidence: ["docs/FINETUNING_EXPERIMENT_REPORT.md", "docs/INTERVIEW_FINETUNING_GENAI.md", "docs/learning/11_llm_finetuning_v2.md"]

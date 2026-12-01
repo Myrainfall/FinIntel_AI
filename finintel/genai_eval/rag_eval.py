@@ -67,10 +67,10 @@ def retrieval_eval(method: str, embedder: str, rerank: bool, k: int = 5, use_fil
         user = DEMO_USERS[q["user"]]
         rq = rewrite(q["q"])
         if use_filters:
-            mask = ix.candidate_mask(lambda roles: can_access(user, roles), as_of=q.get("as_of") or rq.as_of,
+            mask = ix.candidate_mask(lambda roles, u=user: can_access(u, roles), as_of=q.get("as_of") or rq.as_of,
                                      include_history=rq.include_history, tickers=rq.tickers or None)
         else:  # ACL + date/version only: retrievers must find the issuer themselves
-            mask = ix.candidate_mask(lambda roles: can_access(user, roles), as_of=q.get("as_of") or rq.as_of,
+            mask = ix.candidate_mask(lambda roles, u=user: can_access(u, roles), as_of=q.get("as_of") or rq.as_of,
                                      include_history=rq.include_history)
         t0 = time.time()
         hits = ix.search(rq.text, mask, method=method, k=10, rerank=rerank)
@@ -177,7 +177,6 @@ def e2e_eval(cfg: RAGConfig, tag: str, limit: int | None = None) -> dict:
             rec["correct"] = len(hits) == len(q["facts"]) and not rec["forbidden_hit"]
         sents = answer_sentences(ans) if not r["abstained"] else []
         if sents:
-            all_ctx = [c["snippet"] for c in cits]
             full_ctx = {c["n"]: c for c in cits}
             ix = get_index(cfg.embedder)
             chunk_text = {c.chunk_id: c.text for c in ix.chunks}

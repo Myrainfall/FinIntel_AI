@@ -1,0 +1,220 @@
+topic: embeddings
+title: Embeddings and vector search
+questions:
+  - id: embeddings-01
+    level: 1
+    kind: reasoning
+    question: "What is an embedding model, and what is the difference between the bi-encoder and the cross-encoder in your pipeline?"
+    answer: |
+      An embedding model is an encoder f that maps text to a dense vector in R^d so that texts with similar
+      meaning lie close together. I use BAAI/bge-small-en-v1.5, which gives 384-dimensional vectors. It is a
+      bi-encoder: query and passage are encoded independently, so every chunk vector can be computed once,
+      cached, and searched with a single matrix-vector product at query time.
+      A cross-encoder (ms-marco MiniLM in FinIntel) reads the pair "query [SEP] passage" jointly through one
+      transformer and outputs a relevance logit. It sees token-level interactions that two independent vectors
+      cannot, so it orders candidates better, but it costs one forward pass per candidate and nothing can be
+      precomputed. That is why I use the bi-encoder (together with BM25) to fetch candidates and the
+      cross-encoder only on the top 20. Its logit also doubles as the abstention signal.
+    rubric:
+      - point: "Embedding maps text to a dense vector where similar meaning is close"
+        keywords: ["dense vector", "vector", "similar meaning", "close together", "384"]
+      - point: "Bi-encoder encodes query and passage independently, so passages are precomputed"
+        keywords: ["independent", "precomput", "cache", "bi-encoder"]
+      - point: "Cross-encoder reads the pair jointly; more accurate but one pass per candidate"
+        keywords: ["joint", "pair", "per candidate", "cross-encoder", "forward pass"]
+      - point: "Hence retrieve with bi-encoder/BM25, rerank a shortlist with the cross-encoder"
+        keywords: ["shortlist", "top 20", "rerank", "candidates"]
+    follow_up: "Why can you not simply use the cross-encoder for first-stage retrieval over 1,436 chunks, and at what corpus size does that argument change?"
+    evidence: ["docs/learning/09_retrieval_mathematics.md", "finintel/rag/index.py"]
+
+  - id: embeddings-02
+    level: 2
+    kind: math
+    question: "Show why cosine similarity equals the dot product on normalised embeddings, and what that buys you."
+    answer: |
+      cos(q, d) = (q . d) / (||q|| ||d||). If both vectors are L2-normalised, ||q|| = ||d|| = 1 and the
+      denominator disappears, so cosine is just the dot product. In FinIntel the embedder is called with
+      normalize_embeddings=True, so exact search over N chunks is one matrix-vector product E q, cost O(N d),
+      which takes under a millisecond for our 1.4k to 3k chunks.
+      Two further facts follow. On unit vectors the squared Euclidean distance is ||q - d||^2 = 2 - 2 cos(q, d),
+      a monotone transform, so Euclidean and cosine give identical rankings and an index built for either
+      metric returns the same neighbours. And cosine ignores vector length, so a long chunk is not favoured just
+      for being long. What it does not give you is a probability: a cosine of 0.6 has no fixed meaning across
+      models, which is why I never threshold on it.
+    rubric:
+      - point: "Cosine formula; with unit norms the denominator is 1 so cosine = dot product"
+        keywords: ["unit", "normalis", "normaliz", "denominator", "dot product"]
+      - point: "Exact search becomes one matrix-vector product, O(N d)"
+        keywords: ["matrix", "o(n", "n d", "n*d", "n·d"]
+      - point: "Euclidean distance on unit vectors is 2 - 2cos: same ranking"
+        keywords: ["2 - 2", "2-2", "euclid", "monotone", "same ranking"]
+      - point: "Cosine is not a probability; do not threshold across models"
+        keywords: ["not a probabil", "not probabil", "threshold", "no fixed meaning"]
+    follow_up: "If you forgot to normalise the passage vectors but normalised the query, how would the ranking be biased?"
+    evidence: ["docs/learning/09_retrieval_mathematics.md", "finintel/rag/index.py"]
+
+  - id: embeddings-03
+    level: 2
+    kind: design
+    question: "Why does bge-small get a query prefix, and what happens if you change the embedding model?"
+    answer: |
+      bge models are trained asymmetrically: short queries are prefixed with "Represent this sentence for
+      searching relevant passages: " and passages are not. BGEEmbedder adds the prefix only when encoding
+      queries, as the model card says. Without it the query vector lands in a slightly different region from
+      the one the model was trained to match against passages.
+      Every stored vector is tied to the model that produced it, so a model change invalidates the whole index.
+      I key the embedding cache by model name plus a SHA-256 hash of the chunk texts, which also changes with the
+      chunking configuration, so a stale index cannot be served by accident, and the index version (model,
+      corpus hash, chunking, vector search type) is reported with every answer. Changing the model therefore
+      means re-embedding, re-running the dev retrieval experiments, and treating it as a versioned change, not
+      a silent swap. I compared bge-small with an offline LSA embedder this way.
+    rubric:
+      - point: "Asymmetric encoding: instruction prefix for queries only"
+        keywords: ["prefix", "asymmetric", "query only", "represent this sentence"]
+      - point: "Vectors are tied to model version; changing model invalidates index"
+        keywords: ["invalidat", "re-embed", "reindex", "re-index", "tied to"]
+      - point: "Cache keyed by model name plus corpus/chunking hash"
+        keywords: ["hash", "cache key", "sha", "corpus"]
+      - point: "Model change re-evaluated and versioned"
+        keywords: ["re-evaluat", "version", "dev", "change control"]
+    follow_up: "How would you migrate a 10-million-vector index to a new embedding model without downtime and without mixing vector spaces?"
+    evidence: ["finintel/rag/index.py", "docs/learning/09_retrieval_mathematics.md"]
+
+  - id: embeddings-04
+    level: 3
+    kind: math
+    question: "How are embedding models like bge trained, and what does the temperature do?"
+    answer: |
+      They are trained contrastively. For a query q, a relevant passage p+ and negatives p-_i, the InfoNCE loss is
+      L = -log( exp(sim(q, p+)/tau) / ( exp(sim(q, p+)/tau) + sum_i exp(sim(q, p-_i)/tau) ) ).
+      It is a softmax cross-entropy where the correct class is the positive passage, so it pulls q towards p+
+      and pushes it away from the negatives. The temperature tau sharpens or flattens that softmax: a small tau
+      makes the loss focus on the hardest negatives, a large tau spreads the gradient over all of them.
+      The practical consequence for FinIntel is what the training data rewarded: paraphrase tolerance
+      ("ability to service debt" close to "debt service obligations"), but weak discrimination of exact tokens
+      such as tickers, "T+1" or "$11.94bn". That matches my measurement: dense-only was the weakest single
+      retriever on dev (Recall@5 0.802 vs 0.826 for BM25), which is one reason the default is hybrid.
+    rubric:
+      - point: "Contrastive InfoNCE: softmax over positive vs negatives"
+        keywords: ["infonce", "contrastive", "softmax", "negative"]
+      - point: "Pull query towards positive, push away from negatives"
+        keywords: ["pull", "push", "towards", "away"]
+      - point: "Temperature controls sharpness / focus on hard negatives"
+        keywords: ["temperature", "tau", "sharp", "hard negative"]
+      - point: "Consequence: paraphrase-tolerant but weak on exact tokens; dense weakest (0.802)"
+        keywords: ["paraphrase", "exact token", "ticker", "0.802", "weakest"]
+    follow_up: "If you fine-tuned bge on your own question-passage pairs, where would hard negatives come from, and what leakage risk would you watch for?"
+    evidence: ["docs/learning/09_retrieval_mathematics.md", "docs/RAG_EXPERIMENT_REPORT.md"]
+
+  - id: embeddings-05
+    level: 3
+    kind: reasoning
+    question: "Your offline LSA embedder beat bge-small on recall. Does that mean LSA is a better embedding?"
+    answer: |
+      No, and I wrote that in the report. On dev, dense-only LSA (TF-IDF plus truncated SVD) reached Recall@5
+      0.872 and document recall 0.977, against 0.802 and 0.895 for bge-small. But LSA is really compressed
+      lexical overlap, and many benchmark questions were generated from templates that reuse the documents'
+      own wording. A lexical method is rewarded for that overlap, so the more likely explanation is a benchmark
+      limitation, not a general property of the models. MRR also points the other way: bge 0.657 vs LSA 0.644.
+      The right response is not to switch to LSA but to fix the test: add human-written, paraphrased questions
+      and have the labels reviewed, then repeat the comparison. Until then the result tells me the benchmark
+      under-tests paraphrase, which is exactly where dense retrieval should help. It is a good example of a
+      surprising number being a finding about the evaluation rather than the system.
+    rubric:
+      - point: "States the numbers: LSA 0.872 vs bge 0.802 Recall@5"
+        keywords: ["0.872", "0.802", "lsa"]
+      - point: "LSA is compressed lexical overlap"
+        keywords: ["lexical", "tf-idf", "svd", "overlap"]
+      - point: "Template-generated questions reuse document wording: benchmark limitation"
+        keywords: ["template", "wording", "benchmark limitation", "leak"]
+      - point: "Fix: human-written paraphrased questions and label review, then re-compare"
+        keywords: ["paraphras", "human-written", "human written", "review"]
+    follow_up: "Design a small experiment that would distinguish 'LSA is genuinely better here' from 'the questions leak document wording'."
+    evidence: ["docs/RAG_EXPERIMENT_REPORT.md", "artifacts/eval/experiments/E6_embedding.json"]
+
+  - id: embeddings-06
+    level: 3
+    kind: math
+    question: "Explain HNSW and the recall/latency trade-off of M and efSearch, using your measurements."
+    answer: |
+      HNSW builds a layered proximity graph. Each vector is inserted at a random top layer
+      l = floor(-ln(U) mL) with mL = 1 / ln M, so upper layers are exponentially sparser, like a skip list. Each
+      node links to up to M neighbours (2M at layer 0). A search descends greedily from the top entry point,
+      then runs a best-first search at layer 0 with a candidate list of size efSearch; cost is roughly
+      O(log N). Larger M means a denser graph (more memory, better recall); larger efSearch means a wider beam
+      (more latency, better recall).
+      ANN recall is measured against exact search. On the real corpus (1,436 vectors) HNSW gave the same
+      Recall@5 as exact, 0.802, so ANN offered nothing. On a 100,000-vector scale test, M=16 with efSearch 16, 64
+      and 256 gave neighbour recall 0.900, 0.983 and 0.995 at 0.048, 0.115 and 0.340 ms per query, against 1.71
+      ms for exact search; M=8 at efSearch 16 dropped to 0.582. M=16, efSearch=64 is the knee. Caveat: the scale
+      vectors were real embeddings plus Gaussian noise, not real documents.
+    rubric:
+      - point: "Layered graph with random level; M = neighbours per node"
+        keywords: ["layer", "graph", "neighbour", "neighbor", "skip list"]
+      - point: "efSearch = candidate list/beam size at query time"
+        keywords: ["efsearch", "beam", "candidate list"]
+      - point: "Trade-off: higher M/ef raise recall, memory and latency"
+        keywords: ["trade-off", "tradeoff", "latency", "memory"]
+      - point: "Measured: M=16, ef=64 gives 0.983 recall vs exact 1.71 ms; small corpus no gain"
+        keywords: ["0.983", "1.71", "0.115", "100,000", "0.802"]
+      - point: "ANN recall measured against exhaustive search; synthetic scale vectors caveat"
+        keywords: ["exhaustive", "exact search", "ground truth", "noise", "synthetic"]
+    follow_up: "Your M=8, efSearch=16 point had 0.582 recall. Why does low M hurt so much more at small ef, in terms of graph connectivity?"
+    evidence: ["docs/learning/09_retrieval_mathematics.md", "docs/RAG_EXPERIMENT_REPORT.md", "artifacts/eval/experiments/E12_ann_hnsw.json"]
+
+  - id: embeddings-07
+    level: 4
+    kind: system_design
+    question: "At 10 million chunks with per-role entitlements, how would you combine ANN search with access control?"
+    answer: |
+      The rule I would not relax is that entitlements are enforced before results exist, never as an optional
+      post-step. FinIntel implements both HNSW filter modes. Pre-filter passes a predicate into the graph
+      traversal so only permitted nodes are accepted; it maximises recall but can explore much more of the
+      graph when the filter is selective. Post-filter searches the unfiltered graph, oversamples (4 times n in
+      my code) and drops non-permitted hits; it is cheap but can return fewer than k results, and the code logs
+      that shortfall. For a compliance-only wall-crossing log, post-filtering would silently starve those users.
+      At 10 million vectors exact search is too slow (about 4 x 10^9 multiply-adds per query at 384 dimensions),
+      so I would use HNSW with pre-filtering, starting around M=16 and efSearch=64, which was the knee in my
+      100,000-vector test, and partition very restricted collections into their own small index where exact
+      search is affordable. I would monitor ANN recall against periodic exact-search samples, and re-run the
+      leak tests on every index rebuild. I have not run this at that scale; the numbers are my starting point.
+    rubric:
+      - point: "Entitlements enforced inside retrieval, never optional post-step"
+        keywords: ["enforc", "before", "never optional", "mandatory", "inside"]
+      - point: "Pre-filter vs post-filter trade-off; post-filter can return fewer than k"
+        keywords: ["pre-filter", "post-filter", "fewer than k", "shortfall", "false negative"]
+      - point: "Selective filters: partition small restricted sets / separate index"
+        keywords: ["partition", "separate index", "selective", "restricted"]
+      - point: "Parameter starting point from measurement and recall monitoring vs exact"
+        keywords: ["m=16", "efsearch=64", "monitor", "exact sample", "recall"]
+      - point: "Honest that this scale was not run"
+        keywords: ["not run", "not measured", "starting point", "untested"]
+    follow_up: "Entitlements change hourly. What does that do to a pre-filter implemented as a role field on each vector, and how do you avoid re-indexing?"
+    evidence: ["finintel/rag/index.py", "docs/learning/09_retrieval_mathematics.md", "docs/RAG_EXPERIMENT_REPORT.md", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: embeddings-08
+    level: 2
+    kind: scenario
+    question: "A user asks for Delta's long-term debt figure and the dense retriever returns a paragraph about debt payments instead. Why does this happen?"
+    answer: |
+      Because a bi-encoder compresses a chunk into one vector that represents its overall topic. A 10-K MD&A
+      paragraph about debt repayment and liquidity is semantically very close to "Delta long-term debt", while
+      a terse table row such as "Long-term debt: FY2025 ..." has little prose for the encoder to work with, and
+      the exact figures carry almost no semantic weight. That is the known weakness of dense retrieval on exact
+      tokens and numbers.
+      It is a real failure in my held-out analysis: NU13 was answered with 10-K prose ($4.8bn debt payments,
+      $7.4bn liquidity) because MD&A chunks outranked the deep-dive table chunk. Mitigations I have or proposed:
+      BM25 in the hybrid to reward exact terms, table linearisation so each row carries its header, scoring
+      sentences together with the chunk's title and locator, and a metric-aware composer that prefers table
+      rows whose label matches the asked metric.
+    rubric:
+      - point: "One vector captures topic; prose about debt is semantically close"
+        keywords: ["topic", "one vector", "semantic", "prose"]
+      - point: "Terse table rows and numbers carry little semantic weight"
+        keywords: ["table row", "terse", "number", "exact token"]
+      - point: "Real held-out failure NU13"
+        keywords: ["nu13", "held-out", "mda", "md&a"]
+      - point: "Mitigations: BM25 hybrid, table linearisation, contextual header, metric-aware composition"
+        keywords: ["bm25", "lineari", "header", "metric", "slot"]
+    follow_up: "Would adding the issuer name and metric label to every table-row chunk fix NU13, or move the problem somewhere else?"
+    evidence: ["docs/RAG_EXPERIMENT_REPORT.md", "docs/learning/09_retrieval_mathematics.md", "finintel/rag/pipeline.py", "finintel/rag/documents.py"]

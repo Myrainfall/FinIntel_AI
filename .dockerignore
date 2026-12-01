@@ -1,8 +1,8 @@
-data/raw
-mlruns
-artifacts/mlflow.db
-artifacts/index
-artifacts/audit
-artifacts/governance.db
 .git
 **/__pycache__
+mlruns
+artifacts/mlflow.db
+artifacts/finetune/v2/*/checkpoints
+artifacts/index
+tokens.json
+*.log

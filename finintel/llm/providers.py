@@ -13,6 +13,7 @@ from pathlib import Path
 import yaml
 
 from finintel.mlops.versioning import text_sha256
+from finintel.llm.revisions import QWEN, REV
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -41,8 +42,8 @@ class LocalHFProvider:
     def _load():
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
-        tok = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")
-        model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct", dtype=torch.float32).eval()
+        tok = AutoTokenizer.from_pretrained(QWEN, revision=REV[QWEN])
+        model = AutoModelForCausalLM.from_pretrained(QWEN, revision=REV[QWEN], dtype=torch.float32).eval()
         return tok, model
 
     def chat(self, messages: list[dict], max_tokens: int = 256) -> LLMResult:

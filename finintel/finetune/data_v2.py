@@ -24,7 +24,7 @@ import random
 import re
 from pathlib import Path
 
-from finintel.finetune.schema import JSON_SCHEMA, target_json
+from finintel.finetune.schema import JSON_SCHEMA
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / "data" / "finetune_v2"
@@ -327,7 +327,7 @@ def dedupe(splits: dict[str, list[dict]], cross_threshold: float = 0.6, within_t
     for name, rows in splits.items():
         seen, kept = set(), []
         for r in rows:
-            h = hashlib.sha1(re.sub(r"\s+", " ", r["text"].lower()).encode()).hexdigest()
+            h = hashlib.sha1(re.sub(r"\s+", " ", r["text"].lower()).encode(), usedforsecurity=False).hexdigest()
             if h not in seen:
                 seen.add(h); kept.append(r)
         report[name] = {"generated": len(rows), "exact_duplicates_removed": len(rows) - len(kept)}

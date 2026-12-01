@@ -4,8 +4,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from finintel.quant.features import FEATURES, Winsorizer, build_model_frame, distress_state
-from finintel.quant.train import SPLITS, split_frame
+from finintel.quant.features import Winsorizer, build_model_frame, distress_state
+from finintel.quant.train import SPLITS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -49,7 +49,7 @@ def test_winsorizer_fit_on_train_only():
 
 def test_time_splits_are_disjoint_and_ordered():
     yrs = [SPLITS[k] for k in ("train", "validation", "test", "oot")]
-    for (a0, a1), (b0, b1) in zip(yrs, yrs[1:]):
+    for (_a0, a1), (b0, _b1) in zip(yrs, yrs[1:]):
         assert a1 < b0
 
 

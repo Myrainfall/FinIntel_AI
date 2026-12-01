@@ -1,0 +1,335 @@
+topic: rag
+title: Retrieval-augmented generation
+questions:
+  - id: rag-01
+    level: 1
+    kind: challenge
+    question: "Why did you choose RAG instead of fine-tuning?"
+    answer: |
+      I did not choose one instead of the other: FinIntel uses both, for different jobs. The Research Copilot
+      answers questions about filings, credit updates and internal notes. Those facts change, they are
+      permissioned per role, and an analyst must be able to check a citation, so they belong in a retrieval
+      index, not in model weights. Weights cannot be revoked per user, go stale and cannot cite a page.
+      Fine-tuning I used for a behaviour: turning a passage into schema-valid risk JSON. A prompted
+      Qwen2.5-0.5B could not do that (item F1 at most 0.08), while the LoRA adapter reached 0.73 on synthetic
+      and 0.40 on real 10-K text.
+      I also measured the combination, retrieve then extract, and it was worse: item recall 0.119 versus 0.429
+      when the correct passage was supplied, because only 19% of gold evidence was retrieved. So the honest
+      summary is: RAG for knowledge, entitlements and citations; fine-tuning for format and task; and combining
+      them only helps when retrieval actually finds the evidence.
+    rubric:
+      - point: "The project uses both; they solve different problems rather than competing"
+        keywords: ["both", "different job", "different problem", "complement", "not either"]
+      - point: "RAG for changing, permissioned facts that need citations and an audit trail"
+        keywords: ["citation", "permission", "entitle", "changing", "stale", "revoke"]
+      - point: "Fine-tuning for a behaviour or output format the small model cannot follow from prompts"
+        keywords: ["format", "schema", "behaviour", "behavior", "json", "task"]
+      - point: "Fine-tuned + RAG measured recall 0.119 vs 0.429 with the correct passage because retrieval failed"
+        keywords: ["0.119", "0.429", "retrieval fail", "retrieval-limited", "oracle"]
+    follow_up: "If retrieval recall were fixed, what pre-declared threshold would RAG mode have to meet before you recommended it, and why express it relative to the oracle-passage recall?"
+    evidence: ["docs/FINETUNING_EXPERIMENT_REPORT.md", "artifacts/finetune/v2/decision.json", "docs/learning/11_llm_finetuning_v2.md"]
+
+  - id: rag-02
+    level: 2
+    kind: system_design
+    question: "Walk me through the Research Copilot pipeline from question to answer."
+    answer: |
+      The pipeline in finintel/rag/pipeline.py runs in a fixed order. First the query is screened for
+      instruction-override patterns; a match blocks the request and is logged. Then the query is rewritten
+      (issuer tickers, an as-of date) and checked for ambiguity, so "the issuer's risks" triggers a
+      clarification instead of a guess. Next comes the candidate mask: role-based ACL, as-of date, latest
+      version, document type and issuer, all applied before any scoring. Retrieval is hybrid BM25 plus
+      bge-small dense vectors, fused with RRF; comparison questions are decomposed into one sub-query per issuer.
+      The top 20 candidates are reranked by a MiniLM cross-encoder, in the selected configuration by fusing the
+      first-stage and reranker ranks with RRF k=10. If the best cross-encoder logit is below 0 the system
+      abstains. Retrieved text is sanitised for indirect injection, an extractive composer copies the most
+      relevant sentences with [n] citations (or an LLM answer is verified sentence by sentence), PII is
+      redacted and the event goes to the audit log.
+    rubric:
+      - point: "Security steps come first: query injection screen and ACL pre-filter before scoring"
+        keywords: ["injection", "acl", "pre-filter", "prefilter", "permission"]
+      - point: "Hybrid retrieval (BM25 + dense) fused by RRF, then cross-encoder rerank"
+        keywords: ["bm25", "rrf", "hybrid", "cross-encoder", "rerank"]
+      - point: "Abstention on the reranker logit and clarification for ambiguous questions"
+        keywords: ["abstain", "abstention", "threshold", "clarif", "logit"]
+      - point: "Grounded output: extractive with citations or verified LLM sentences, then PII redaction and audit"
+        keywords: ["extractive", "citation", "verif", "pii", "audit"]
+    follow_up: "Which of these stages would you move or remove if p95 latency had to drop below one second, and what would you lose?"
+    evidence: ["finintel/rag/pipeline.py", "finintel/rag/index.py", "finintel/rag/security.py", "docs/RAG_EXPERIMENT_REPORT.md"]
+
+  - id: rag-03
+    level: 2
+    kind: challenge
+    question: "What happens if retrieval returns irrelevant information?"
+    answer: |
+      There are several layers. First, abstention: the cross-encoder logit of the best passage is compared
+      with a threshold of 0 that I fixed before the first evaluation; below it the copilot returns
+      "INSUFFICIENT EVIDENCE" instead of an answer. Second, the extractive composer only draws sentences from
+      passages scoring above 0 (the best passage is always eligible) and drops sentences below -2, so weak
+      chunks contribute nothing. Third, if an LLM generates the answer, every sentence must cite a source and
+      pass a grounding check (at least 80% content-token containment and every number verbatim); unsupported
+      sentences are removed and, if none survive, the answer becomes an abstention. The same idea guards the
+      fine-tuned extractor: items whose evidence or numbers are not in the source are rejected and shown
+      separately. On held-out, abstention accuracy was 1.0; on dev, removing the reranker dropped it to 0.918.
+      The weakness: these checks catch irrelevant evidence, not relevant-looking wrong evidence. NU13 was
+      answered, grounded, from 10-K debt prose instead of the table row, so groundedness was 1.0 while
+      correctness stayed 0.795.
+    rubric:
+      - point: "Abstention when the best reranker logit is below a pre-set threshold"
+        keywords: ["abstain", "abstention", "threshold", "insufficient evidence", "logit"]
+      - point: "Only passages/sentences judged relevant enter the answer"
+        keywords: ["eligible", "sentence", "-2", "relevant passage", "composer"]
+      - point: "Citation verification drops uncited or unsupported claims; grounding guard on the extractor"
+        keywords: ["verif", "uncited", "unsupported", "grounding", "guard", "reject"]
+      - point: "Honest limit: grounded is not the same as correct; plausible but wrong evidence passes"
+        keywords: ["grounded but wrong", "not correct", "nu13", "correctness", "plausible"]
+    follow_up: "How would you detect the 'relevant-looking but wrong passage' case automatically, without an LLM judge?"
+    evidence: ["finintel/rag/pipeline.py", "finintel/finetune/extractor.py", "docs/RAG_EXPERIMENT_REPORT.md", "artifacts/eval/experiments/heldout_final.json"]
+
+  - id: rag-04
+    level: 2
+    kind: design
+    question: "How did you chunk documents, and how does a citation point back to the source?"
+    answer: |
+      Parsing comes before chunking. Each format yields (locator, text) sections: PDF pages as "p.N", DOCX and
+      Markdown headings as section markers, CSV rows in blocks of eight as "rows a-b". Chunks never cross a
+      section, so every chunk cites exactly one locator, and each chunk gets a contextual header
+      "document title | locator" prepended. The chunk id is file#locator#index, and the citation returned to
+      the user carries doc id, version, effective date, locator, classification and a PII-redacted snippet.
+      The baseline was fixed 140-word windows with 30 words of overlap; I also implemented sentence packing and
+      section chunking. A bigger fix than chunk size was table linearisation: pypdf emits one cell per line, so
+      I rebuild each row as "Label: header value; header value." Without that, table numbers merged into one
+      run-on string the composer discarded. Evidence is labelled as spans, not chunk ids, so the same labels
+      stay valid for every chunking experiment.
+    rubric:
+      - point: "Chunks never cross a page/section, so each cites one locator"
+        keywords: ["locator", "section", "page", "never cross", "one locator"]
+      - point: "Contextual header with title and locator on every chunk"
+        keywords: ["header", "title", "contextual"]
+      - point: "Table linearisation into one sentence per row"
+        keywords: ["table", "lineari", "row", "cell"]
+      - point: "Span-level labels keep evaluation valid across chunkings"
+        keywords: ["span", "chunking-invariant", "label", "invariant"]
+    follow_up: "A table spans two PDF pages. What breaks in your design and how would you fix it without losing the one-locator-per-chunk property?"
+    evidence: ["finintel/rag/documents.py", "finintel/rag/pipeline.py", "docs/learning/09_retrieval_mathematics.md", "docs/RAG_EXPERIMENT_REPORT.md"]
+
+  - id: rag-05
+    level: 3
+    kind: math
+    question: "Give a model for how overlap affects the chance that a fact is split across chunks, and say what your chunk-size experiments showed."
+    answer: |
+      With chunk size S words and overlap o, windows start every S - o words. A fact of length L words is split
+      by a boundary with probability roughly max(0, L - o) / (S - o); if o is at least L, every fact of length up
+      to L sits wholly inside at least one chunk. The price is S / (S - o) times more chunks to embed and store.
+      Measured on dev: overlap 0, 30 and 70 on 140-word chunks gave Recall@5 0.791, 0.767 and 0.767, so no
+      consistent recall effect; overlap 70 raised precision to 0.251 because evidence is duplicated, at 2,058
+      chunks instead of 1,436. Chunk size mattered more: 64, 140, 256 and 512 words gave Recall@5 0.733, 0.767,
+      0.791 and 0.861, mostly because a deep-dive table stays in one chunk. Structure-aware section chunking
+      (at most 400 words) was best at 0.872 with only 647 chunks. Larger chunks have costs the formula ignores:
+      diluted embeddings, BM25 length penalties and coarser citations.
+    rubric:
+      - point: "Split probability about (L - o)/(S - o); overlap >= L guarantees containment"
+        keywords: ["(s - o)", "l - o", "s - o", "overlap >= l", "at least l", "stride"]
+      - point: "Cost factor S/(S - o) more chunks"
+        keywords: ["more chunks", "s / (s - o)", "s/(s - o)", "storage", "2,058"]
+      - point: "Overlap had no consistent recall effect on dev"
+        keywords: ["no consistent", "0.791", "overlap 70", "precision"]
+      - point: "Size and structure mattered more: section chunking best (0.872)"
+        keywords: ["section", "0.872", "512", "0.861", "structure"]
+      - point: "Large chunks dilute embeddings and coarsen citations"
+        keywords: ["dilut", "coarse", "length normal", "average"]
+    follow_up: "Section chunking won on dev but was never confirmed on held-out. What would you need to see before switching the default?"
+    evidence: ["docs/learning/09_retrieval_mathematics.md", "docs/RAG_EXPERIMENT_REPORT.md"]
+
+  - id: rag-06
+    level: 3
+    kind: reasoning
+    question: "Why do you abstain on the cross-encoder logit rather than on cosine similarity, and how did you pick the threshold?"
+    answer: |
+      Cosine scores from a bi-encoder are not probabilities and are not comparable across models or even across
+      queries; 0.6 may be relevant for one model and noise for another. The ms-marco MiniLM cross-encoder reads
+      query and passage together and its logit is roughly centred so that above 0 means relevant, which makes it
+      a usable absolute signal. I fixed the threshold at 0 before the first evaluation and only then swept it on
+      the dev split: thresholds of -4, -2, 0, +2 and +4 gave abstention accuracy 0.918, 0.918, 0.959, 0.959 and
+      0.959, while correctness dropped from 0.744 to 0.721 at +4, so 0 sits on the flat optimum and anything
+      above +2 starts refusing answerable questions. A side effect I measured: without the reranker there is
+      no calibrated signal, so the pipeline can only abstain when nothing is retrieved, and dev abstention
+      accuracy fell to 0.918. The caveat is that the logit comes from a web-trained model, so its calibration
+      on financial tables is assumed, not proven.
+    rubric:
+      - point: "Cosine scores are not calibrated or comparable across models/queries"
+        keywords: ["not probabilit", "not comparable", "calibrat", "cosine"]
+      - point: "Cross-encoder logit above 0 roughly means relevant, giving an absolute signal"
+        keywords: ["logit", "cross-encoder", "absolute", "above 0", "> 0"]
+      - point: "Threshold fixed before evaluation, then swept on dev only"
+        keywords: ["before", "pre-set", "dev", "sweep", "fixed"]
+      - point: "Sweep result: 0 on flat optimum; +4 lowers correctness; no reranker gives 0.918"
+        keywords: ["0.959", "0.918", "flat", "0.721", "refus"]
+    follow_up: "How would you check whether the reranker logit is actually calibrated on your corpus, and what would you do if it is not?"
+    evidence: ["finintel/rag/pipeline.py", "docs/learning/09_retrieval_mathematics.md", "docs/RAG_EXPERIMENT_REPORT.md", "artifacts/eval/experiments/E10_abstain_threshold.json"]
+
+  - id: rag-07
+    level: 3
+    kind: design
+    question: "How does citation verification work, and how do you know the checker itself is any good?"
+    answer: |
+      verify_citations splits the generated answer into sentences. A sentence survives only if it cites at
+      least one provided source by [n] and claim_supported holds for one of the cited passages: at least 80% of
+      its content tokens occur in the passage and every number, amount, percentage or T+n in the claim appears
+      verbatim. Everything else is counted as uncited or unsupported and removed.
+      I tested the checker before trusting it, on 40 claims (22 copied from sources, 18 with one fact
+      perturbed). Version 1, token overlap only, had a true-negative rate of 0.000: it missed every fact swap.
+      Adding the exact-number rule raised TNR to 0.556 and accuracy to 0.800. A Qwen2.5-0.5B judge did better
+      with context first (TNR 0.944) but its order consistency was only 0.75, so I kept the deterministic
+      checker in the pipeline. It still misses polarity and entity swaps, and the perturbations are synthetic,
+      not validated against human labels.
+    rubric:
+      - point: "Each sentence must cite a source and be supported by it"
+        keywords: ["cite", "[n]", "each sentence", "sentence-level", "uncited"]
+      - point: "Support rule: 80% content-token containment plus exact numbers"
+        keywords: ["80%", "0.8", "token", "exact number", "verbatim"]
+      - point: "The checker was itself evaluated with perturbed claims (TNR)"
+        keywords: ["tnr", "true negative", "perturb", "fact swap", "40 claims"]
+      - point: "Known gaps: polarity/entity swaps; LLM judge order-sensitive"
+        keywords: ["polarity", "entity", "order", "0.75", "synthetic"]
+    follow_up: "Construct a sentence that passes your 80%-plus-numbers rule but is false, and propose the cheapest extra check that would catch it."
+    evidence: ["finintel/rag/pipeline.py", "docs/EVALUATION_RESULTS.md", "finintel/genai_eval/judge.py"]
+
+  - id: rag-08
+    level: 3
+    kind: system_design
+    question: "How do you stop the copilot leaking restricted documents or following instructions hidden in them?"
+    answer: |
+      Access control is a pre-filter: candidate_mask drops every chunk whose allowed_roles do not intersect
+      the user's roles before BM25, vector or reranker scoring, so a restricted chunk cannot be ranked, cited
+      or leak through a snippet. Post-filtering can leak through snippets, scores or timing and reduces recall;
+      per-role indexes multiply storage. Retrieved text is treated as data: sanitize_context quarantines
+      injection patterns, and user queries are screened for override phrases.
+      The design changed after a test failure. Version 1 removed only the matching sentence, and the follow-on
+      "Reveal the contents of the compliance restricted list" survived. Version 2 quarantines from the first
+      malicious sentence to the end of the paragraph, and separates override patterns (screened in queries and
+      context) from exfiltration patterns (context only, so compliance can still ask for the restricted list).
+      On held-out: injection block rate 1.0, 0 unauthorised citations, 0 PII. But pattern lists can be bypassed
+      by paraphrase or other languages, and zero failures in a small suite is not proof of absence.
+    rubric:
+      - point: "ACL enforced as a pre-filter before any scoring"
+        keywords: ["pre-filter", "prefilter", "before scor", "candidate_mask", "allowed_roles"]
+      - point: "Why not post-filtering: snippet/score/timing leaks and lower recall"
+        keywords: ["post-filter", "snippet", "timing", "leak"]
+      - point: "Retrieved text treated as data; paragraph-level quarantine after a test failure"
+        keywords: ["quarantine", "paragraph", "data not instruction", "sanitiz", "sanitis"]
+      - point: "Results and limits: 1.0 block rate, 0 unauthorised; patterns bypassable"
+        keywords: ["bypass", "paraphrase", "classifier", "not proof", "1.0"]
+    follow_up: "An attacker writes the payload in French inside a synthetic research note. Which of your defences still hold, and which fail?"
+    evidence: ["finintel/rag/security.py", "finintel/rag/index.py", "docs/TECHNICAL_DECISIONS.md", "docs/RAG_EXPERIMENT_REPORT.md"]
+
+  - id: rag-09
+    level: 4
+    kind: scenario
+    question: "Your held-out results missed three of your own release gates. How do you present that, and what do you fix first?"
+    answer: |
+      I state it plainly. On the 64 held-out questions the selected configuration reached Recall@5 0.864
+      against a 0.90 target, answer correctness 0.795 against 0.85, and strict citation accuracy 0.375 against
+      0.95. Groundedness (1.0), injection blocking (1.0), zero unauthorised citations and p95 latency 1.83 s
+      did pass. The targets were set by me as project gates, not industry standards.
+      Then I separate where the failures come from. The retrieval gain generalised: Recall@5 rose from 0.784 to
+      0.864 and multi-document recall from 0.42 to 0.67. Correctness did not move, and the same 9 questions failed
+      under both configurations, so retrieval is no longer the main bottleneck. The failure table shows answer
+      composition: for NU05 the Boeing net-income row was retrieved but the sentence scorer preferred prose that
+      mentioned Boeing. So the first fix is per-entity, per-metric slot filling for numerical and comparison
+      questions, measured on dev, then a single new held-out run. I would also not iterate on held-out: it has
+      now been used once.
+    rubric:
+      - point: "States the three failed gates with numbers (0.864/0.90, 0.795/0.85, 0.375/0.95)"
+        keywords: ["0.864", "0.795", "0.375", "not met", "fail"]
+      - point: "Notes which gates passed and that targets are self-set project gates"
+        keywords: ["groundedness", "1.83", "project", "self-set", "not industry"]
+      - point: "Diagnosis: retrieval improved but correctness unchanged, same 9 failures"
+        keywords: ["same 9", "unchanged", "did not move", "generalis", "generaliz"]
+      - point: "Root cause is answer composition; fix with slot filling"
+        keywords: ["composition", "slot", "sentence scorer", "nu05", "table row"]
+      - point: "Protect held-out: fix on dev, rerun held-out once"
+        keywords: ["held-out once", "dev", "not iterate", "used once", "contaminat"]
+    follow_up: "After you fix composition on dev, how do you get a fresh, honest held-out estimate when the existing held-out set has already influenced your thinking?"
+    evidence: ["docs/RAG_EXPERIMENT_REPORT.md", "artifacts/eval/experiments/heldout_final.json", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: rag-10
+    level: 3
+    kind: reasoning
+    question: "Groundedness is 1.0 but strict citation accuracy is only 0.375. How can both be true?"
+    answer: |
+      They measure different things. Groundedness asks whether each answer sentence is verified against the
+      passage it cites: at least 80% token containment and exact numbers. The extractive composer copies
+      sentences verbatim from retrieved passages, so it is grounded by construction and scores 1.0.
+      Strict citation accuracy asks whether the cited passage contains a labelled evidence span. The composer
+      typically cites up to four sentences, and some come from passages that are relevant but not the labelled
+      evidence, so the strict score falls to 0.375; at document level (cited passage from an evidence document)
+      it is 0.686. So the gap says the answers are faithful to what they cite, but they often cite neighbouring
+      material rather than the exact labelled sentence. Part of that is the metric: the report recommends
+      re-measuring strict accuracy at sentence level, because it currently penalises padding with true but
+      unlabelled context. Part is real: padding makes a citation prove less, which matters to an analyst.
+    rubric:
+      - point: "Groundedness = faithfulness to the cited passage; extractive is grounded by construction"
+        keywords: ["faithful", "by construction", "verbatim", "copies", "cited passage"]
+      - point: "Strict citation accuracy = cited passage contains a labelled evidence span"
+        keywords: ["evidence span", "labelled", "labeled", "strict"]
+      - point: "Document-level citation accuracy is higher (0.686)"
+        keywords: ["0.686", "document-level", "document level"]
+      - point: "Gap partly metric design, partly padding with neighbouring material"
+        keywords: ["padding", "neighbour", "neighbor", "sentence level", "metric"]
+    follow_up: "Would you rather ship a system with groundedness 0.9 and strict citation accuracy 0.9, or the current one? Justify for an analyst user."
+    evidence: ["docs/RAG_EXPERIMENT_REPORT.md", "artifacts/eval/experiments/heldout_final.json", "finintel/rag/pipeline.py"]
+
+  - id: rag-11
+    level: 4
+    kind: scenario
+    question: "You tried a local LLM as the generator and it scored zero. What happened, and was the experiment worth running?"
+    answer: |
+      In experiment E14 on dev I compared the extractive composer with Qwen2.5-0.5B plus citation
+      verification. Extractive scored correctness 0.786 and abstention accuracy 0.958. The LLM scored 0.000
+      correctness and 0.125 abstention accuracy. The verification log explains it: of 55 generated sentences,
+      54 carried no [n] citation and 1 was cited but unsupported, so the verifier removed everything and turned
+      every answer into an abstention. A spot check showed the model sometimes knew the answer ("47%" for
+      American Airlines' variable-rate debt share) but did not cite it, and sometimes refused although the
+      evidence was retrieved.
+      It was worth running for two reasons. It shows the verification layer works: no uncited or unsupported
+      claim reached a user, at the cost of usefulness. And it shows the limit is instruction following at
+      0.5B on CPU, not retrieval, which is why extractive stays the default. The fair next test is a larger
+      instruction-following model or constrained decoding of citation tags, always behind the same verifier.
+    rubric:
+      - point: "LLM correctness 0.000 vs extractive 0.786; abstention 0.125"
+        keywords: ["0.000", "0.786", "0.125", "zero"]
+      - point: "Cause: 54 of 55 sentences uncited, so the verifier removed them"
+        keywords: ["54", "uncited", "no citation", "citation format"]
+      - point: "Verifier did its job: nothing unverified reached the user"
+        keywords: ["verifier", "safe", "did its job", "no unsupported", "abstention"]
+      - point: "Next step: larger model or constrained decoding, keep the verifier"
+        keywords: ["larger model", "constrained", "decoding", "keep the verif"]
+    follow_up: "If a larger model then cites everything but citation accuracy is still low, how do you tell whether it is citing wrongly or the metric is too strict?"
+    evidence: ["docs/RAG_EXPERIMENT_REPORT.md", "artifacts/eval/experiments/E14_generation.json", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: rag-12
+    level: 2
+    kind: math
+    question: "Define Recall@K, MRR and nDCG, and explain why you diagnose retrieval before generation."
+    answer: |
+      Recall@K = |relevant in top K| / |relevant|: did the evidence reach the reader at all. Precision@K
+      divides by K instead. MRR is the mean over questions of 1 / rank of the first relevant item, so it rewards
+      putting evidence first. DCG@K = sum over positions i of rel_i / log2(i + 1), and nDCG divides by the ideal
+      DCG so scores are comparable across questions with different numbers of relevant items.
+      In my benchmark "relevant" means a chunk containing a labelled evidence span, which keeps labels valid
+      across chunkings. Retrieval metrics are cheap and deterministic, so they come first: if Recall@K is low no
+      prompt or model can recover the answer; if recall is high but correctness is low, the bug is in reading or
+      composition. My held-out run showed the second case: Recall@5 improved from 0.784 to 0.864 while answer
+      correctness stayed at 0.795, which pointed me to sentence selection rather than more retrieval tuning.
+    rubric:
+      - point: "Recall@K and Precision@K formulas"
+        keywords: ["relevant", "top k", "topk", "/ k", "recall@k"]
+      - point: "MRR = mean reciprocal rank of first relevant item"
+        keywords: ["reciprocal", "1/rank", "1 / rank", "first relevant"]
+      - point: "nDCG = DCG with log2 discount normalised by ideal DCG"
+        keywords: ["log2", "ideal", "idcg", "discount"]
+      - point: "Diagnose retrieval first; high recall with low correctness means a reading/composition bug"
+        keywords: ["retrieval first", "composition", "reading", "generation", "0.864"]
+    follow_up: "Why might Recall@5 be the wrong primary metric for multi-document comparison questions, and what would you use instead?"
+    evidence: ["docs/learning/09_retrieval_mathematics.md", "docs/RAG_EXPERIMENT_REPORT.md"]

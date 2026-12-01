@@ -58,6 +58,9 @@ TRANSITIONS = {
 }
 
 
+MODEL_COLUMNS = {part.split()[0] for part in SCHEMA.split("CREATE TABLE IF NOT EXISTS models (")[1].split(");")[0].split(",")}
+
+
 def now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -102,14 +105,17 @@ def upsert_model(actor: str, **m) -> dict:
         if isinstance(m.get(k), (list, dict)):
             m[k] = json.dumps(m[k])
     m["updated_at"] = now()
+    unknown = set(m) - MODEL_COLUMNS  # column names are interpolated into SQL below: allow-list them (bandit B608)
+    if unknown:
+        raise ValueError(f"unknown model fields: {sorted(unknown)}")
     existing = rows("SELECT model_id FROM models WHERE model_id=?", (m["model_id"],))
     with conn() as c:
         if existing:
             cols = ", ".join(f"{k}=?" for k in m if k != "model_id")
-            c.execute(f"UPDATE models SET {cols} WHERE model_id=?", (*[v for k, v in m.items() if k != "model_id"], m["model_id"]))
+            c.execute(f"UPDATE models SET {cols} WHERE model_id=?", (*[v for k, v in m.items() if k != "model_id"], m["model_id"]))  # nosec B608: keys allow-listed (MODEL_COLUMNS)
         else:
             m["created_at"] = m["updated_at"]
-            c.execute(f"INSERT INTO models ({', '.join(m)}) VALUES ({', '.join('?' * len(m))})", tuple(m.values()))
+            c.execute(f"INSERT INTO models ({', '.join(m)}) VALUES ({', '.join('?' * len(m))})", tuple(m.values()))  # nosec B608: keys allow-listed (MODEL_COLUMNS)
     log_event(actor, "mrm.model_upsert", m["model_id"], {"tier": m["tier"], "status": m["status"]})
     return get_model(m["model_id"])
 
@@ -174,7 +180,8 @@ def complete_validation(validator: str, validation_id: int, conclusion: str, rep
 
 def add_finding(actor: str, model_id: str, severity: str, title: str, description: str, owner: str, due_date: str,
                 validation_id: int | None = None) -> int:
-    assert severity in ("High", "Medium", "Low")
+    if severity not in ("High", "Medium", "Low"):  # was an assert (stripped under python -O; bandit B101)
+        raise ValueError(f"invalid severity {severity!r}")
     with conn() as c:
         fid = c.execute("INSERT INTO findings (model_id, validation_id, severity, title, description, owner, due_date, status, created_at)"
                         " VALUES (?,?,?,?,?,?,?,?,?)", (model_id, validation_id, severity, title, description, owner, due_date,

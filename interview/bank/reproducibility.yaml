@@ -1,0 +1,217 @@
+topic: reproducibility
+title: Reproducibility of data, models and decisions
+questions:
+  - id: reproducibility-01
+    level: 1
+    kind: reasoning
+    question: "What mechanisms make FinIntel's results reproducible?"
+    answer: |
+      There are five layers.
+      1. Code and environment: pinned versions in requirements.txt (the CPU build of torch 2.15.0 included), a
+      Dockerfile and Makefile targets that rebuild the evidence in a fixed order: data, train, validate, governance,
+      eval, gate.
+      2. Randomness: fixed seeds everywhere. 42 for the quant models, 2026 for the fine-tuning data generator, 13 for
+      LoRA training.
+      3. Data identity: data/DATA_MANIFEST.json records the SHA-256 and size of every governed dataset, corpus file,
+      config and prompt. CI fails if any recorded file changes without the manifest being regenerated.
+      4. Run identity: MLflow runs log the dataset SHA-256 as a parameter. Each fine-tuning model card records the base
+      model revision, the hashes of the training and validation data and the hashes of the adapter files.
+      5. Generated documents: governance records and model documents are rebuilt from metric artifacts, not written by
+      hand.
+      Reproducibility should cover more than numbers. Someone else should be able to see which inputs produced a given
+      metric.
+    rubric:
+      - point: "Pinned dependencies, Docker image and Makefile pipeline order"
+        keywords: ["pinned", "requirements", "docker", "makefile", "order"]
+      - point: "Fixed random seeds across quant, data generation and training"
+        keywords: ["seed", "42", "2026", "13", "random"]
+      - point: "SHA-256 content manifest for datasets and prompts, checked in CI"
+        keywords: ["sha-256", "sha256", "manifest", "hash", "ci"]
+      - point: "Run-level identity: dataset hash in MLflow, model cards with revisions and hashes"
+        keywords: ["mlflow", "model card", "revision", "adapter", "dataset hash"]
+    follow_up: "Which of these five layers would you drop first under time pressure, and what would you lose?"
+    evidence: ["requirements.txt", "Makefile", "Dockerfile", "finintel/quant/train.py", "finintel/finetune/data_v2.py", "finintel/finetune/train_v2.py", "finintel/mlops/versioning.py", ".github/workflows/ci.yml", "artifacts/finetune/v2/lora_r16/model_card.json"]
+
+  - id: reproducibility-02
+    level: 2
+    kind: reasoning
+    question: "Why a hand-rolled SHA-256 manifest instead of DVC, and what are its blind spots?"
+    answer: |
+      TD-13 records the choice. I'm a single developer working locally on a few hundred megabytes. A dependency-free
+      manifest gives each dataset a version with zero infrastructure: change one byte and the hash changes. That is
+      what a validator needs to tie a metric to an exact input. `build_manifest` walks fixed glob patterns over
+      processed CSVs, corpus, fine-tuning JSONL, evaluation YAML, configs and prompts. The current manifest lists 138
+      files. `verify_manifest` returns every recorded file that is missing or has a different hash. CI asserts that the
+      list is empty.
+      The blind spots are these. It only checks files that are already recorded, so a new file matching a pattern isn't
+      flagged until someone regenerates the manifest. It is a tripwire, not storage: it says that something changed but
+      can't restore the old bytes, and the raw SEC cache is git-ignored. Model binaries aren't covered at all. Their
+      hashes live in model cards. Finally, regenerating the manifest is one command, so the control depends on review
+      discipline. DVC or a similar tool is the scale-up path once data no longer fits in git.
+    rubric:
+      - point: "Rationale: dependency-free content addressing, enough at single-developer scale; DVC as scale-up"
+        keywords: ["dependency-free", "dvc", "scale", "infrastructure", "td-13"]
+      - point: "How it works: glob patterns, per-file SHA-256, verify returns changed files, CI asserts none"
+        keywords: ["glob", "verify_manifest", "changed", "assert", "ci"]
+      - point: "Blind spot: new files are not detected until regeneration"
+        keywords: ["new file", "not recorded", "unrecorded", "regenerat"]
+      - point: "Blind spot: detects change but cannot restore content; models not covered"
+        keywords: ["tripwire", "restore", "storage", "model binar", "not covered"]
+    follow_up: "Change verify_manifest so it also detects unrecorded files. What false positives would that create?"
+    evidence: ["docs/TECHNICAL_DECISIONS.md", "finintel/mlops/versioning.py", "data/DATA_MANIFEST.json", ".github/workflows/ci.yml", ".gitignore"]
+
+  - id: reproducibility-03
+    level: 2
+    kind: scenario
+    question: "Your LoRA training run is killed halfway through on a shared CPU container. What happens, and how do you know the resumed run is equivalent?"
+    answer: |
+      That actually happened. A container restart killed a 25-minute LoRA run before it had saved anything, and that's
+      why train_v2.py now writes checkpoints. At each evaluation it saves the adapter weights plus a `trainer_state.pt`
+      holding the optimizer and scheduler state, step count, best validation loss, history, epoch, elapsed time, and the
+      Python and torch RNG states. Retention keeps the best checkpoint and the most recent two. On restart, the script
+      finds the latest `step-*` directory, reloads the adapter in trainable mode and restores all of that state. The
+      final adapter is the checkpoint with the lowest validation loss: step-70, validation loss 0.104 in the model card.
+      I can show that a fresh rerun is deterministic: the rerun reproduced train loss 0.1602 at step 25 exactly. I have
+      not tested that a resumed run matches an uninterrupted one. The per-epoch shuffle is seeded with seed plus epoch,
+      which helps. But I haven't checked whether micro-batches already processed in the interrupted epoch are skipped
+      or repeated. The test I would add: interrupt a short run at step N, resume it, and compare its loss curve with an
+      uninterrupted run.
+    rubric:
+      - point: "Checkpoint content includes optimizer, scheduler, step and RNG states, not just weights"
+        keywords: ["optimizer", "scheduler", "rng", "trainer_state", "state"]
+      - point: "Retention policy (best + last N) and final adapter selected by validation loss"
+        keywords: ["retention", "keep", "best", "validation loss", "step-70"]
+      - point: "Distinguishes fresh-run determinism (loss reproduced exactly) from verified resume equivalence"
+        keywords: ["0.1602", "exactly", "determin", "not verified", "equivalen"]
+      - point: "Proposes an interrupt-and-resume test comparing loss curves; mid-epoch batch question"
+        keywords: ["interrupt", "resume test", "mid-epoch", "compare", "loss curve"]
+    follow_up: "torch.load is called with weights_only=False on resume. Why does that matter, and when is it acceptable?"
+    evidence: ["finintel/finetune/train_v2.py", "artifacts/finetune/v2/lora_r16/model_card.json", "docs/learning/07_mlops.md"]
+
+  - id: reproducibility-04
+    level: 3
+    kind: reasoning
+    question: "A validator asks: 'Prove that this AUC came from this model trained on this data.' What do you show them?"
+    answer: |
+      I show a chain of identifiers.
+      Data: the dataset SHA-256 is logged as an MLflow parameter for each training run, and the same file is in
+      data/DATA_MANIFEST.json, so the validator can hash the CSV and compare.
+      Model: artifacts/quant/CHAMPION names the serialized bundle, and the append-only registry history records who
+      promoted it, when and why.
+      Metric: artifacts/quant/v2/metrics.json is written by the training code, not typed in by hand, and the model
+      documents are generated from it.
+      For the fine-tuned extractor, the model card pins the base model revision (a full commit hash), the SHA-256 of
+      the training and validation JSONL files and the hash of each adapter file. For LLM-generated RAG answers, the prompt version
+      and a truncated SHA-256 of the prompt file go into each response, and the index version combines the embedding
+      model name with a hash of the corpus.
+      The strongest evidence is replication. The simulated validation re-implemented the pipeline on a separate code
+      path and replicated the developer's results exactly. The release gate checks that as
+      `quant.v2.implementation_replicated`. The caveat: I wrote both code paths, so the independence is simulated and
+      I disclose that.
+    rubric:
+      - point: "Dataset hash logged with the training run and matched against the manifest"
+        keywords: ["dataset_sha256", "mlflow", "hash", "manifest", "param"]
+      - point: "Champion alias plus append-only registry history ties serving to a model file"
+        keywords: ["champion", "registry", "history", "append-only", "joblib"]
+      - point: "Model card pins base revision and adapter/data hashes; prompt and index versions logged"
+        keywords: ["base_model_revision", "revision", "adapter", "prompt", "index version"]
+      - point: "Independent re-implementation replicated results; gate checks it"
+        keywords: ["replicat", "re-implement", "separate code path", "implementation_replicated"]
+      - point: "Discloses simulated independence (same author)"
+        keywords: ["simulated", "same author", "independence", "disclose"]
+    follow_up: "What would a truly independent validator re-derive rather than re-run, and why is that stronger evidence?"
+    evidence: ["finintel/quant/develop.py", "data/DATA_MANIFEST.json", "finintel/mlops/registry.py", "artifacts/finetune/v2/lora_r16/model_card.json", "finintel/llm/providers.py", "finintel/rag/index.py", "finintel/mlops/monitoring.py", "docs/EVALUATION_RESULTS.md", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: reproducibility-05
+    level: 4
+    kind: challenge
+    question: "If I clone your public repository today, can I reproduce every number in your README bit-for-bit? Be specific about what fails."
+    answer: |
+      Not all of them. Here are the gaps I know of.
+      - Fine-tuned weights. The adapter and checkpoint directories are git-ignored, so the repository has the model
+        card hashes but not the adapter. You would have to retrain with `make finetune-v2`, about 5 hours on CPU.
+        Matching the recorded adapter hashes needs the same library versions and threads, and I haven't verified that
+        outside my own container.
+      - Upstream data. `make data` calls the live SEC API. Filers can amend historical facts, so a fresh panel may
+        differ from the committed one. Use the committed CSV to reproduce exactly.
+      - Model downloads. The Dockerfile downloads bge-small and the MiniLM cross-encoder without pinning a revision.
+        It doesn't bake in Qwen, so the local LLM and extractor won't load in the offline container.
+      - CI drift. The release-gate job installs unpinned packages.
+      - Timing. Latency depends on CPU contention. The same held-out evaluation shows p95 4.32 s for the baseline
+        under contention and 1.83 s for the selected configuration.
+      - Labels. The RAG ground truth was written with AI assistance and is waiting for human review.
+      Everything that comes from deterministic code over committed inputs should match: the quant metrics,
+      validation, gates and governance documents. I would close the gaps by pinning model revisions, locking CI
+      dependencies with hashes and publishing adapters with their checksums.
+    rubric:
+      - point: "Adapters/checkpoints are git-ignored; reproduction requires a long retrain"
+        keywords: ["git-ignored", "gitignore", "adapter", "retrain", "5 h"]
+      - point: "Live SEC data can change; committed panel is the reproducible input"
+        keywords: ["sec", "amend", "live", "committed", "panel"]
+      - point: "Unpinned model revisions in Docker and unpinned CI gate dependencies"
+        keywords: ["revision", "unpinned", "not pinned", "docker", "release-gate"]
+      - point: "Timing metrics depend on CPU contention and are not reproducible"
+        keywords: ["latency", "contention", "contended", "timing", "cpu"]
+      - point: "Separates what does reproduce (deterministic code on committed inputs) and proposes fixes"
+        keywords: ["deterministic", "committed input", "pin", "checksum", "lock"]
+    follow_up: "Which one of these gaps would most undermine a model validator's confidence, and why?"
+    evidence: [".gitignore", "Makefile", "README.md", "finintel/quant/sec_data.py", "Dockerfile", ".github/workflows/ci.yml", "docs/EVALUATION_RESULTS.md", "docs/PROJECT_STATUS.md"]
+
+  - id: reproducibility-06
+    level: 2
+    kind: reasoning
+    question: "Why is the model-risk governance database regenerated from artifacts instead of being maintained by hand?"
+    answer: |
+      TD-14 says the SQLite governance store is rebuilt by `governance/seed.py` from the metric and validation
+      artifacts. That way the inventory, findings and model documents can't drift away from the evidence. If I retrain
+      and the out-of-time calibration ratio changes, the finding text and the generated validation report change with
+      it. Nobody has to remember to edit three places. The same rule applies to docs/models/*.md, artifacts JSON and the
+      data manifest: they are generated and never edited by hand. The database itself is git-ignored, and the app
+      rebuilds it on startup if it's missing, so any checkout produces the same governance state.
+      The trade-off is that some governance records are human acts, not computations, such as effective-challenge
+      entries or approval notes. Regenerating them from code risks making them look more automatic than a real
+      committee process would be. In production I would use a managed database with immutable history (TD-14 names row
+      security and immutable history). The generated documents would then become evidence attached to human
+      decisions, not a replacement for them.
+    rubric:
+      - point: "Rebuilt deterministically from artifacts so documentation cannot drift from evidence"
+        keywords: ["regenerat", "rebuilt", "drift", "evidence", "seed"]
+      - point: "Generated files are never hand-edited; single source of truth"
+        keywords: ["hand-edit", "generated", "single source", "source of truth"]
+      - point: "Database git-ignored and rebuilt at startup, so any checkout yields the same state"
+        keywords: ["git-ignored", "startup", "checkout", "same state", "sqlite"]
+      - point: "Trade-off: human governance acts should not look automated; production needs immutable history"
+        keywords: ["human", "committee", "immutable", "managed database", "approval"]
+    follow_up: "A challenge record was added through the API yesterday. What happens to it when someone reseeds the database?"
+    evidence: ["docs/TECHNICAL_DECISIONS.md", "finintel/api/main.py", ".gitignore", "CLAUDE.md"]
+
+  - id: reproducibility-07
+    level: 3
+    kind: design
+    question: "You talk about reproducible decisions, not just reproducible numbers. What does that mean in this project?"
+    answer: |
+      A metric I can reproduce is no use if I picked the rule after seeing the results. So every adoption decision has
+      a rule written down before the results existed.
+      Quant champion (TD-06 and TD-16): a challenger must beat the incumbent by at least 0.01 test PR-AUC and must not
+      be worse out of time. The unweighted XGBoost looked better, but its 0.009 edge on validation was under the
+      margin, so I didn't adopt it.
+      Fine-tuning: the thresholds in release_gates.yaml were declared on 2026-12-01 before the v2 results existed, and
+      the decision rule sits in artifacts/finetune/v2/decision_rule.json. The serving-guard result of zero
+      hallucination was defined after I saw the first results, so it is labelled post-hoc and isn't used for the
+      decision.
+      RAG: experiments change one variable at a time on the dev split. Baseline and selected configurations ran exactly
+      once on held-out.
+      Ground truth and thresholds only change with a documented reason. Anyone rerunning the pipeline should get the
+      same numbers and the same decision. That is also why the gate still passes only 11 of its 17 checks: making it pass by
+      moving thresholds would break the rule.
+    rubric:
+      - point: "Decision rules declared before results (champion margin, fine-tune decision rule)"
+        keywords: ["pre-declared", "before", "decision rule", "margin", "0.01"]
+      - point: "Post-hoc analyses are labelled and excluded from the decision"
+        keywords: ["post-hoc", "excluded", "not used", "after seeing"]
+      - point: "Dev/held-out discipline: tune on dev, run held-out once"
+        keywords: ["dev", "held-out", "heldout", "once", "one variable"]
+      - point: "Thresholds/ground truth change only with documented reason; failing gates left failing"
+        keywords: ["threshold", "documented reason", "not tune", "fail", "11 of 17"]
+    follow_up: "Give an example where a pre-declared rule forced a decision you disagreed with in hindsight. What did you do?"
+    evidence: ["docs/TECHNICAL_DECISIONS.md", "config/release_gates.yaml", "artifacts/finetune/v2/decision_rule.json", "docs/FINETUNING_EXPERIMENT_REPORT.md", "docs/RAG_EXPERIMENT_REPORT.md", "AGENTS.md", "docs/PROJECT_STATUS.md", "finintel/mlops/monitoring.py"]

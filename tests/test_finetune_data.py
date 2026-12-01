@@ -1,4 +1,4 @@
-from finintel.finetune.dataset import TEMPLATE_SPLIT, build, jaccard, shingles
+from finintel.finetune.dataset import build, jaccard, shingles
 from finintel.finetune.lora import parse_json, score
 
 

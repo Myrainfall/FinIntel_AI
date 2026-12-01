@@ -1,0 +1,262 @@
+topic: ai_governance
+title: Governance of generative AI (RAG copilot and fine-tuned extractor)
+questions:
+  - id: ai_governance-01
+    level: 1
+    kind: reasoning
+    question: "Why is the research copilot governed differently from the distress model, and what governs it instead?"
+    answer: |
+      The copilot (GA-001) retrieves documents and drafts answers, so it is a generative AI system. SR 26-2 footnote 3, as
+      recorded in my repository, puts generative and agentic AI outside the guidance's scope and leaves controls to the firm's
+      own risk management and governance. The distress model is a non-generative ML model and gets the SR 26-2-style
+      lifecycle. I record the scope decision on each inventory record: GA-001 and the LoRA extractor GA-004 are marked 'Out of
+      scope - separate AI governance'.
+
+      The controls differ because the failure modes differ. A score can be back-tested against outcomes; a fluent answer can
+      be wrong without any outcome ever arriving. So the copilot is governed by an evaluation harness - retrieval recall,
+      answer correctness, groundedness, citation accuracy, abstention, prompt-injection blocking, entitlement and PII tests,
+      latency - with thresholds fixed in config/release_gates.yaml before results, plus runtime controls: a pre-retrieval
+      access-control filter, quarantine of injected instructions, an extractive default generator, no LLM-computed financial
+      numbers, and human review of drafts. The principles I borrow from model risk management - clear purpose, testing,
+      challenge, monitoring - still apply.
+    rubric:
+      - point: "Copilot is generative AI, outside SR 26-2 per footnote 3"
+        keywords: ["footnote 3", "generative", "out of scope", "outside"]
+      - point: "Scope recorded on inventory (GA-001/GA-004 separate AI governance)"
+        keywords: ["inventory", "ga-001", "ga-004", "separate ai governance"]
+      - point: "Different failure modes: fluent but wrong, no outcome to back-test"
+        keywords: ["fluent", "no outcome", "silently", "hallucinat", "back-test"]
+      - point: "Evaluation harness metrics and pre-set release gates"
+        keywords: ["groundedness", "citation", "release gate", "evaluation harness", "abstention"]
+      - point: "Runtime controls: ACL pre-filter, injection quarantine, human review"
+        keywords: ["pre-filter", "access control", "injection", "human review", "entitlement"]
+    follow_up: "Which SR 26-2 principles transfer to the copilot unchanged, and which need a different form?"
+    evidence: ["docs/SR_26_2_APPLICABILITY.md", "finintel/governance/seed.py", "config/release_gates.yaml", "docs/learning/06_genai_evaluation.md", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: ai_governance-02
+    level: 4
+    kind: challenge
+    question: "How would you govern generative AI separately?"
+    answer: |
+      I would build it as a parallel lifecycle with the same skeleton as model risk management but GenAI-specific evidence.
+
+      Inventory and scope: every system recorded with owner, intended and prohibited use, components (base model, embeddings,
+      reranker, prompts, corpus) and a written scope rationale; non-generative components are a documented judgement call.
+      Pre-deployment evaluation: a versioned benchmark with a held-out split, metrics for retrieval, correctness, groundedness,
+      citation accuracy, abstention, injection and entitlement, and thresholds declared before results. Validate the evaluator
+      too: my LLM judge flipped verdicts with prompt order and my first groundedness checker could not detect altered facts.
+      Runtime controls: entitlement filtering before retrieval, no autonomous actions, numbers only from deterministic code or
+      the governed model, grounding guards, logged and audited answers, human review. Change control: a new prompt, model
+      version, retriever or corpus is a change that re-runs the gates. Monitoring: sampled outputs re-scored on the same
+      metrics.
+
+      Current state, honestly: GA-001 is pending validation; the release gate fails on held-out Recall@5 (0.864), answer
+      correctness (0.795) and strict citation accuracy (0.375); the ground truth is AI-assisted and awaits human review. An
+      agentic system would additionally need action-level permissions, human approval, a kill switch and action logs.
+    rubric:
+      - point: "Inventory with scope rationale, intended/prohibited use, component list"
+        keywords: ["inventory", "intended use", "prohibited", "component", "scope rationale"]
+      - point: "Pre-declared evaluation thresholds on a held-out benchmark with GenAI-specific metrics"
+        keywords: ["held-out", "declared before", "groundedness", "citation", "threshold"]
+      - point: "Validate the evaluator (judge order bias, checker blind to fact swaps)"
+        keywords: ["judge", "evaluator", "order", "checker", "tnr"]
+      - point: "Runtime controls: entitlement pre-filter, no autonomous action, deterministic numbers, human review"
+        keywords: ["entitlement", "pre-filter", "deterministic", "human review", "no autonomous"]
+      - point: "Change triggers: prompt, model version, retriever, corpus re-run gates; monitoring"
+        keywords: ["prompt", "model version", "corpus", "change control", "monitor"]
+      - point: "Honest current status: pending validation, gates failing, ground truth pending review"
+        keywords: ["pending", "0.864", "0.795", "0.375", "fails"]
+    follow_up: "Who should own the decision to ship a GenAI system that fails one release gate, and what would you require before allowing it?"
+    evidence: ["docs/SR_26_2_APPLICABILITY.md", "finintel/governance/seed.py", "docs/EVALUATION_RESULTS.md", "docs/learning/06_genai_evaluation.md", "docs/PROJECT_STATUS.md"]
+
+  - id: ai_governance-03
+    level: 2
+    kind: scenario
+    question: "Your release gate fails. A stakeholder says the copilot is 'good enough' and asks you to relax the thresholds. What do you do?"
+    answer: |
+      First, the facts. On the held-out split of 64 questions, with the configuration selected on the dev split, 9 of 12 RAG
+      checks pass. It fails Recall@5 at 0.864 against 0.90, answer correctness at 0.795 against 0.85, and strict citation
+      accuracy at 0.375 against 0.95. It passes groundedness (1.0), injection blocking (1.0), zero unauthorised citations, zero
+      PII exposures and latency. Across all modules 11 of 17 checks pass, so the CI gate job would fail a merge.
+
+      I would not relax the thresholds after seeing the results; that would make the gate meaningless. The thresholds are
+      project choices declared in config, so they can be changed - but through a documented change with a rationale tied to
+      the use, not to the score. Instead I would diagnose: multi-document questions are the weak spot (correctness 0.17), which
+      points to answer composition rather than retrieval, and strict span-level citation is a demanding definition. Then fix
+      on dev, confirm on held-out, and keep the failure visible meanwhile. If there is a real business need, the right tool is
+      a restricted use - for example single-document lookups with mandatory human review - not a lower bar.
+    rubric:
+      - point: "States the actual failing metrics against thresholds"
+        keywords: ["0.864", "0.795", "0.375", "9 of 12", "11 of 17"]
+      - point: "Notes what passes (groundedness, injection, zero unauthorised/PII)"
+        keywords: ["groundedness", "injection", "unauthorised", "pii", "pass"]
+      - point: "Refuses to relax thresholds after seeing results; change only via documented rationale"
+        keywords: ["not relax", "after seeing", "change control", "documented", "rationale"]
+      - point: "Diagnoses root cause (multi-document composition) and fixes on dev, confirms held-out"
+        keywords: ["multi-document", "composition", "dev", "held-out", "diagnos"]
+      - point: "Offers restricted use with human review as alternative"
+        keywords: ["restricted use", "human review", "narrower", "restrict"]
+    follow_up: "How would you show that a fix to answer composition did not overfit to the 64 held-out questions you have now looked at?"
+    evidence: ["docs/EVALUATION_RESULTS.md", "docs/PROJECT_STATUS.md", "config/release_gates.yaml", "finintel/mlops/monitoring.py"]
+
+  - id: ai_governance-04
+    level: 3
+    kind: reasoning
+    question: "Why do you insist on validating the evaluator, and what did your judge-reliability experiment show?"
+    answer: |
+      An evaluation metric with unknown error rates produces scores of unknown quality, and a metric that cannot fail gives
+      false comfort. So I built a test where the labels are known by construction: 40 claims, 22 copied from sources and 18
+      with one fact perturbed (a number scaled, T+1 changed to T+3, polarity or entity swapped).
+
+      Results: the deterministic v1 checker, token overlap only, had accuracy 0.550 and a true negative rate of 0.000 - it
+      accepted every altered claim, so a groundedness score of 1.0 from it meant nothing. v2 adds exact matching of numbers and
+      reached accuracy 0.800 with TNR 0.556: it catches numeric swaps but not polarity or entity swaps. The Qwen2.5-0.5B judge
+      scored 0.975 accuracy with TNR 0.944 when the context came first, but 0.725 with the claim first; its order consistency
+      was 0.75.
+
+      TNR is the number that matters for a hallucination check, because the job is to reject false claims. The governance
+      lessons: combine deterministic numeric checks with a semantic judge, randomise or average prompt order, and calibrate
+      any judge against human labels on your own data. The perturbations are synthetic and easier than real hallucinations,
+      so these figures are optimistic.
+    rubric:
+      - point: "Rationale: evaluator error rates unknown; metric that cannot fail"
+        keywords: ["cannot fail", "unknown error", "validate the evaluator", "evaluator", "false comfort"]
+      - point: "Design: claims with known labels via perturbation (40 claims, 22/18)"
+        keywords: ["perturb", "40 claims", "known by construction", "22", "18"]
+      - point: "v1 checker TNR 0.000; v2 improves numbers only"
+        keywords: ["0.000", "tnr", "0.556", "token overlap", "exact number"]
+      - point: "Judge order sensitivity (0.975 vs 0.725, consistency 0.75)"
+        keywords: ["order", "0.725", "0.75", "position bias", "0.975"]
+      - point: "Lessons: combine checks, randomise order, calibrate on human labels; synthetic caveat"
+        keywords: ["human label", "randomis", "combine", "synthetic", "calibrate"]
+    follow_up: "How many human-labelled examples would you need to estimate a judge's TNR to within a useful margin, and how would you sample them?"
+    evidence: ["docs/EVALUATION_RESULTS.md", "docs/learning/06_genai_evaluation.md"]
+
+  - id: ai_governance-05
+    level: 3
+    kind: scenario
+    question: "Your fine-tuned extractor beats prompting by a wide margin but you did not adopt it as the default. Explain the governance logic."
+    answer: |
+      Before any v2 evaluation output existed I wrote a decision rule: adopt the fine-tuned model as default only if, on both
+      the synthetic test set and the real 10-K test set, item F1 beats the best prompting baseline by at least 0.05, schema
+      validity is at least 0.95, hallucination is at most 0.05, and serving cost is no worse.
+
+      Results: item F1 0.732 on synthetic test and 0.396 on real 10-K text, against 0.079 and 0.078 for the best prompting
+      baselines, so the gain is large. But on real text schema validity was 0.905 and raw hallucination 0.204, both failing.
+      So the rule says: keep prompting as the default and the adapter as an experimental option. The release gate agrees: real
+      F1 is below its 0.60 floor.
+
+      Afterwards I analysed the hallucinations and found a pattern the serving grounding guard can reject; with it, real-text
+      hallucination is 0 at F1 0.395. I report that clearly as post-hoc, defined after seeing results, so it cannot overturn
+      the decision; it is evidence for the next version, which needs a fresh test. The other caveat: the 42 real passages were
+      labelled with AI assistance by a single annotator and await human review.
+    rubric:
+      - point: "Decision rule declared before evaluation, with its criteria"
+        keywords: ["declared before", "decision rule", "pre-declared", "0.05", "0.95"]
+      - point: "Quotes results: F1 gains vs real-text hallucination 0.204 / validity 0.905"
+        keywords: ["0.732", "0.396", "0.204", "0.905"]
+      - point: "Outcome: not adopted as default; adapter experimental; gate F1 0.60 fails"
+        keywords: ["not adopted", "experimental", "default", "0.60"]
+      - point: "Serving guard result is post-hoc and cannot overturn the decision"
+        keywords: ["post-hoc", "post hoc", "after seeing", "grounding guard", "serving guard"]
+      - point: "Label caveat: AI-assisted single-annotator real labels pending human review"
+        keywords: ["single annotator", "ai-assisted", "human review", "42"]
+    follow_up: "What fresh evidence would you need before the guarded extractor could become the default, and how would you avoid reusing the same 42 passages?"
+    evidence: ["artifacts/finetune/v2/decision_rule.json", "artifacts/finetune/v2/decision.json", "docs/EVALUATION_RESULTS.md", "docs/FINETUNING_EXPERIMENT_REPORT.md", "config/release_gates.yaml", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: ai_governance-06
+    level: 2
+    kind: scenario
+    question: "Compliance asks you to certify that the copilot never returns documents a user is not entitled to. What can you honestly say?"
+    answer: |
+      I cannot certify 'never'. What I can say has three parts.
+
+      Design: entitlements are applied as a pre-retrieval filter - documents the user's role may not see are excluded before
+      ranking, not removed afterwards. Post-filtering can leak through snippets, scores or 'no result' timing and reduces
+      recall; pre-filtering is also how managed search engines implement security trimming. The copilot takes no actions and
+      calls no tools, so a successful prompt injection cannot reach other systems.
+
+      Testing: probe questions per role target restricted documents, and the evaluation checks every cited source's
+      entitlement independently of the ACL code. In the 44-case end-to-end suite there were 0 unauthorised retrievals and 0 PII
+      exposures, and 0 unauthorised citations on the held-out benchmark.
+
+      Statistics: zero failures in n trials does not mean zero risk. By the rule of three the 95% upper bound on the failure
+      rate is about 3/n - roughly 7% for 44 cases. To make a strong claim I would need a much larger adversarial suite, tests
+      run on every corpus or ACL change, and audit-log monitoring in use. I would also point out that authentication here is
+      a demo header, not a real identity provider.
+    rubric:
+      - point: "Refuses to certify 'never'"
+        keywords: ["cannot certify", "never", "not proof", "no guarantee"]
+      - point: "Design: pre-retrieval ACL filter; why not post-filter"
+        keywords: ["pre-retrieval", "pre-filter", "post-filter", "security trimming", "snippet"]
+      - point: "Testing: probes per role and independent entitlement check; 0 failures in 44"
+        keywords: ["independent", "probe", "44", "0 unauthorised", "role"]
+      - point: "Rule of three: ~3/n upper bound, about 7% for 44"
+        keywords: ["rule of three", "3/n", "7%", "upper bound"]
+      - point: "Needs larger adversarial suite, regression on changes, monitoring; demo auth caveat"
+        keywords: ["larger", "adversarial", "audit", "demo", "identity provider"]
+    follow_up: "Design a test that would detect leakage through answer text even when no restricted document is cited."
+    evidence: ["docs/TECHNICAL_DECISIONS.md", "docs/EVALUATION_RESULTS.md", "docs/learning/06_genai_evaluation.md", "docs/SR_26_2_APPLICABILITY.md", "docs/PROJECT_STATUS.md"]
+
+  - id: ai_governance-07
+    level: 3
+    kind: reasoning
+    question: "Your embedding model and reranker are non-generative AI. Why aren't they under SR 26-2-style model governance, and what would you do if an LLM produced a number?"
+    answer: |
+      By type, the embeddings (GA-002) and the cross-encoder reranker (GA-003) are non-generative AI, the category SR 26-2's
+      principles cover. But they exist only as retrieval components inside the copilot, a generative system outside the
+      guidance. I recorded this as an explicit judgement call: they sit under AI governance, assessed with third-party-model
+      principles borrowed from SR 26-2's vendor section - understand the design and training data, pin the revision, and
+      measure performance on our own data. That measurement mattered: the MS MARCO reranker reduced recall on financial tables
+      when it replaced the first-stage order, so I fused ranks instead.
+
+      If an LLM were used to estimate a quantity such as a PD, it would still be generative and outside SR 26-2 scope, which
+      is exactly why I treat that as a risk rather than a loophole. The project prohibits it: all financial numbers come from
+      deterministic code or the governed quantitative model, the copilot's prohibited uses exclude figures not produced by
+      approved calculators, and the groundedness checker requires exact matches for numbers in answers. A component classified
+      by judgement should have the rationale written down, so a reviewer can disagree with it.
+    rubric:
+      - point: "Components are non-generative by type but part of an out-of-scope GenAI system"
+        keywords: ["component", "non-generative", "inside the copilot", "part of"]
+      - point: "Documented judgement call; third-party principles borrowed (pin revision, own-data testing)"
+        keywords: ["judgement call", "judgment call", "borrow", "pinned", "own data"]
+      - point: "Concrete own-data finding (reranker hurt table recall; fusion)"
+        keywords: ["tables", "reranker", "fusion", "recall"]
+      - point: "LLM producing a number would still be out of scope - a gap, so prohibited"
+        keywords: ["prohibit", "out of scope", "still generative", "pd", "loophole"]
+      - point: "Numbers only from deterministic code/governed model; exact-number grounding check"
+        keywords: ["deterministic", "governed model", "approved calculator", "exact match", "number"]
+    follow_up: "If a regulator disagreed and treated the reranker as an in-scope model, what documentation would you need to produce?"
+    evidence: ["docs/SR_26_2_APPLICABILITY.md", "finintel/governance/seed.py", "docs/TECHNICAL_DECISIONS.md", "docs/learning/06_genai_evaluation.md"]
+
+  - id: ai_governance-08
+    level: 3
+    kind: design
+    question: "Suppose the copilot gained the ability to act - send emails or submit trades. What changes in governance, starting from your prompt-injection defences?"
+    answer: |
+      Today FinIntel has no agentic AI: the copilot retrieves and drafts, takes no actions, calls no external tools and cannot
+      change data. That structural choice is my strongest injection defence. The pattern-based defences are weaker: after a
+      test failure I moved from removing only the matching sentence to quarantining from the first malicious sentence to the
+      end of the paragraph, and split patterns into override and exfiltration types. Pattern lists are bypassable by
+      paraphrase, other languages or encoding. Injection blocking measured 1.0 in the suite, but that is a test result, not a
+      guarantee.
+
+      With actions, a missed injection becomes an executed instruction, so governance must move to the action level, as my
+      applicability document lists: permission scoping per tool and per user entitlement, human approval of every consequential
+      action (a trade would also go through the deterministic pre-trade rules engine, TL-002), a kill switch, and complete
+      action logging in the audit trail. I would add a dedicated injection classifier, treat retrieved text strictly as data,
+      rate-limit actions, and red-team before release. Agentic AI is also outside SR 26-2's scope per footnote 3, so all of
+      this is firm policy that must be written down, owned and tested.
+    rubric:
+      - point: "States current position: no agentic AI, no tools/actions - a structural defence"
+        keywords: ["no agentic", "no actions", "no tool", "structural", "cannot change data"]
+      - point: "Describes injection defences and their limits (paragraph quarantine, bypassable patterns)"
+        keywords: ["quarantine", "paragraph", "bypass", "paraphrase", "pattern"]
+      - point: "With actions, injection becomes execution; controls move to action level"
+        keywords: ["action-level", "executed", "action level", "becomes"]
+      - point: "Specific controls: permission scoping, human approval, kill switch, action logging"
+        keywords: ["permission scoping", "human approval", "kill switch", "action log", "logging"]
+      - point: "Agentic AI out of SR 26-2 scope, so firm policy; extra measures (classifier, red-team)"
+        keywords: ["footnote 3", "firm policy", "classifier", "red-team", "red team"]
+    follow_up: "Which single action would you never let an agent take without a human, even with perfect test results, and why?"
+    evidence: ["docs/SR_26_2_APPLICABILITY.md", "docs/TECHNICAL_DECISIONS.md", "docs/EVALUATION_RESULTS.md", "finintel/governance/seed.py"]
