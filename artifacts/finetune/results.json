@@ -1,0 +1,158 @@
+{
+  "1_base_minimal_prompt": {
+    "n": 80,
+    "json_valid_rate": 0.95,
+    "issuer_accuracy": 0.0,
+    "risk_category_accuracy": 0.0,
+    "risk_severity_accuracy": 0.0,
+    "financial_driver_accuracy": 0.0,
+    "direction_accuracy": 0.0,
+    "evidence_accuracy": 0.0,
+    "evidence_token_f1": 0.0,
+    "all_fields_exact": 0.0,
+    "macro_field_accuracy": 0.0,
+    "seconds_per_example": 2.56,
+    "sample_outputs": [
+      {
+        "text": "The board appointed a new independent director during the year. Regulatory penalties paid by Cedar Communications was broadly unchanged in 2019 ($282.7m to $285.8m). The company held its annual investor day in the second quarter.",
+        "gold": {
+          "issuer": "Cedar Communications",
+          "risk_category": "regulatory",
+          "risk_severity": "low",
+          "financial_driver": "fines",
+          "direction": "stable",
+          "evidence": "Regulatory penalties paid by Cedar Communications was broadly unchanged in 2019 ($282.7m to $285.8m)."
+        },
+        "raw_output": "```json\n{\n  \"credit_risk\": {\n    \"regulatory_penalties_paid_by_cedar_communications\": \"$282.7m\",\n    \"company_held_investor_day\": \"$285.8m\"\n  }\n}\n```"
+      },
+      {
+        "text": "The firm published its sustainability report in March. The board appointed a new independent director during the year. Bond market access for Falcon Retail Group deteriorated slightly during 2024; order books covered 191.1x versus 421.0x a year ago.",
+        "gold": {
+          "issuer": "Falcon Retail Group",
+          "risk_category": "refinancing",
+          "risk_severity": "low",
+          "financial_driver": "market access",
+          "direction": "deteriorating",
+          "evidence": "Bond market access for Falcon Retail Group deteriorated slightly during 2024; order books covered 191.1x versus 421.0x a year ago."
+        },
+        "raw_output": "```json\n{\n  \"credit_risk\": {\n    \"sustainability_report\": false,\n    \"new_independent_director\": true,\n    \"bond_market_access\": false,\n    \"order_book_decrease\": true\n  }\n}\n```"
+      },
+      {
+        "text": "An updated code of conduct was rolled out to employees. Segment reporting was reorganised to reflect the new structure. Driftwood Energy's market share strengthened sharply over 2021, moving from 596.5% to 976.7%.",
+        "gold": {
+          "issuer": "Driftwood Energy",
+          "risk_category": "demand",
+          "risk_severity": "high",
+          "financial_driver": "market share",
+          "direction": "improving",
+          "evidence": "Driftwood Energy's market share strengthened sharply over 2021, moving from 596.5% to 976.7%."
+        },
+        "raw_output": "```json\n{\n  \"credit_risk\": {\n    \"employees\": [\n      {\n        \"name\": \"Driftwood Energy\",\n        \"market_share\": 976.7,\n        \"change_percentage\": -43.8\n      }\n    ]\n  }\n}\n```"
+      }
+    ]
+  },
+  "2_base_engineered_prompt": {
+    "n": 80,
+    "json_valid_rate": 1.0,
+    "issuer_accuracy": 1.0,
+    "risk_category_accuracy": 0.45,
+    "risk_severity_accuracy": 0.675,
+    "financial_driver_accuracy": 0.425,
+    "direction_accuracy": 0.6125,
+    "evidence_accuracy": 0.5,
+    "evidence_token_f1": 0.6827899232129941,
+    "all_fields_exact": 0.0625,
+    "macro_field_accuracy": 0.6104166666666667,
+    "seconds_per_example": 4.68,
+    "sample_outputs": [
+      {
+        "text": "The board appointed a new independent director during the year. Regulatory penalties paid by Cedar Communications was broadly unchanged in 2019 ($282.7m to $285.8m). The company held its annual investor day in the second quarter.",
+        "gold": {
+          "issuer": "Cedar Communications",
+          "risk_category": "regulatory",
+          "risk_severity": "low",
+          "financial_driver": "fines",
+          "direction": "stable",
+          "evidence": "Regulatory penalties paid by Cedar Communications was broadly unchanged in 2019 ($282.7m to $285.8m)."
+        },
+        "raw_output": "{\"issuer\": \"Cedar Communications\", \"risk_category\": \"regulatory\", \"risk_severity\": \"low\", \"financial_driver\": \"regulatory penalties paid by Cedar Communications\", \"direction\": \"stable\", \"evidence\": \"Regulatory penalties paid by Cedar Communications was broadly unchanged in 2019 ($282.7m to $285.8m).\"}"
+      },
+      {
+        "text": "The firm published its sustainability report in March. The board appointed a new independent director during the year. Bond market access for Falcon Retail Group deteriorated slightly during 2024; order books covered 191.1x versus 421.0x a year ago.",
+        "gold": {
+          "issuer": "Falcon Retail Group",
+          "risk_category": "refinancing",
+          "risk_severity": "low",
+          "financial_driver": "market access",
+          "direction": "deteriorating",
+          "evidence": "Bond market access for Falcon Retail Group deteriorated slightly during 2024; order books covered 191.1x versus 421.0x a year ago."
+        },
+        "raw_output": "{\"issuer\": \"Falcon Retail Group\", \"risk_category\": \"liquidity\", \"risk_severity\": \"medium\", \"financial_driver\": \"bond market access\", \"direction\": \"improving\", \"evidence\": \"Bond market access for Falcon Retail Group deteriorated slightly during 2024; order books covered 191.1x versus 421.0x a year ago.\"}"
+      },
+      {
+        "text": "An updated code of conduct was rolled out to employees. Segment reporting was reorganised to reflect the new structure. Driftwood Energy's market share strengthened sharply over 2021, moving from 596.5% to 976.7%.",
+        "gold": {
+          "issuer": "Driftwood Energy",
+          "risk_category": "demand",
+          "risk_severity": "high",
+          "financial_driver": "market share",
+          "direction": "improving",
+          "evidence": "Driftwood Energy's market share strengthened sharply over 2021, moving from 596.5% to 976.7%."
+        },
+        "raw_output": "{\"issuer\": \"Driftwood Energy\", \"risk_category\": \"profitability\", \"risk_severity\": \"high\", \"financial_driver\": \"market share\", \"direction\": \"improving\", \"evidence\": \"Driftwood Energy's market share strengthened sharply over 2021, moving from 596.5% to 976.7%.\"}"
+      }
+    ]
+  },
+  "3_lora_finetuned_minimal_prompt": {
+    "n": 80,
+    "json_valid_rate": 0.975,
+    "issuer_accuracy": 0.975,
+    "risk_category_accuracy": 0.6875,
+    "risk_severity_accuracy": 0.975,
+    "financial_driver_accuracy": 0.4875,
+    "direction_accuracy": 0.975,
+    "evidence_accuracy": 0.9625,
+    "evidence_token_f1": 0.9678571428571429,
+    "all_fields_exact": 0.3125,
+    "macro_field_accuracy": 0.84375,
+    "seconds_per_example": 4.65,
+    "sample_outputs": [
+      {
+        "text": "The board appointed a new independent director during the year. Regulatory penalties paid by Cedar Communications was broadly unchanged in 2019 ($282.7m to $285.8m). The company held its annual investor day in the second quarter.",
+        "gold": {
+          "issuer": "Cedar Communications",
+          "risk_category": "regulatory",
+          "risk_severity": "low",
+          "financial_driver": "fines",
+          "direction": "stable",
+          "evidence": "Regulatory penalties paid by Cedar Communications was broadly unchanged in 2019 ($282.7m to $285.8m)."
+        },
+        "raw_output": "{\"issuer\": \"Cedar Communications\", \"risk_category\": \"regulatory\", \"risk_severity\": \"low\", \"financial_driver\": \"regulatory penalties\", \"direction\": \"stable\", \"evidence\": \"Regulatory penalties paid by Cedar Communications was broadly unchanged in 2019 ($282.7m to $285.8m).\"}"
+      },
+      {
+        "text": "The firm published its sustainability report in March. The board appointed a new independent director during the year. Bond market access for Falcon Retail Group deteriorated slightly during 2024; order books covered 191.1x versus 421.0x a year ago.",
+        "gold": {
+          "issuer": "Falcon Retail Group",
+          "risk_category": "refinancing",
+          "risk_severity": "low",
+          "financial_driver": "market access",
+          "direction": "deteriorating",
+          "evidence": "Bond market access for Falcon Retail Group deteriorated slightly during 2024; order books covered 191.1x versus 421.0x a year ago."
+        },
+        "raw_output": "{\"issuer\": \"Falcon Retail Group\", \"risk_category\": \"demand\", \"risk_severity\": \"low\", \"financial_driver\": \"order book coverage\", \"direction\": \"deteriorating\", \"evidence\": \"Bond market access for Falcon Retail Group deteriorated slightly during 2024; order books covered 191.1x versus 421.0x a year ago.\"}"
+      },
+      {
+        "text": "An updated code of conduct was rolled out to employees. Segment reporting was reorganised to reflect the new structure. Driftwood Energy's market share strengthened sharply over 2021, moving from 596.5% to 976.7%.",
+        "gold": {
+          "issuer": "Driftwood Energy",
+          "risk_category": "demand",
+          "risk_severity": "high",
+          "financial_driver": "market share",
+          "direction": "improving",
+          "evidence": "Driftwood Energy's market share strengthened sharply over 2021, moving from 596.5% to 976.7%."
+        },
+        "raw_output": "{\"issuer\": \"Driftwood Energy\", \"risk_category\": \"demand\", \"risk_severity\": \"high\", \"financial_driver\": \"market share\", \"direction\": \"improving\", \"evidence\": \"Driftwood Energy's market share strengthened sharply over 2021, moving from 596.5% to 976.7%.\"}"
+      }
+    ]
+  }
+}
