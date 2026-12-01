@@ -1,0 +1,44 @@
+name: ci
+on:
+  push:
+    branches: [main, "claude/**"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install CPU dependencies
+        run: |
+          pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+          grep -v '^torch==' requirements.txt > /tmp/req.txt && pip install -r /tmp/req.txt
+      - name: Cache Hugging Face models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-bge-small-minilm-v1
+      - name: Data / prompt manifest unchanged
+        run: python -c "from finintel.mlops.versioning import verify_manifest as v; c=v(); print(c); assert not c, c"
+      - name: Unit and integration tests
+        run: python -m pytest -q
+      - name: Release gates (report)
+        run: python -m finintel.mlops.monitoring --report-only
+  release-gate:
+    # Blocks promotion to the 'production' environment unless every gate passes.
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install pyyaml numpy pandas scikit-learn joblib xgboost scipy
+      - run: python -m finintel.mlops.monitoring

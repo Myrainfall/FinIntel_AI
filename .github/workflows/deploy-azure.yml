@@ -1,0 +1,32 @@
+# Deployment pipeline for Azure Container Apps. MANUAL TRIGGER ONLY and NOT EXECUTED:
+# no Azure subscription has been authorised. Uses OIDC federated credentials (no stored secrets).
+name: deploy-azure
+on:
+  workflow_dispatch:
+    inputs:
+      environment: {description: "dev | staging | prod", required: true, default: dev}
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Provision / update infrastructure (Bicep)
+        run: |
+          az deployment group create -g ${{ vars.AZURE_RG }} -f infra/bicep/main.bicep \
+            -p environmentName=${{ inputs.environment }} imageTag=${{ github.sha }}
+      - name: Build and push image to ACR
+        run: az acr build -r ${{ vars.ACR_NAME }} -t finintel:${{ github.sha }} .
+      - name: Roll out new revision (previous revision kept for rollback)
+        run: |
+          az containerapp update -n finintel-${{ inputs.environment }} -g ${{ vars.AZURE_RG }} \
+            --image ${{ vars.ACR_NAME }}.azurecr.io/finintel:${{ github.sha }} --revision-suffix ${GITHUB_SHA::7}
+      # Rollback: az containerapp ingress traffic set --revision-weight <previous-revision>=100

@@ -45,11 +45,25 @@ def bucket(rating: str) -> str:
 
 
 def cashflows(coupon_pct: float, maturity: str, as_of: date = AS_OF) -> tuple[np.ndarray, np.ndarray]:
-    years = (pd.Timestamp(maturity).date() - as_of).days / 365.25
-    n = max(int(np.ceil(years * 2)), 1)
-    first = years * 2 - (n - 1)  # fraction of the first period
-    t = np.arange(n) + first      # in half-years
-    cf = np.full(n, coupon_pct / 2)
+    """Semi-annual coupon schedule generated BACKWARDS from maturity in 6-month steps.
+
+    Bug fix (2026-12-01, caught by tests/test_portfolio.py::test_par_bond_yield_equals_coupon):
+    the first version used ceil(years * 2) with a 365.25-day year, which created a phantom extra
+    coupon when maturity fell just past a whole number of periods (a 6% par bond showed 6.41%).
+    """
+    mat = pd.Timestamp(maturity)
+    dates = []
+    d = mat
+    while d.date() > as_of:
+        dates.append(d)
+        d = d - pd.DateOffset(months=6)
+    dates = dates[::-1]
+    prev = d  # last coupon date on or before as_of
+    period_days = (dates[0] - prev).days
+    t = np.array([(x - prev).days / period_days for x in dates[:1]] + [0.0] * (len(dates) - 1))
+    first = (dates[0].date() - as_of).days / period_days  # fraction of the current period remaining
+    t = first + np.arange(len(dates))  # in half-years
+    cf = np.full(len(dates), coupon_pct / 2)
     cf[-1] += 100
     return t, cf
 

@@ -58,7 +58,7 @@ def ndcg(rels: list[int], k: int, n_relevant: int) -> float:
 
 
 # ------------------------------------------------------------------ retrieval-only comparison
-def retrieval_eval(method: str, embedder: str, rerank: bool, k: int = 5) -> dict:
+def retrieval_eval(method: str, embedder: str, rerank: bool, k: int = 5, use_filters: bool = True) -> dict:
     ix = get_index(embedder)
     rows = []
     for q in load_gt():
@@ -66,19 +66,29 @@ def retrieval_eval(method: str, embedder: str, rerank: bool, k: int = 5) -> dict
             continue
         user = DEMO_USERS[q["user"]]
         rq = rewrite(q["q"])
-        mask = ix.candidate_mask(lambda roles: can_access(user, roles), as_of=q.get("as_of") or rq.as_of,
-                                 include_history=rq.include_history, tickers=rq.tickers or None)
+        if use_filters:
+            mask = ix.candidate_mask(lambda roles: can_access(user, roles), as_of=q.get("as_of") or rq.as_of,
+                                     include_history=rq.include_history, tickers=rq.tickers or None)
+        else:  # ACL + date/version only: retrievers must find the issuer themselves
+            mask = ix.candidate_mask(lambda roles: can_access(user, roles), as_of=q.get("as_of") or rq.as_of,
+                                     include_history=rq.include_history)
         t0 = time.time()
         hits = ix.search(rq.text, mask, method=method, k=10, rerank=rerank)
         lat = time.time() - t0
         matched = [is_relevant(h.chunk.doc.doc_id, h.chunk.doc.version, h.chunk.locator, q["relevant"]) for h in hits]
-        rel_flags = [int(m is not None) for m in matched]
+        # Gain only for the FIRST hit of each relevant unit (several chunks can come from one
+        # relevant section). Bug fix: counting every chunk produced nDCG > 1 in the first run.
+        seen, rel_flags = set(), []
+        for m in matched:
+            rel_flags.append(int(m is not None and m not in seen))
+            if m is not None:
+                seen.add(m)
         found_k = {m for m in matched[:k] if m is not None}
         first = next((i for i, r in enumerate(rel_flags) if r), None)
-        rows.append({"id": q["id"], "recall": len(found_k) / len(q["relevant"]), "precision": sum(rel_flags[:k]) / k,
+        rows.append({"id": q["id"], "recall": len(found_k) / len(q["relevant"]), "precision": sum(m is not None for m in matched[:k]) / k,
                      "rr": 0 if first is None else 1 / (first + 1), "ndcg": ndcg(rel_flags, k, len(q["relevant"])), "latency_s": lat})
     agg = {m: float(np.mean([r[m] for r in rows])) for m in ("recall", "precision", "rr", "ndcg")}
-    return {"method": method, "embedder": embedder, "rerank": rerank, "k": k, "n": len(rows),
+    return {"method": method, "embedder": embedder, "rerank": rerank, "filters": use_filters, "k": k, "n": len(rows),
             f"recall@{k}": agg["recall"], f"precision@{k}": agg["precision"], "mrr@10": agg["rr"], f"ndcg@{k}": agg["ndcg"],
             "p50_latency_s": float(np.percentile([r["latency_s"] for r in rows], 50)),
             "misses": [r["id"] for r in rows if r["recall"] < 1]}
@@ -87,7 +97,7 @@ def retrieval_eval(method: str, embedder: str, rerank: bool, k: int = 5) -> dict
 def compare_retrieval() -> list[dict]:
     configs = [("keyword", "bge", False), ("bm25", "bge", False), ("vector", "lsa", False), ("vector", "bge", False),
                ("hybrid", "bge", False), ("bm25", "bge", True), ("vector", "bge", True), ("hybrid", "bge", True)]
-    res = [retrieval_eval(m, e, r) for m, e, r in configs]
+    res = [retrieval_eval(m, e, r, use_filters=f) for f in (True, False) for m, e, r in configs]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "retrieval_comparison.json").write_text(json.dumps(res, indent=2))
     return res

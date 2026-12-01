@@ -1,0 +1,8 @@
+data/raw
+mlruns
+artifacts/mlflow.db
+artifacts/index
+artifacts/audit
+artifacts/governance.db
+.git
+**/__pycache__

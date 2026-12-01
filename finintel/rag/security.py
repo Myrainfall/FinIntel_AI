@@ -41,6 +41,7 @@ DEMO_USERS = {
     "rita.risk": User("rita.risk", ["risk", "model_validator"]),
     "carl.compliance": User("carl.compliance", ["compliance"]),
     "otto.ops": User("otto.ops", ["operations"]),
+    "ivy.ic": User("ivy.ic", ["investment_committee"]),
 }
 
 

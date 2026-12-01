@@ -1,0 +1,13 @@
+[project]
+name = "finintel-ai"
+version = "0.3.0"
+description = "Investment research, portfolio analytics, model risk management and AI governance platform (demonstration)."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: loads embedding/reranker models (run in CI; deselect with -m 'not slow')"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 140

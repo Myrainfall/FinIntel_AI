@@ -1,0 +1,25 @@
+# Pinned versions verified in the development container (2026-12-01).
+# torch: install the CPU wheel with --index-url https://download.pytorch.org/whl/cpu
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.13.5
+httpx==0.29.0
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+shap==0.54.1
+joblib==1.6.0
+pyyaml==6.0.3
+rank-bm25==0.2.2
+pypdf==6.17.0
+python-docx==1.2.0
+reportlab==5.0.1
+mlflow==3.18.0
+sentence-transformers==6.3.0
+transformers==5.24.1
+peft==0.22.0
+torch==2.15.0
+accelerate==1.16.0
+pytest==9.1.1
