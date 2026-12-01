@@ -90,3 +90,41 @@ def rewrite(q: str) -> RewrittenQuery:
         notes.append("history mode: superseded versions included")
     rq.notes = notes
     return rq
+
+
+# ---------------------------------------------------------------------------------- ambiguity
+SECTOR_ALIASES = {
+    "airline": ["DAL", "UAL", "AAL"], "carrier": ["DAL", "UAL", "AAL"],
+    "cruise": ["CCL", "NCLH"], "cruise line": ["CCL", "NCLH"],
+    "department store": ["M", "KSS"], "retailer": ["M", "KSS"],
+}
+ISSUER_ATTRIBUTES = r"\b(outlook|recommendation|rating|watch status|watch list status|revenue|cash|debt|liabilities|spread|risk factors?|operating income|net income|leverage|score|percentile)\b"
+GENERIC_REFERENCE = r"\b(the company|this company|the issuer|this issuer|the borrower|the credit|this name|the bond|its|their|they)\b"
+COMPARISON_CUES = r"\b(compare|comparison|versus|vs\.?|relative to|between|which of|higher|lower|more|less|than)\b"
+
+
+def detect_ambiguity(rq: RewrittenQuery) -> dict | None:
+    """Return a clarification request when an issuer-specific question names no issuer.
+
+    Two narrow rules (tuned on DEV questions only):
+      1. a generic reference ("the company", "the issuer", "its") with an issuer attribute and no resolved issuer;
+      2. a singular sector noun ("the airline", "the cruise line") with an issuer attribute, which matches several
+         covered issuers — unless the question is explicitly comparative ("which airline ...").
+    """
+    q = rq.original.lower()
+    if rq.tickers or not re.search(ISSUER_ATTRIBUTES, q):
+        return None
+    if re.search(r"\bwhich\b", q) or re.search(COMPARISON_CUES, q) and re.search(r"\b(airlines|cruise lines|retailers|stores)\b", q):
+        return None
+    for noun, tickers in SECTOR_ALIASES.items():
+        if re.search(rf"\b(the|this|that) {noun}\b", q):
+            return {"reason": f"'{noun}' matches several covered issuers", "candidates": tickers}
+    if re.search(GENERIC_REFERENCE, q):
+        return {"reason": "the question refers to an issuer without naming it", "candidates": []}
+    if re.search(r"^\s*(what|how)\b.{0,40}\b(outlook|recommendation|rating|watch status)\b\s*\??$", q):
+        return {"reason": "no issuer or sector specified", "candidates": []}
+    return None
+
+
+def is_comparison(rq: RewrittenQuery) -> bool:
+    return len(rq.tickers) >= 2 or (bool(re.search(COMPARISON_CUES, rq.original, re.I)) and len(rq.tickers) >= 2)

@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-01T03:24:46+00:00",
+  "generated_utc": "2026-12-01T03:30:19+00:00",
   "files": {
     "data/processed/fundamentals_panel.csv": {
       "sha256": "4e71529592d70dd031f63f374bcde462664e7d6d740eafa98ac6836a17ce77de",
@@ -472,6 +472,10 @@
     "data/finetune/validation.jsonl": {
       "sha256": "28f7a1b3e2b55b9c4fceb5340c87285bc0c14087d5dd957712b78492ccadd7bb",
       "bytes": 32104
+    },
+    "data/eval/rag_benchmark.yaml": {
+      "sha256": "c9d458137d687d18ef6bbe36e122c83846167ed3488000ccf9cbc4d6567f1c3f",
+      "bytes": 58115
     },
     "data/eval/rag_ground_truth.yaml": {
       "sha256": "19e3476094e0b8548658c5b0ac574a629bbc0a16881a2cbb300a32ea7e9a8968",
