@@ -22,9 +22,9 @@ mapped conceptually only (`docs/AZURE_EQUIVALENCE.md`).
 |---|---|---|---|
 | A | Real estate finance engine + data | `finintel/re/finance.py` (tested), public data (Ames, California, Case-Shiller, 10y, CPI) with data card, synthetic CRE portfolio and transactions, portfolio stress | done |
 | B | Gradient boosting valuation | Ames out-of-time valuation (linear, tree, RF, GBM, XGBoost, LightGBM, CatBoost), boosting from scratch, tuning and early stopping; synthetic cap-rate experiment | done (`artifacts/re/valuation_results.json`) |
-| C | Forecasting | Case-Shiller 20-city rolling-origin study: random walk, drift, AR(2), damped ETS, LightGBM on lags, LSTM, Transformer | running |
-| D | Validation | validation report per model; banking (SR 26-2) vs asset-management governance | RE-VAL-001 done (`docs/models/VR_RE-VAL-001.md`), governance done (`docs/RE_MODEL_GOVERNANCE.md`); RE-FC-001 after C |
-| E | GenAI | real estate research, memos, property reports in the RAG corpus; evaluation questions | corpus built (21 documents); evaluation next. Fine-tuning on real estate text deferred: no labelled real data yet |
+| C | Forecasting | Case-Shiller 20-city rolling-origin study: random walk, drift, AR(2), damped ETS, LightGBM on lags, LSTM, Transformer | done (`artifacts/re/forecast_results.json`): AR(2) best at 1 and 12 months; deep models no significant 12-month skill |
+| D | Validation | validation report per model; banking (SR 26-2) vs asset-management governance | done: `docs/models/VR_RE-VAL-001.md`, `docs/models/VR_RE-FC-001.md`, `docs/RE_MODEL_GOVERNANCE.md` |
+| E | GenAI | real estate research, memos, property reports in the RAG corpus; evaluation questions | done: 21 documents, 10-question evaluation 10/10 with 0 leaks (`artifacts/re/rag_re_eval.json`). Fine-tuning on real estate text deferred: no labelled real data |
 | F | MLOps | reproducible training targets, registry entries, monitoring and rollback for the new models; Azure equivalence | done for RE-VAL-001 (`finintel/re/mlops.py`), `docs/AZURE_EQUIVALENCE.md` |
 | L | Learning modules | one per model, 11 sections each, with a hands-on exercise in `exercises/` | RE-01 finance, RE-02 linear/ridge, RE-03 trees/forest, RE-04 boosting done; RE-05..07 (time series, LSTM, Transformer) after C |
 

@@ -50,11 +50,11 @@ _Last updated 2026-12-01. Scope: local-only (Azure dropped by owner decision, TD
 | Real estate finance | Done: NOI, cap rate, GRM, mortgage, LTV, DSCR, debt yield, lender sizing, NPV/IRR, DCF, sensitivity, stress; 12 tests | `finintel/re/finance.py`, `tests/test_re_finance.py` |
 | Data | Done: Ames, California 1990, Case-Shiller 20-city, 10y yield, CPI (public); synthetic CRE portfolio and transactions (documented rules) | `data/re/DATA_CARD.md` |
 | Gradient boosting | Done: 7 model families on Ames out-of-time; from-scratch booster equal to sklearn; synthetic cap-rate experiment | `artifacts/re/valuation_results.json` |
-| Forecasting | Running: rolling-origin 2008-2025, 7 models | `finintel/re/forecast.py` |
-| Validation | RE-VAL-001 done (6 findings, approve with restrictions for research/screening); RE-FC-001 pending | `docs/models/VR_RE-VAL-001.md` |
+| Forecasting | Done: rolling-origin 2008-2025, 7 models; AR(2) best (12m RMSE 7.33% vs random walk 9.33%, DM p=0.026); LSTM/Transformer not significant | `artifacts/re/forecast_results.json` |
+| Validation | RE-VAL-001 (6 findings, approve with restrictions) and RE-FC-001 (AR(2)/ETS baseline; deep models challengers only) | `docs/models/VR_RE-*.md` |
 | Governance | banking vs asset-management regimes; 3 models in inventory | `docs/RE_MODEL_GOVERNANCE.md` |
 | MLOps | registry, gate, rollback, PSI monitoring; Azure mapping (conceptual) | `finintel/re/mlops.py`, `docs/AZURE_EQUIVALENCE.md` |
-| GenAI | 21 real estate documents in the RAG corpus; evaluation pending | `scripts/build_re_corpus.py` |
+| GenAI | 21 real estate documents in the RAG corpus; 10/10 retrieval, citation and facts, 0 confidential leaks (small templated set) | `artifacts/re/rag_re_eval.json` |
 | Learning | RE-01..04 with exercises; RE-05..07 pending | `docs/learning/re/`, `exercises/` |
 
 ## Targets not met (reported, not hidden)
