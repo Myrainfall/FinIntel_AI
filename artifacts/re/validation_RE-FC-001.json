@@ -1,0 +1,63 @@
+{
+  "best_model": {
+    "h1": "ar2",
+    "h12": "ar2"
+  },
+  "share_of_metros_beating_rw": {
+    "h1": {
+      "drift": 1.0,
+      "ar2": 1.0,
+      "ets_damped": 1.0,
+      "lgbm": 1.0,
+      "lstm": 1.0,
+      "transformer": 1.0
+    },
+    "h12": {
+      "drift": 0.65,
+      "ar2": 0.95,
+      "ets_damped": 0.95,
+      "lgbm": 0.7,
+      "lstm": 0.7,
+      "transformer": 0.65
+    }
+  },
+  "findings": [
+    {
+      "id": "FC-F1",
+      "severity": "High",
+      "title": "Deep learning adds no reliable 12-month skill",
+      "detail": "At 12 months the LSTM and Transformer do not beat the random walk (DM p = 0.70 and 0.85); AR(2) is the best model (7.33% RMSE, p = 0.026)."
+    },
+    {
+      "id": "FC-F2",
+      "severity": "High",
+      "title": "Regime instability of the Transformer",
+      "detail": "12-month RMSE 5.9% in the pandemic boom (best of all models) but 11.9% in the rate-shock period (random walk 4.2%): it extrapolates momentum through turning points."
+    },
+    {
+      "id": "FC-F3",
+      "severity": "Medium",
+      "title": "No uncertainty quantification",
+      "detail": "All models produce point forecasts only; use for scenarios requires prediction intervals (e.g. quantile loss or conformal intervals)."
+    },
+    {
+      "id": "FC-F4",
+      "severity": "Medium",
+      "title": "Publication lag not simulated",
+      "detail": "Case-Shiller is released with about a two-month lag; origins assume data through month t are known. Real-time accuracy will be lower."
+    },
+    {
+      "id": "FC-F5",
+      "severity": "Low",
+      "title": "Small cross-section, overlapping targets",
+      "detail": "20 metros whose errors are correlated on each date and 12-month targets overlap; DM tests use cross-sectional averages per date and Newey-West variance, but effective sample size is far below the 4,259 forecast count."
+    },
+    {
+      "id": "FC-F6",
+      "severity": "Medium",
+      "title": "Validator independence is simulated",
+      "detail": "Same author; separate code paths only."
+    }
+  ],
+  "recommendation": "Approve AR(2) / damped ETS as the baseline forecast for scenario inputs with interval bands to be added; LightGBM, LSTM and Transformer as challengers only (no use) until they beat AR(2) out of sample across regimes."
+}
