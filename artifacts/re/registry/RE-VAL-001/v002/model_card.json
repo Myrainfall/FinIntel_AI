@@ -1,0 +1,34 @@
+{
+  "model_id": "RE-VAL-001",
+  "version": "v002",
+  "algo": "xgboost",
+  "created": "2026-12-02T00:15:14+00:00",
+  "fit_seconds": 212.11,
+  "training_window": "Ames sales 2006-01..2008-06",
+  "validation_window": "2008-07..2008-12",
+  "test_window": "2009-01..2010-07",
+  "train_data_sha256": "82439041714cebf0a3ba837d6aa352692babb1596cbb8cd68bdead65543357f9",
+  "n_train": 1314,
+  "seed": 2026,
+  "valid": {
+    "rmse_log": 0.0978639422284275,
+    "mae_usd": 11284.84232653601,
+    "mape": 0.06942237251509543,
+    "ppe10": 0.809322033898305,
+    "ppe20": 0.9533898305084746,
+    "median_ratio": 1.0032548749942225,
+    "r2_log": 0.9363344895561196
+  },
+  "test": {
+    "rmse_log": 0.09945035251133952,
+    "mae_usd": 12626.606751196348,
+    "mape": 0.073948314699513,
+    "ppe10": 0.7436194895591647,
+    "ppe20": 0.9477958236658933,
+    "median_ratio": 0.9992925282606109,
+    "r2_log": 0.9306298084752502
+  },
+  "model_sha256": "51e9db057b1f001028bde603198bd243e8a5e3273e7c04d95cbe3c7db4775805",
+  "intended_use": "Automated valuation estimate for Ames-like single-family homes, analyst review required",
+  "limitations": "One small city, 2006-2010; no market-time adjustment; under-values top quintile, over-values bottom quintile"
+}

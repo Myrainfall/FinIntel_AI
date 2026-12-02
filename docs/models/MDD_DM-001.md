@@ -1,6 +1,6 @@
 # Model Development Document — DM-001 Corporate Distress-Proxy Model (with DM-002 challenger, DM-003 baseline)
 
-_Generated from `artifacts/quant/metrics.json` on 2026-12-01. Do not edit by hand; run `python -m finintel.governance.seed`._
+_Generated from `artifacts/quant/metrics.json` on 2026-12-02. Do not edit by hand; run `python -m finintel.governance.seed`._
 
 ## 1. Purpose and intended use
 Rank U.S.-listed **non-financial** corporate issuers by the relative risk that they enter a financial-distress *proxy* state in the next fiscal year, to prioritise credit research. **Scores are not probabilities of default** and must not be used for position sizing, pricing, capital, provisioning or automated decisions.

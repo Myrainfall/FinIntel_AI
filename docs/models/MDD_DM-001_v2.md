@@ -1,6 +1,6 @@
 # Model Development Document — DM-001 v2 Corporate Distress-Proxy Model
 
-_Developer role: dev.quant (simulated). Generated 2026-12-01 from `artifacts/quant/v2/*.json`; do not edit by hand._
+_Developer role: dev.quant (simulated). Generated 2026-12-02 from `artifacts/quant/v2/*.json`; do not edit by hand._
 
 **Independence disclosure.** The developer role (`dev.quant`) and the validator role (`val.mrm`) are SIMULATED. Both were performed by the same author (an AI assistant) within one project, using separate code paths (`finintel/quant/develop.py` vs `finintel/validation/validate_v2.py`). This is **not** genuine independent institutional validation; SR 26-2 describes effective challenge by staff with "sufficient independence" and "organizational standing and influence to effect any change". Treat this as a demonstration of method only.
 

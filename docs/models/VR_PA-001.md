@@ -1,6 +1,6 @@
 # Validation Report — PA-001 Bond Analytics and Scenario Engine
 
-_Generated 2026-12-01 from `finintel/governance/docs.py::validate_bond_engine`._
+_Generated 2026-12-02 from `finintel/governance/docs.py::validate_bond_engine`._
 
 Independent numerical checks against brute-force repricing:
 

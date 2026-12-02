@@ -98,7 +98,7 @@ and breaches covenants on 31 of 40 loans (`artifacts/re/portfolio_analytics.json
 
 ## 6. How to "train" it
 There is nothing to fit: these are deterministic models. Their *inputs* are estimated: market rent and vacancy from
-comparables, OpEx from budgets, cap rates from transactions (that is where module RE-03 comes in: predicting cap rates
+comparables, OpEx from budgets, cap rates from transactions (that is where module RE-04 comes in: predicting cap rates
 with gradient boosting).
 
 ## 7. How to evaluate it

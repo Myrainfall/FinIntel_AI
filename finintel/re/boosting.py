@@ -60,6 +60,10 @@ class ScratchGBM:
     def fit(self, X, y, X_val=None, y_val=None):
         X, y = np.asarray(X, float), np.asarray(y, float)
         rng = np.random.default_rng(self.random_state)
+        # One RandomState shared by all trees, as scikit-learn does: it breaks ties between features that split the
+        # training rows identically. Seeding each tree separately gives identical training fits but can route unseen
+        # rows differently (measured on Ames: first in tree 31; see docs/learning/re/04_gradient_boosting.md 4.2).
+        tree_rs = np.random.RandomState(self.random_state)
         self.f0_ = float(np.mean(y) if self.loss == "squared" else _median(y))
         f = np.full(len(y), self.f0_)
         fv = None if X_val is None else np.full(len(y_val), self.f0_)
@@ -70,7 +74,7 @@ class ScratchGBM:
             idx = np.arange(len(y)) if self.subsample >= 1 else rng.choice(len(y), int(self.subsample * len(y)), replace=False)
             r = _negative_gradient(self.loss, y[idx], f[idx], self.huber_delta)
             tree = DecisionTreeRegressor(criterion="friedman_mse", max_depth=self.max_depth, min_samples_leaf=self.min_samples_leaf,
-                                         random_state=self.random_state + m).fit(X[idx], r)
+                                         random_state=tree_rs).fit(X[idx], r)
             # Line search per leaf on the ORIGINAL loss (for squared loss this is the leaf mean of residuals = tree output).
             leaves = tree.apply(X[idx])
             vals = {}

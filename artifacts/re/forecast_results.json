@@ -1,0 +1,243 @@
+{
+  "overall": {
+    "h1": {
+      "n": 680,
+      "rw": {
+        "rmse_pct": 0.5313939849666047,
+        "mae_pct": 0.4250147533384638,
+        "skill_vs_rw": 0.0,
+        "direction_acc": null
+      },
+      "drift": {
+        "rmse_pct": 0.548076991675659,
+        "mae_pct": 0.4100359328207643,
+        "skill_vs_rw": -0.031394797797913876,
+        "direction_acc": 0.6735294117647059
+      },
+      "ar2": {
+        "rmse_pct": 0.35173905630580715,
+        "mae_pct": 0.26172764740257315,
+        "skill_vs_rw": 0.33808235272382314,
+        "direction_acc": 0.8323529411764706
+      },
+      "ets_damped": {
+        "rmse_pct": 0.35624018431053006,
+        "mae_pct": 0.2664610446222673,
+        "skill_vs_rw": 0.3296119369267647,
+        "direction_acc": 0.8264705882352941
+      },
+      "lgbm": {
+        "rmse_pct": 0.3609493890121085,
+        "mae_pct": 0.2743647163375106,
+        "skill_vs_rw": 0.32074995347417756,
+        "direction_acc": 0.8102941176470588
+      },
+      "lstm": {
+        "rmse_pct": 0.38870110943744807,
+        "mae_pct": 0.2986416941636805,
+        "skill_vs_rw": 0.26852557530948373,
+        "direction_acc": 0.7691176470588236
+      },
+      "transformer": {
+        "rmse_pct": 0.3806159976597714,
+        "mae_pct": 0.29018669019375704,
+        "skill_vs_rw": 0.28374048553882103,
+        "direction_acc": 0.8088235294117647
+      }
+    },
+    "h12": {
+      "n": 659,
+      "rw": {
+        "rmse_pct": 4.097680144244702,
+        "mae_pct": 3.2777379601142784,
+        "skill_vs_rw": 0.0,
+        "direction_acc": null
+      },
+      "drift": {
+        "rmse_pct": 4.72099899322044,
+        "mae_pct": 3.470441769144576,
+        "skill_vs_rw": -0.1521150570649603,
+        "direction_acc": 0.6828528072837633
+      },
+      "ar2": {
+        "rmse_pct": 3.5753045626650373,
+        "mae_pct": 2.841442681597723,
+        "skill_vs_rw": 0.12748080943149132,
+        "direction_acc": 0.7572078907435509
+      },
+      "ets_damped": {
+        "rmse_pct": 3.619733733291107,
+        "mae_pct": 2.739772331486013,
+        "skill_vs_rw": 0.11663829145495497,
+        "direction_acc": 0.7389984825493171
+      },
+      "lgbm": {
+        "rmse_pct": 5.086824284435272,
+        "mae_pct": 3.8638362873846135,
+        "skill_vs_rw": -0.24139125196969013,
+        "direction_acc": 0.5872534142640364
+      },
+      "lstm": {
+        "rmse_pct": 8.311392877521115,
+        "mae_pct": 7.0440137419410025,
+        "skill_vs_rw": -1.0283166535569355,
+        "direction_acc": 0.27921092564491656
+      },
+      "transformer": {
+        "rmse_pct": 11.460445335972176,
+        "mae_pct": 9.489510290046931,
+        "skill_vs_rw": -1.796813058254112,
+        "direction_acc": 0.2883156297420334
+      }
+    }
+  },
+  "by_period": {
+    "h1": {
+      "2022-2025 rate shock": {
+        "rw": 0.5313939849666047,
+        "drift": 0.548076991675659,
+        "ar2": 0.35173905630580715,
+        "ets_damped": 0.35624018431053006,
+        "lgbm": 0.3609493890121085,
+        "lstm": 0.38870110943744807,
+        "transformer": 0.3806159976597714,
+        "n": 680
+      }
+    },
+    "h12": {
+      "2022-2025 rate shock": {
+        "rw": 4.097680144244702,
+        "drift": 4.72099899322044,
+        "ar2": 3.5753045626650373,
+        "ets_damped": 3.619733733291107,
+        "lgbm": 5.086824284435272,
+        "lstm": 8.311392877521115,
+        "transformer": 11.460445335972176,
+        "n": 659
+      }
+    }
+  },
+  "vs_random_walk_dm": {
+    "h1": {
+      "drift": {
+        "dm_stat": 0.0782980390927269,
+        "p_value": 0.9375909772533682
+      },
+      "ar2": {
+        "dm_stat": -4.1027061329928864,
+        "p_value": 4.083457677017677e-05
+      },
+      "ets_damped": {
+        "dm_stat": -4.067309182620069,
+        "p_value": 4.75591239981199e-05
+      },
+      "lgbm": {
+        "dm_stat": -3.808909778677979,
+        "p_value": 0.00013958087305421252
+      },
+      "lstm": {
+        "dm_stat": -3.243205203133648,
+        "p_value": 0.0011819305202640518
+      },
+      "transformer": {
+        "dm_stat": -4.132030609202702,
+        "p_value": 3.595725229543767e-05
+      }
+    },
+    "h12": {
+      "drift": {
+        "dm_stat": 1.3082233707137294,
+        "p_value": 0.1907975573996592
+      },
+      "ar2": {
+        "dm_stat": -0.9537336555039193,
+        "p_value": 0.34021847959786644
+      },
+      "ets_damped": {
+        "dm_stat": -1.132522411442087,
+        "p_value": 0.2574148676380683
+      },
+      "lgbm": {
+        "dm_stat": 1.2972161345950974,
+        "p_value": 0.19455683072765284
+      },
+      "lstm": {
+        "dm_stat": 2.285633493517273,
+        "p_value": 0.022275709012542055
+      },
+      "transformer": {
+        "dm_stat": 2.091976862811496,
+        "p_value": 0.03644058547772322
+      }
+    }
+  },
+  "design": {
+    "target": "h-month change in seasonally adjusted log Case-Shiller index",
+    "horizons": [
+      1,
+      12
+    ],
+    "test_years": [
+      2023,
+      2025
+    ],
+    "refit": "every January, expanding window",
+    "window": 24,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "nn_config": {
+      "lstm": {
+        "hidden": 32,
+        "layers": 1,
+        "epochs": 40,
+        "lr": 0.003,
+        "dropout": 0.1
+      },
+      "transformer": {
+        "d_model": 32,
+        "heads": 4,
+        "layers": 2,
+        "ff": 64,
+        "epochs": 40,
+        "lr": 0.002,
+        "dropout": 0.1
+      }
+    },
+    "lgbm_config": {
+      "n_estimators": 300,
+      "learning_rate": 0.03,
+      "num_leaves": 15,
+      "min_child_samples": 40,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 1.0
+    },
+    "cities": [
+      "AZ-Phoenix",
+      "CA-Los Angeles",
+      "CA-San Diego",
+      "CA-San Francisco",
+      "CO-Denver",
+      "DC-Washington",
+      "FL-Miami",
+      "FL-Tampa",
+      "GA-Atlanta",
+      "IL-Chicago",
+      "MA-Boston",
+      "MI-Detroit",
+      "MN-Minneapolis",
+      "NC-Charlotte",
+      "NV-Las Vegas",
+      "NY-New York",
+      "OH-Cleveland",
+      "OR-Portland",
+      "TX-Dallas",
+      "WA-Seattle"
+    ]
+  },
+  "runtime_seconds": 142.3
+}

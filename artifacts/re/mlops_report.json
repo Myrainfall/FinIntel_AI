@@ -1,0 +1,111 @@
+{
+  "gate": {
+    "model_id": "RE-VAL-001",
+    "benchmark": "ridge",
+    "metric": "test rmse_log (2009-2010 sales)",
+    "rule": "candidate may be promoted if its out-of-time RMSE <= benchmark RMSE (no degradation) and governance permits use"
+  },
+  "candidates": {
+    "v001": {
+      "algo": "ridge",
+      "test": {
+        "rmse_log": 0.09554011178650393,
+        "mae_usd": 12420.791864963458,
+        "mape": 0.0734354580097921,
+        "ppe10": 0.7610208816705336,
+        "ppe20": 0.9559164733178654,
+        "median_ratio": 1.0021594090327166,
+        "r2_log": 0.9359776324976733
+      }
+    },
+    "v002": {
+      "algo": "xgboost",
+      "test": {
+        "rmse_log": 0.09945035251133952,
+        "mae_usd": 12626.606751196348,
+        "mape": 0.073948314699513,
+        "ppe10": 0.7436194895591647,
+        "ppe20": 0.9477958236658933,
+        "median_ratio": 0.9992925282606109,
+        "r2_log": 0.9306298084752502
+      }
+    }
+  },
+  "promotions": [
+    {
+      "ts": "2026-12-02T00:15:14+00:00",
+      "action": "promote",
+      "actor": "demo.mlops",
+      "candidate": "v001",
+      "benchmark": "v001",
+      "candidate_rmse": 0.09554011178650393,
+      "benchmark_rmse": 0.09554011178650393,
+      "performance_gate": true,
+      "governance_status": "in_development",
+      "governance_gate": true,
+      "from": null,
+      "promoted": true
+    },
+    {
+      "ts": "2026-12-02T00:15:14+00:00",
+      "action": "promote",
+      "actor": "demo.mlops",
+      "candidate": "v002",
+      "benchmark": "v001",
+      "candidate_rmse": 0.09945035251133952,
+      "benchmark_rmse": 0.09554011178650393,
+      "performance_gate": false,
+      "governance_status": "in_development",
+      "governance_gate": true,
+      "from": "v001",
+      "promoted": false
+    }
+  ],
+  "production": "v001",
+  "monitoring": {
+    "valuation_feature_psi_train_vs_2010": {
+      "Total_SF": {
+        "psi": 0.0337,
+        "status": "STABLE"
+      },
+      "Gr_Liv_Area": {
+        "psi": 0.021,
+        "status": "STABLE"
+      },
+      "Overall_Qual": {
+        "psi": 0.0055,
+        "status": "STABLE"
+      },
+      "Age": {
+        "psi": 0.0931,
+        "status": "STABLE"
+      },
+      "Lot_Area": {
+        "psi": 0.0246,
+        "status": "STABLE"
+      },
+      "Year_Built": {
+        "psi": 0.0206,
+        "status": "STABLE"
+      },
+      "Baths": {
+        "psi": 0.041,
+        "status": "STABLE"
+      },
+      "Garage_Cars": {
+        "psi": 0.0064,
+        "status": "STABLE"
+      }
+    },
+    "valuation_target_psi_train_vs_2010": {
+      "psi": 0.0359,
+      "status": "STABLE"
+    },
+    "cap_rate_model_input_psi_ust10y_2002_2016_vs_2023_on": {
+      "psi": 3.4572,
+      "status": "ACTION"
+    },
+    "thresholds": "PSI < 0.10 stable, 0.10-0.25 watch, > 0.25 action (project choice, a common rule of thumb)"
+  },
+  "note": "Promotions were forced past the governance gate for demonstration only; the inventory status is recorded in each decision."
+}

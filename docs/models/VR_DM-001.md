@@ -1,6 +1,6 @@
 # Independent Validation Report — DM-001 Corporate Distress-Proxy Model
 
-_Generated from `artifacts/validation/validation_results.json` on 2026-12-01. Validator: rita.risk (simulated independent function — see finding on independence)._
+_Generated from `artifacts/validation/validation_results.json` on 2026-12-02. Validator: rita.risk (simulated independent function — see finding on independence)._
 
 ## 1. Scope
 Initial validation covering conceptual soundness, data, outcomes analysis (back-testing), benchmarking, stability, sensitivity and use restrictions, following the components in SR 26-2 §V. The validator rebuilt the dataset and recomputed all metrics independently (`finintel/validation/validate.py`).
@@ -106,12 +106,12 @@ Initial validation covering conceptual soundness, data, outcomes analysis (back-
 
 | ID | Severity | Title | Owner | Due | Status |
 |---|---|---|---|---|---|
-| F-1 | High | Calibration level drift out of time | dev.quant | 2027-01-30 | open |
-| F-2 | Medium | Calibration shape rejected by Hosmer-Lemeshow on test | dev.quant | 2027-03-01 | open |
-| F-3 | Medium | Counter-intuitive directional response | dev.quant | 2027-03-01 | open |
-| F-4 | Medium | Proxy label and survivorship (censoring) bias | dev.quant | 2027-03-31 | open |
-| F-5 | Low | Explanation surrogate mismatch | dev.genai | 2027-03-31 | open |
-| F-6 | Medium | Validator independence is simulated | head.credit.research | 2027-05-30 | open |
+| F-1 | High | Calibration level drift out of time | dev.quant | 2027-01-31 | open |
+| F-2 | Medium | Calibration shape rejected by Hosmer-Lemeshow on test | dev.quant | 2027-03-02 | open |
+| F-3 | Medium | Counter-intuitive directional response | dev.quant | 2027-03-02 | open |
+| F-4 | Medium | Proxy label and survivorship (censoring) bias | dev.quant | 2027-04-01 | open |
+| F-5 | Low | Explanation surrogate mismatch | dev.genai | 2027-04-01 | open |
+| F-6 | Medium | Validator independence is simulated | head.credit.research | 2027-05-31 | open |
 
 **F-1 Calibration level drift out of time.** Mean predicted score is 1.94x the observed proxy-event rate on 2023-2024 (0.070 vs 0.036). Calibration was fitted on 2019-2020, a high-stress window. Scores must not be read as probabilities; ranking remains valid (OOT AUC above target).
 **F-2 Calibration shape rejected by Hosmer-Lemeshow on test.** HL statistic 31.7 (p=0.0001) on 2021-2022 despite a mean ratio near 1. With n>5,000 the test has high power; deciles should be reviewed for economic significance.

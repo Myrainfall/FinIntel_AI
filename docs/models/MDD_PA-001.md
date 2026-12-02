@@ -1,6 +1,6 @@
 # Model Development Document — PA-001 Bond Analytics and Scenario Engine
 
-_Generated 2026-12-01._
+_Generated 2026-12-02._
 
 ## Purpose
 Duration, convexity, DV01, limit utilisation inputs and hypothetical scenario P&L for the synthetic Harborview Credit Fund. Fixed-rate bullet bonds only.

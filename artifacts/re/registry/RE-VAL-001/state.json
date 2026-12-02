@@ -1,0 +1,33 @@
+{
+  "production": "v001",
+  "history": [
+    {
+      "ts": "2026-12-02T00:15:14+00:00",
+      "action": "promote",
+      "actor": "demo.mlops",
+      "candidate": "v001",
+      "benchmark": "v001",
+      "candidate_rmse": 0.09554011178650393,
+      "benchmark_rmse": 0.09554011178650393,
+      "performance_gate": true,
+      "governance_status": "in_development",
+      "governance_gate": true,
+      "from": null,
+      "promoted": true
+    },
+    {
+      "ts": "2026-12-02T00:15:14+00:00",
+      "action": "promote",
+      "actor": "demo.mlops",
+      "candidate": "v002",
+      "benchmark": "v001",
+      "candidate_rmse": 0.09945035251133952,
+      "benchmark_rmse": 0.09554011178650393,
+      "performance_gate": false,
+      "governance_status": "in_development",
+      "governance_gate": true,
+      "from": "v001",
+      "promoted": false
+    }
+  ]
+}
