@@ -1,0 +1,239 @@
+{
+  "V1_data_quality": {
+    "rows_raw": 2930,
+    "rows_after_filters": 2412,
+    "filters": "Sale_Condition == Normal and living area < 4,000 sq ft (De Cock's guidance)",
+    "duplicate_PID": 0,
+    "top_missing_share": {
+      "Misc_Feature": 0.96,
+      "Alley": 0.936,
+      "Fence": 0.792,
+      "Mas_Vnr_Type": 0.619,
+      "Lot_Frontage": 0.187,
+      "Garage_Finish": 0.049
+    },
+    "price_range_usd": [
+      35000,
+      625000
+    ],
+    "excluded_as_leakage_or_time": [
+      "Yr_Sold",
+      "Mo_Sold",
+      "Sale_Type",
+      "Sale_Condition",
+      "SalePrice"
+    ],
+    "derived_from_sale_year": [
+      "Age",
+      "Remod_Age"
+    ]
+  },
+  "V2_implementation": {
+    "max_abs_diff_log_price": 5.329070518200751e-15,
+    "pass": true
+  },
+  "V3_outcomes": {
+    "test": {
+      "rmse_log": 0.09554011178650401,
+      "mae_usd": 12420.791864963474,
+      "mape": 0.07343545800979223,
+      "ppe10": 0.7610208816705336,
+      "ppe20": 0.9559164733178654,
+      "median_ratio": 1.0021594090327175,
+      "r2_log": 0.9359776324976732
+    },
+    "by_half_year": {
+      "2009H1": {
+        "rmse_log": 0.08828981338022036,
+        "mae_usd": 12077.536291986724,
+        "mape": 0.06827251906362905,
+        "ppe10": 0.7956989247311828,
+        "ppe20": 0.956989247311828,
+        "median_ratio": 1.009624556695754,
+        "r2_log": 0.9511456208953649,
+        "n": 279
+      },
+      "2009H2": {
+        "rmse_log": 0.09813061812277246,
+        "mae_usd": 12271.0902231955,
+        "mape": 0.07430433427844856,
+        "ppe10": 0.7553191489361702,
+        "ppe20": 0.9645390070921985,
+        "median_ratio": 0.9961228483256654,
+        "r2_log": 0.9316014146796825,
+        "n": 282
+      },
+      "2010H1": {
+        "rmse_log": 0.09842471147868934,
+        "mae_usd": 12792.026888709277,
+        "mape": 0.0764324011516163,
+        "ppe10": 0.7337883959044369,
+        "ppe20": 0.9488054607508533,
+        "median_ratio": 0.9978285776542983,
+        "r2_log": 0.9221074573604879,
+        "n": 293
+      },
+      "2010H2": {
+        "rmse_log": 0.13203362428667578,
+        "mae_usd": 16072.33010015852,
+        "mape": 0.11310202271779161,
+        "ppe10": 0.75,
+        "ppe20": 0.875,
+        "median_ratio": 1.0452137583128005,
+        "r2_log": 0.9134095218838846,
+        "n": 8
+      }
+    }
+  },
+  "V4_benchmarking": {
+    "naive_neighbourhood_ppsf": {
+      "rmse_log": 0.17591804035347972,
+      "mae_usd": 22421.638868548307,
+      "mape": 0.13666202035668543,
+      "ppe10": 0.5069605568445475,
+      "ppe20": 0.7935034802784223,
+      "median_ratio": 0.9987096784610383,
+      "r2_log": 0.7829394011266257
+    },
+    "ridge": {
+      "rmse_log": 0.09554011178650401,
+      "mae_usd": 12420.791864963474,
+      "mape": 0.07343545800979223,
+      "ppe10": 0.7610208816705336,
+      "ppe20": 0.9559164733178654,
+      "median_ratio": 1.0021594090327175,
+      "r2_log": 0.9359776324976732
+    },
+    "xgboost": {
+      "rmse_log": 0.09945035251133952,
+      "mae_usd": 12626.606751196348,
+      "mape": 0.073948314699513,
+      "ppe10": 0.7436194895591647,
+      "ppe20": 0.9477958236658933,
+      "median_ratio": 0.9992925282606109,
+      "r2_log": 0.9306298084752502
+    },
+    "rmse_ridge_minus_xgboost": -0.0039102407248355064,
+    "bootstrap_95ci": [
+      -0.008076508709439444,
+      0.00022066801547672985
+    ],
+    "difference_significant": false
+  },
+  "V5_sensitivity": {
+    "+10% living area": 0.02550710358409536,
+    "+1 overall quality": 0.05370983359554726,
+    "+10 years age": -0.007112048312376662,
+    "expected_signs": {
+      "+10% living area": "+",
+      "+1 overall quality": "+",
+      "+10 years age": "-"
+    },
+    "signs_ok": true
+  },
+  "V6_stability": {
+    "bootstrap_coef": {
+      "Total_SF": {
+        "mean": 0.04429448497972549,
+        "sd": 0.002213197514619846,
+        "sign_stable": true
+      },
+      "Overall_Qual": {
+        "mean": 0.06773877678455394,
+        "sd": 0.004855273339070396,
+        "sign_stable": true
+      },
+      "Gr_Liv_Area": {
+        "mean": 0.05472649487575166,
+        "sd": 0.00288707684389113,
+        "sign_stable": true
+      },
+      "Age": {
+        "mean": -0.02026159378723483,
+        "sd": 0.00335251165571912,
+        "sign_stable": true
+      },
+      "Baths": {
+        "mean": 0.006292685544678028,
+        "sd": 0.002513328574341748,
+        "sign_stable": false
+      },
+      "Lot_Area": {
+        "mean": 0.022797192893365476,
+        "sd": 0.007746036378647876,
+        "sign_stable": true
+      }
+    },
+    "refit_2006_2007_only_test_rmse": 0.09627947294383832
+  },
+  "V7_extrapolation": {
+    "train_max_living_area": 3672,
+    "home_living_area": 1656,
+    "ridge_value_base_usd": 200070.01262076106,
+    "ridge_value_6000sqft_usd": 424937.9462753314,
+    "xgb_value_base_usd": 202711.03125,
+    "xgb_value_6000sqft_usd": 279622.25
+  },
+  "V8_explainability": {
+    "largest_standardised_numeric_coefficients": {
+      "Overall_Qual": 0.0678,
+      "Gr_Liv_Area": 0.0549,
+      "Total_SF": 0.0445,
+      "Overall_Cond": 0.0442,
+      "1st_Flr_SF": 0.0366,
+      "2nd_Flr_SF": 0.0329,
+      "Year_Built": 0.0209,
+      "Age": 0.0209,
+      "Lot_Area": 0.0205,
+      "BsmtFin_SF_1": 0.0193
+    },
+    "note": "Numeric features standardised on training rows, so coefficients are comparable: d log(price) per 1 sd."
+  },
+  "findings": [
+    {
+      "id": "RV-F1",
+      "severity": "Medium",
+      "title": "Champion choice not statistically distinguishable from the challenger",
+      "detail": "Ridge minus XGBoost test RMSE -0.0039, 95% bootstrap CI -0.0081 to 0.0002. The champion was also chosen after seeing the test period; confirm on a fresh hold-out."
+    },
+    {
+      "id": "RV-F2",
+      "severity": "Medium",
+      "title": "Regression to the mean across price levels",
+      "detail": "Cheapest-quintile homes are over-valued and dearest-quintile homes under-valued (valuation_results.json residuals); flag bottom- and top-quintile estimates for review."
+    },
+    {
+      "id": "RV-F3",
+      "severity": "Low",
+      "title": "Unbounded extrapolation outside the training range",
+      "detail": "A home scaled to 6,000 sq ft (training max 3672) is valued at $424,938 by ridge vs $279,622 by XGBoost (trees cap at the edge). Add input range checks."
+    },
+    {
+      "id": "RV-F6",
+      "severity": "Low",
+      "title": "Size effect spread across collinear area fields",
+      "detail": "+10% to living area (and Total_SF) moves value only +2.6% because 1st/2nd floor areas, which ridge also weights, are unchanged; sensitivity must shock the area fields consistently, and feature reduction (one size measure) would make coefficients interpretable. Bootstrap sign-unstable coefficients: Baths (Baths is built from four bath counts that are also features)."
+    },
+    {
+      "id": "RV-F4",
+      "severity": "Medium",
+      "title": "Validator independence is simulated",
+      "detail": "Same author as developer; separate code paths only."
+    },
+    {
+      "id": "RV-F5",
+      "severity": "Low",
+      "title": "Limited representativeness",
+      "detail": "One small market, 2006-2010; no market-time adjustment for sale date."
+    }
+  ],
+  "conclusion": {
+    "recommendation": "Approve with restrictions for research and first-pass screening (not appraisal, not fair value)",
+    "restrictions": [
+      "Ames-like single-family homes only",
+      "analyst review of every estimate",
+      "bottom-quintile homes flagged: systematic over-valuation",
+      "re-test before any use after 2010 data"
+    ]
+  }
+}

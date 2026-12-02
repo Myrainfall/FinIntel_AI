@@ -1,0 +1,642 @@
+{
+  "user": "pat.pm",
+  "label": "SYNTHETIC business data (fictional Harborview Credit Fund); issuer financials are public SEC XBRL data.",
+  "deteriorating_issuers": [
+    "LUMN",
+    "AMC",
+    "AAL",
+    "XRX"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "title": "Identify deteriorating issuers",
+      "result": {
+        "holdings_with_triggers": 8,
+        "ic_memo_required": [
+          "LUMN",
+          "AMC",
+          "AAL",
+          "XRX"
+        ],
+        "top": [
+          {
+            "ticker": "LUMN",
+            "issuer": "Lumen Technologies",
+            "weight": 0.014869321539546678,
+            "n_triggers": 4,
+            "triggers": [
+              "DM-001: already in distress-proxy state (negative equity or coverage failure)",
+              "Bond price 78.0 below 85",
+              "Internal rating CCC+ (CCC+ or below)",
+              "Research outlook downgraded Positive -> Negative - Watch (2026-04-15)"
+            ]
+          },
+          {
+            "ticker": "AMC",
+            "issuer": "AMC Entertainment",
+            "weight": 0.013820843738681206,
+            "n_triggers": 3,
+            "triggers": [
+              "DM-001: already in distress-proxy state (negative equity or coverage failure)",
+              "Bond price 72.5 below 85",
+              "Internal rating CCC (CCC+ or below)"
+            ]
+          },
+          {
+            "ticker": "AAL",
+            "issuer": "American Airlines Group",
+            "weight": 0.024655114347624407,
+            "n_triggers": 2,
+            "triggers": [
+              "DM-001: already in distress-proxy state (negative equity or coverage failure)",
+              "Research outlook downgraded Negative -> Negative - Watch (2026-04-15)"
+            ]
+          },
+          {
+            "ticker": "XRX",
+            "issuer": "Xerox Holdings Corp",
+            "weight": 0.02058829136244925,
+            "n_triggers": 2,
+            "triggers": [
+              "DM-001: top quintile (percentile 84)",
+              "Bond price 81.0 below 85"
+            ]
+          },
+          {
+            "ticker": "F",
+            "issuer": "Ford Motor Co",
+            "weight": 0.06752197037573633,
+            "n_triggers": 1,
+            "triggers": [
+              "Research outlook downgraded Stable -> Negative (2026-04-15)"
+            ]
+          },
+          {
+            "ticker": "BBWI",
+            "issuer": "Bath & Body Works",
+            "weight": 0.03224863539025615,
+            "n_triggers": 1,
+            "triggers": [
+              "DM-001: already in distress-proxy state (negative equity or coverage failure)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "title": "Investigate research evidence",
+      "result": {
+        "comparison": {
+          "fiscal_year": 2025,
+          "issuers": [
+            {
+              "ticker": "LUMN",
+              "issuer": "Lumen Technologies",
+              "sector": "Telecom & Media",
+              "fiscal_year": 2025,
+              "revenue_growth": -0.053860238022581663,
+              "liabilities_to_assets": 1.0325257701939317,
+              "liabilities_to_assets_change": 0.046378170480533054,
+              "debt_to_assets": null,
+              "debt_to_assets_change": null,
+              "interest_coverage": -0.632398753894081,
+              "interest_coverage_change": -0.9676757218241101,
+              "operating_margin": -0.06547331075632963,
+              "operating_margin_change": -0.1005663836888899,
+              "return_on_assets": -0.050637703104070814,
+              "return_on_assets_change": -0.04899571600113315,
+              "cfo_to_liabilities": 0.13361910939394794,
+              "cfo_to_liabilities_change": 0.0024432798952799817,
+              "current_ratio": 1.8015945330296128,
+              "current_ratio_change": 0.5941199521007863,
+              "cash_to_assets": 0.029206219789179432,
+              "cash_to_assets_change": -0.027188573618988705,
+              "dm001_percentile": NaN,
+              "weight": 0.014869321539546678
+            },
+            {
+              "ticker": "AMC",
+              "issuer": "AMC Entertainment",
+              "sector": "Leisure & Travel",
+              "fiscal_year": 2025,
+              "revenue_growth": 0.0456525489519537,
+              "liabilities_to_assets": 1.236324178702387,
+              "liabilities_to_assets_change": 0.022865554876985383,
+              "debt_to_assets": 0.5012098081768066,
+              "debt_to_assets_change": 0.014892742399298275,
+              "interest_coverage": -0.037867247007616976,
+              "interest_coverage_change": 0.14085711630092482,
+              "operating_margin": -0.0035884427395904226,
+              "operating_margin_change": 0.013512393972218427,
+              "return_on_assets": -0.07887450422809249,
+              "return_on_assets_change": -0.036122155031366204,
+              "cfo_to_liabilities": -0.012085628392147368,
+              "cfo_to_liabilities_change": -0.007009689143546248,
+              "current_ratio": 0.41217626812616376,
+              "current_ratio_change": -0.13069397488163087,
+              "cash_to_assets": 0.05344358801666293,
+              "cash_to_assets_change": -0.02322206824280964,
+              "dm001_percentile": NaN,
+              "weight": 0.013820843738681206
+            },
+            {
+              "ticker": "AAL",
+              "issuer": "American Airlines Group",
+              "sector": "Airlines",
+              "fiscal_year": 2025,
+              "revenue_growth": 0.007784398000405757,
+              "liabilities_to_assets": 1.0603328261080713,
+              "liabilities_to_assets_change": -0.004037631784876483,
+              "debt_to_assets": 0.39885712435652537,
+              "debt_to_assets_change": 0.0004141869789295871,
+              "interest_coverage": null,
+              "interest_coverage_change": null,
+              "operating_margin": 0.026851902696172644,
+              "operating_margin_change": -0.021367093448521238,
+              "return_on_assets": 0.001796872470618707,
+              "return_on_assets_change": -0.01189621462453692,
+              "cfo_to_liabilities": 0.047312254774736266,
+              "cfo_to_liabilities_change": -0.013256480018451082,
+              "current_ratio": 0.4983259839947738,
+              "current_ratio_change": -0.04310229342856431,
+              "cash_to_assets": null,
+              "cash_to_assets_change": null,
+              "dm001_percentile": NaN,
+              "weight": 0.024655114347624407
+            },
+            {
+              "ticker": "XRX",
+              "issuer": "Xerox Holdings Corp",
+              "sector": "Technology",
+              "fiscal_year": 2025,
+              "revenue_growth": 0.1287574344960618,
+              "liabilities_to_assets": 0.9314873256642574,
+              "liabilities_to_assets_change": 0.08737495268159157,
+              "debt_to_assets": 0.40883640435712104,
+              "debt_to_assets_change": 0.07243473071695367,
+              "interest_coverage": null,
+              "interest_coverage_change": null,
+              "operating_margin": null,
+              "operating_margin_change": null,
+              "return_on_assets": -0.10475414842716074,
+              "return_on_assets_change": 0.053165755936258274,
+              "cfo_to_liabilities": 0.02448087431693989,
+              "cfo_to_liabilities_change": -0.04788847846595205,
+              "current_ratio": 1.1073867163252638,
+              "current_ratio_change": -0.01327002288817658,
+              "cash_to_assets": 0.052122569479792324,
+              "cash_to_assets_change": -0.016735768834612932,
+              "dm001_percentile": 83.66477272727273,
+              "weight": 0.02058829136244925
+            }
+          ],
+          "ranks_1_is_strongest": {
+            "liabilities_to_assets": {
+              "LUMN": 2.0,
+              "AMC": 4.0,
+              "AAL": 3.0,
+              "XRX": 1.0
+            },
+            "debt_to_assets": {
+              "LUMN": NaN,
+              "AMC": 3.0,
+              "AAL": 1.0,
+              "XRX": 2.0
+            },
+            "interest_coverage": {
+              "LUMN": 2.0,
+              "AMC": 1.0,
+              "AAL": NaN,
+              "XRX": NaN
+            },
+            "operating_margin": {
+              "LUMN": 3.0,
+              "AMC": 2.0,
+              "AAL": 1.0,
+              "XRX": NaN
+            },
+            "return_on_assets": {
+              "LUMN": 2.0,
+              "AMC": 3.0,
+              "AAL": 1.0,
+              "XRX": 4.0
+            },
+            "cfo_to_liabilities": {
+              "LUMN": 1.0,
+              "AMC": 4.0,
+              "AAL": 2.0,
+              "XRX": 3.0
+            },
+            "current_ratio": {
+              "LUMN": 1.0,
+              "AMC": 4.0,
+              "AAL": 3.0,
+              "XRX": 2.0
+            },
+            "cash_to_assets": {
+              "LUMN": 3.0,
+              "AMC": 1.0,
+              "AAL": NaN,
+              "XRX": 2.0
+            }
+          },
+          "source": "SEC XBRL company facts (public), fundamentals_panel.csv; ratios computed in finintel.am.research"
+        },
+        "outlook_history": {
+          "LUMN": [
+            {
+              "note_date": "2023-04-15",
+              "outlook": "Stable",
+              "recommendation": "Market weight",
+              "drivers": "leverage (liabilities/assets) fell from 79.7% to 77.3%; return on assets declined from 3.5% to -3.4%",
+              "based_on_fiscal_year": 2022
+            },
+            {
+              "note_date": "2024-04-15",
+              "outlook": "Negative",
+              "recommendation": "Underweight",
+              "drivers": "leverage (liabilities/assets) rose from 77.3% to 98.8%; return on assets declined from -3.4% to -30.3%",
+              "based_on_fiscal_year": 2023
+            },
+            {
+              "note_date": "2025-04-15",
+              "outlook": "Positive",
+              "recommendation": "Overweight",
+              "drivers": "return on assets improved from -30.3% to -0.2%",
+              "based_on_fiscal_year": 2024
+            },
+            {
+              "note_date": "2026-04-15",
+              "outlook": "Negative - Watch",
+              "recommendation": "Underweight; enhanced monitoring",
+              "drivers": "leverage (liabilities/assets) rose from 98.6% to 103.3%; return on assets declined from -0.2% to -5.1%; book equity is negative ($-1.12bn)",
+              "based_on_fiscal_year": 2025
+            }
+          ],
+          "AMC": [
+            {
+              "note_date": "2023-04-15",
+              "outlook": "Negative - Watch",
+              "recommendation": "Underweight; enhanced monitoring",
+              "drivers": "leverage (liabilities/assets) rose from 116.5% to 128.7%; return on assets improved from -11.7% to -10.7%; book equity is negative ($-2.62bn); operating cash flow was negative ($-0.63bn)",
+              "based_on_fiscal_year": 2022
+            },
+            {
+              "note_date": "2024-04-15",
+              "outlook": "Negative",
+              "recommendation": "Underweight",
+              "drivers": "leverage (liabilities/assets) fell from 128.7% to 120.5%; return on assets improved from -10.7% to -4.4%; book equity is negative ($-1.85bn); operating cash flow was negative ($-0.22bn)",
+              "based_on_fiscal_year": 2023
+            },
+            {
+              "note_date": "2025-04-15",
+              "outlook": "Negative - Watch",
+              "recommendation": "Underweight; enhanced monitoring",
+              "drivers": "book equity is negative ($-1.76bn); operating cash flow was negative ($-0.05bn)",
+              "based_on_fiscal_year": 2024
+            },
+            {
+              "note_date": "2026-04-15",
+              "outlook": "Negative - Watch",
+              "recommendation": "Underweight; enhanced monitoring",
+              "drivers": "leverage (liabilities/assets) rose from 121.3% to 123.6%; return on assets declined from -4.3% to -7.9%; book equity is negative ($-1.89bn); operating cash flow was negative ($-0.12bn)",
+              "based_on_fiscal_year": 2025
+            }
+          ],
+          "AAL": [
+            {
+              "note_date": "2023-04-15",
+              "outlook": "Stable",
+              "recommendation": "Market weight",
+              "drivers": "leverage (liabilities/assets) fell from 111.0% to 109.0%; return on assets improved from -3.0% to 0.2%; book equity is negative ($-5.80bn)",
+              "based_on_fiscal_year": 2022
+            },
+            {
+              "note_date": "2024-04-15",
+              "outlook": "Negative",
+              "recommendation": "Underweight",
+              "drivers": "return on assets improved from 0.2% to 1.3%; book equity is negative ($-5.20bn)",
+              "based_on_fiscal_year": 2023
+            },
+            {
+              "note_date": "2025-04-15",
+              "outlook": "Negative",
+              "recommendation": "Underweight",
+              "drivers": "book equity is negative ($-3.98bn)",
+              "based_on_fiscal_year": 2024
+            },
+            {
+              "note_date": "2026-04-15",
+              "outlook": "Negative - Watch",
+              "recommendation": "Underweight; enhanced monitoring",
+              "drivers": "return on assets declined from 1.4% to 0.2%; book equity is negative ($-3.73bn)",
+              "based_on_fiscal_year": 2025
+            }
+          ],
+          "XRX": [
+            {
+              "note_date": "2023-04-15",
+              "outlook": "Negative",
+              "recommendation": "Underweight",
+              "drivers": "leverage (liabilities/assets) rose from 64.7% to 69.0%",
+              "based_on_fiscal_year": 2022
+            },
+            {
+              "note_date": "2024-04-15",
+              "outlook": "Stable",
+              "recommendation": "Market weight",
+              "drivers": "leverage (liabilities/assets) rose from 69.0% to 72.3%; return on assets improved from -2.8% to 0.0%",
+              "based_on_fiscal_year": 2023
+            },
+            {
+              "note_date": "2025-04-15",
+              "outlook": "Negative",
+              "recommendation": "Underweight",
+              "drivers": "leverage (liabilities/assets) rose from 72.3% to 84.4%; return on assets declined from 0.0% to -15.8%",
+              "based_on_fiscal_year": 2024
+            },
+            {
+              "note_date": "2026-04-15",
+              "outlook": "Stable",
+              "recommendation": "Market weight",
+              "drivers": "leverage (liabilities/assets) rose from 84.4% to 93.1%; return on assets improved from -15.8% to -10.5%",
+              "based_on_fiscal_year": 2025
+            }
+          ]
+        },
+        "example_question": "What do the filings and research say about liquidity and refinancing for LUMN?",
+        "example_answer": "Evidence from authorised documents:\n- Liquidity and refinancing Cash of $1.00bn compares with current liabilities of $4.39bn (current ratio 1.80x). [1]\n- Key risks Secular decline in legacy wireline revenue; Refinancing of a large debt stack; Capital intensity of fibre build-out. 6. [1]",
+        "abstained": false,
+        "citations": [
+          {
+            "n": 1,
+            "title": "Harborview Credit Deep Dive - Lumen Technologies (LUMN)",
+            "locator": "p.3",
+            "effective_date": "2026-06-30"
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "title": "Quantify portfolio impact",
+      "result": {
+        "restrictions": [
+          {
+            "rule": "issuer_weight",
+            "subject": "F",
+            "value": 0.0675,
+            "limit": 0.075,
+            "warning_level": 0.065,
+            "status": "WARNING",
+            "source": "limits.csv"
+          },
+          {
+            "rule": "sector_weight",
+            "subject": "Telecom & Media",
+            "value": 0.1885,
+            "limit": 0.2,
+            "warning_level": 0.18,
+            "status": "WARNING",
+            "source": "limits.csv"
+          },
+          {
+            "rule": "high_yield_weight",
+            "subject": "portfolio",
+            "value": 0.3859,
+            "limit": 0.4,
+            "warning_level": 0.36,
+            "status": "WARNING",
+            "source": "limits.csv"
+          },
+          {
+            "rule": "distress_flag_weight",
+            "subject": "AAL,AMC,BBWI,LUMN",
+            "value": 0.0856,
+            "limit": 0.1,
+            "warning_level": 0.08,
+            "status": "WARNING",
+            "source": "limits.csv"
+          },
+          {
+            "rule": "average_rating",
+            "subject": "portfolio",
+            "value": 10.3119,
+            "limit": 10,
+            "warning_level": 9.5,
+            "status": "BREACH",
+            "source": "IPS-001 \u00a74",
+            "value_rating": "BBB-/BB+",
+            "limit_rating": "BBB-"
+          },
+          {
+            "rule": "enhanced_monitoring_holdings",
+            "subject": "AMC,LUMN",
+            "value": 0.028690165278227882,
+            "limit": null,
+            "warning_level": null,
+            "status": "INFO",
+            "source": "IPS-001 \u00a76 / IC memo 2026-02-11"
+          }
+        ],
+        "migration_2_notches": {
+          "tickers": [
+            "LUMN",
+            "AMC",
+            "AAL",
+            "XRX"
+          ],
+          "notches": 2,
+          "positions": [
+            {
+              "ticker": "XRX",
+              "from": "B+",
+              "to": "B-",
+              "spread_change_bp": 140,
+              "price_change_pct": -0.0203,
+              "pnl_musd": -0.0657
+            },
+            {
+              "ticker": "LUMN",
+              "from": "CCC+",
+              "to": "CCC-",
+              "spread_change_bp": 400,
+              "price_change_pct": -0.113,
+              "pnl_musd": -0.2644
+            },
+            {
+              "ticker": "AMC",
+              "from": "CCC",
+              "to": "CCC-",
+              "spread_change_bp": 200,
+              "price_change_pct": -0.0344,
+              "pnl_musd": -0.0749
+            },
+            {
+              "ticker": "AAL",
+              "from": "B",
+              "to": "CCC+",
+              "spread_change_bp": 280,
+              "price_change_pct": -0.0584,
+              "pnl_musd": -0.2268
+            }
+          ],
+          "pnl_musd": -0.6318,
+          "pnl_pct_nav": -0.004014716815677603,
+          "passive_breaches_after": {
+            "ccc_weight": "BREACH"
+          },
+          "assumption": "ILLUSTRATIVE rating-to-spread table; full repricing; ratings are internal and illustrative."
+        },
+        "default": {
+          "tickers": [
+            "LUMN",
+            "AMC",
+            "AAL",
+            "XRX"
+          ],
+          "recovery_rate": 0.4,
+          "positions": [
+            {
+              "ticker": "XRX",
+              "market_value_musd": 3.24,
+              "loss_musd": 1.64
+            },
+            {
+              "ticker": "LUMN",
+              "market_value_musd": 2.34,
+              "loss_musd": 1.14
+            },
+            {
+              "ticker": "AMC",
+              "market_value_musd": 2.175,
+              "loss_musd": 0.975
+            },
+            {
+              "ticker": "AAL",
+              "market_value_musd": 3.88,
+              "loss_musd": 2.28
+            }
+          ],
+          "loss_musd": 6.034999999999999,
+          "loss_pct_nav": 0.03834886986801889,
+          "assumption": "Jump-to-default at the stated recovery rate (IPS-003 default 40%); no correlation model."
+        },
+        "weight_under_review": 0.07393357098830154
+      }
+    },
+    {
+      "step": 4,
+      "title": "Generate the report",
+      "result": {
+        "audit": {
+          "statements": 27,
+          "cited": 10,
+          "calculated": 17,
+          "unsupported_removed": 1,
+          "support_rate": 1.0
+        },
+        "seconds": 4.33,
+        "citations": 10
+      }
+    },
+    {
+      "step": 5,
+      "title": "Review the underlying models' validation status",
+      "result": [
+        {
+          "model_id": "DM-001",
+          "name": "Corporate distress-proxy model (XGBoost, v2)",
+          "version": "2.0.0",
+          "status": "in_use",
+          "tier": 1,
+          "last_validated": "2026-12-01",
+          "open_findings": {
+            "Low": 1,
+            "Medium": 6
+          },
+          "use_restrictions": "Research triage and ranking only; scores are not probabilities of default and must not be used for sizing, pricing, capital, provisioning or automated decisions; Non-financial corporates with a classified balance sheet only; issuers already in the distress-proxy state are routed to analyst review; Display scores as percentiles with the 'not a PD' caveat; no absolute-probability thresholds in policy; Quarterly monitoring of score PSI and annual back-test; recalibration review before 2027-06-30",
+          "used_for": "Distress triage flags and IPS-002 triggers (ranking only, not PDs)",
+          "pending_changes": 0,
+          "reliance": "OK within restrictions",
+          "concerns": [
+            "open findings {'Low': 1, 'Medium': 6}"
+          ]
+        },
+        {
+          "model_id": "PA-001",
+          "name": "Bond analytics and scenario engine",
+          "version": "1.0.0",
+          "status": "under_review",
+          "tier": 2,
+          "last_validated": "2026-12-01",
+          "open_findings": {},
+          "use_restrictions": "Fixed-rate bullet bonds only; scenario P&L by full repricing",
+          "used_for": "Bond pricing, weights and full-repricing stress",
+          "pending_changes": 1,
+          "reliance": "RELY WITH CAUTION - disclose in memo",
+          "concerns": [
+            "status 'under_review' is not an approved production status",
+            "1 change(s) pending revalidation: Adds rating-migration stress (illustrative spread table), jump-to-default, reverse stress "
+          ]
+        },
+        {
+          "model_id": "TL-001",
+          "name": "Investment limit monitoring rules",
+          "version": "1.0.0",
+          "status": "in_use",
+          "tier": 3,
+          "last_validated": null,
+          "open_findings": {},
+          "use_restrictions": null,
+          "used_for": "Limit thresholds (limits.csv)",
+          "pending_changes": 0,
+          "reliance": "OK within restrictions",
+          "concerns": []
+        },
+        {
+          "model_id": "TL-002",
+          "name": "Pre-trade compliance rules engine",
+          "version": "1.0.0",
+          "status": "in_development",
+          "tier": 3,
+          "last_validated": null,
+          "open_findings": {},
+          "use_restrictions": null,
+          "used_for": "Restriction status and pre-trade logic",
+          "pending_changes": 0,
+          "reliance": "RELY WITH CAUTION - disclose in memo",
+          "concerns": [
+            "status 'in_development' is not an approved production status"
+          ]
+        },
+        {
+          "model_id": "GA-001",
+          "name": "Investment Research Copilot (RAG)",
+          "version": "1.2.0",
+          "status": "pending_validation",
+          "tier": 1,
+          "last_validated": null,
+          "open_findings": {},
+          "use_restrictions": null,
+          "used_for": "Cited evidence in the memorandum",
+          "pending_changes": 2,
+          "reliance": "RELY WITH CAUTION - disclose in memo",
+          "concerns": [
+            "status 'pending_validation' is not an approved production status",
+            "2 change(s) pending revalidation: New use: policy and procedure assistant restricted to doc_type policy/procedure; same retr; New use: evidence sections of IC distress memoranda (IPS-002 \u00a73); fragments below an 8-wor"
+          ]
+        }
+      ]
+    }
+  ],
+  "models_needing_caution": [
+    "PA-001",
+    "TL-002",
+    "GA-001"
+  ],
+  "seconds": 16.51,
+  "human_decision_required": "The PM records hold / reduce / exit with rationale; the system does not decide (IPS-002 \u00a74)."
+}

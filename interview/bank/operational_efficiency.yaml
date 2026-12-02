@@ -1,0 +1,262 @@
+topic: operational_efficiency
+title: Operations automation and efficiency measurement
+questions:
+  - id: operational_efficiency-01
+    level: 1
+    kind: reasoning
+    question: "What operational workflows does FinIntel automate for the fictional Harborview Credit Fund?"
+    answer: |
+      Six workflows in `finintel/am/operations.py`, all on synthetic business data: (1) a policy and
+      procedure assistant, the same RAG engine restricted to IPS and OP documents, answering with quoted,
+      cited sections; (2) document classification and routing, TF-IDF plus logistic regression evaluated
+      leave-one-document-out; (3) structured extraction of numeric limits from IPS-001 and reconciliation
+      against the limit system's configuration; (4) one prioritised exception register combining settlement
+      exceptions, limit breaches and warnings, policy-to-system gaps and distress reviews, each with an
+      owner, due date and governing rule; (5) an automated monthly portfolio risk report in which every
+      figure is produced by code; and (6) a weekly workflow summary that is a deterministic count over the
+      operations activity log.
+
+      The design principle is that a language model is used only where language is the product (finding
+      and quoting policy text). Counting, comparing and reconciling are done by code, and every output has
+      a named human reviewer before it is used.
+    rubric:
+      - point: "Policy/procedure assistant with citations"
+        keywords: ["policy", "procedure", "assistant", "cited", "citation"]
+      - point: "Document classification / routing"
+        keywords: ["classif", "routing", "route"]
+      - point: "Limit extraction and policy-to-system reconciliation"
+        keywords: ["reconcil", "extraction", "extract", "limit system"]
+      - point: "Exception register and/or automated report and workflow summary"
+        keywords: ["exception register", "report", "summary", "digest"]
+      - point: "Deterministic code for numbers; human reviewer retained"
+        keywords: ["deterministic", "review", "code", "human"]
+    follow_up: "Which of the six would you trust least in a real firm, and why?"
+    evidence: ["finintel/am/operations.py", "docs/ASSET_MANAGEMENT.md"]
+
+  - id: operational_efficiency-02
+    level: 2
+    kind: reasoning
+    question: "Walk me through the settlement-exception before/after result. What exactly was measured and what was assumed?"
+    answer: |
+      The population is a synthetic file of 2,000 trades with 122 seeded exceptions. The 'before' process
+      is a hypothetical manual review of a 10% random sample (200 trades); simulated many times, it finds on
+      average about 10% of the exceptions (recall 0.103, 5th to 95th percentile roughly 0.06 to 0.15). The
+      'after' process applies the OP-001 v2 rules to every trade: recall 1.0 and precision 1.0, 122 items
+      flagged in about 0.02 seconds. It also raises 49 same-day PM escalations for exceptions above $2m and
+      sends 15 counterparties with repeated failures to Risk.
+
+      What is assumed: 3 analyst minutes per trade check. That gives 600 minutes before and 366 minutes
+      after (122 items worked), a 39% fall. So the measured result is coverage; the time figure is an
+      assumption. And recall of 1.0 is unsurprising because the exceptions were seeded by the same kinds of
+      rule the engine checks; on real data new failure types would be missed until a rule exists.
+    rubric:
+      - point: "Population and seeded exceptions (2,000 trades, 122)"
+        keywords: ["2,000", "2000", "122", "seeded"]
+      - point: "Before: 10% sample with ~0.10 recall"
+        keywords: ["10% sample", "sample", "0.10", "0.103"]
+      - point: "After: full population rules, recall 1.0"
+        keywords: ["100%", "full population", "every trade", "recall 1.0", "1.0"]
+      - point: "Time figure rests on an assumed 3 minutes per check (600 vs 366, 39%)"
+        keywords: ["3 analyst minutes", "assum", "600", "366", "39%"]
+      - point: "Caveat: seeded data make recall easy; new failure types missed"
+        keywords: ["seeded", "new failure", "circular", "same rules", "synthetic"]
+    follow_up: "How would you measure recall of the rule engine on real data where nobody has labelled the exceptions?"
+    evidence: ["artifacts/ops/before_after.json", "docs/ASSET_MANAGEMENT_BUSINESS_CASE.md", "finintel/ops/workflows.py"]
+
+  - id: operational_efficiency-03
+    level: 2
+    kind: math
+    question: "Show how the business case computes hours released for one workflow, using the monthly risk report as the example."
+    answer: |
+      The formula is saved minutes per unit = manual minutes - (review minutes + measured runtime), and
+      hours per month = saved minutes x units per month / 60. For the monthly risk report (O5) the
+      assumptions in `config/am_workflows.yaml` are 480 manual minutes and 60 review minutes; the measured
+      runtime is 0.261 seconds, which is negligible. That gives 420 minutes per report and, at one report a
+      month, 7.0 hours.
+
+      Two things to stress. First, only the runtime and the accuracy metric are measured; the minutes and
+      volumes are hypothetical assumptions for a generic credit team, written for this demo and not from any
+      firm or time-and-motion study. Second, the review minutes are where the honesty lives: they are kept
+      deliberately because Risk must check and sign the report. Summed over the 16 workflows the business
+      case shows about 142 hours a month (research 60.2, portfolio 43.3, operations 38.4), which is capacity
+      released, not headcount saved.
+    rubric:
+      - point: "States the formula manual - (review + runtime)"
+        keywords: ["manual minutes -", "minus", "review minutes", "manual - (review"]
+      - point: "Worked numbers: 480, 60, 420 minutes, 7.0 hours"
+        keywords: ["480", "420", "7.0", "60 review"]
+      - point: "Runtime measured, minutes assumed/hypothetical"
+        keywords: ["measured", "hypothetical", "assum"]
+      - point: "Total ~142 hours as capacity, not headcount"
+        keywords: ["142", "capacity", "not headcount"]
+    follow_up: "Which single workflow contributes most hours, and how sensitive is the total to its review-time assumption?"
+    evidence: ["docs/ASSET_MANAGEMENT_BUSINESS_CASE.md", "config/am_workflows.yaml", "finintel/am/business_case.py"]
+
+  - id: operational_efficiency-04
+    level: 3
+    kind: reasoning
+    question: "How does the policy-to-system limit reconciliation work, what did it find, and where can it fail silently?"
+    answer: |
+      `extract_policy_limits` runs a set of regular expressions over the latest version of IPS-001 and
+      records each numeric rule with its section and quoted sentence; against hand labels it gets 7 of 7
+      fields right. `policy_reconciliation` then compares each extracted rule with `limits.csv`, the limit
+      system's configuration (TL-001), and labels it MATCH, MISMATCH, NOT_MONITORED, or NO_POLICY_BASIS for a
+      system limit that the policy never states.
+
+      On the synthetic data it found three control gaps: the average-rating floor is not monitored at all
+      (and is currently breached); the policy says warnings fire at 90% of a limit but system warning levels
+      range from 80% to 93%; and limit L6 on distress-flagged weight has no basis in IPS-001. Each becomes a
+      Medium register item for Risk and Compliance due in 10 business days.
+
+      The silent failure is a false negative: if the policy is reworded, a regex does not match, the rule is
+      simply absent from the extraction, and nothing reports it as missing. Mitigations: count expected
+      rules per section, flag numeric sentences that matched no pattern, and require Compliance to confirm
+      the extracted list against the signed policy.
+    rubric:
+      - point: "Regex extraction with section and quote; 7/7 fields"
+        keywords: ["regex", "regular expression", "7/7", "7 of 7", "pattern"]
+      - point: "Compares with limits.csv / TL-001 using status categories"
+        keywords: ["limits.csv", "tl-001", "not_monitored", "mismatch", "no_policy_basis"]
+      - point: "Names findings: average rating unmonitored, warning 90% vs 80-93%, L6 no policy basis"
+        keywords: ["average rating", "90%", "80", "l6", "no basis"]
+      - point: "Identifies silent false negative on reworded rules"
+        keywords: ["false negative", "reworded", "silent", "no match", "absent"]
+      - point: "Mitigation: coverage checks and human confirmation"
+        keywords: ["unmatched", "compliance confirm", "count", "human", "signed policy"]
+    follow_up: "Would you replace the regexes with an LLM extractor? What evidence would you need first?"
+    evidence: ["finintel/am/operations.py", "docs/ASSET_MANAGEMENT.md", "docs/ASSET_MANAGEMENT_BUSINESS_CASE.md"]
+
+  - id: operational_efficiency-05
+    level: 3
+    kind: reasoning
+    question: "The document classifier scores 94.8% accuracy. Is that good, and what do its errors tell you?"
+    answer: |
+      Context first: 115 documents, mostly synthetic and templated, evaluated leave-one-document-out with
+      the banner and title stripped so the model cannot read the label from boilerplate. The majority-class
+      baseline is 39%. TF-IDF plus balanced logistic regression reaches 94.8% accuracy and macro-F1 0.86; a
+      bge-small embedding centroid reaches 89.6% and macro-F1 0.75 but needs no training. So it beats the
+      baseline clearly, and macro-F1 is the more honest number because classes are imbalanced (45 research
+      reports, 3 policies).
+
+      The centroid's error list is instructive: most errors are in the catch-all 'other' class, for example
+      a wall-crossing note predicted as a credit update and a client email as an SEC filing, and two
+      procedures predicted as policies. Those are exactly the sensitive or rare documents where a mistake
+      matters. Templated synthetic text overstates real accuracy. That is why classification only routes:
+      access is set by the document's owner-assigned allowed roles and enforced before retrieval, and
+      low-confidence items go to a person. The earlier chunk-level classifier (OPS-001) reached macro-F1 0.28
+      and was not approved.
+    rubric:
+      - point: "Compares with the 39% majority baseline"
+        keywords: ["39%", "baseline", "majority"]
+      - point: "Prefers macro-F1 because of class imbalance"
+        keywords: ["macro-f1", "macro f1", "imbalance", "0.86"]
+      - point: "Mentions leave-one-document-out / boilerplate stripped"
+        keywords: ["leave-one-document-out", "boilerplate", "banner", "leakage"]
+      - point: "Errors concentrate in rare or sensitive classes"
+        keywords: ["other", "wall-crossing", "rare", "sensitive", "procedure"]
+      - point: "Classification never grants access; routes only"
+        keywords: ["never grants access", "access", "route", "allowed roles", "acl"]
+    follow_up: "A wall-crossing document is misrouted to the research folder. What controls stop it from leaking, and what would you change in the classifier?"
+    evidence: ["artifacts/am/doc_classification.json", "finintel/am/operations.py", "docs/ASSET_MANAGEMENT.md", "docs/PROJECT_STATUS.md"]
+
+  - id: operational_efficiency-06
+    level: 2
+    kind: design
+    question: "How is the exception register prioritised, and why put settlement, limit, policy and research items in one list?"
+    answer: |
+      Each item carries a type, count, severity, owner, due date and governing rule, and the list is sorted
+      by severity (High, Medium, Low) and then due date. Settlement exceptions are High when any needs
+      same-day PM escalation, owned by the Head of Operations and due next business day under OP-001 v2.
+      Limit breaches are High, owned by the PM, due in two business days because OP-002 requires a cure plan
+      in that time. Limit warnings are Low for Risk. Policy-to-system gaps are Medium for Risk and Compliance
+      with 10 business days, and distress reviews that need an IC memorandum under IPS-002 are High for the
+      Head of Credit Research.
+
+      One list matters because the failures interact and because accountability is otherwise lost between
+      teams. The average-rating breach, for example, is simultaneously a limit breach, a policy-system gap
+      and a cause of blocked trades. A single register with a named owner and due date per item is what an
+      operations head or auditor can actually track; the dates come from the procedures, not from the
+      software. On the synthetic data it contains 122 settlement exceptions, the rating breach, three gaps,
+      four distress reviews and four limit warnings.
+    rubric:
+      - point: "Fields: severity, owner, due date, rule"
+        keywords: ["owner", "due date", "severity", "rule"]
+      - point: "Sort by severity then due date"
+        keywords: ["sort", "severity then", "prioritis", "priority"]
+      - point: "Due dates derive from procedures (OP-001, OP-002, IPS-002)"
+        keywords: ["op-002", "op-001", "ips-002", "two business days", "2 business days", "cure plan"]
+      - point: "Single register preserves accountability across teams / interacting issues"
+        keywords: ["accountab", "single", "one list", "across teams", "interact"]
+    follow_up: "How would you measure whether the register is actually reducing time-to-resolution?"
+    evidence: ["finintel/am/operations.py", "docs/ASSET_MANAGEMENT.md"]
+
+  - id: operational_efficiency-07
+    level: 4
+    kind: challenge
+    question: "The COO reads '142 hours a month' and asks you to commit to it in next year's budget. What do you say?"
+    answer: |
+      I would not commit to it, and I would explain why with the model itself. The 142 hours come from a
+      transparent formula, but the inputs that drive it are hypothetical: manual minutes, review minutes and
+      volumes in `config/am_workflows.yaml`. The largest single contributor is research Q&A: 32.0 hours from
+      an assumed 120 questions a month saving 16 minutes each. That saving depends on analysts needing only
+      4 review minutes; if they do not trust the answers (held-out correctness is 0.80) and re-read sources
+      in full, review time approaches the 20 manual minutes and the saving disappears.
+
+      Second, hours released are capacity, not cost, unless work is redeployed or a hire is avoided. Third,
+      some value is not time at all: settlement coverage rising from about 10% to 100% and control gaps
+      found by reconciliation are risk reduction.
+
+      What I would offer instead is a measured pilot: log baseline and assisted time per task for two
+      weeks, measure second-review error rates and override rates, declare the decision rule in advance, and
+      then budget a range. I would also say plainly that the numbers come from a personal project on
+      synthetic data.
+    rubric:
+      - point: "Refuses to commit; inputs are hypothetical assumptions"
+        keywords: ["hypothetical", "assum", "not commit", "would not"]
+      - point: "Identifies the biggest driver (R2 Q&A, 32 hours) and its sensitivity to review time"
+        keywords: ["32", "q&a", "review time", "sensitiv", "trust"]
+      - point: "Capacity is not cost/headcount"
+        keywords: ["capacity", "headcount", "redeploy", "not cost"]
+      - point: "Non-time value: coverage / control gaps"
+        keywords: ["coverage", "risk reduction", "control gap", "recall"]
+      - point: "Proposes a measured pilot with pre-declared decision rule"
+        keywords: ["pilot", "baseline", "measure", "decision rule", "pre-declared"]
+    follow_up: "Design the two-week baseline study: what would you log, and how would you stop people working faster just because they are observed?"
+    evidence: ["docs/ASSET_MANAGEMENT_BUSINESS_CASE.md", "config/am_workflows.yaml", "artifacts/ops/before_after.json", "docs/ASSET_MANAGEMENT.md"]
+
+  - id: operational_efficiency-08
+    level: 4
+    kind: design
+    question: "How would you take the operations automation from a synthetic activity log and settlement file to real OMS and custodian feeds?"
+    answer: |
+      Today the inputs are synthetic files: a 2,000-trade settlement file and a 60-event activity log, read
+      in batch. The asset-management documentation lists 'no real OMS/custodian feeds' as a limitation. A real
+      version needs four things.
+
+      Data contracts and reconciliation: a schema for each feed, validation on arrival (completeness, types,
+      duplicate trade ids), and a control total against the OMS so a missing file is itself an exception;
+      content hashes per load, as the project already does for datasets.
+
+      Idempotent, scheduled processing: rules run per settlement date, re-runnable without duplicating
+      register items, with the as-of date recorded on each run.
+
+      Rule governance: the OP-001 v2 rules live under change control and are regression-tested on labelled
+      historical breaks; because the main risk is a new failure type with no rule, I would track
+      exceptions found by people that the engine missed and review the rules whenever OP-001 changes.
+
+      Observability: the weekly summary is only as complete as the log ('events not logged are invisible'),
+      so I would add completeness checks on the audit trail and alert when a feed or job does not arrive.
+      Everything stays deterministic; no model decides whether a trade has failed.
+    rubric:
+      - point: "Acknowledges current inputs are synthetic; no real feeds"
+        keywords: ["synthetic", "no real", "2,000", "60-event", "batch"]
+      - point: "Data contracts, validation and control totals"
+        keywords: ["schema", "contract", "control total", "validation", "completeness"]
+      - point: "Idempotent scheduled runs with as-of dates"
+        keywords: ["idempot", "schedul", "re-run", "as-of"]
+      - point: "Rule change control and tracking missed new failure types"
+        keywords: ["change control", "new failure", "regression", "op-001", "missed"]
+      - point: "Monitoring of job/feed completeness"
+        keywords: ["monitor", "alert", "missing feed", "completeness", "observab"]
+    follow_up: "A custodian changes its file format overnight and the engine reports zero exceptions. How do you make sure that is noticed before the morning?"
+    evidence: ["docs/ASSET_MANAGEMENT.md", "docs/ASSET_MANAGEMENT_BUSINESS_CASE.md", "artifacts/ops/before_after.json", "docs/TECHNICAL_DECISIONS.md"]

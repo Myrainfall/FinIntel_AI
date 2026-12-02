@@ -1,0 +1,272 @@
+topic: azure_architecture
+title: Azure architecture (design proposals only - nothing was built on Azure)
+questions:
+  - id: azure_architecture-01
+    level: 1
+    kind: design
+    question: "Did you deploy FinIntel on Azure? If not, how would the local components map onto Azure services?"
+    answer: |
+      No. FinIntel runs locally only, optionally in a Docker image; the owner dropped Azure on 2026-12-01
+      because there is no Azure account, and the Azure SDK clients, Bicep templates, deploy workflow and
+      Entra ID auth mode were removed (TD-15). Everything below is a design proposal for how the local system
+      would map to Azure, not something I implemented or tested.
+
+      The mapping I would propose: the single FastAPI app and static UI in the existing container image on
+      Azure App Service or AKS; the in-process BM25 plus vector index replaced by Azure AI Search with a
+      security filter on the documents' allowed roles; the optional local Qwen generator replaced by Azure
+      OpenAI behind the same citation verifier; the X-User demo header replaced by Entra ID with group claims
+      mapped to the existing roles; secrets in Key Vault accessed by managed identity; Private Endpoints for
+      Search, OpenAI, storage and database; artifacts and the corpus in Blob Storage; the SQLite governance
+      store in Azure SQL or PostgreSQL; the MLflow registry in Azure ML; and request metrics, audit events and
+      drift jobs in Azure Monitor and Log Analytics, with immutable storage for the audit chain.
+    rubric:
+      - point: "States clearly nothing was deployed; Azure dropped (TD-15), design only"
+        keywords: ["not deployed", "no azure account", "dropped", "td-15", "design proposal", "not implemented"]
+      - point: "Compute: App Service or AKS for the container"
+        keywords: ["app service", "aks", "container apps", "kubernetes"]
+      - point: "Search and LLM: Azure AI Search and Azure OpenAI"
+        keywords: ["ai search", "azure openai", "cognitive search", "openai service"]
+      - point: "Identity and secrets: Entra ID, Key Vault, managed identity"
+        keywords: ["entra", "key vault", "managed identity"]
+      - point: "Data, registry and monitoring: Blob/SQL, Azure ML, Monitor"
+        keywords: ["blob", "azure sql", "postgres", "azure ml", "monitor", "log analytics"]
+    follow_up: "Which part of that mapping carries the most risk of behaving differently from the local system, and how would you test it?"
+    evidence: ["docs/TECHNICAL_DECISIONS.md", "docs/ARCHITECTURE.md", "finintel/api/main.py", "finintel/rag/index.py"]
+
+  - id: azure_architecture-02
+    level: 2
+    kind: design
+    question: "How would you replace the demo X-User authentication with Entra ID, and what in the current code must never reach a cloud deployment?"
+    answer: |
+      This is a design proposal; the project has no Entra ID integration (the earlier auth mode was removed
+      with Azure in TD-15). Today there are two local modes. In demo mode `current_user` reads an X-User
+      header, looks it up among six demo users and, if the header is absent, defaults to the analyst user:
+      anyone who reaches the port can claim any role, so it must never leave localhost. The Docker image
+      defaults to token mode: bearer tokens stored only as SHA-256 hashes, failing closed if the tokens file
+      is missing. That is better, but it is still static shared secrets with no expiry or group management.
+
+      In Azure I would put the app behind Entra ID with OpenID Connect: App Service built-in authentication
+      or a token-validating middleware that checks issuer, audience, signature and expiry. Entra security
+      groups map onto the existing roles (analyst, portfolio_manager, investment_committee, risk,
+      compliance, operations, model_validator), so the rest of the code keeps using the same `require(...)`
+      checks and the same document `allowed_roles`. Missing or invalid tokens return 401, never a default
+      user. Service-to-service calls (app to Search, OpenAI, storage) use managed identity rather than keys.
+      Group membership changes are an access-review control, and authorization denials keep going to the
+      audit log, as `require` already does locally.
+    rubric:
+      - point: "States it is a design proposal; no Entra ID built"
+        keywords: ["design proposal", "not built", "no entra", "removed", "proposal"]
+      - point: "Identifies the X-User header / default-user fallback as demo-only and static tokens as insufficient"
+        keywords: ["x-user", "default", "header", "demo", "static token", "token mode"]
+      - point: "OIDC token validation (issuer, audience, signature, expiry)"
+        keywords: ["oidc", "openid", "token", "audience", "signature"]
+      - point: "Map Entra groups to existing roles; keep require() and allowed_roles"
+        keywords: ["group", "claims", "roles", "require", "allowed_roles"]
+      - point: "Managed identity for service calls; denials audited"
+        keywords: ["managed identity", "audit", "401"]
+    follow_up: "A user is removed from the compliance group at 10:00. Until when could they still see the restricted list, and how would you shorten that window?"
+    evidence: ["finintel/api/main.py", "finintel/rag/security.py", "docs/TECHNICAL_DECISIONS.md", "Dockerfile"]
+
+  - id: azure_architecture-03
+    level: 2
+    kind: design
+    question: "How would the hybrid retrieval and entitlement pre-filter map to Azure AI Search?"
+    answer: |
+      Design proposal only; nothing runs on Azure AI Search. Locally the index is built in process: BM25 and
+      bge-small vectors are fused with reciprocal rank fusion, a MiniLM cross-encoder reranks, and a
+      candidate mask removes unauthorised, not-yet-effective and superseded chunks before any scoring.
+
+      In Azure AI Search I would index each chunk with fields for text, vector, doc_id, version,
+      effective_date, doc_type, ticker and allowed_roles. Hybrid queries combine keyword and vector search
+      and fuse them with RRF natively. The entitlement rule becomes a filter on allowed_roles built from the
+      user's Entra groups, applied in the query so unauthorised documents are never scored; TD-08 already
+      notes this is how managed engines implement security trimming. Point-in-time retrieval becomes a
+      filter on effective_date and an is_latest flag maintained at ingestion.
+
+      Two cautions. The built-in semantic ranker is a different model from my cross-encoder, and my
+      cross-encoder logit drives abstention, so I would either keep my reranker as a service or recalibrate
+      the abstention threshold. And any swap is a change to GA-001: re-run the held-out benchmark (Recall@5
+      0.864, 0 unauthorised citations) before release.
+    rubric:
+      - point: "States design only"
+        keywords: ["design proposal", "design only", "nothing runs", "not built", "proposal"]
+      - point: "Chunk schema with metadata fields incl. allowed_roles, version, effective_date"
+        keywords: ["allowed_roles", "effective_date", "version", "fields", "schema"]
+      - point: "Security trimming as a query filter, before scoring"
+        keywords: ["filter", "security trimming", "before scoring", "pre-filter"]
+      - point: "Hybrid keyword+vector with RRF"
+        keywords: ["hybrid", "rrf", "reciprocal rank", "vector"]
+      - point: "Reranker/abstention difference and re-running the benchmark"
+        keywords: ["semantic ranker", "abstention", "benchmark", "re-run", "held-out"]
+    follow_up: "How would you prove, after migration, that the Azure filter enforces exactly the same entitlements as the local mask?"
+    evidence: ["finintel/rag/index.py", "docs/ARCHITECTURE.md", "docs/TECHNICAL_DECISIONS.md", "docs/RAG_EXPERIMENT_REPORT.md"]
+
+  - id: azure_architecture-04
+    level: 3
+    kind: design
+    question: "Would you add Azure OpenAI as the generator? How would you integrate and govern it?"
+    answer: |
+      This is a design proposal; the Azure OpenAI option was removed with TD-15 and was never evaluated. The
+      local evidence explains why a stronger model is tempting: the extractive generator is the default
+      because the local Qwen2.5-0.5B did not follow the citation instruction (54 of 55 generated sentences
+      had no citation, so every answer was turned into an abstention), and multi-document answers are the
+      main weakness.
+
+      I would integrate Azure OpenAI as another provider behind the existing interface, reached over a
+      Private Endpoint with managed identity, and keep everything around it unchanged: entitlement
+      pre-filter, context sanitisation, the citation verifier that drops unsupported sentences, PII
+      redaction and audit. Prompts stay versioned with a hash. Governance: it is a third-party generative
+      component, so it sits under the AI governance framework rather than SR 26-2, with vendor due
+      diligence on data handling. Adoption would follow a decision rule declared before testing on the
+      frozen held-out set, for example raising answer correctness above 0.795 without lowering groundedness
+      below 0.95 or creating any unauthorised citation. The LLM still never computes financial figures.
+    rubric:
+      - point: "Design only; never evaluated"
+        keywords: ["design proposal", "never evaluated", "removed", "not built", "proposal"]
+      - point: "Motivation from local evidence (Qwen ignored citations; extractive default)"
+        keywords: ["54", "citation", "qwen", "extractive", "abstention"]
+      - point: "Keep guards: pre-filter, verifier, redaction, audit; private endpoint"
+        keywords: ["verifier", "private endpoint", "redaction", "pre-filter", "guard"]
+      - point: "Governance: third-party GenAI under AI governance, vendor due diligence"
+        keywords: ["third-party", "vendor", "ai governance", "outside sr 26-2", "due diligence"]
+      - point: "Pre-declared comparison on held-out set; LLM never computes"
+        keywords: ["pre-declared", "held-out", "decision rule", "never compute"]
+    follow_up: "What would you log per request so you could reproduce an Azure OpenAI answer six months later?"
+    evidence: ["docs/RAG_EXPERIMENT_REPORT.md", "docs/TECHNICAL_DECISIONS.md", "finintel/rag/pipeline.py", "docs/ARCHITECTURE.md"]
+
+  - id: azure_architecture-05
+    level: 3
+    kind: design
+    question: "Design the network and secrets posture for an Azure version of FinIntel."
+    answer: |
+      Design proposal only; there is no Azure environment. Locally there are no secrets at all: the
+      extractive generator and local models run offline, and the rule is no secrets in git.
+
+      For Azure I would put the app in a VNet-integrated App Service or a private AKS cluster, with public
+      ingress only through Application Gateway with a web application firewall (or Front Door) and Entra ID
+      authentication. Azure AI Search, Azure OpenAI, Blob Storage, the governance database and Key Vault get
+      Private Endpoints and have public network access disabled, with private DNS zones so names resolve
+      inside the VNet. The app uses a managed identity with least-privilege role assignments (for example
+      read-only on the corpus container, write-only append on the audit container), so most connections
+      need no secret. Anything that remains, such as a third-party data API key, lives in Key Vault with
+      rotation and access logging. Egress is restricted so the app can reach only the services it needs,
+      which matters for restricted-list and IC-memo content. Diagnostic logs from every resource go to Log
+      Analytics. Infrastructure would be code-reviewed IaC, with policy assignments that deny public
+      endpoints.
+    rubric:
+      - point: "States design only"
+        keywords: ["design proposal", "design only", "no azure", "proposal"]
+      - point: "Private Endpoints with public access disabled, private DNS"
+        keywords: ["private endpoint", "public access", "private dns", "vnet"]
+      - point: "Managed identity with least privilege"
+        keywords: ["managed identity", "least privilege", "role assignment", "rbac"]
+      - point: "Key Vault for remaining secrets with rotation"
+        keywords: ["key vault", "rotation", "secret"]
+      - point: "Controlled ingress/egress (WAF, gateway) and logging"
+        keywords: ["waf", "application gateway", "front door", "egress", "log analytics"]
+    follow_up: "Which single misconfiguration in this design would most likely expose confidential IC memos, and how would Azure Policy catch it?"
+    evidence: ["AGENTS.md", "docs/ARCHITECTURE.md", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: azure_architecture-06
+    level: 3
+    kind: design
+    question: "How would the model registry, release gates and CI map to Azure ML?"
+    answer: |
+      A design proposal; the local system uses MLflow with a SQLite backend, a CHAMPION file with an
+      append-only promotion history, and GitHub Actions CI that runs the tests and `release_gate()`.
+
+      In Azure ML I would register each DM-001 candidate as a model version with its training data hash
+      (the project already logs a SHA-256 content hash with every run), metrics and model card as
+      properties, and use a tag or alias for the champion. The rule that promotion requires an approved
+      governance status would become a pipeline step: the deployment job queries the governance store and
+      fails if the inventory status does not permit use, exactly as `registry.promote` raises today. The
+      release gate script runs unchanged as a pipeline step reading evaluation outputs, and a failing gate
+      blocks deployment; currently the gate fails locally on several RAG and fine-tuning thresholds, and
+      that should block a cloud deployment too. Scoring would be a managed online endpoint or simply part of
+      the app, since the model is small. Rollback stays a single audited action: repoint the alias or swap
+      deployment slots. Environments (dev, validation, production) would be separate workspaces so a
+      validator's run cannot overwrite the developer's.
+    rubric:
+      - point: "States design only and describes local MLflow/CHAMPION/CI"
+        keywords: ["design proposal", "mlflow", "champion", "github actions", "proposal"]
+      - point: "Register models with data hash, metrics, model card"
+        keywords: ["hash", "model version", "model card", "register"]
+      - point: "Governance-status check as a deployment gate"
+        keywords: ["governance", "status", "permit", "promote"]
+      - point: "Release gate as a blocking pipeline step"
+        keywords: ["release gate", "block", "pipeline", "fail"]
+      - point: "Rollback and environment separation"
+        keywords: ["rollback", "slot", "alias", "separate workspace", "environment"]
+    follow_up: "The release gate fails today. Would you ever allow a deployment with a failing gate, and how would the exception be recorded?"
+    evidence: ["finintel/mlops/registry.py", "finintel/mlops/monitoring.py", "docs/ARCHITECTURE.md", "docs/TECHNICAL_DECISIONS.md", "docs/PROJECT_STATUS.md"]
+
+  - id: azure_architecture-07
+    level: 4
+    kind: challenge
+    question: "How would you scale this application in Azure?"
+    answer: |
+      This is a design proposal, not something I built or load-tested. I would start from the bottlenecks
+      in the local code. It runs as one uvicorn process; the retrieval index lives in process memory per
+      worker; reranking is a CPU cross-encoder that adds about 1 to 2 seconds per query; governance is a
+      SQLite file; artifacts and the audit chain are local files guarded by a thread lock; request metrics are
+      an in-memory deque.
+
+      Scaling plan: make the API stateless and run several replicas on App Service or AKS with autoscaling
+      on CPU and request queue length. Move retrieval to Azure AI Search so replicas share one index. Run the
+      reranker as a separately scaled service (GPU or batched CPU) or adopt the semantic ranker after
+      re-benchmarking. Move governance to Azure SQL or PostgreSQL, artifacts and corpus to Blob Storage, and
+      the audit chain to a single writer (a queue such as Service Bus feeding one appender) with immutable
+      blob storage, because concurrent writers would break the hash chain. Make long jobs asynchronous: the
+      IC memo takes about 5 seconds, so it becomes a queued job. Cache deterministic analytics, which are
+      cheap and change only when prices change. Move metrics to Application Insights. Finally, rerun the
+      latency gate (p95 5 s) under realistic load.
+    rubric:
+      - point: "Frames as design proposal, not built or load-tested"
+        keywords: ["design proposal", "not built", "not something i built", "load-tested", "proposal"]
+      - point: "Names concrete local bottlenecks (single process, in-process index, CPU reranker, SQLite, local files)"
+        keywords: ["uvicorn", "in-process", "cross-encoder", "sqlite", "local file"]
+      - point: "Stateless replicas with autoscaling"
+        keywords: ["stateless", "replica", "autoscal", "horizontal"]
+      - point: "Shared managed services: AI Search, SQL/PostgreSQL, Blob"
+        keywords: ["ai search", "azure sql", "postgres", "blob"]
+      - point: "Audit chain single writer / immutable storage; async jobs via queue"
+        keywords: ["single writer", "queue", "service bus", "immutable", "async"]
+      - point: "Re-verify latency gate under load"
+        keywords: ["latency", "p95", "load test", "benchmark"]
+    follow_up: "Which of these changes would you make first if you had budget for only one, and what metric tells you it worked?"
+    evidence: ["finintel/rag/index.py", "finintel/audit.py", "finintel/governance/store.py", "finintel/mlops/monitoring.py", "Makefile", "docs/TECHNICAL_DECISIONS.md", "docs/DEMO_PM_SCENARIO.md", "config/release_gates.yaml"]
+
+  - id: azure_architecture-08
+    level: 4
+    kind: design
+    question: "Design monitoring, audit retention and cost control for an Azure deployment of FinIntel."
+    answer: |
+      Design proposal only. Locally: a timing middleware feeds an in-memory deque of the last 5,000 requests
+      (p50, p95, error rate per endpoint), drift is computed on demand as PSI with 0.10 watch and 0.25 alert
+      thresholds, and audit events go to a hash-chained JSONL file that `verify_chain()` checks.
+
+      Monitoring: Application Insights for request telemetry and dependency calls (Search, OpenAI), with
+      alerts on p95 above the 5-second gate and on error rate; custom metrics for abstention rate, blocked
+      injections and unauthorised-citation checks; scheduled jobs (Azure ML or Container Apps jobs) that
+      compute DM-001 PSI quarterly, as the validation report requires, and write results to Log Analytics.
+
+      Audit: keep the hash chain, write it to Blob Storage with an immutability (WORM) policy and a
+      retention period set by records policy, and periodically anchor the latest hash in a separate store
+      so even an administrator cannot rewrite history unnoticed.
+
+      Cost: tag every resource, set budgets with alerts, record token usage per request (the pipeline
+      already estimates tokens and cost), apply per-user rate limits and caching, and keep the extractive
+      generator as the zero-cost default so an LLM call happens only where it adds value.
+    rubric:
+      - point: "States design only and describes local metrics/drift/audit"
+        keywords: ["design proposal", "deque", "psi", "hash-chain", "proposal"]
+      - point: "Application Insights / Azure Monitor alerts on latency and errors"
+        keywords: ["application insights", "azure monitor", "alert", "p95"]
+      - point: "Scheduled drift jobs with PSI thresholds"
+        keywords: ["scheduled", "psi", "0.25", "drift", "quarterly"]
+      - point: "Immutable (WORM) audit storage with retention and hash anchoring"
+        keywords: ["worm", "immutab", "retention", "anchor"]
+      - point: "Cost controls: budgets, token tracking, rate limits, extractive default"
+        keywords: ["budget", "token", "rate limit", "extractive", "cost"]
+    follow_up: "What would you alert on to detect that entitlements are failing, given that the measured unauthorised-citation count has always been zero?"
+    evidence: ["finintel/mlops/monitoring.py", "finintel/audit.py", "finintel/rag/pipeline.py", "docs/models/VR_DM-001_v2.md", "config/release_gates.yaml"]

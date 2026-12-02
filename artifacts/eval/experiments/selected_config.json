@@ -1,0 +1,8 @@
+{
+  "label": "fuse-rerank, rrf k=10",
+  "overrides": {
+    "rerank_mode": "fuse",
+    "rrf_k": 10
+  },
+  "rule": "max dev correctness, then abstention accuracy, then Recall@5, then lower p95"
+}

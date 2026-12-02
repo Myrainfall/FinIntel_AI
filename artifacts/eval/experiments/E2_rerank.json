@@ -1,0 +1,99 @@
+{
+  "variable": "cross-encoder reranking on each retriever",
+  "split": "dev",
+  "results": {
+    "bm25+rerank": {
+      "recall@5": 0.7674,
+      "precision@5": 0.1953,
+      "mrr@10": 0.6281,
+      "ndcg@5": 0.6492,
+      "doc_recall@5": 0.9302,
+      "n": 43,
+      "latency_p50_s": 0.4282,
+      "latency_p95_s": 0.8785,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.3333,
+        "numerical": 0.6471,
+        "single_doc": 1.0,
+        "time_sensitive": 1.0
+      },
+      "misses": [
+        "NU02",
+        "NU04",
+        "NU08",
+        "NU12",
+        "NU15",
+        "NU25",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 20.1301,
+      "n_chunks": 1436
+    },
+    "vector+rerank": {
+      "recall@5": 0.7674,
+      "precision@5": 0.1953,
+      "mrr@10": 0.6233,
+      "ndcg@5": 0.6445,
+      "doc_recall@5": 0.8837,
+      "n": 43,
+      "latency_p50_s": 0.558,
+      "latency_p95_s": 1.1055,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.3333,
+        "numerical": 0.6471,
+        "single_doc": 1.0,
+        "time_sensitive": 1.0
+      },
+      "misses": [
+        "NU02",
+        "NU04",
+        "NU08",
+        "NU12",
+        "NU15",
+        "NU25",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 26.9049,
+      "n_chunks": 1436
+    },
+    "hybrid+rerank": {
+      "recall@5": 0.7674,
+      "precision@5": 0.1953,
+      "mrr@10": 0.6193,
+      "ndcg@5": 0.6425,
+      "doc_recall@5": 0.9302,
+      "n": 43,
+      "latency_p50_s": 0.5528,
+      "latency_p95_s": 1.2566,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.3333,
+        "numerical": 0.6471,
+        "single_doc": 1.0,
+        "time_sensitive": 1.0
+      },
+      "misses": [
+        "NU02",
+        "NU04",
+        "NU08",
+        "NU12",
+        "NU15",
+        "NU25",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 26.8649,
+      "n_chunks": 1436
+    }
+  }
+}

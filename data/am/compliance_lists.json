@@ -1,0 +1,14 @@
+{
+  "classification": "restricted",
+  "allowed_roles": [
+    "compliance"
+  ],
+  "restricted_list": [
+    "XRX"
+  ],
+  "watch_list": [
+    "NWL"
+  ],
+  "source": "compliance_restricted_list.docx (2026-11-02)",
+  "label": "SYNTHETIC - fictional Harborview Credit Fund - not investment advice"
+}

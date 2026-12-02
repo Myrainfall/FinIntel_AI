@@ -1,0 +1,35 @@
+{
+  "name": "Harborview Credit Fund (hypothetical)",
+  "label": "SYNTHETIC - fictional Harborview Credit Fund - not investment advice",
+  "base_currency": "USD",
+  "as_of": "2026-11-30",
+  "net_asset_value_musd": 157.371,
+  "benchmark": "Hypothetical multi-sector credit index (sector weights only)",
+  "benchmark_sector_weights": {
+    "Technology": 0.12,
+    "Telecom & Media": 0.16,
+    "Autos": 0.09,
+    "Aerospace & Defense": 0.06,
+    "Leisure & Travel": 0.12,
+    "Airlines": 0.08,
+    "Retail": 0.08,
+    "Healthcare": 0.11,
+    "Energy": 0.12,
+    "Consumer Products": 0.06
+  },
+  "policies": [
+    "IPS-001",
+    "IPS-002",
+    "IPS-003",
+    "OP-002",
+    "OP-004"
+  ],
+  "enhanced_monitoring": [
+    "AMC",
+    "LUMN"
+  ],
+  "recession_loss_tolerance_pct_nav": 0.08,
+  "recession_loss_escalation_pct_nav": 0.06,
+  "min_average_rating": "BBB-",
+  "default_recovery_rate": 0.4
+}

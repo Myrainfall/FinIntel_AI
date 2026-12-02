@@ -1,0 +1,261 @@
+topic: model_validation
+title: Model validation practice (DM-001 v2, simulated independence)
+questions:
+  - id: model_validation-01
+    level: 1
+    kind: reasoning
+    question: "What did the DM-001 v2 validation cover and what was the conclusion?"
+    answer: |
+      The validation ran nine test areas, V1 to V9, implemented in a separate code path from development: implementation
+      accuracy (independent re-implementation of ratios and label), replication of the reported metrics from the serialised
+      model, conceptual soundness (directional shocks against credit theory), outcomes analysis (yearly binomial back-test,
+      Hosmer-Lemeshow, pred/obs ratio), benchmarking (logistic, random forest, Altman Z'' and a validator-built Altman logit
+      with bootstrap CIs), sensitivity and stress, stability (PSI), data quality and censoring, and population and use (seen vs
+      new firms).
+
+      The recommendation was 'approve with restrictions' with no open High findings and seven findings, six Medium and one
+      Low: OOT calibration (V2-F1), red back-test years (V2-F2), the cash response (V2-F3), weaker discrimination on new firms
+      (V2-F4), censoring concentrated in high-risk firms (V2-F5), simulated independence (V2-F7) and class weighting (V2-F8).
+      Restrictions: ranking and triage only, not PDs; non-financial corporates only; percentile display with no absolute
+      thresholds; quarterly PSI and an annual back-test, with a recalibration review before 2027-06-30.
+
+      The headline caveat: the validator role is simulated - the same author wrote both code paths - so this demonstrates
+      method, not independent assurance.
+    rubric:
+      - point: "Lists the main validation components (implementation, conceptual soundness, outcomes, benchmarking, stability, data)"
+        keywords: ["implementation", "conceptual", "outcome", "benchmark", "stability"]
+      - point: "Conclusion: approve with restrictions"
+        keywords: ["approve with restrictions", "approved with restrictions", "restricted"]
+      - point: "Findings count/severity and at least two named findings"
+        keywords: ["six medium", "seven findings", "v2-f1", "v2-f5", "medium"]
+      - point: "Use restrictions: ranking only, not PD, percentile display, monitoring"
+        keywords: ["ranking", "not a pd", "percentile", "monitoring", "triage"]
+      - point: "Discloses simulated independence"
+        keywords: ["simulated", "same author", "not independent", "v2-f7"]
+    follow_up: "Which single finding, if it had been graded High, would most change the approval, and why?"
+    evidence: ["docs/models/VR_DM-001_v2.md", "finintel/validation/validate_v2.py"]
+
+  - id: model_validation-02
+    level: 2
+    kind: reasoning
+    question: "What is the difference between your implementation test and your replication test, and what did each find?"
+    answer: |
+      Replication asks whether the developer's reported numbers come out of the developer's artefacts; implementation
+      accuracy asks whether the artefacts implement what the documentation says. Re-running a developer notebook only tests
+      the first.
+
+      For implementation (V1) the validator wrote its own ratio and label code from the documented definitions, without the
+      developer's feature functions, and merged it with the developer's modelling frame. Both had 37,921 rows, zero rows
+      present in only one, 100% label agreement and 100% match on the tested features (tl_ta, roa, ebit_ta, cash_ta, wc_ta).
+
+      For replication (V2) the validator reloaded the serialised champion and recomputed AUC: 0.839623 on test and 0.840158
+      out of time, identical to the developer's values.
+
+      Replication did catch a real defect earlier: the pickled models referenced __main__.Calibrated and could not be loaded
+      outside the training script, so the calibration class moved to an importable module. Two limits on V1: it checked five
+      of the ratios, not all eighteen features, and the censoring analysis (V8) reuses the developer's compute_ratios and
+      distress_state functions, so that part is not independent code.
+    rubric:
+      - point: "Distinguishes replication (reproduce reported numbers) from implementation accuracy (matches documented spec)"
+        keywords: ["replicat", "reproduc", "documented", "specification", "re-implement"]
+      - point: "V1 results: independent code, 37,921 rows, 100% label agreement"
+        keywords: ["37,921", "100%", "label agreement", "independent code", "own ratio"]
+      - point: "V2 results: AUC replicated exactly from serialised model"
+        keywords: ["0.839623", "0.840158", "serialised", "identical", "exactly"]
+      - point: "Mentions the pickle / __main__.Calibrated defect found"
+        keywords: ["pickle", "__main__", "could not be loaded", "importable"]
+      - point: "Notes coverage limits: only five ratios; V8 reuses developer functions"
+        keywords: ["five", "not all", "reuses", "compute_ratios", "partial"]
+    follow_up: "What would you add to V1 to test the XBRL ingestion and tag-coalescing step, which neither test touches?"
+    evidence: ["docs/models/VR_DM-001_v2.md", "finintel/validation/validate_v2.py", "finintel/quant/calibration.py", "docs/learning/10_dm001_v2_development_and_validation.md"]
+
+  - id: model_validation-03
+    level: 4
+    kind: challenge
+    question: "How would you independently validate the model?"
+    answer: |
+      First the honest part: in FinIntel validator independence is simulated. One author, an AI assistant working in my
+      project, wrote both develop.py and validate_v2.py; separation is procedural, the code enforces that validator and
+      developer user IDs differ, and finding V2-F7 stays open until an organisationally independent function repeats the work.
+
+      What I did that a real validator would also do: rebuild ratios and labels from the raw panel using the document, not
+      the developer's code; recompute every metric from the serialised model; build an own challenger (Altman logit, OOT AUC
+      0.726); run directional, stress, censoring and population tests; and write findings with severity rules and an
+      effective-challenge log.
+
+      What genuine independence adds: a reviewer with organisational standing who can block use; separate data sourcing (for
+      example bankruptcy outcomes from 8-K Item 1.03 to test the proxy label); review of the XBRL ingestion and tag
+      coalescing, which my tests do not cover; challenge of design decisions rather than re-execution, such as whether the
+      champion rule was appropriate; a fully separate code base (my censoring test reuses developer functions); and severity
+      thresholds fixed in policy before the exercise. I would also add a use test with analysts to check restrictions are
+      understood.
+    rubric:
+      - point: "States plainly that validator independence is simulated (same author), finding V2-F7 open"
+        keywords: ["simulated", "same author", "v2-f7", "not independent", "procedural"]
+      - point: "Describes the independent re-implementation and recomputation actually done"
+        keywords: ["re-implement", "rebuild", "recompute", "serialised", "own challenger"]
+      - point: "Real independence needs organisational standing / authority to effect change"
+        keywords: ["standing", "organisational", "organizational", "authority", "block"]
+      - point: "Independent data / label challenge (e.g. 8-K Item 1.03)"
+        keywords: ["8-k", "independent data", "separate data", "bankruptcy", "label"]
+      - point: "Gaps a real validator would close: ingestion review, separate code base, pre-set severity policy"
+        keywords: ["ingestion", "xbrl", "separate code", "policy", "design choice"]
+    follow_up: "Your validator found nothing High. Why might a genuinely independent validator grade V2-F1 or V2-F5 more severely?"
+    evidence: ["docs/models/VR_DM-001_v2.md", "finintel/validation/validate_v2.py", "finintel/governance/store.py", "docs/SR_26_2_MAPPING.md"]
+
+  - id: model_validation-04
+    level: 3
+    kind: scenario
+    question: "The validator finds that lowering cash lowers the champion's risk score. Walk through how you assess and resolve it."
+    answer: |
+      The directional test shocks each feature by one standard deviation in the adverse direction on the test window and
+      checks that the mean score rises. For the champion, cash_ta down 1 s.d. moved the mean score by -0.0097, the only failure
+      among seven checks; this became finding V2-F3 (Medium). The developer's sensitivity table adds detail: the +1 s.d. cash
+      shock also lowers the mean score (-0.0019), so the response is not a clean reversed sign but non-monotone.
+
+      Possible explanations: distressed firms holding precautionary cash, which the v1 finding text raised, or interaction
+      effects with leverage and working capital. Either way it is hard to defend to an analyst whose issuer just burnt cash.
+
+      There is a ready remedy. The monotone-constrained XGBoost passes all seven directional checks, has OOT AUC 0.855 and
+      test PR-AUC 0.304, and the developer built it in response to the v1 finding. But it was not the declared challenger, so
+      promoting it after seeing results would be selection. The resolution I chose: keep the finding open, require the developer
+      to adopt constraints or justify the response with evidence, and make the monotone variant the declared v3 challenger
+      with a rule set before evaluation.
+    rubric:
+      - point: "Describes the directional shock test and the failing result (-0.0097)"
+        keywords: ["directional", "1 s.d", "-0.0097", "shock", "cash_ta"]
+      - point: "Notes the response is non-monotone (+1 s.d. also lowers score)"
+        keywords: ["non-monotone", "-0.0019", "both directions", "not a clean"]
+      - point: "Offers economic hypotheses (precautionary cash, interactions)"
+        keywords: ["hoard", "precautionary", "interaction", "distressed firms"]
+      - point: "Monotone variant passes all checks with OOT AUC 0.855"
+        keywords: ["monotone", "0.855", "passes all", "constrain"]
+      - point: "Does not switch post hoc; keeps finding open and pre-declares v3 challenger"
+        keywords: ["selection", "post hoc", "pre-declare", "v3", "v2-f3"]
+    follow_up: "Which features would you leave unconstrained in the monotone model, and how would you justify each to a credit committee?"
+    evidence: ["docs/models/VR_DM-001_v2.md", "docs/models/MDD_DM-001_v2.md", "finintel/quant/develop.py", "finintel/governance/seed.py"]
+
+  - id: model_validation-05
+    level: 3
+    kind: reasoning
+    question: "How did you test the missing-at-random assumption for firms that stop filing, and what does the result do to your performance numbers?"
+    answer: |
+      The label needs a next consecutive filing, so firms that stop filing are dropped. The developer assumed exits are
+      missing at random with respect to distress. The validator tested it directly: score every eligible firm-year for FY2021-
+      2023, including those with no next-year filing, split by champion score decile, and measure the share that stop filing.
+
+      The rate climbs from 2.08% in the safest decile to 15.81% in the riskiest, a 7.6x ratio. The assumption is violated;
+      exits include bankruptcies as well as M&A and going-private deals.
+
+      Effect on numbers: the riskiest firms' outcomes are under-observed. If many of the exits were real failures, the observed
+      event rate in the top decile is too low, so calibration there is likely optimistic and ranking performance is uncertain
+      - dropping hard positives can raise or lower AUC depending on how they would have scored. It was graded Medium (V2-F5),
+      with remediation to source bankruptcy and delisting outcomes (8-K Item 1.03) and re-estimate; competing-risk survival
+      models are the methodological fix. Monitoring keeps a censoring-by-decile ratio with an action threshold of 1.5.
+    rubric:
+      - point: "Explains censoring mechanism: label needs next-year filing, exits dropped"
+        keywords: ["stop filing", "censor", "exit", "next-year filing", "dropped"]
+      - point: "Describes the test: censoring rate by score decile"
+        keywords: ["decile", "by score", "share that stop", "fy2021"]
+      - point: "Quotes 2.08% to 15.81%, 7.6x; MAR violated"
+        keywords: ["15.81", "2.08", "7.6", "violated", "missing at random"]
+      - point: "Effect: top-decile outcomes under-observed, calibration optimistic, ranking uncertain"
+        keywords: ["under-observed", "optimistic", "uncertain", "understate", "top decile"]
+      - point: "Remediation: 8-K Item 1.03 labels, competing risks; monitoring ratio 1.5"
+        keywords: ["8-k", "competing risk", "survival", "1.5", "v2-f5"]
+    follow_up: "Exits mix bankruptcies and acquisitions. How would you separate them with public data, and how would each enter a competing-risks model?"
+    evidence: ["docs/models/VR_DM-001_v2.md", "docs/models/MDD_DM-001_v2.md", "finintel/validation/validate_v2.py"]
+
+  - id: model_validation-06
+    level: 3
+    kind: reasoning
+    question: "How are finding severities decided, and how does severity actually constrain approval in your governance code?"
+    answer: |
+      Severities come from written rules in derive_findings, so the validator cannot quietly soften them. Examples: V2-F1 is
+      High if OOT pred/obs is above 1.5 or below 0.67, otherwise Medium when outside 0.75-1.33; a failed independent
+      re-implementation would be High (V2-F6, not raised because V1 passed); seen-vs-new AUC gap above 0.05 gives V2-F4
+      Medium; censoring ratio above 1.5 gives V2-F5 Medium.
+
+      In the governance store, transition() refuses unrestricted 'approved' while any High finding is open, and the validation
+      report adds that open High findings must be remediated or formally accepted by the approver.
+
+      Two things I would point out myself. The store does not block 'approved_with_restrictions' or 'in_use' with an open
+      High - restricted approval is the intended route, but a stricter firm would require an explicit, recorded risk
+      acceptance object. And DM-001's OOT ratio of 1.46 is close to the 1.5 High trigger; I cannot show from the repository
+      that the trigger was fixed before that number was seen, which is exactly why a real MRM function sets severity criteria
+      in policy before the validation starts.
+    rubric:
+      - point: "Severities derive from written, coded rules"
+        keywords: ["written rule", "derive_findings", "severity rule", "coded", "rule"]
+      - point: "Gives a concrete rule (V2-F1 High above 1.5 / below 0.67)"
+        keywords: ["1.5", "0.67", "v2-f1", "high if"]
+      - point: "Open High blocks unrestricted approval in transition()"
+        keywords: ["unrestricted", "open high", "transition", "blocked", "approved"]
+      - point: "Gap: restricted approval / in_use not blocked; needs explicit risk acceptance"
+        keywords: ["approved_with_restrictions", "risk acceptance", "not block", "in_use"]
+      - point: "Honest that 1.46 is near the trigger and rule timing cannot be proven"
+        keywords: ["1.46", "near", "close to", "cannot show", "before"]
+    follow_up: "Draft a severity definition for High, Medium and Low in terms of impact on the intended use, independent of any metric."
+    evidence: ["finintel/validation/validate_v2.py", "finintel/governance/store.py", "docs/models/VR_DM-001_v2.md"]
+
+  - id: model_validation-07
+    level: 2
+    kind: scenario
+    question: "A portfolio manager asks to use the score for a new issue from a company you have never covered. What does the validation say?"
+    answer: |
+      The validator split test performance by whether the firm appeared in training. Firms seen in training: AUC 0.856. New
+      firms: 0.751, and they make up 27.29% of test firm-years, so this is not an edge case. The likely reason is that
+      persistent firm characteristics act partly as an identity signal the model recognises.
+
+      This became finding V2-F4 (Medium). The challenge log records the same question from the PM role with the outcome
+      'accepted with restriction': the UI flags new issuers and analyst review is mandatory. 0.751 is still above the project's
+      0.75 floor, but only just, so I would tell the PM the score can support triage of a new issuer as one input among
+      several, never as a gate.
+
+      Further remediation is listed in the report: consider sector or size priors and monitor new-firm AUC annually, with a
+      gap above 0.10 triggering a review of the use restrictions. A separate point for new issues: a first-time filer may lack
+      prior-year data, so the change features (rev_growth, d_tl_ta, d_roa) are missing, which the trees treat as information
+      - another reason for caution.
+    rubric:
+      - point: "Quotes seen vs new firm AUC (0.856 vs 0.751)"
+        keywords: ["0.856", "0.751", "seen", "new firm"]
+      - point: "Share of new firms is material (27.29%)"
+        keywords: ["27.29", "27%", "share", "not an edge case"]
+      - point: "Finding V2-F4 / restriction: flag in UI, analyst review mandatory"
+        keywords: ["v2-f4", "flag", "analyst review", "mandatory", "restriction"]
+      - point: "Use as one input for triage, not a gate"
+        keywords: ["one input", "not a gate", "triage", "support"]
+      - point: "Monitoring: annual new-firm AUC, gap > 0.10; missing change features"
+        keywords: ["0.10", "monitor", "annual", "missing", "change features"]
+    follow_up: "How would you build an evaluation that tells you how the model performs on genuinely new issuers rather than on firms new to the training set?"
+    evidence: ["docs/models/VR_DM-001_v2.md", "config/release_gates.yaml", "finintel/quant/features.py"]
+
+  - id: model_validation-08
+    level: 2
+    kind: reasoning
+    question: "Why approve with restrictions instead of rejecting, and how are the restrictions enforced in the application?"
+    answer: |
+      The evidence supports one use and not others. Discrimination is strong and stable (AUC 0.840 on test and out of time),
+      the implementation was re-implemented and replicated exactly, and the champion beats the logistic baseline and a simple
+      Altman logit with CIs excluding zero. Calibration is not fit for probability-based uses (OOT pred/obs 1.46) and the label
+      is a proxy with censoring. Rejecting would discard a sound ranking tool; unrestricted approval would invite PD-style use.
+
+      Restrictions must be specific and checkable: triage and ranking only; not a PD and not for sizing, pricing, capital,
+      provisioning or automated decisions; non-financial corporates only, with already-distressed issuers routed to analysts;
+      percentile display; quarterly PSI and annual back-test; recalibration review before 2027-06-30.
+
+      Enforcement is partly technical: score_issuer refuses out-of-population issuers and attaches the 'not a PD' caveat,
+      restrictions are stored on the inventory record at approval, the registry will not promote a model whose governance
+      status does not permit use, and the dossier shows status and restrictions. The mapping records the gap honestly:
+      restrictions are displayed but not technically enforced on downstream exports.
+    rubric:
+      - point: "Weighs the evidence: strong ranking, verified implementation vs weak calibration/proxy label"
+        keywords: ["0.840", "ranking", "replicat", "1.46", "calibration"]
+      - point: "Restrictions are specific and checkable (list)"
+        keywords: ["triage", "sizing", "percentile", "2027-06-30", "not a pd"]
+      - point: "Technical controls: out-of-population refusal, caveat, registry/governance status"
+        keywords: ["score_issuer", "registry", "caveat", "refuse", "governance status"]
+      - point: "Admits gap: not enforced on downstream exports"
+        keywords: ["downstream", "export", "not technically enforced", "displayed"]
+    follow_up: "Design a control that would detect a restricted score being used for position sizing in practice."
+    evidence: ["docs/models/VR_DM-001_v2.md", "finintel/quant/predict.py", "docs/SR_26_2_MAPPING.md", "docs/ARCHITECTURE.md"]

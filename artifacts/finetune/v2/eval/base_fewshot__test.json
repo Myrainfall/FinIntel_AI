@@ -1,0 +1,1129 @@
+{
+  "system": "base_fewshot",
+  "split": "test",
+  "n": 120,
+  "metrics": {
+    "n_docs": 120,
+    "n_gold_items": 190,
+    "n_pred_items": 213,
+    "json_valid_rate": 1.0,
+    "schema_valid_rate": 0.225,
+    "issuer_accuracy": 0.975,
+    "exact_match": 0.03333333333333333,
+    "item": {
+      "precision": 0.06103286384976526,
+      "recall": 0.06842105263157895,
+      "f1": 0.06451612903225806
+    },
+    "item_span_only": {
+      "precision": 0.49765258215962443,
+      "recall": 0.5578947368421052,
+      "f1": 0.5260545905707196
+    },
+    "item_all_fields": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "matched_direction_accuracy": 0.15384615384615385,
+    "matched_severity_accuracy": 0.3076923076923077,
+    "matched_driver_token_f1": 0.6792540792540792,
+    "matched_values_precision": 0.9230769230769231,
+    "matched_values_recall": 0.8846153846153846,
+    "groundedness": 0.6807511737089202,
+    "hallucinated_items": 68,
+    "hallucination_rate": 0.3192488262910798,
+    "negative_docs": 18,
+    "false_risk_rate_on_negative_docs": 0.7777777777777778,
+    "extraction_accuracy": 0.0
+  },
+  "throughput": {
+    "wall_seconds": 1225.8,
+    "seconds_per_doc_batched": 10.21,
+    "mean_input_tokens": 985.6,
+    "mean_output_tokens": 137.6,
+    "p95_seconds_per_doc_batched": 14.39
+  },
+  "outputs": [
+    {
+      "id": "syn-tes-0000",
+      "raw": "{\"issuer\": \"Fairhaven Chemicals\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"cash flow\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [\"$271.9m\", \"$247.3m\"], \"evidence\": \"In 2020, cash from operations at Fairhaven Chemicals improved meaningfully to $271.9m from $247.3m the year before.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0001",
+      "raw": "{\"issuer\": \"Elmstead Retail Group\", \"risks\": []}",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0002",
+      "raw": "{\"issuer\": \"Saltmarsh Aerospace\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"forward-looking statements\", \"direction\": \"stable\", \"severity\": \"low\", \"values\": [], \"evidence\": \"\"}, {\"category\": \"leverage\", \"driver\": \"risk factors\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"several risk factors described elsewhere in this report may affect future performance\"], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0003",
+      "raw": "{\"issuer\": \"Glenmoor Hotels\", \"risks\": [{\"category\": \"currency\", \"driver\": \"debt denominated in currencies other than the dollar\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"49.0%\", \"48.6%\"], \"evidence\": \"Debt denominated in currencies other than the dollar at Glenmoor Hotels held steady from 49.0% to 48.6% in 2022.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 1,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0004",
+      "raw": "{\"issuer\": \"Fairhaven Hotels\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"non-recurring gains\", \"direction\": \"high\", \"severity\": \"high\", \"values\": [\"28.9%\"], \"evidence\": \"\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0005",
+      "raw": "{\"issuer\": \"Saltmarsh Retail Group\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"debt denominated in currencies other than the dollar\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"50.0%\"], \"evidence\": \"Debt denominated in currencies other than the dollar at Saltmarsh Retail Group increased significantly from 34.5% to 50.0% in 2024.\"}, {\"category\": \"profitability\", \"driver\": \"site visits\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"44 site visits\"], \"evidence\": \"Saltmarsh Retail Group hosted 44 site visits for analysts during the year.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0006",
+      "raw": "{\"issuer\": \"Meridian Foods\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"net debt\", \"direction\": \"moderately worsening\", \"severity\": \"medium\", \"values\": [\"$740.4m\", \"$728.1m\"], \"evidence\": \"Several risk factors described elsewhere in this report may affect future performance\"}, {\"category\": \"leverage\", \"driver\": \"spreads on refinancing\", \"direction\": \"significantly worsening\", \"severity\": \"high\", \"values\": [\"2.8%\", \"3.1%\"], \"evidence\": \"Spreads on Meridian Foods's refinancing declined noticeably to 2.8% over benchmark in 2022, against 3.1% a year ago.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0007",
+      "raw": "{\"issuer\": \"Orchard Holdings\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"site visits\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"28\"], \"evidence\": \"Orchard Holdings hosted 28 site visits for analysts during the year.\"}, {\"category\": \"profitability\", \"driver\": \"collective bargaining agreements\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"50.1%\"], \"evidence\": \"Collective bargaining agreements covered 50.1% of Orchard Holdings's employees in 2019.\"}]}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0008",
+      "raw": "{\"issuer\": \"Brightwater Materials\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"sustainability report\", \"direction\": \"high\", \"severity\": \"high\", \"values\": [\"forward-looking statements involving risks and uncertainties that could cause actual results to differ\"], \"evidence\": \"\"}]}",
+      "n_pred": 1,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0009",
+      "raw": "{\"issuer\": \"Saltmarsh Logistics\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"supplier finance programs\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"37.3%\"], \"evidence\": \"Supplier finance programmes funded 37.3% of Saltmarsh Logistics's trade payables at the end of 2022.\"}, {\"category\": \"profitability\", \"driver\": \"EBIT margin\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [\"8.3% to 8.4%\"], \"evidence\": \"EBIT margin of Saltmarsh Logistics was broadly unchanged from 8.3% to 8.4% over fiscal 2019.\"}]}",
+      "n_pred": 2,
+      "n_gold": 3,
+      "tp": 2,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0010",
+      "raw": "{\"issuer\": \"Falcon Materials\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"accrued liabilities\", \"direction\": \"worsening\", \"severity\": \"high\", \"values\": [\"$488.0m\", \"$552.3m\"], \"evidence\": \"Accrued environmental remediation liabilities worsened noticeably from $488.0m to $552.3m during 2021.\"}, {\"category\": \"profitability\", \"driver\": \"commodity purchases\", \"direction\": \"moderately worsening\", \"severity\": \"medium\", \"values\": [\"$282.3m\", \"$329.3m\"], \"evidence\": \"An updated code of conduct was rolled out to employees.\"}], {\"category\": \"demand\", \"driver\": \"commodity purchases\", \"direction\": \"moderately worsening\", \"severity\": \"medium\", \"values\": [\"$282.3m\", \"$329.3m\"], \"evidence\": \"Labour costs at the company worsened moderately from $282.3m to $329.3m in 2024 after new wage agreements.\"}]",
+      "n_pred": 0,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0011",
+      "raw": "{\"issuer\": \"Aurora Chemicals\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"site visits\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [], \"evidence\": \"\"}, {\"category\": \"profitability\", \"driver\": \"reporting cycle\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [\"March\"], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0012",
+      "raw": "{\"issuer\": \"Pioneer Energy\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"EBIT margin\", \"direction\": \"decreasing\", \"severity\": \"high\", \"values\": [\"9.1%\", \"7.6%\"], \"evidence\": \"The EBIT margin of Pioneer Energy decreased from 9.1% to 7.6% over fiscal 2020.\"}, {\"category\": \"leverage\", \"driver\": \"debt denominated in currencies other than the dollar\", \"direction\": \"significantly decreasing\", \"severity\": \"high\", \"values\": [\"24.1% to 27.9%\"], \"evidence\": \"An updated code of conduct was rolled out to employees.\"}]}",
+      "n_pred": 2,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0013",
+      "raw": "{\"issuer\": \"Fairhaven Hotels\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"site visits\", \"direction\": \"decreasing\", \"severity\": \"medium\", \"values\": [\"43 site visits\"], \"evidence\": \"\"}, {\"category\": \"leverage\", \"driver\": \"capacity utilization\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"43.1% vs 72.6%\"], \"evidence\": \"\"}, {\"category\": \"commodity\", \"driver\": \"wage costs\", \"direction\": \"decreasing\", \"severity\": \"high\", \"values\": [\"from $199.0m to $286.8m\"], \"evidence\": \"\"}]}",
+      "n_pred": 3,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0014",
+      "raw": "{\"issuer\": \"Highpoint Materials\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"commodity purchases\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"32.2%\"], \"evidence\": \"Highpoint Materials expects 32.2% of its 2020 commodity purchases to be bought at spot prices.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0015",
+      "raw": "{\"issuer\": \"Hollins Aerospace\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"site visits\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"71 site visits\"], \"evidence\": \"Several risk factors described elsewhere in this report may affect future performance.\"}, {\"category\": \"commodity\", \"driver\": \"commodity purchases\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"77.3%\"], \"evidence\": \"Hollins Aerospace hosted 71 site visits for analysts during the year.\"}]}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0016",
+      "raw": "{\"issuer\": \"Pioneer Communications\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"debt denominated in currencies other than the dollar\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"41.4%\", \"62.5%\"], \"evidence\": \"Debt denominated in currencies other than the dollar at Pioneer Communications weakened significantly from 41.4% to 62.5% in 2025.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0017",
+      "raw": "{\"issuer\": \"Highpoint Materials\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"site visits\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"8 site visits\"], \"evidence\": \"\"}, {\"category\": \"profitability\", \"driver\": \"net debt\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [\"$159.4m\", \"$155.0m\"], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0018",
+      "raw": "{\"issuer\": \"Highpoint Materials\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"labour costs\", \"direction\": \"moderately increasing\", \"severity\": \"medium\", \"values\": [\"$532.3m\", \"$602.6m\"], \"evidence\": \"Labour costs at Highpoint Materials climbed moderately from $532.3m to $602.6m in 2025 after new wage agreements.\"}, {\"category\": \"operational\", \"driver\": \"capacity utilisation\", \"direction\": \"unchanged\", \"severity\": \"low\", \"values\": [\"70.2%\", \"70.6%\"], \"evidence\": \"An updated code of conduct was rolled out to employees.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0019",
+      "raw": "{\"issuer\": \"Greystone Communications\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"collective bargaining agreements\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"89.3%\"], \"evidence\": \"Collective bargaining agreements covered 89.3% of Greystone Communications's employees in 2022.\"}, {\"category\": \"operational\", \"driver\": \"net debt\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"$1145.0m\", \"$828.2m\"], \"evidence\": \"For 2022, Greystone Communications said net debt climbed significantly to $1145.0m, compared with $828.2m twelve months before.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0020",
+      "raw": "{\"issuer\": \"Crescent Communications\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"net debt\", \"direction\": \"decreasing\", \"severity\": \"medium\", \"values\": [\"$380.0m\", \"$372.8m\"], \"evidence\": \"Net debt deteriorated marginally to $380.0m, compared with $372.8m twelve months before.\"}, {\"category\": \"operating\", \"driver\": \"forward-looking statements\", \"direction\": \"not specified\", \"severity\": \"low\", \"values\": [], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0021",
+      "raw": "{\"issuer\": \"Hollins Communications\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"costs\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [\"$371.1m\", \"$536.0m\"], \"evidence\": \"Steel and aluminium purchases cost Hollins Communications $371.1m in 2020; that bill improved significantly from $536.0m.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0022",
+      "raw": "{\"issuer\": \"Saltmarsh Industries\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"EBIT margin\", \"direction\": \"decreasing\", \"severity\": \"high\", \"values\": [\"11.3%\", \"10.4%\"], \"evidence\": \"The EBIT margin of Saltmarsh Industries decreased from 11.3% to 10.4% over fiscal 2019.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0023",
+      "raw": "{\"issuer\": \"Orchard Energy\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"supplier finance programmes\", \"direction\": \"decreasing\", \"severity\": \"high\", \"values\": [\"23.5%\"], \"evidence\": \"Supplier finance programmes funded 23.5% of Orchard Energy's trade payables at the end of 2023.\"}, {\"category\": \"operational\", \"driver\": \"capacity utilisation\", \"direction\": \"increasing\", \"severity\": \"low\", \"values\": [\"51.2%\"], \"evidence\": \"Capacity utilisation across the group's network fell sharply to 51.2% in 2019 from 94.1%.\"}, {\"category\": \"operational\", \"driver\": \"debt denominated in currencies other than the dollar\", \"direction\": \"decreasing\", \"severity\": \"high\", \"values\": [\"10.0% to 10.9%\"], \"evidence\": \"Debt denominated in currencies other than the dollar at Orchard Energy weakened meaningfully from 10.0% to 10.9% in 2025.\"}]}",
+      "n_pred": 3,
+      "n_gold": 3,
+      "tp": 1,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0024",
+      "raw": "{\"issuer\": \"Evergreen Energy\", \"risks\": [{\"category\": \"profitability\", \"driver\": \"sustainability report\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"March\"], \"evidence\": \"\"}, {\"category\": \"operational\", \"driver\": \"code of conduct\", \"direction\": \"improving\", \"severity\": \"medium\", \"values\": [\"Updated code of conduct was rolled out to employees.\"], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0025",
+      "raw": "{\"issuer\": \"Coldbrook Holdings\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"forecast foreign-currency cash flows\", \"direction\": \"unhedged\", \"severity\": \"high\", \"values\": [\"77.7%\"], \"evidence\": \"Coldbrook Holdings leaves 77.7% of its forecast foreign-currency cash flows for 2022 unhedged.\"}, {\"category\": \"operating\", \"driver\": \"labour costs\", \"direction\": \"worsened\", \"severity\": \"high\", \"values\": [\"$107.5m\", \"$137.4m\"], \"evidence\": \"Labour costs at Coldbrook Holdings worsened substantially from $107.5m to $137.4m in 2025 after new wage agreements.\"}, {\"category\": \"cash_flow\", \"driver\": \"cash from operations\", \"direction\": \"decreased\", \"severity\": \"high\", \"values\": [\"$273.6m\", \"$462.7m\"], \"evidence\": \"Coldbrook Holdings received an industry award for customer service. In 2021, cash from operations at Coldbrook Holdings decreased materially to $462.7m from $273.6m the year before.\"}]}",
+      "n_pred": 3,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0026",
+      "raw": "{\"issuer\": \"Oakmont Communications\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"covenant headroom\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"21.0%\"], \"evidence\": \"\"}, {\"category\": \"operational\", \"driver\": \"site visits\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"45\"], \"evidence\": \"\"}, {\"category\": \"financials\", \"driver\": \"forward-looking statements\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"52.0%\"], \"evidence\": \"\"}]}",
+      "n_pred": 3,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0027",
+      "raw": "{\"issuer\": \"Hollins Communications\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"cash from operations\", \"direction\": \"moderately improving\", \"severity\": \"medium\", \"values\": [\"$749.1m\", \"$736.7m\"], \"evidence\": \"Cash from operations at Hollins Communications rose marginally to $749.1m from $736.7m the year before.\"}, {\"category\": \"leverage\", \"driver\": \"spread on refinancing\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [\"4.5%\", \"4.6%\"], \"evidence\": \"Spreads on Hollins Communications's refinancing improved slightly to 4.5% over benchmark in 2025, against 4.6% a year ago.\"}, {\"category\": \"commodity\", \"driver\": \"accrued environmental remediation liabilities\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"$437.5m\", \"$327.8m\"], \"evidence\": \"Hollins Communications's accrued environmental remediation liabilities strengthened substantially from $437.5m to $327.8m during 2023.\"}]}",
+      "n_pred": 3,
+      "n_gold": 3,
+      "tp": 1,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0028",
+      "raw": "{\"issuer\": \"Greystone Hotels\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"capacity utilisation\", \"direction\": \"moderately deteriorating\", \"severity\": \"high\", \"values\": [\"79.2%\", \"88.1%\"], \"evidence\": \"Capacity utilisation across Greystone Hotels's network fell moderately to 79.2% in 2025 from 88.1%.\"}, {\"category\": \"operational\", \"driver\": \"cash flow\", \"direction\": \"stable\", \"severity\": \"low\", \"values\": [\"$838.6m\", \"$839.9m\"], \"evidence\": \"An updated code of conduct was rolled out to employees.\"}, {\"category\": \"operational\", \"driver\": \"sustainability reporting\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [\"5.8%\", \"5.9%\"], \"evidence\": \"Sustainability report in March shows spreads on Greystone Hotels's refinancing declined marginally to 5.8% over benchmark in 2023, against 5.9% a year ago.\"}]}",
+      "n_pred": 3,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0029",
+      "raw": "{\"issuer\": \"Maplewood Materials\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"EBIT coverage\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [\"1.72\"], \"evidence\": \"EBIT covered interest 1.72 times at Maplewood Materials; that ratio fell significantly from 2.52 times.\"}, {\"category\": \"operational\", \"driver\": \"contracts renewals\", \"direction\": \"decreasing\", \"severity\": \"medium\", \"values\": [\"41.2%\"], \"evidence\": \"Contracts representing 41.2% of Maplewood Materials's revenue come up for renewal during 2019.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0030",
+      "raw": "{\"issuer\": \"Beacon Holdings\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"EBIT margin\", \"direction\": \"moderately improving\", \"severity\": \"medium\", \"values\": [\"19.1%\", \"20.5%\"], \"evidence\": \"EBIT margin of Beacon Holdings strengthened moderately from 19.1% to 20.5% over fiscal 2019.\"}, {\"category\": \"operational\", \"driver\": \"steel and aluminium purchases\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"$300.1m\", \"$195.0m\"], \"evidence\": \"Steel and aluminium purchases cost Beacon Holdings $300.1m in 2019; that bill climbed significantly from $195.0m.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0031",
+      "raw": "{\"issuer\": \"Highpoint Holdings\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"purchases\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"$457.4m\", \"$452.9m\"], \"evidence\": \"Steel and aluminium purchases cost Highpoint Holdings $457.4m in 2022; that bill held steady from $452.9m.\"}, {\"category\": \"profitability\", \"driver\": \"costs\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"$830.5m\"], \"evidence\": \"Several risk factors described elsewhere in this report may affect future performance.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0032",
+      "raw": "{\"issuer\": \"Sterling Logistics\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"debt denominated in currencies other than the dollar\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"35.6%\", \"36.6%\"], \"evidence\": \"Debt denominated in currencies other than the dollar at Sterling Logistics worsened slightly from 35.6% to 36.6% in 2024.\"}, {\"category\": \"leverage\", \"driver\": \"spread on Sterling Logistics's refinancing\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"1.2%\", \"1.2%\"], \"evidence\": \"Spreads on Sterling Logistics's refinancing deteriorated marginally to 1.2% over benchmark in 2020, against 1.2% a year ago.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0033",
+      "raw": "{\"issuer\": \"Glenmoor Hotels\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"sustainability report\", \"direction\": \"high\", \"severity\": \"high\", \"values\": [\"forward-looking statements involve risks and uncertainties that could cause actual results to differ.\"], \"evidence\": \"\"}]}",
+      "n_pred": 1,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0034",
+      "raw": "{\"issuer\": \"Glenmoor Retail Group\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"capacity utilisation\", \"direction\": \"decreasing\", \"severity\": \"high\", \"values\": [\"59.2%\"], \"evidence\": \"Several risk factors described elsewhere in this report may affect future performance.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0035",
+      "raw": "{\"issuer\": \"Aurora Industries\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"debt denominated in currencies other than the dollar\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [\"59.7%\", \"52.2%\"], \"evidence\": \"Debt denominated in currencies other than the dollar at Aurora Industries improved from 59.7% to 52.2% in 2024\"}, {\"category\": \"profitability\", \"driver\": \"contracts representing 27.3% of Aurora Industries's revenue come up for renewal\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0036",
+      "raw": "{\"issuer\": \"Falcon Materials\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"covenant headroom\", \"direction\": \"decreasing\", \"severity\": \"medium\", \"values\": [\"29.5%\"], \"evidence\": \"Falcon Materials was operating with covenant headroom of 29.5% under its credit agreement at the end of 2024.\"}, {\"category\": \"leverage\", \"driver\": \"borrowings\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"21.5%\"], \"evidence\": \"About 21.5% of Falcon Materials's borrowings will reprice to market rates during 2024.\"}]}",
+      "n_pred": 2,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0037",
+      "raw": "{\"issuer\": \"Harbor Health Systems\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"borrowings\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"40.3%\"], \"evidence\": \"\"}, {\"category\": \"profitability\", \"driver\": \"EBIT margin\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [\"11.2% to 11.3%\"], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0038",
+      "raw": "{\"issuer\": \"Foxhall Chemicals\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"contracts\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"45.2%\"], \"evidence\": \"Contracts representing 45.2% of Foxhall Chemicals's revenue come up for renewal during 2019.\"}, {\"category\": \"profitability\", \"driver\": \"renewal\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0039",
+      "raw": "{\"issuer\": \"Brightwater Retail Group\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"site visits\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"63 site visits\"], \"evidence\": \"\"}, {\"category\": \"profitability\", \"driver\": \"EBIT\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [\"5.26 times\"], \"evidence\": \"\"}, {\"category\": \"commodity\", \"driver\": \"steel and aluminium purchases\", \"direction\": \"decreasing\", \"severity\": \"high\", \"values\": [\"$387.2m\", \"$519.3m\"], \"evidence\": \"\"}]}",
+      "n_pred": 3,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0040",
+      "raw": "{\"issuer\": \"Foxhall Chemicals\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"contracts\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [\"20.7%\"], \"evidence\": \"Contracts representing 20.7% of Foxhall Chemicals's revenue come up for renewal during 2025.\"}, {\"category\": \"operational\", \"driver\": \"site visits\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"48 site visits for analysts during the year.\"], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0041",
+      "raw": "{\"issuer\": \"Evergreen Hotels\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"purchases\", \"direction\": \"moderately increasing\", \"severity\": \"medium\", \"values\": [\"$517.0m\", \"$500.8m\"], \"evidence\": \"Evergreen Hotels' orders cost $517.0m in 2020; that bill rose marginally from $500.8m.\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"purchases\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"$517.0m\", \"$500.8m\"], \"evidence\": \"Evergreen Hotels' orders cost $517.0m in 2020; that bill rose marginally from $500.8m.\"}]}, {\"category\": \"operating\", \"driver\": \"EBIT\", \"direction\": \"decreasing\", \"severity\": \"high\", \"values\": [\"11.6 times\", \"7.83 times\"], \"evidence\": \"EBIT covered interest 11.6 times at Evergreen Hotels; that ratio improved substantially from 7.83 times.\"}], {\"category\": \"profitability\", \"driver\": \"EBIT\", \"direction\": \"decreasing\", \"severity\": \"high\", \"values\": [], \"evidence\": \"Evergreen Hotels' accrued environmental remediation liabilities rose materially from $57.8m to $72.4m during 2020.\"}]}",
+      "n_pred": 1,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0042",
+      "raw": "{\"issuer\": \"Tidewater Health Systems\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"covenant headroom\", \"direction\": \"stable\", \"severity\": \"low\", \"values\": [\"38.7%\"], \"evidence\": \"Tidewater Health Systems was operating with covenant headroom of 38.7% under its credit agreement at the end of 2023.\"}, {\"category\": \"leverage\", \"driver\": \"debt denominated in currencies other than the dollar\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"10.7% to 8.0%\"], \"evidence\": \"Several risk factors described elsewhere in this report may affect future performance.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0043",
+      "raw": "{\"issuer\": \"Oakmont Holdings\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"commodity purchases\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [\"45.2%\"], \"evidence\": \"The firm published its sustainability report in March.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0044",
+      "raw": "{\"issuer\": \"Saltmarsh Aerospace\", \"risks\": [{\"category\": \"profitability\", \"driver\": \"customer service\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"17.8%\"], \"evidence\": \"The collective bargaining agreements covered 17.8% of Saltmarsh Aerospace's employees in 2022.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0045",
+      "raw": "{\"issuer\": \"Ashford Chemicals\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"net debt\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"$692.3m\", \"$674.0m\"], \"evidence\": \"For 2025, Ashford Chemicals said net debt climbed slightly to $692.3m, compared with $674.0m twelve months before.\"}, {\"category\": \"operational\", \"driver\": \"site visits\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [\"53 site visits for analysts\"], \"evidence\": \"An updated code of conduct was rolled out to employees.\"}, {\"category\": \"operational\", \"driver\": \"costs\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [\"Steel and aluminium purchases cost Ashford Chemicals $419.5m in 2021; that bill remained flat from $422.8m.\"], \"evidence\": \"Steel and aluminium purchases cost Ashford Chemicals $419.5m in 2021; that bill remained flat from $422.8m.\"}]}",
+      "n_pred": 3,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0046",
+      "raw": "{\"issuer\": \"Greystone Communications\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"forward-looking statements\", \"direction\": \"stable\", \"severity\": \"low\", \"values\": [\"25.7%\"], \"evidence\": \"\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0047",
+      "raw": "{\"issuer\": \"Fairhaven Hotels\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"EBIT margin\", \"direction\": \"decreasing\", \"severity\": \"high\", \"values\": [\"18.2%\", \"8.4%\"], \"evidence\": \"The EBIT margin of the company decreased sharply from 18.2% to 8.4% over fiscal 2023.\"}, {\"category\": \"profitability\", \"driver\": \"contracts\", \"direction\": \"rising\", \"severity\": \"low\", \"values\": [\"47.1%\"], \"evidence\": \"Contracts representing 47.1% of Fairhaven Hotels's revenue come up for renewal during 2022.\"}]}",
+      "n_pred": 2,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0048",
+      "raw": "{\"issuer\": \"Sterling Industries\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"sustainability report\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"Several risk factors described elsewhere in this report may affect future performance\"], \"evidence\": \"\"}]}",
+      "n_pred": 1,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0049",
+      "raw": "{\"issuer\": \"Ashford Holdings\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"non-recurring gains\", \"direction\": \"high\", \"severity\": \"high\", \"values\": [\"39.5%\"], \"evidence\": \"\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0050",
+      "raw": "{\"issuer\": \"Glenmoor Hotels\", \"risks\": [{\"category\": \"operational\", \"driver\": \"site visits\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"85\"], \"evidence\": \"Glenmoor Hotels hosted 85 site visits for analysts during the year.\"}, {\"category\": \"operational\", \"driver\": \"capacity utilisation\", \"direction\": \"significantly increasing\", \"severity\": \"high\", \"values\": [\"132.5%\", \"89.1%\"], \"evidence\": \"Capacity utilisation across Glenmoor Hotels's network increased significantly to 132.5% in 2025 from 89.1%.\"}]}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0051",
+      "raw": "{\"issuer\": \"Dunmore Holdings\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"cash flow\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"$295.2m\", \"$337.7m\"], \"evidence\": \"Cash from operations at Dunmore Holdings fell meaningfully to $295.2m from $337.7m the year before.\"}, {\"category\": \"profitability\", \"driver\": \"accrued liabilities\", \"direction\": \"decreasing\", \"severity\": \"high\", \"values\": [\"$216.4m\", \"$215.5m\"], \"evidence\": \"In 2023, cash from operations at Dunmore Holdings fell meaningfully to $295.2m from $337.7m the year before.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 1,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0052",
+      "raw": "{\"issuer\": \"Ironbridge Aerospace\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"site visits\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [], \"evidence\": \"\"}, {\"category\": \"profitability\", \"driver\": \"sustainability report\", \"direction\": \"high\", \"severity\": \"high\", \"values\": [\"March\"], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0053",
+      "raw": "{\"issuer\": \"Meridian Foods\", \"risks\": []}",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0054",
+      "raw": "{\"issuer\": \"Crescent Health Systems\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"cash flow\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"$834.6m\", \"$815.8m\"], \"evidence\": \"In 2020, cash from operations at the company strengthened slightly to $834.6m from $815.8m the year before.\"}, {\"category\": \"leverage\", \"driver\": \"forward-looking statements\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"$280.8m\", \"$241.2m\"], \"evidence\": \"Forward-looking statements involved risks and uncertainties that could cause actual results to differ.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 1,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0055",
+      "raw": "{\"issuer\": \"Quarry Foods\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"non-recurring gains\", \"direction\": \"high\", \"severity\": \"high\", \"values\": [\"14.7%\"], \"evidence\": \"\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0056",
+      "raw": "{\"issuer\": \"Crescent Health Systems\", \"risks\": []}",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0057",
+      "raw": "{\"issuer\": \"Tidewater Hotels\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"capacity utilisation\", \"direction\": \"moderately improving\", \"severity\": \"high\", \"values\": [\"67.0%\", \"60.4%\"], \"evidence\": \"An updated code of conduct was rolled out to employees.\"}, {\"category\": \"leverage\", \"driver\": \"forward-looking statements\", \"direction\": \"severely deteriorating\", \"severity\": \"high\", \"values\": [\"Steel and aluminium purchases cost Tidewater Hotels $628.7m in 2025; that bill worsened slightly from $611.2m.\"], \"evidence\": \"Forward-looking statements involve risks and uncertainties that could cause actual results to differ.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0058",
+      "raw": "{\"issuer\": \"Fairhaven Energy\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"wage agreements\", \"direction\": \"decreasing\", \"severity\": \"medium\", \"values\": [\"$130.6m\", \"$144.4m\"], \"evidence\": \"Labour costs at Fairhaven Energy deteriorated noticeably from $130.6m to $144.4m in 2020 after new wage agreements.\"}, {\"category\": \"operational\", \"driver\": \"site visits\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"80 site visits\"], \"evidence\": \"Fairhaven Energy hosted 80 site visits for analysts during the year.\"}, {\"category\": \"cash flow\", \"driver\": \"foreign-currency cash flows\", \"direction\": \"unhedging\", \"severity\": \"high\", \"values\": [\"21.5%\"], \"evidence\": \"The firm publishes its sustainability report in March.\"}]}",
+      "n_pred": 3,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0059",
+      "raw": "{\"issuer\": \"Meridian Foods\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"capacity utilisation\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"75.2%\", \"76.0%\"], \"evidence\": \"\"}, {\"category\": \"leverage\", \"driver\": \"forward-looking statements\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0060",
+      "raw": "{\"issuer\": \"Coldbrook Holdings\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"contracts\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"52.4%\"], \"evidence\": \"Contracts representing 52.4% of Coldbrook Holdings's revenue come up for renewal during 2024.\"}, {\"category\": \"leverage\", \"driver\": \"accrued liabilities\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"$296.4m\", \"$373.2m\"], \"evidence\": \"An updated code of conduct was rolled out to employees.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0061",
+      "raw": "{\"issuer\": \"Driftwood Health Systems\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"costs\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"$146.0m\", \"$125.3m\"], \"evidence\": \"Steel and aluminium purchases cost Driftwood Health Systems $146.0m in 2024; that bill rose noticeably from $125.3m.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0062",
+      "raw": "{\"issuer\": \"Harbor Health Systems\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"EBIT coverage\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"6.49 times\"], \"evidence\": \"\"}, {\"category\": \"operating\", \"driver\": \"forward-looking statements\", \"direction\": \"stable\", \"severity\": \"low\", \"values\": [], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0063",
+      "raw": "{\"issuer\": \"Coldbrook Retail Group\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"EBIT margin\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"13.0%\", \"12.8%\"], \"evidence\": \"The EBIT margin of Coldbrook Retail Group decreased marginally from 13.0% to 12.8% over fiscal 2020.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0064",
+      "raw": "{\"issuer\": \"Glenmoor Hotels\", \"risks\": []}",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": true,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0065",
+      "raw": "{\"issuer\": \"Evergreen Hotels\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"EBIT coverage\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [\"8.50\"], \"evidence\": \"EBIT covered interest 8.50 times at Evergreen Hotels; that ratio rose meaningfully from 7.86 times.\"}, {\"category\": \"operational\", \"driver\": \"code of conduct\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [], \"evidence\": \"\"}, {\"category\": \"profitability\", \"driver\": \"forward-looking statements\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"industry award for customer service\"], \"evidence\": \"\"}]}",
+      "n_pred": 3,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0066",
+      "raw": "{\"issuer\": \"Keystone Foods\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"purchases\", \"direction\": \"material\", \"severity\": \"high\", \"values\": [\"$147.3m\", \"$96.2m\"], \"evidence\": \"Steel and aluminium purchases cost Keystone Foods $147.3m in 2024; that bill increased materially from $96.2m.\"}, {\"category\": \"operating\", \"driver\": \"financing\", \"direction\": \"stable\", \"severity\": \"low\", \"values\": [\"4.0%\", \"3.9%\"], \"evidence\": \"Spreads on Keystone Foods's refinancing held steady to 4.0% over benchmark in 2019, against 3.9% a year ago.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0067",
+      "raw": "{\"issuer\": \"Orchard Communications\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"costs\", \"direction\": \"high\", \"severity\": \"high\", \"values\": [\"$671.8m\", \"$619.4m\"], \"evidence\": \"An updated code of conduct was rolled out to employees.\"}, {\"category\": \"profitability\", \"driver\": \"costs\", \"direction\": \"high\", \"severity\": \"high\", \"values\": [], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0068",
+      "raw": "{\"issuer\": \"Silverline Retail Group\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"cash flow\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"$496.5m\", \"$482.7m\"], \"evidence\": \"In 2020, cash from operations at Silverline Retail Group improved modestly to $496.5m from $482.7m the year before.\"}, {\"category\": \"leverage\", \"driver\": \"debt levels\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"15.9%\", \"15.6%\"], \"evidence\": \"Silverline Retail Group's accrued environmental remediation liabilities increased significantly from $463.4m to $623.3m during 2020.\"}]}",
+      "n_pred": 2,
+      "n_gold": 3,
+      "tp": 1,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0069",
+      "raw": "{\"issuer\": \"Maplewood Health Systems\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"debt denominated in currencies other than the dollar\", \"direction\": \"moderately improving\", \"severity\": \"medium\", \"values\": [\"8.3%\", \"8.5%\"], \"evidence\": \"Debt denominated in currencies other than the dollar at Maplewood Health Systems increased modestly from 8.3% to 8.5% in 2023.\"}, {\"category\": \"operating\", \"driver\": \"borrowings\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"58.2%\"], \"evidence\": \"About 58.2% of the company's borrowings will reprice to market rates during 2024.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0070",
+      "raw": "{\"issuer\": \"Northgate Retail Group\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"debt levels\", \"direction\": \"high\", \"severity\": \"high\", \"values\": [\"$690.7m\"], \"evidence\": \"Northgate Retail Group has a substantial amount of indebtedness, with $690.7m of borrowings outstanding at the end of 2022.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0071",
+      "raw": "{\"issuer\": \"Granite Aerospace\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"cash flow\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"$649.0m\", \"$663.3m\"], \"evidence\": \"Several risk factors described elsewhere in this report may affect future performance\"}, {\"category\": \"operational\", \"driver\": \"site visits\", \"direction\": \"decreasing\", \"severity\": \"high\", \"values\": [\"18 site visits\", \"2023\", \"modestly falling\"], \"evidence\": \"Hosted 18 site visits for analysts during the year.\"}]}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0072",
+      "raw": "{\"issuer\": \"Westbrook Chemicals\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"site visits\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"40 site visits for analysts during the year\"], \"evidence\": \"Westbrook Chemicals hosted 40 site visits for analysts during the year.\"}, {\"category\": \"leverage\", \"driver\": \"net debt\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"$383.9m\", \"$378.7m\"], \"evidence\": \"Several risk factors described elsewhere in this report may affect future performance.\"}]}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0073",
+      "raw": "{\"issuer\": \"Oakmont Holdings\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"covenant headroom\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"35.4%\"], \"evidence\": \"Oakmont Holdings was operating with covenant headroom of 35.4% under its credit agreement at the end of 2022.\"}, {\"category\": \"leverage\", \"driver\": \"debt denominated in currencies other than the dollar\", \"direction\": \"moderately worsening\", \"severity\": \"high\", \"values\": [\"29.6% to 31.7%\"], \"evidence\": \"Debt denominated in currencies other than the dollar at the company worsened moderately from 29.6% to 31.7% in 2019.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0074",
+      "raw": "{\"issuer\": \"Maplewood Chemicals\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"purchases\", \"direction\": \"rising\", \"severity\": \"high\", \"values\": [\"$133.6m\", \"$123.6m\"], \"evidence\": \"The firm published its sustainability report in March.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0075",
+      "raw": "{\"issuer\": \"Ironbridge Hotels\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"labour costs\", \"direction\": \"decreasing\", \"severity\": \"medium\", \"values\": [\"$677.4m\", \"$684.6m\"], \"evidence\": \"Labour costs at Ironbridge Hotels increased modestly from $677.4m to $684.6m in 2025 after new wage agreements.\"}, {\"category\": \"operational\", \"driver\": \"capacity utilisation\", \"direction\": \"degrading\", \"severity\": \"high\", \"values\": [\"59.1%\", \"70.2%\"], \"evidence\": \"Capacity utilisation across Ironbridge Hotels's network deteriorated noticeably to 59.1% in 2021 from 70.2%.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0076",
+      "raw": "{\"issuer\": \"Newhaven Hotels\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"forecast foreign-currency cash flows\", \"direction\": \"unhedged\", \"severity\": \"high\", \"values\": [\"32.3%\"], \"evidence\": \"Newhaven Hotels leaves 32.3% of its forecast foreign-currency cash flows for 2025 unhedged.\"}, {\"category\": \"profitability\", \"driver\": \"non-recurring gains\", \"direction\": \"contributed\", \"severity\": \"medium\", \"values\": [\"23.3%\"], \"evidence\": \"Non-recurring gains contributed 23.3% of Newhaven Hotels's pre-tax profit in 2024.\"}]}",
+      "n_pred": 2,
+      "n_gold": 3,
+      "tp": 1,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0077",
+      "raw": "{\"issuer\": \"Juniper Materials\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"debt level\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"$513.5m\"], \"evidence\": \"Juniper Materials has a substantial amount of indebtedness, with $513.5m of borrowings outstanding at the end of 2023.\"}, {\"category\": \"operating\", \"driver\": \"cash flow\", \"direction\": \"materially increasing\", \"severity\": \"high\", \"values\": [\"$502.8m\", \"$325.7m\"], \"evidence\": \"In 2024, cash from operations at the group climbed materially to $502.8m from $325.7m the year before.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0078",
+      "raw": "{\"issuer\": \"Summit Retail Group\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"forecast foreign-currency cash flows\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"38.1%\"], \"evidence\": \"Summit Retail Group leaves 38.1% of its forecast foreign-currency cash flows for 2024 unhedged.\"}, {\"category\": \"leverage\", \"driver\": \"accrued environmental remediation liabilities\", \"direction\": \"decreasing\", \"severity\": \"high\", \"values\": [\"$498.8m to $297.3m\"], \"evidence\": \"Accrued environmental remediation liabilities decreased sharply from $498.8m to $297.3m during 2021.\"}]}",
+      "n_pred": 2,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0079",
+      "raw": "{\"issuer\": \"Westbrook Holdings\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"net debt improvement\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"$292.5m\", \"$326.4m\"], \"evidence\": \"Net debt improved meaningfully to $292.5m, compared with $326.4m twelve months before.\"}, {\"category\": \"operational\", \"driver\": \"updated code of conduct\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [], \"evidence\": \"\"}, {\"category\": \"profitability\", \"driver\": \"industry award\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"customer service\"], \"evidence\": \"Westbrook Holdings received an industry award for customer service.\"}]}",
+      "n_pred": 3,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0080",
+      "raw": "{\"issuer\": \"Orchard Energy\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"commodity purchases\", \"direction\": \"high\", \"severity\": \"high\", \"values\": [\"65.3%\"], \"evidence\": \"Orchard Energy expects 65.3% of its 2023 commodity purchases to be bought at spot prices.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0081",
+      "raw": "{\"issuer\": \"Newhaven Hotels\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"collective bargaining agreements\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"16.3%\"], \"evidence\": \"Collective bargaining agreements covered 16.3% of the company's employees in 2023.\"}, {\"category\": \"profitability\", \"driver\": \"contracts\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"58.7%\"], \"evidence\": \"Several risk factors described elsewhere in this report may affect future performance.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0082",
+      "raw": "{\"issuer\": \"Hollins Retail Group\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"borrowings\", \"direction\": \"repricing\", \"severity\": \"high\", \"values\": [\"33.6%\"], \"evidence\": \"About 33.6% of Hollins Retail Group's borrowings will reprice to market rates during 2022.\"}, {\"category\": \"operating\", \"driver\": \"costs\", \"direction\": \"decrease\", \"severity\": \"medium\", \"values\": [\"$471.7m\", \"$516.3m\"], \"evidence\": \"Steel and aluminium purchases cost Hollins Retail Group $471.7m in 2024; that bill declined moderately from $516.3m.\"}]}",
+      "n_pred": 2,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0083",
+      "raw": "{\"issuer\": \"Vantage Foods\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"covenant headroom\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"55.3%\"], \"evidence\": \"Vantage Foods was operating with covenant headroom of 55.3% under its credit agreement at the end of 2024.\"}, {\"category\": \"profitability\", \"driver\": \"commodity purchases\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0084",
+      "raw": "{\"issuer\": \"Falcon Retail Group\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"supplier finance programs\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"32.3%\"], \"evidence\": \"An updated code of conduct was rolled out to employees\"}, {\"category\": \"profitability\", \"driver\": \"EBIT margin\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"10.1%\"], \"evidence\": \"EBS margin of Falcon Retail Group decreased from 11.4% to 10.1%\"}]}",
+      "n_pred": 2,
+      "n_gold": 3,
+      "tp": 1,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0085",
+      "raw": "{\"issuer\": \"Aurora Holdings\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"non-recurring gains\", \"direction\": \"high\", \"severity\": \"medium\", \"values\": [\"42.5%\"], \"evidence\": \"An updated code of conduct was rolled out to employees.\"}, {\"category\": \"operational\", \"driver\": \"net debt decline\", \"direction\": \"modest\", \"severity\": \"low\", \"values\": [\"$464.2m\", \"$479.0m\"], \"evidence\": \"For 2020, Aurora Holdings said net debt declined modestly to $464.2m, compared with $479.0m twelve months before.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0086",
+      "raw": "{\"issuer\": \"Fairhaven Hotels\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"customer service awards\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"$650.2m\", \"$605.0m\"], \"evidence\": \"The firm received an industry award for customer service.\"}, {\"category\": \"operational\", \"driver\": \"costs\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0087",
+      "raw": "{\"issuer\": \"Glenmoor Aerospace\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"cash flow\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"$749.8m\", \"$751.0m\"], \"evidence\": \"Several risk factors described elsewhere in this report may affect future performance.\"}, {\"category\": \"leverage\", \"driver\": \"spread on refinancing\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"2.7%\", \"2.7%\"], \"evidence\": \"\"}, {\"category\": \"profitability\", \"driver\": \"EBIT margin\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"19.9%\", \"20.0%\"], \"evidence\": \"\"}]}",
+      "n_pred": 3,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0088",
+      "raw": "{\"issuer\": \"Vantage Foods\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"sustainability report publication\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [\"March\"], \"evidence\": \"The firm published its sustainability report in March.\"}, {\"category\": \"operational\", \"driver\": \"site visits\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"88 site visits\"], \"evidence\": \"Vantage Foods hosted 88 site visits for analysts during the year.\"}]}",
+      "n_pred": 2,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0089",
+      "raw": "{\"issuer\": \"Maplewood Health Systems\", \"risks\": [{\"category\": \"profitability\", \"driver\": \"customer service\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"83 site visits\"], \"evidence\": \"Maplewood Health Systems received an industry award for customer service.\"}]}",
+      "n_pred": 1,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0090",
+      "raw": "{\"issuer\": \"Orchard Hotels\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"pre-tax profit\", \"direction\": \"high\", \"severity\": \"high\", \"values\": [\"51.0%\"], \"evidence\": \"\"}, {\"category\": \"operational\", \"driver\": \"employees\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"74.0%\"], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0091",
+      "raw": "{\"issuer\": \"Greystone Hotels\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"capacity utilisation\", \"direction\": \"decreasing\", \"severity\": \"high\", \"values\": [\"47.9%\", \"65.0%\"], \"evidence\": \"Capacity utilisation across Greystone Hotels's network weakened substantially to 47.9% in 2025 from 65.0%.\"}, {\"category\": \"leverage\", \"driver\": \"steel and aluminium purchases\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"$543.9m\", \"$529.2m\"], \"evidence\": \"Steel and aluminium purchases cost the company $543.9m in 2020; that bill climbed slightly from $529.2m.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0092",
+      "raw": "{\"issuer\": \"Vantage Health Systems\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"spread on refinancing\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"4.2%\", \"2.9%\"], \"evidence\": \"Spreads on Vantage Health Systems's refinancing worsened sharply to 4.2% over benchmark in 2020, against 2.9% a year ago.\"}, {\"category\": \"operational\", \"driver\": \"capacity utilisation\", \"direction\": \"moderately worsening\", \"severity\": \"medium\", \"values\": [\"58.2%\", \"51.2%\"], \"evidence\": \"The EBIT margin of the company worsened moderately from 4.0% to 3.6% over fiscal 2023.\"}]}",
+      "n_pred": 2,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0093",
+      "raw": "{\"issuer\": \"Foxhall Industries\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"pending lawsuits\", \"direction\": \"material\", \"severity\": \"high\", \"values\": [\"$171.2m\"], \"evidence\": \"Several risk factors described elsewhere in this report may affect future performance.\"}, {\"category\": \"profitability\", \"driver\": \"EBIT margin\", \"direction\": \"moderately decreasing\", \"severity\": \"medium\", \"values\": [\"4.3%\", \"3.5%\"], \"evidence\": \"The firm published its sustainability report in March.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0094",
+      "raw": "{\"issuer\": \"Foxhall Energy\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"site visits\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"80 site visits\"], \"evidence\": \"\"}, {\"category\": \"profitability\", \"driver\": \"environmental remediation liabilities\", \"direction\": \"rising\", \"severity\": \"medium\", \"values\": [\"$77.2m\", \"$85.8m\"], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0095",
+      "raw": "{\"issuer\": \"Quarry Holdings\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"spread on refinancing\", \"direction\": \"decreasing\", \"severity\": \"high\", \"values\": [\"2.8%\", \"2.6%\"], \"evidence\": \"Spreads on Quarry Holdings's refinancing deteriorated meaningfully to 2.8% over benchmark in 2024, against 2.6% a year ago.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0096",
+      "raw": "{\"issuer\": \"Aurora Chemicals\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"debt denominated in currencies other than the dollar\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"57.3%\", \"61.9%\"], \"evidence\": \"Debt denominated in currencies other than the dollar at Aurora Chemicals climbed meaningfully from 57.3% to 61.9% in 2020.\"}, {\"category\": \"operational\", \"driver\": \"supplier finance programmes funded 42.0% of the company's trade payables\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"42.0%\"], \"evidence\": \"Supplier finance programmes funded 42.0% of the company's trade payables at the end of 2020.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0097",
+      "raw": "{\"issuer\": \"Evergreen Materials\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"accrued liabilities\", \"direction\": \"strengthening\", \"severity\": \"high\", \"values\": [\"$213.0m\", \"$192.4m\"], \"evidence\": \"Evergreen Materials's accrued environmental remediation liabilities strengthened from $213.0m to $192.4m during 2024.\"}, {\"category\": \"operating\", \"driver\": \"EBIT coverage\", \"direction\": \"meaningfully improved\", \"severity\": \"high\", \"values\": [\"4.82\"], \"evidence\": \"EBIT covered interest 4.82 times at Evergreen Materials; that ratio declined marginally from 4.89 times.\"}], {\"category\": \"profitability\", \"driver\": \"sustainability\", \"direction\": \"declined\", \"severity\": \"medium\", \"values\": [], \"evidence\": \"\"}]}",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0098",
+      "raw": "{\"issuer\": \"Brightwater Materials\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"net debt\", \"direction\": \"decreasing\", \"severity\": \"high\", \"values\": [\"$1226.5m\", \"$912.6m\"], \"evidence\": \"For 2025, the group said net debt weakened significantly to $1226.5m, compared with $912.6m twelve months before.\"}, {\"category\": \"operating\", \"driver\": \"EBIT margin\", \"direction\": \"decreasing\", \"severity\": \"medium\", \"values\": [\"19.5%\", \"16.5%\"], \"evidence\": \"An updated code of conduct was rolled out to employees.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0099",
+      "raw": "{\"issuer\": \"Ashford Chemicals\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"debt denominated in currencies other than the dollar\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"7.2%\", \"7.3%\"], \"evidence\": \"Debt denominated in currencies other than the dollar at Ashford Chemicals deteriorated slightly from 7.2% to 7.3% in 2025.\"}, {\"category\": \"operating\", \"driver\": \"cash from operations\", \"direction\": \"stable\", \"severity\": \"low\", \"values\": [\"$390.4m\", \"$388.6m\"], \"evidence\": \"In 2022, cash from operations at Ashford Chemicals was broadly unchanged to $390.4m from $388.6m the year before.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0100",
+      "raw": "{\"issuer\": \"Summit Hotels\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"capacity utilisation\", \"direction\": \"moderately improving\", \"severity\": \"low\", \"values\": [\"58.3%\"], \"evidence\": \"Capacity utilisation across the group's network improved modestly to 58.3% in 2019 from 56.6%.\"}, {\"category\": \"leverage\", \"driver\": \"accrued environmental remediation liabilities\", \"direction\": \"moderately increasing\", \"severity\": \"high\", \"values\": [\"$57.5m to $59.5m\"], \"evidence\": \"Several risk factors described elsewhere in this report may affect future performance.\"}, {\"category\": \"operating\", \"driver\": \"annual general meeting approval\", \"direction\": \"stable\", \"severity\": \"low\", \"values\": [], \"evidence\": \"\"}, {\"category\": \"commodity\", \"driver\": \"spreads on the company's refinancing\", \"direction\": \"staying constant\", \"severity\": \"stable\", \"values\": [\"1.5%\"], \"evidence\": \"\"}]}",
+      "n_pred": 4,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0101",
+      "raw": "{\"issuer\": \"Newhaven Hotels\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"accrued liabilities\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"$258.8m\", \"$292.8m\"], \"evidence\": \"Accrued environmental remediation liabilities increased from $258.8m to $292.8m during 2024.\"}, {\"category\": \"operating\", \"driver\": \"EBIT coverage\", \"direction\": \"decreasing\", \"severity\": \"medium\", \"values\": [\"1.12 times\", \"1.58 times\"], \"evidence\": \"Forward-looking statements about EBIT covering interest have weakened from 1.58 times to 1.12 times.\"}]}",
+      "n_pred": 2,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0102",
+      "raw": "{\"issuer\": \"Saltmarsh Industries\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"wage agreements\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"$326.5m\", \"$335.2m\"], \"evidence\": \"Labour costs at Saltmarsh Industries weakened slightly from $326.5m to $335.2m in 2019 after new wage agreements.\"}, {\"category\": \"profitability\", \"driver\": \"EBIT margin\", \"direction\": \"improving\", \"severity\": \"medium\", \"values\": [\"10.7%\", \"8.9%\"], \"evidence\": \"The EBIT margin of the company fell meaningfully from 10.7% to 8.9% over fiscal 2020.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 1,
+      "exact": false,
+      "schema_valid": true
+    },
+    {
+      "id": "syn-tes-0103",
+      "raw": "{\"issuer\": \"Ashford Chemicals\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"risk factors\", \"direction\": \"exposure\", \"severity\": \"high\", \"values\": [\"Several risk factors described elsewhere in this report may affect future performance\"], \"evidence\": \"\"}]}",
+      "n_pred": 1,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0104",
+      "raw": "{\"issuer\": \"Beacon Energy\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"debt denominated in currencies other than the dollar\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"50.0%\"], \"evidence\": \"Debt denominated in currencies other than the dollar at Beacon Energy declined significantly from 50.0% to 31.5% in 2019.\"}, {\"category\": \"operating\", \"driver\": \"forward-looking statements\", \"direction\": \"stable\", \"severity\": \"low\", \"values\": [], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0105",
+      "raw": "{\"issuer\": \"Brightwater Holdings\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"site visits\", \"direction\": \"stable\", \"severity\": \"low\", \"values\": [\"66 site visits\"], \"evidence\": \"\"}, {\"category\": \"profitability\", \"driver\": \"analyst engagement\", \"direction\": \"high\", \"severity\": \"high\", \"values\": [\"industry award for customer service\"], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0106",
+      "raw": "{\"issuer\": \"Ironbridge Hotels\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"spreads on refinancing\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"4.9%\", \"4.8%\"], \"evidence\": \"\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0107",
+      "raw": "{\"issuer\": \"Highpoint Chemicals\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"EBIT coverage\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"3.22\"], \"evidence\": \"EBIT covered interest 3.22 times at the group\"}, {\"category\": \"operating\", \"driver\": \"ratio\", \"direction\": \"decreasing\", \"severity\": \"medium\", \"values\": [\"3.29\"], \"evidence\": \"that ratio declined marginally from 3.29 times\"}]}",
+      "n_pred": 2,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0108",
+      "raw": "{\"issuer\": \"Highpoint Materials\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"accrued liabilities\", \"direction\": \"moderately worsening\", \"severity\": \"medium\", \"values\": [\"$207.8m\", \"$234.0m\"], \"evidence\": \"Accrued environmental remediation liabilities deteriorated moderately from $207.8m to $234.0m during 2021.\"}, {\"category\": \"operational\", \"driver\": \"collective bargaining agreements\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"26.0%\"], \"evidence\": \"Collective bargaining agreements covered 26.0% of the company's employees in 2020.\"}, {\"category\": \"profitability\", \"driver\": \"sustainability report\", \"direction\": \"not specified\", \"severity\": \"low\", \"values\": [], \"evidence\": \"\"}]}",
+      "n_pred": 3,
+      "n_gold": 2,
+      "tp": 1,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0109",
+      "raw": "{\"issuer\": \"Falcon Materials\", \"risks\": [{\"category\": \"profitability\", \"driver\": \"customer service\", \"direction\": \"high\", \"severity\": \"high\", \"values\": [\"industry award for customer service\"], \"evidence\": \"\"}]}",
+      "n_pred": 1,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0110",
+      "raw": "{\"issuer\": \"Sterling Logistics\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"covenant headroom\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"45.0%\"], \"evidence\": \"Sterling Logistics was operating with covenant headroom of 45.0% under its credit agreement at the end of 2025.\"}, {\"category\": \"profitability\", \"driver\": \"commodity purchases\", \"direction\": \"high\", \"severity\": \"high\", \"values\": [\"84.5%\"], \"evidence\": \"Expected 84.5% of its 2020 commodity purchases to be bought at spot prices.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0111",
+      "raw": "{\"issuer\": \"Saltmarsh Foods\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"spread on refinancing\", \"direction\": \"increasing\", \"severity\": \"high\", \"values\": [\"1.8%\", \"1.2%\"], \"evidence\": \"Spreads on Saltmarsh Foods's refinancing worsened materially to 1.8% over benchmark in 2021, against 1.2% a year ago.\"}, {\"category\": \"operational\", \"driver\": \"industry award\", \"direction\": \"good\", \"severity\": \"high\", \"values\": [], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0112",
+      "raw": "{\"issuer\": \"Aurora Chemicals\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"pre-tax profit\", \"direction\": \"high\", \"severity\": \"high\", \"values\": [\"52.4%\"], \"evidence\": \"Non-recurring gains contributed 52.4% of Aurora Chemicals's pre-tax profit in 2022.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0113",
+      "raw": "{\"issuer\": \"Driftwood Health Systems\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"EBIT margin\", \"direction\": \"moderately declining\", \"severity\": \"medium\", \"values\": [\"18.4%\", \"16.4%\"], \"evidence\": \"The EBIT margin of Driftwood Health Systems declined moderately from 18.4% to 16.4% over fiscal 2019.\"}]}",
+      "n_pred": 1,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0114",
+      "raw": "{\"issuer\": \"Crescent Health Systems\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"debt denominated in currencies other than the dollar\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"50.5%\"], \"evidence\": \"Debt denominated in currencies other than the dollar at Crescent Health Systems decreased slightly from 50.5% to 49.2% in 2024.\"}, {\"category\": \"profitability\", \"driver\": \"non-recurring gains\", \"direction\": \"high\", \"severity\": \"high\", \"values\": [\"16.8%\"], \"evidence\": \"Several risk factors described elsewhere in this report may affect future performance.\"}]}",
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0115",
+      "raw": "{\"issuer\": \"Newhaven Logistics\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"forward-looking statements\", \"direction\": \"stable\", \"severity\": \"low\", \"values\": [], \"evidence\": \"\"}]}",
+      "n_pred": 1,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0116",
+      "raw": "{\"issuer\": \"Lakeshore Materials\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"forward-looking statements\", \"direction\": \"stable\", \"severity\": \"low\", \"values\": [], \"evidence\": \"\"}, {\"category\": \"profitability\", \"driver\": \"risk factors\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"Several risk factors described elsewhere in this report may affect future performance\"], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0117",
+      "raw": "{\"issuer\": \"Oakmont Holdings\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"debt levels\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"$574.5m\", \"7.3%\"], \"evidence\": \"Oakmont Holdings has a substantial amount of indebtedness, with $574.5m of borrowings outstanding at the end of 2021.\"}, {\"category\": \"operating\", \"driver\": \"cash flow\", \"direction\": \"improving\", \"severity\": \"low\", \"values\": [\"$658.3m\", \"$679.8m\"], \"evidence\": \"Cash from operations at Oakmont Holdings worsened slightly to $658.3m from $679.8m the year before.\"}]}",
+      "n_pred": 2,
+      "n_gold": 3,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0118",
+      "raw": "{\"issuer\": \"Brightwater Materials\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"site visits\", \"direction\": \"stable\", \"severity\": \"medium\", \"values\": [\"19 site visits\"], \"evidence\": \"\"}, {\"category\": \"profitability\", \"driver\": \"EBIT\", \"direction\": \"improving\", \"severity\": \"high\", \"values\": [\"7.76 times\", \"7.94 times\"], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "syn-tes-0119",
+      "raw": "{\"issuer\": \"Oakmont Communications\", \"risks\": [{\"category\": \"liquidity\", \"driver\": \"commodity purchases\", \"direction\": \"deteriorating\", \"severity\": \"high\", \"values\": [\"22.6%\"], \"evidence\": \"Forward-looking statements involve risks and uncertainties that could cause actual results to differ.\"}, {\"category\": \"operational\", \"driver\": \"commodity purchases\", \"direction\": \"stable\", \"severity\": \"low\", \"values\": [], \"evidence\": \"\"}]}",
+      "n_pred": 2,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    }
+  ]
+}

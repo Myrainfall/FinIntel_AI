@@ -1,0 +1,225 @@
+topic: hybrid_retrieval
+title: Hybrid retrieval, fusion and reranking
+questions:
+  - id: hybrid_retrieval-01
+    level: 1
+    kind: challenge
+    question: "Why did you choose hybrid search?"
+    answer: |
+      Because financial research text has two kinds of queries that fail in opposite ways. Exact tokens such as
+      tickers, "T+1", "SOFR" or "$2 million" are where BM25 is strong and embeddings blur; paraphrases such as
+      "ability to service debt" versus "debt service obligations" are where dense vectors help and BM25 has no
+      synonyms. If the errors of the two retrievers are partly independent, fusing them should beat either.
+      I measured it rather than assumed it. On the dev split without reranking, BM25 reached Recall@5 0.826,
+      bge-small dense 0.802 and hybrid RRF (k=60) 0.895; on multi-document questions hybrid reached 0.58 against
+      0.42 and 0.50. I fuse with Reciprocal Rank Fusion because it uses ranks only, so unbounded BM25 scores and
+      cosines need no calibration against each other. The honest qualification: BM25 alone had the best document
+      recall (0.965 vs 0.907), so hybrid is better at finding the exact evidence span, not at everything.
+    rubric:
+      - point: "BM25 handles exact identifiers/numbers; dense handles paraphrase"
+        keywords: ["exact", "ticker", "identifier", "paraphrase", "synonym"]
+      - point: "Errors are partly independent, so fusion helps"
+        keywords: ["independent", "complement", "different failure", "opposite"]
+      - point: "Measured: hybrid 0.895 vs BM25 0.826 vs dense 0.802 Recall@5 on dev"
+        keywords: ["0.895", "0.826", "0.802", "measured"]
+      - point: "RRF fuses ranks, avoiding score-scale calibration"
+        keywords: ["rank", "rrf", "scale", "normalis", "normaliz"]
+      - point: "Qualification: BM25 had better document recall"
+        keywords: ["document recall", "0.965", "not everything", "qualif"]
+    follow_up: "Hybrid doubles first-stage cost. Under what corpus or query mix would you drop back to a single retriever?"
+    evidence: ["docs/RAG_EXPERIMENT_REPORT.md", "docs/TECHNICAL_DECISIONS.md", "docs/learning/09_retrieval_mathematics.md"]
+
+  - id: hybrid_retrieval-02
+    level: 2
+    kind: math
+    question: "Write the BM25 formula and explain term-frequency saturation and length normalisation."
+    answer: |
+      BM25(d, q) = sum over query terms t of IDF(t) * f(t,d)(k1 + 1) / ( f(t,d) + k1 (1 - b + b |d| / avgdl) ),
+      with IDF(t) = ln( (N - n(t) + 0.5) / (n(t) + 0.5) + 1 ). f(t,d) is the term frequency in the chunk, |d| its
+      length, avgdl the average length, N the number of chunks and n(t) how many contain t.
+      k1 controls saturation: the term-frequency factor rises with f but flattens towards k1 + 1, so the tenth
+      occurrence adds far less than the first. b controls length normalisation: b = 1 fully scales the
+      saturation point by relative length, so long chunks are penalised; b = 0 ignores length. I use rank_bm25
+      defaults k1 = 1.5, b = 0.75. IDF makes rare terms like "Lexmark" or "SOFR" dominate the score, which is why
+      BM25 is strong on identifiers. Chunk size interacts with b: long chunks dilute term frequency, very short
+      ones may lack the query terms entirely.
+    rubric:
+      - point: "Correct formula including k1, b, |d|/avgdl and IDF"
+        keywords: ["k1", "avgdl", "idf", "|d|"]
+      - point: "k1 = term-frequency saturation"
+        keywords: ["saturat", "diminishing", "tenth occurrence", "flatten"]
+      - point: "b = length normalisation; b=1 full, b=0 none"
+        keywords: ["length normal", "b = 1", "b = 0", "b=1", "b=0", "penalis"]
+      - point: "Values used: k1 1.5, b 0.75; rare terms get high IDF"
+        keywords: ["1.5", "0.75", "rare", "high idf"]
+    follow_up: "Your corpus mixes 400-word 10-K sections with one-line table rows. Would you lower or raise b, and how would you test it?"
+    evidence: ["docs/learning/09_retrieval_mathematics.md", "finintel/rag/index.py"]
+
+  - id: hybrid_retrieval-03
+    level: 2
+    kind: math
+    question: "Write the RRF formula and explain why the constant k matters, with your measured sweep."
+    answer: |
+      RRF(d) = sum over rankers r of 1 / (k + rank_r(d)). It uses only ranks, so scores on different scales
+      need no normalisation. k controls how top-heavy the fusion is. With k = 1, rank 1 contributes 0.5 and rank
+      2 contributes 0.33, so a single first place dominates. With k = 60 they contribute 0.0164 and 0.0161, so
+      what matters is agreement across rankers: a chunk ranked moderately by both beats one ranked first by
+      only one.
+      On dev, hybrid without reranking gave Recall@5 0.837 at k = 1, 0.919 at k = 10, 0.895 at k = 60 and 0.895
+      at k = 200; MRR peaked at k = 10 (0.688). The common default 60 was not the best here; a smaller k let
+      a strong first place from one ranker count more. The selected configuration uses k = 10, chosen on dev by
+      a pre-declared rule. The caveat: the sweep is on 43 retrieval questions, so the difference between 10 and
+      60 is a few questions.
+    rubric:
+      - point: "Formula: sum of 1/(k + rank)"
+        keywords: ["1/(k", "1 / (k", "k + rank", "reciprocal"]
+      - point: "Small k is top-heavy; large k rewards agreement"
+        keywords: ["top-heavy", "agreement", "dominat", "damp"]
+      - point: "Worked contributions: 0.5/0.33 at k=1, 0.0164/0.0161 at k=60"
+        keywords: ["0.5", "0.33", "0.0164", "0.0161"]
+      - point: "Measured sweep: k=10 best (0.919) vs 0.895 at k=60"
+        keywords: ["0.919", "k = 10", "k=10", "0.837"]
+      - point: "Caveat: small sample, chosen on dev"
+        keywords: ["43", "few questions", "small", "dev"]
+    follow_up: "What happens to RRF when one ranker returns 40 candidates and the other returns 5? Is that a bug or a feature?"
+    evidence: ["docs/learning/09_retrieval_mathematics.md", "docs/RAG_EXPERIMENT_REPORT.md", "artifacts/eval/experiments/E8_rrf_k.json", "finintel/rag/pipeline.py"]
+
+  - id: hybrid_retrieval-04
+    level: 3
+    kind: reasoning
+    question: "Why RRF rather than a weighted sum of normalised BM25 and cosine scores?"
+    answer: |
+      BM25 scores are unbounded and depend on query length and IDF, while cosines sit in [-1, 1] and cluster
+      differently per model. A weighted sum needs both mapped to a common scale, typically min-max per query,
+      and that normalisation is fragile: one outlier BM25 score compresses every other candidate, and the
+      right weight drifts from query to query. RRF sidesteps this by using ranks, which are scale-free, and has
+      one parameter, k, which I swept.
+      The cost is information loss: RRF ignores how much better rank 1 is than rank 2, so a confident BM25 hit
+      on an exact ticker is treated like a marginal one. A learned fusion (or learned sparse retrieval such as
+      SPLADE, which I listed as an alternative) could use that margin, but it needs training labels I would
+      have to take from the same small benchmark. With 129 questions, a parameter-free rank method was the
+      lower-variance choice.
+    rubric:
+      - point: "Score scales differ and drift by query"
+        keywords: ["scale", "unbounded", "drift", "per query"]
+      - point: "Normalisation (e.g. min-max) is fragile to outliers"
+        keywords: ["min-max", "normalis", "normaliz", "outlier", "fragile"]
+      - point: "Ranks are scale-free; one parameter k"
+        keywords: ["scale-free", "rank", "one parameter", "k"]
+      - point: "Trade-off: RRF discards score margins; learned fusion needs labels"
+        keywords: ["margin", "information loss", "learned", "label", "variance"]
+    follow_up: "If you had 10,000 labelled queries, how would you learn the fusion, and how would you keep it from overfitting to the benchmark wording?"
+    evidence: ["docs/TECHNICAL_DECISIONS.md", "docs/learning/09_retrieval_mathematics.md", "docs/RAG_EXPERIMENT_REPORT.md"]
+
+  - id: hybrid_retrieval-05
+    level: 3
+    kind: scenario
+    question: "You added a cross-encoder reranker and recall went down. How did you diagnose and fix it?"
+    answer: |
+      In experiment E2 reranking the top 20 by the MS MARCO MiniLM cross-encoder, replacing the first-stage
+      order, lowered hybrid Recall@5 on dev from 0.895 to 0.767 and made BM25, dense and hybrid identical. The
+      per-category breakdown located it: numerical recall fell from 0.88 to 0.65. The reranker was trained on
+      web search passages, and it demotes terse financial table rows that lack the question's wording.
+      Rather than drop the reranker, which also provides the abstention signal (dev abstention accuracy 0.959
+      with it, 0.918 without), I added a fuse mode: final order is RRF of the first-stage rank and the
+      cross-encoder rank, while the logit is kept for abstention. On dev, fuse-rerank at k = 10 gave Recall@5
+      0.826 and correctness 0.791 against 0.767 and 0.744 for replace-rerank. On held-out it raised Recall@5 from
+      0.784 to 0.864. The longer-term fix in my recommendations is a domain reranker trained on financial
+      question-passage pairs.
+    rubric:
+      - point: "Measured drop: 0.895 to 0.767; retrievers became identical"
+        keywords: ["0.895", "0.767", "identical", "lowered"]
+      - point: "Per-category diagnosis: numerical/table rows demoted (0.88 to 0.65)"
+        keywords: ["numerical", "table", "0.65", "category"]
+      - point: "Cause: domain shift of a web-trained (MS MARCO) reranker"
+        keywords: ["ms marco", "web", "domain shift", "domain"]
+      - point: "Fix: fuse first-stage and reranker ranks with RRF; keep logit for abstention"
+        keywords: ["fuse", "rrf", "abstention", "keep the logit", "logit"]
+      - point: "Result and next step: held-out 0.784 to 0.864; domain reranker"
+        keywords: ["0.864", "held-out", "domain reranker", "fine-tune the reranker"]
+    follow_up: "Fuse-rerank had a p95 of several seconds on dev, marked as measured under CPU contention. How would you get a trustworthy latency number?"
+    evidence: ["docs/RAG_EXPERIMENT_REPORT.md", "finintel/rag/index.py", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: hybrid_retrieval-06
+    level: 3
+    kind: math
+    question: "Write the fuse-rerank score precisely. Why keep the raw cross-encoder logit if you no longer sort by it?"
+    answer: |
+      For each of the reranked candidates, let r1 be its first-stage position (after hybrid RRF) and r2 its
+      position when sorted by cross-encoder logit. The fused score is 1 / (k + r1) + 1 / (k + r2), with k = 10 in
+      the selected configuration, and candidates are sorted by it. It is RRF again, with the reranker treated
+      as a second ranker instead of an oracle, so a table row that the first stage put at the top cannot be
+      pushed out of the top 5 by the reranker alone.
+      The logit stays in h.score because ordering and abstention are different decisions. Ordering only needs
+      relative information; abstention needs an absolute relevance signal, and ranks have none: every query
+      has a rank-1 passage, even an unanswerable one. The ms-marco logit is roughly centred so that above 0
+      means relevant, so the pipeline abstains when the best logit is below 0. Decoupling them is what let me
+      fix recall without losing abstention.
+    rubric:
+      - point: "Fused score = 1/(k + first-stage rank) + 1/(k + reranker rank), k=10"
+        keywords: ["1/(k", "1 / (k", "first-stage", "first stage", "k = 10", "k=10"]
+      - point: "Reranker treated as one more ranker, not an override"
+        keywords: ["second ranker", "one more ranker", "not an oracle", "cannot be pushed"]
+      - point: "Ranks carry no absolute relevance; every query has a rank 1"
+        keywords: ["absolute", "rank 1", "rank-1", "unanswerable"]
+      - point: "Logit kept for abstention threshold (best < 0 abstains)"
+        keywords: ["abstain", "abstention", "threshold", "logit"]
+    follow_up: "Could you instead calibrate the fused score into a probability and abstain on that? What data would you need?"
+    evidence: ["finintel/rag/index.py", "finintel/rag/pipeline.py", "docs/RAG_EXPERIMENT_REPORT.md"]
+
+  - id: hybrid_retrieval-07
+    level: 4
+    kind: design
+    question: "How did you choose the retrieval configuration without overfitting to your own benchmark?"
+    answer: |
+      I split the 129-question benchmark, stratified by category, into dev (65) and held-out (64). Every
+      experiment changed one variable at a time against a fixed baseline on dev only. Before the held-out run I
+      wrote down the selection rule: maximise dev answer correctness, then abstention accuracy, then Recall@5,
+      then lower p95. That rule picked fuse-rerank with RRF k = 10. Baseline and selected were then each run once
+      on held-out.
+      The retrieval gain generalised (Recall@5 0.784 to 0.864, MRR 0.653 to 0.712), but correctness did not
+      (0.795 both), which is itself useful information. Remaining risks I would name: dev is small, so choices
+      such as k = 10 versus 60 rest on a few questions; one-variable-at-a-time misses interactions (section
+      chunking was best on dev but never combined with the selected reranker); and the questions were written
+      by me with AI assistance or from templates, pending human review, so both splits share the same wording
+      biases. A held-out split protects against selection on noise, not against a biased benchmark.
+    rubric:
+      - point: "Stratified dev/held-out split; held-out used once"
+        keywords: ["dev", "held-out", "once", "stratif", "65"]
+      - point: "One variable at a time on dev"
+        keywords: ["one variable", "one at a time", "ablation"]
+      - point: "Selection rule declared before the held-out run"
+        keywords: ["pre-declared", "before", "rule", "declared"]
+      - point: "Outcome: recall generalised, correctness did not"
+        keywords: ["0.864", "generalis", "generaliz", "0.795", "did not"]
+      - point: "Residual risks: small dev, interactions, author-written benchmark"
+        keywords: ["interaction", "small", "template", "human review", "bias"]
+    follow_up: "Now that held-out has been used, how would you evaluate a new composer change honestly?"
+    evidence: ["docs/RAG_EXPERIMENT_REPORT.md", "artifacts/eval/experiments/selected_config.json", "artifacts/eval/experiments/heldout_final.json"]
+
+  - id: hybrid_retrieval-08
+    level: 2
+    kind: reasoning
+    question: "Issuer metadata filters had no measurable effect on dev. Why do you keep them, and what about multi-issuer decomposition?"
+    answer: |
+      With filters on and off, dev Recall@5 was 0.767 both times (MRR 0.619 vs 0.622), because issuer names in
+      the question already steer BM25 and dense retrieval to the right documents. I keep them for two reasons
+      that the recall metric does not capture: precision on larger corpora where several issuers share
+      vocabulary, and governance, since a filter can only narrow the candidate set and cannot widen
+      permissions. Untagged multi-issuer documents such as sector notes stay eligible.
+      Decomposition addresses a different problem. For a comparison question I run one sub-query per issuer
+      and merge round-robin, so the issuer with more matching text cannot crowd out the other. On dev
+      multi-document questions it raised document recall from 0.750 to 0.833 but left span recall at 0.333,
+      and end-to-end multi-document correctness was 0.67 with it versus 0.50 without. It finds the right
+      documents more often; it does not yet find the right rows.
+    rubric:
+      - point: "Filters: no effect on dev (0.767 both) because names already steer retrieval"
+        keywords: ["0.767", "no effect", "no measurable", "already steer"]
+      - point: "Kept for precision at scale and governance (cannot widen access)"
+        keywords: ["governance", "precision", "narrow", "cannot widen", "cannot hurt"]
+      - point: "Decomposition: one sub-query per issuer, round-robin merge"
+        keywords: ["sub-query", "per issuer", "round-robin", "crowd"]
+      - point: "Decomposition raised document recall (0.833) but not span recall (0.333)"
+        keywords: ["0.833", "0.333", "document recall", "span recall", "0.67"]
+    follow_up: "How would you build a test that shows the issuer filter actually earns its place, rather than keeping it on faith?"
+    evidence: ["docs/RAG_EXPERIMENT_REPORT.md", "finintel/rag/pipeline.py", "finintel/rag/index.py"]

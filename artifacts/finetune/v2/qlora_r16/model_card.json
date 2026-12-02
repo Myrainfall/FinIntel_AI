@@ -1,0 +1,89 @@
+{
+  "model_name": "finintel-risk-extractor",
+  "version": "2.0.0-qlora",
+  "run_name": "qlora_r16",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "base_model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "base_model_license": "Apache-2.0",
+  "method": "qlora",
+  "config": {
+    "method": "qlora",
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 0.0002,
+    "epochs": 2,
+    "micro_batch": 2,
+    "grad_accum": 4,
+    "warmup_steps": 10,
+    "max_len": 640,
+    "max_grad_norm": 1.0,
+    "eval_every": 20,
+    "val_subset": 40,
+    "keep_last": 2,
+    "seed": 13,
+    "threads": 4,
+    "max_steps": null,
+    "run_name": "qlora_r16"
+  },
+  "trainable_params": 8798208,
+  "total_params": 323917696,
+  "trainable_pct": 2.716,
+  "selected_checkpoint": "step-70",
+  "selected_val_loss": 0.0897590527300604,
+  "optimizer_steps": 140,
+  "train_seconds": 3665.9,
+  "seconds_per_step": 26.19,
+  "peak_rss_mb": 8316.8,
+  "device": "cpu",
+  "threads": 4,
+  "token_stats": {
+    "train": {
+      "n": 560,
+      "total_tokens": 133761,
+      "mean_len": 238.9,
+      "p50": 202,
+      "p95": 430,
+      "max": 475,
+      "truncated": 0,
+      "answer_token_share": 0.559
+    },
+    "validation_subset": {
+      "n": 40,
+      "total_tokens": 9167,
+      "mean_len": 229.2,
+      "p50": 186,
+      "p95": 400,
+      "max": 421,
+      "truncated": 0,
+      "answer_token_share": 0.588
+    }
+  },
+  "data": {
+    "train": {
+      "file": "data/finetune_v2/train.jsonl",
+      "sha256": "70b82f6a81e712c354185b9bb70f1c0afc2ca033d1f31b6a47a528fa27c63f04"
+    },
+    "validation": {
+      "file": "data/finetune_v2/validation.jsonl",
+      "sha256": "2f741ebb015a020b152ca11051423bccdaf24d6819376bc6a24bf7068ac44246"
+    }
+  },
+  "adapter_files": {
+    "adapter_model.safetensors": "50f0255e0e2ab58db0862582f1acc033bb4eaec74b58796ec09e7993e8b98ad6",
+    "adapter_config.json": "cf7f848fe3e48bcf1757872de68945a02a797a66366fefd10b5f02268d3b1edf",
+    "README.md": "8fc5c5770d93990d4ffa35e4bbfee23ee263d4c6fde7cfffb89923cd912bd446"
+  },
+  "intended_use": "Extraction of structured credit-risk statements from research text and disclosures for analyst triage; outputs must be grounded (verified) before display.",
+  "not_for": "Credit decisions, ratings or any automated action without human review.",
+  "training_data_provenance": "SYNTHETIC passages only (finintel/finetune/data_v2.py). Real 10-K passages are test-only."
+}

@@ -1,0 +1,237 @@
+topic: data_engineering
+title: Data engineering, data quality and leakage control
+questions:
+  - id: data_engineering-01
+    level: 1
+    kind: reasoning
+    question: "Why did you build the quant dataset from the SEC XBRL frames API rather than per-company data or a Kaggle dataset?"
+    answer: |
+      Licensed sources such as Compustat or Moody's weren't available to me. Kaggle bankruptcy datasets often have
+      unclear provenance and cover non-U.S. firms. The SEC frames API is free and official, and it covers every U.S.
+      filer. One frames call returns a single us-gaap concept for all companies in one period. About 15 concepts over
+      roughly 16 years comes to about 250 requests. The per-company `companyfacts` endpoint would need about 10k calls
+      (TD-02).
+      I accepted three known costs. Tags are inconsistent across filers: interest expense is missing for about 40% of
+      rows, which is why `sec_data.py` uses an ordered list of alternative tags per field and takes the first non-null.
+      Frames are aligned to calendar periods, not each company's fiscal year. And there is no market data, so the model
+      can only use accounting ratios. I document all of this in the model development document. A validator's first
+      questions are about the data, so I want the limitations written down before anyone asks.
+    rubric:
+      - point: "Frames API returns one concept for all filers per period: ~250 calls vs ~10k per-company"
+        keywords: ["one concept", "all filers", "250", "10k", "frames"]
+      - point: "Free, official, public source with clear provenance vs licensed or unclear datasets"
+        keywords: ["free", "official", "public", "provenance", "licensed"]
+      - point: "Tag inconsistency handled by coalescing alternative tags (first non-null wins)"
+        keywords: ["tag", "coalesc", "alternative", "first non-null", "missing"]
+      - point: "Acknowledges calendar alignment and no market data as consequences"
+        keywords: ["calendar", "fiscal", "market data", "alignment"]
+    follow_up: "How would you quantify the error introduced by calendar-frame alignment for firms with a June fiscal year-end?"
+    evidence: ["docs/TECHNICAL_DECISIONS.md", "finintel/quant/sec_data.py", "docs/models/MDD_DM-001_v2.md"]
+
+  - id: data_engineering-02
+    level: 2
+    kind: design
+    question: "How does the SEC ingestion handle rate limits, failures and caching, and what would you change?"
+    answer: |
+      `_fetch_frame` caches each tag and period as JSON under data/raw/sec_frames. A rerun only fetches what is
+      missing. A 404 means the concept wasn't reported for that period, so I write an empty list to the cache. Other
+      failures are retried up to four times with exponential backoff (`2 ** attempt` seconds), and then the call
+      raises instead of silently returning partial data. After every successful call it sleeps 0.15 s, which keeps it
+      well under the SEC's 10 requests per second. The User-Agent can be set with `SEC_USER_AGENT`, because the SEC
+      asks automated clients to identify themselves. The raw cache is git-ignored. The cleaned panel is committed, so
+      the project reproduces without network access.
+      Things I would change. A cached 404 is permanent, so a concept that gets filed later is never picked up.
+      Negative cache entries need an expiry. Throttling only happens after successes, so a burst of retries isn't
+      rate-limited. Each cached record keeps only cik, name, end and val. Dropping the filing metadata loses lineage.
+      Finally, the default User-Agent is a placeholder address, and a real run should set its own.
+    rubric:
+      - point: "Per-request JSON cache so reruns are incremental and offline-reproducible"
+        keywords: ["cache", "rerun", "offline", "incremental", "committed"]
+      - point: "Retry with exponential backoff, then fail loudly rather than return partial data"
+        keywords: ["retry", "backoff", "exponential", "raise", "fail"]
+      - point: "Respects SEC fair-access limits with throttling and an identifying User-Agent"
+        keywords: ["10 req", "throttl", "sleep", "user-agent", "fair access"]
+      - point: "Identifies weaknesses: permanent negative cache, throttle only on success, lost filing metadata"
+        keywords: ["negative cache", "404", "expiry", "metadata", "lineage"]
+    follow_up: "How would you detect that SEC changed a historical value between two runs of `make data`?"
+    evidence: ["finintel/quant/sec_data.py", ".gitignore"]
+
+  - id: data_engineering-03
+    level: 2
+    kind: reasoning
+    question: "Walk me through the data-quality rules in clean_panel and the trade-off each one makes."
+    answer: |
+      There are four rules, each commented in the code because a validator will ask about them. Rule 1: a firm-year
+      needs positive total assets, or there is no usable balance sheet. Rule 2: firms under $50m in assets are
+      excluded. Shells and micro-caps have different distress dynamics and poor data, and I record this as a scope
+      limitation in the model development document. Rule 3: if liabilities are missing but equity is present, I derive
+      liabilities as assets minus equity, using the accounting identity. Rule 4: liabilities must then be present,
+      because the label depends on them.
+      Each rule trades coverage for reliability. Rule 2 means the model can't be used for small issuers, which is a
+      use restriction, not just a technical detail. Rule 3 recovers rows but can carry an error in equity into
+      leverage. A stricter version would flag derived values with an indicator, and the feature set already uses
+      missing-value indicators. Later validation added duplicate checks (zero duplicate firm-years) and tracking of
+      missing rates over time. The missing rate for log_icr rose from 34.68% in training to 58.41% out of time. That is
+      a data-quality drift these row-level rules can't see.
+    rubric:
+      - point: "Lists the rules: positive assets, $50m floor, liabilities derived from identity, liabilities required"
+        keywords: ["total assets", "50m", "50e6", "identity", "liabilities"]
+      - point: "Coverage vs reliability trade-off; small issuers become a use restriction"
+        keywords: ["coverage", "scope", "restriction", "micro", "small"]
+      - point: "Derived values can propagate errors; suggests flagging imputed values"
+        keywords: ["derived", "imput", "flag", "indicator", "propagat"]
+      - point: "Row-level rules miss distribution-level issues such as missing-rate drift"
+        keywords: ["missing rate", "drift", "34.68", "58.41", "distribution"]
+    follow_up: "Would you rather drop rows with missing interest expense or keep them with an indicator? Defend it with the label definition."
+    evidence: ["finintel/quant/sec_data.py", "docs/models/VR_DM-001_v2.md", "docs/models/MDD_DM-001_v2.md"]
+
+  - id: data_engineering-04
+    level: 4
+    kind: challenge
+    question: "How did you prevent data leakage?"
+    answer: |
+      I use different controls for each dataset. For the distress model I split by time: train on fiscal 2010-2018,
+      validation 2019-2020, test 2021-2022 and out-of-time 2023-2024. The winsorizer is fitted on training data only,
+      and the label requires the next consecutive fiscal year.
+      I also wrote a leakage harness, because a design that should be leak-free still needs testing. On twenty
+      shuffled-label models, mean AUC is 0.467 and the real model beats all of them. A planted future feature lifts AUC
+      to 0.836, which shows the harness can detect leakage. The strongest single feature reaches only 0.732.
+      The quant split is not issuer-disjoint. The same firms appear in several years, so I measured the effect instead:
+      test AUC is 0.804 on firms seen in training and 0.698 on new firms.
+      For fine-tuning the separation is strict. Templates, issuer name pools and distractor sentences are disjoint
+      across train, validation and test. I removed exact duplicates and filtered near-duplicates with 5-gram Jaccard
+      (0.6 across splits, 0.9 within train). Issuer overlap is zero and tests assert it. The 42 real 10-K passages are
+      used for testing only.
+      Two caveats. The filter removed zero examples, because disjointness held by construction. And in the RAG
+      benchmark, LSA beating bge suggests that template wording leaks into the questions.
+    rubric:
+      - point: "Time-based train/validation/test/OOT splits; preprocessing fitted on train only"
+        keywords: ["time-based", "2010", "out-of-time", "train only", "winsor"]
+      - point: "Leakage tests with a positive control (planted future feature) and permutation test"
+        keywords: ["permutation", "positive control", "planted", "0.836", "harness"]
+      - point: "Issuer/entity handling: disjoint issuers for fine-tuning; seen-vs-new gap measured for quant"
+        keywords: ["issuer", "disjoint", "entity", "new firms", "0.698"]
+      - point: "Near-duplicate dedup with shingle Jaccard across and within splits"
+        keywords: ["near-duplicate", "jaccard", "shingle", "dedup", "5-gram"]
+      - point: "Honest caveats: quant not issuer-disjoint, zero removals, benchmark template leakage"
+        keywords: ["not issuer-disjoint", "zero", "caveat", "template", "lsa"]
+    follow_up: "Your quant split lets the same firm appear in train and test. Argue for or against an issuer-disjoint split for a model that will score existing holdings."
+    evidence: ["finintel/quant/analysis.py", "finintel/quant/train.py", "artifacts/quant/v2/analysis.json", "finintel/finetune/data_v2.py", "data/finetune_v2/dataset_card.json", "tests/test_finetune_v2.py", "tests/test_quant.py", "docs/RAG_EXPERIMENT_REPORT.md", "docs/PROJECT_STATUS.md"]
+
+  - id: data_engineering-05
+    level: 3
+    kind: reasoning
+    question: "Is your SEC panel point-in-time correct? Where could look-ahead bias or selection bias still enter?"
+    answer: |
+      Not fully. Each cached fact keeps only cik, entity name, period end and value. No filing date and no accession
+      number are stored. So I can't prove a value was public when a hypothetical analyst would have used it, and later
+      amendments may have replaced the originally filed numbers. The time splits stop the model learning from future
+      years. They don't guarantee that each year's values are the as-first-reported values.
+      The bigger documented bias is selection through censoring. A firm-year needs a next-year filing to get a label,
+      and firms that stop filing are excluded. That excluded group is exactly where distress is likely. The validation
+      report shows the share of firms that stop filing rising from 2.08% in the lowest score decile to 15.81% in the
+      highest. It is 7.6 times higher in the top decile. So the proxy label probably understates risk among the riskiest
+      names. That is one reason the use is restricted to ranking and triage.
+      To fix this I would store the filing date and accession with each fact and build bitemporal as-of snapshots. I
+      would also bring in real default events, such as 8-K Item 1.03 bankruptcy filings, to label the censored firms.
+      That is listed as a next step, not something I have built.
+    rubric:
+      - point: "No filing date/accession stored, so point-in-time availability is not enforced"
+        keywords: ["filing date", "accession", "point-in-time", "as-first-reported", "restat"]
+      - point: "Distinguishes time splits (no future years) from point-in-time values"
+        keywords: ["time split", "future year", "look-ahead", "lookahead"]
+      - point: "Censoring: firms that stop filing are excluded and concentrate in high-score deciles"
+        keywords: ["censor", "stop filing", "15.81", "7.6", "decile"]
+      - point: "Remedy: bitemporal storage and real default labels (8-K Item 1.03)"
+        keywords: ["bitemporal", "as-of", "8-k", "bankruptcy", "item 1.03"]
+    follow_up: "How would censoring bias show up in your out-of-time calibration numbers, and in which direction?"
+    evidence: ["finintel/quant/sec_data.py", "docs/models/VR_DM-001_v2.md", "docs/EVALUATION_RESULTS.md", "docs/PROJECT_STATUS.md", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: data_engineering-06
+    level: 2
+    kind: reasoning
+    question: "How is the one-year-ahead label built from the panel, and what edge cases does it handle?"
+    answer: |
+      The distress state is a transparent accounting rule: equity at or below zero, or EBIT/interest below 1 together
+      with negative operating cash flow. In `build_model_frame` I sort by firm and year and take the next row's state
+      with `shift(-1)`. That next row only counts if its fiscal year is exactly this year plus one. If a firm filed for
+      2015 and 2016 and then 2018, the 2016 row gets no label, because 2018 isn't the next consecutive year. Change
+      features such as revenue growth or change in leverage use the same check backwards, so a gap never produces a
+      fake two-year change. Firms that are already distressed are excluded from the target population, because the
+      model predicts transitions into distress, not continuing distress.
+      tests/test_quant.py covers these cases in `test_label_uses_next_year_and_excludes_already_distressed` and
+      `test_label_requires_consecutive_year`. The trade-off is that dropping firm-years with gaps adds to the censoring
+      problem. Firms with irregular filing tend to be the fragile ones.
+    rubric:
+      - point: "Label is the distress state at t+1 derived from an accounting rule"
+        keywords: ["t+1", "next year", "shift", "equity", "ebit"]
+      - point: "Requires the next consecutive fiscal year; gaps produce no label"
+        keywords: ["consecutive", "gap", "no label", "fiscal_year + 1"]
+      - point: "Excludes already-distressed firms: models transitions, not persistence"
+        keywords: ["already distressed", "transition", "exclude"]
+      - point: "Unit tests cover these edge cases; notes gap exclusion worsens censoring"
+        keywords: ["test", "edge case", "censor", "irregular"]
+    follow_up: "Why is an `equity_next` feature such a convincing positive control for your leakage harness?"
+    evidence: ["finintel/quant/features.py", "tests/test_quant.py", "docs/TECHNICAL_DECISIONS.md", "finintel/quant/analysis.py"]
+
+  - id: data_engineering-07
+    level: 3
+    kind: design
+    question: "How does document ingestion for the RAG corpus preserve the information needed for citations, permissions and point-in-time answers?"
+    answer: |
+      Every passage carries metadata from parsing onwards. The parsers in finintel/rag/documents.py record a locator:
+      a page number for PDF, a section heading for DOCX, a row range for CSV and the `##` heading for Markdown 10-K
+      excerpts. An answer can then cite something a person can check. Each document also has an id, a version, an
+      effective date and an allowed-roles field from the corpus metadata. Retrieval needs all of these: the candidate
+      mask applies the ACL first, then effective date on or before the as-of date, then latest version unless history
+      was asked for.
+      Synthetic documents carry the SYNTHETIC banner and `synthetic: true` metadata, which is a project rule. Chunks
+      never cross section boundaries, which matters for both citations and injection quarantine. Tables are linearised
+      back into rows, and tests check locators, chunk sizes and table reconstruction.
+      The trade-off is with the local parsers. They work for text-based documents. Scanned or complex-layout PDFs would
+      need a layout-aware parser or OCR. The metadata comes from hand-written sidecar files, so the classification is
+      only as good as whoever writes them. In a real firm that is where most leakage risk would come from.
+    rubric:
+      - point: "Locators per format (page, heading, rows, section) enable verifiable citations"
+        keywords: ["locator", "page", "heading", "row", "citation"]
+      - point: "Version, effective date and allowed roles captured at ingestion for as-of and ACL filtering"
+        keywords: ["version", "effective date", "as-of", "allowed_roles", "acl"]
+      - point: "Synthetic documents labelled; chunks do not cross sections; tables linearised and tested"
+        keywords: ["synthetic", "banner", "section", "table", "lineariz"]
+      - point: "Limits: local parsers vs layout-aware OCR; classification metadata quality is a leakage risk"
+        keywords: ["ocr", "layout", "scanned", "metadata quality", "misclassif"]
+    follow_up: "A document is uploaded with the wrong allowed_roles. Which control, if any, in this system would catch it?"
+    evidence: ["finintel/rag/documents.py", "docs/ARCHITECTURE.md", "AGENTS.md", "finintel/rag/security.py", "tests/test_rag.py"]
+
+  - id: data_engineering-08
+    level: 4
+    kind: system_design
+    question: "Design the data pipeline you would need if this distress model had to be refreshed daily for all U.S. filers inside a real asset manager."
+    answer: |
+      What exists today is a batch rebuild: `make data` fetches frames, writes one committed CSV and records a SHA-256
+      manifest. For a daily refresh I would change four things. Everything would still run on infrastructure the firm
+      controls. I wouldn't assume any particular cloud.
+      1. Incremental, filing-driven ingestion. Poll new filings by accession number and store each fact with filing
+      date, accession and form type. Amendments then become new versions instead of overwrites.
+      2. Bitemporal storage, keyed by period end and by known-as-of date. Training, back-testing and scoring would all
+      read through the same as-of join, which removes the look-ahead gap the current panel has.
+      3. Data contracts and checks. Keep the existing row rules, and add distribution checks on every load: missing
+      rate per field, PSI against the training reference, and counts of duplicates and late filers. A breach stops
+      scoring instead of passing silently.
+      4. Versioning and lineage. The hash manifest is the right idea, but it doesn't scale to daily snapshots. TD-13
+      already names DVC as the scale-up path. Every score would record the snapshot id it used.
+      Honestly, none of this is built. The point is that the current design already separates raw cache, cleaned panel
+      and model frame, so each layer could be replaced on its own.
+    rubric:
+      - point: "Incremental ingestion keyed on filings/accession with amendments as versions"
+        keywords: ["incremental", "accession", "amendment", "filing", "daily"]
+      - point: "Bitemporal / as-of storage shared by training and scoring"
+        keywords: ["bitemporal", "as-of", "known", "snapshot", "point-in-time"]
+      - point: "Automated data contracts and distribution checks that block scoring on breach"
+        keywords: ["contract", "check", "missing rate", "psi", "block"]
+      - point: "Scalable versioning/lineage (e.g. DVC) beyond the hash manifest"
+        keywords: ["dvc", "lineage", "manifest", "version", "snapshot id"]
+      - point: "Honest that this is a design, not built; current layering enables it"
+        keywords: ["not built", "design", "layer", "today"]
+    follow_up: "Which of these four changes would you build first if you only had one sprint, and what risk does it retire?"
+    evidence: ["finintel/quant/sec_data.py", "finintel/mlops/versioning.py", "docs/TECHNICAL_DECISIONS.md", "docs/models/VR_DM-001_v2.md"]

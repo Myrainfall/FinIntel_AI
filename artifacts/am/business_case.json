@@ -1,0 +1,849 @@
+{
+  "label": "SYNTHETIC business data (fictional Harborview Credit Fund); issuer financials are public SEC XBRL data.",
+  "workflows": [
+    {
+      "id": "R1",
+      "function": "research",
+      "name": "Cross-company financial comparison (4 issuers)",
+      "manual_steps": [
+        "download four 10-K filings",
+        "locate balance sheet / income / cash-flow lines",
+        "key into spreadsheet",
+        "compute ratios",
+        "check units"
+      ],
+      "automated_steps": [
+        "ratios computed from SEC XBRL panel",
+        "ranks and prior-year change",
+        "analyst checks outliers"
+      ],
+      "unit": "comparison",
+      "units_per_month": 8,
+      "risks": [
+        "XBRL tags missing or mapped differently across filers (interest expense missing for 4 of 24 holdings)",
+        "stale fiscal year"
+      ],
+      "oversight": "Analyst spot-checks two ratios per issuer against the filing.",
+      "controls": [
+        "PA-001 data lineage",
+        "DATA_MANIFEST hashes"
+      ],
+      "manual_minutes_assumed": 90.0,
+      "review_minutes_assumed": 10.0,
+      "automated_runtime_seconds_measured": 0.049,
+      "time_saved_minutes_per_unit": 80.0,
+      "time_saved_pct": 0.889,
+      "hours_saved_per_month": 10.7,
+      "accuracy": {
+        "compare_coverage": {
+          "value": 0.84375,
+          "source": "measured in this run"
+        }
+      }
+    },
+    {
+      "id": "R2",
+      "function": "research",
+      "name": "Research document Q&A",
+      "manual_steps": [
+        "search shared drive and filings",
+        "open documents",
+        "find passage",
+        "copy quote"
+      ],
+      "automated_steps": [
+        "hybrid retrieval with entitlement pre-filter",
+        "cited extractive answer",
+        "abstain when unsupported"
+      ],
+      "unit": "question",
+      "units_per_month": 120,
+      "risks": [
+        "wrong or incomplete answer (held-out correctness 0.80)",
+        "stale document version",
+        "entitlement error"
+      ],
+      "oversight": "Analyst opens every cited source before relying on an answer.",
+      "controls": [
+        "GA-001 release gates",
+        "ACL pre-filter tests",
+        "audit log"
+      ],
+      "manual_minutes_assumed": 20.0,
+      "review_minutes_assumed": 4.0,
+      "automated_runtime_seconds_measured": 0.971,
+      "time_saved_minutes_per_unit": 16.0,
+      "time_saved_pct": 0.799,
+      "hours_saved_per_month": 32.0,
+      "accuracy": {
+        "rag_heldout_correctness": {
+          "value": 0.7955,
+          "source": "artifacts/eval/experiments/heldout_final.json"
+        },
+        "rag_heldout_recall5": {
+          "value": 0.8636,
+          "source": "artifacts/eval/experiments/heldout_final.json"
+        },
+        "rag_unauthorised_citations": {
+          "value": 0,
+          "source": "artifacts/eval/experiments/heldout_final.json"
+        }
+      }
+    },
+    {
+      "id": "R3",
+      "function": "research",
+      "name": "Analyst outlook change tracking",
+      "manual_steps": [
+        "collect latest notes per issuer",
+        "compare with prior view",
+        "list downgrades"
+      ],
+      "automated_steps": [
+        "latest vs previous view for every issuer",
+        "transition matrix"
+      ],
+      "unit": "monthly review",
+      "units_per_month": 1,
+      "risks": [
+        "mechanical outlook rule (synthetic views)",
+        "notes not yet published"
+      ],
+      "oversight": "Head of Credit Research confirms the downgrade list.",
+      "controls": [
+        "OP-003 research publication"
+      ],
+      "manual_minutes_assumed": 60.0,
+      "review_minutes_assumed": 5.0,
+      "automated_runtime_seconds_measured": 0.009,
+      "time_saved_minutes_per_unit": 55.0,
+      "time_saved_pct": 0.917,
+      "hours_saved_per_month": 0.9,
+      "accuracy": {}
+    },
+    {
+      "id": "R4",
+      "function": "research",
+      "name": "Risk factor extraction from a 10-K",
+      "manual_steps": [
+        "read Item 1A and MD&A",
+        "tag risks by category",
+        "note figures"
+      ],
+      "automated_steps": [
+        "retrieve issuer 10-K passages",
+        "structured extraction",
+        "grounding guard rejects unsupported items"
+      ],
+      "unit": "issuer",
+      "units_per_month": 10,
+      "risks": [
+        "misses more than half of annotated risks on real text (recall 0.43)",
+        "category confusions"
+      ],
+      "oversight": "Analyst reviews every extracted and rejected item; extraction pre-fills, never replaces, the review.",
+      "controls": [
+        "GA-004 (experimental",
+        "not adopted as default)",
+        "grounding guard",
+        "FINETUNING_EXPERIMENT_REPORT decision rule"
+      ],
+      "manual_minutes_assumed": 45.0,
+      "review_minutes_assumed": 25.0,
+      "automated_runtime_seconds_measured": 0.981,
+      "time_saved_minutes_per_unit": 20.0,
+      "time_saved_pct": 0.444,
+      "hours_saved_per_month": 3.3,
+      "accuracy": {
+        "extractor_real_f1": {
+          "value": 0.39560439560439564,
+          "source": "artifacts/finetune/v2/results_v2.json"
+        },
+        "extractor_real_hallucination_raw": {
+          "value": 0.20408163265306123,
+          "source": "artifacts/finetune/v2/results_v2.json"
+        }
+      }
+    },
+    {
+      "id": "R5",
+      "function": "research",
+      "name": "Distress alert screen (IPS-002 triggers)",
+      "manual_steps": [
+        "pull model scores",
+        "prices",
+        "ratings and latest outlooks into one sheet",
+        "apply triggers"
+      ],
+      "automated_steps": [
+        "apply IPS-002 triggers to every holding",
+        "rank by trigger count"
+      ],
+      "unit": "weekly screen",
+      "units_per_month": 4,
+      "risks": [
+        "model score misused as default probability",
+        "threshold changes without governance"
+      ],
+      "oversight": "PM and Head of Credit Research sign off every review; alerts never trigger trades.",
+      "controls": [
+        "DM-001 use restriction (triage only)",
+        "IPS-002",
+        "TL-001"
+      ],
+      "manual_minutes_assumed": 120.0,
+      "review_minutes_assumed": 10.0,
+      "automated_runtime_seconds_measured": 0.009,
+      "time_saved_minutes_per_unit": 110.0,
+      "time_saved_pct": 0.917,
+      "hours_saved_per_month": 7.3,
+      "accuracy": {}
+    },
+    {
+      "id": "R6",
+      "function": "research",
+      "name": "Investment committee distress memorandum",
+      "manual_steps": [
+        "gather alerts",
+        "ratios",
+        "research history and filing quotes",
+        "run stress",
+        "write memo",
+        "check citations"
+      ],
+      "automated_steps": [
+        "assemble triggers",
+        "comparison",
+        "cited evidence",
+        "stress and governance status; drop unsupported or fragmentary statements"
+      ],
+      "unit": "memorandum",
+      "units_per_month": 2,
+      "risks": [
+        "persuasive but incomplete narrative",
+        "citation to the wrong passage (strict citation accuracy 0.38 on the RAG benchmark)"
+      ],
+      "oversight": "PM and Head of Credit Research verify each cited sentence and sign; committee decides.",
+      "controls": [
+        "IPS-002 \u00a73 evidence standard",
+        "GA-001",
+        "OP-003 \u00a73 AI drafting rule"
+      ],
+      "manual_minutes_assumed": 240.0,
+      "review_minutes_assumed": 60.0,
+      "automated_runtime_seconds_measured": 4.693,
+      "time_saved_minutes_per_unit": 179.9,
+      "time_saved_pct": 0.75,
+      "hours_saved_per_month": 6.0,
+      "accuracy": {
+        "memo_support_rate": {
+          "value": 1.0,
+          "source": "measured in this run"
+        },
+        "memo_statements_removed": {
+          "value": 1,
+          "source": "measured in this run"
+        }
+      }
+    },
+    {
+      "id": "P1",
+      "function": "portfolio",
+      "name": "Exposure, weights, concentration and credit quality",
+      "manual_steps": [
+        "export holdings",
+        "price",
+        "compute weights",
+        "pivot by issuer/sector/rating",
+        "HHI",
+        "compare to benchmark"
+      ],
+      "automated_steps": [
+        "deterministic exposures",
+        "active weights",
+        "HHI",
+        "rating distribution"
+      ],
+      "unit": "daily run",
+      "units_per_month": 21,
+      "risks": [
+        "stale prices",
+        "wrong rating mapping"
+      ],
+      "oversight": "Risk reviews the daily pack.",
+      "controls": [
+        "PA-001 (validated)",
+        "unit tests"
+      ],
+      "manual_minutes_assumed": 45.0,
+      "review_minutes_assumed": 5.0,
+      "automated_runtime_seconds_measured": 0.015,
+      "time_saved_minutes_per_unit": 40.0,
+      "time_saved_pct": 0.889,
+      "hours_saved_per_month": 14.0,
+      "accuracy": {
+        "bond_math_tests": {
+          "value": "pass (tests/test_portfolio.py)",
+          "source": "pytest"
+        }
+      }
+    },
+    {
+      "id": "P2",
+      "function": "portfolio",
+      "name": "Pre-trade restriction check",
+      "manual_steps": [
+        "check restricted and monitoring lists",
+        "recompute post-trade weights and ratings by hand"
+      ],
+      "automated_steps": [
+        "universe",
+        "compliance lists",
+        "enhanced monitoring",
+        "oversell and post-trade IPS-001 limits"
+      ],
+      "unit": "proposed trade",
+      "units_per_month": 150,
+      "risks": [
+        "rule coded differently from policy",
+        "list not refreshed",
+        "false pass"
+      ],
+      "oversight": "Compliance reviews every BLOCK and REVIEW; overrides are logged.",
+      "controls": [
+        "TL-002",
+        "IPS-001",
+        "compliance list ACL"
+      ],
+      "manual_minutes_assumed": 10.0,
+      "review_minutes_assumed": 1.0,
+      "automated_runtime_seconds_measured": 0.127,
+      "time_saved_minutes_per_unit": 9.0,
+      "time_saved_pct": 0.9,
+      "hours_saved_per_month": 22.5,
+      "accuracy": {
+        "pretrade_status_accuracy": {
+          "value": 1.0,
+          "source": "measured in this run"
+        },
+        "pretrade_block_recall": {
+          "value": 1.0,
+          "source": "measured in this run"
+        }
+      }
+    },
+    {
+      "id": "P3",
+      "function": "portfolio",
+      "name": "Scenario, migration, default and reverse stress tests",
+      "manual_steps": [
+        "shock yields per bond in a spreadsheet",
+        "reprice",
+        "aggregate",
+        "write commentary"
+      ],
+      "automated_steps": [
+        "six scenarios",
+        "rating migration",
+        "jump-to-default",
+        "reverse stress by root finding"
+      ],
+      "unit": "monthly pack",
+      "units_per_month": 1,
+      "risks": [
+        "hypothetical shocks mistaken for forecasts",
+        "illustrative spread table"
+      ],
+      "oversight": "Risk challenges scenario design quarterly.",
+      "controls": [
+        "PA-001",
+        "IPS-003"
+      ],
+      "manual_minutes_assumed": 240.0,
+      "review_minutes_assumed": 30.0,
+      "automated_runtime_seconds_measured": 0.323,
+      "time_saved_minutes_per_unit": 210.0,
+      "time_saved_pct": 0.875,
+      "hours_saved_per_month": 3.5,
+      "accuracy": {
+        "bond_math_tests": {
+          "value": "pass (tests/test_portfolio.py)",
+          "source": "pytest"
+        }
+      }
+    },
+    {
+      "id": "P4",
+      "function": "portfolio",
+      "name": "Risk indicators with quantitative model outputs",
+      "manual_steps": [
+        "collect duration",
+        "DV01",
+        "spreads",
+        "VaR inputs and model scores"
+      ],
+      "automated_steps": [
+        "duration",
+        "DV01",
+        "CS01",
+        "DTS",
+        "VaR",
+        "distress-flag weight with model governance status"
+      ],
+      "unit": "weekly run",
+      "units_per_month": 4,
+      "risks": [
+        "VaR on synthetic history is illustrative",
+        "model restriction ignored"
+      ],
+      "oversight": "Risk confirms the model status line before distribution.",
+      "controls": [
+        "DM-001 restrictions",
+        "PA-001"
+      ],
+      "manual_minutes_assumed": 60.0,
+      "review_minutes_assumed": 10.0,
+      "automated_runtime_seconds_measured": 0.029,
+      "time_saved_minutes_per_unit": 50.0,
+      "time_saved_pct": 0.833,
+      "hours_saved_per_month": 3.3,
+      "accuracy": {
+        "dm001_oot_auc": {
+          "value": 0.8401584022038566,
+          "source": "artifacts/validation/v2/validation_results.json"
+        }
+      }
+    },
+    {
+      "id": "O1",
+      "function": "operations",
+      "name": "Policy and procedure questions",
+      "manual_steps": [
+        "find the current policy version",
+        "read section",
+        "answer colleague"
+      ],
+      "automated_steps": [
+        "RAG restricted to IPS/OP documents",
+        "quote with citation"
+      ],
+      "unit": "question",
+      "units_per_month": 60,
+      "risks": [
+        "superseded version quoted",
+        "paraphrase changes meaning"
+      ],
+      "oversight": "Answers are quotes; the user opens the cited section for any decision.",
+      "controls": [
+        "GA-001",
+        "document versioning / as-of retrieval"
+      ],
+      "manual_minutes_assumed": 15.0,
+      "review_minutes_assumed": 3.0,
+      "automated_runtime_seconds_measured": 0.328,
+      "time_saved_minutes_per_unit": 12.0,
+      "time_saved_pct": 0.8,
+      "hours_saved_per_month": 12.0,
+      "accuracy": {
+        "rag_heldout_correctness": {
+          "value": 0.7955,
+          "source": "artifacts/eval/experiments/heldout_final.json"
+        }
+      }
+    },
+    {
+      "id": "O2",
+      "function": "operations",
+      "name": "Document classification and routing",
+      "manual_steps": [
+        "open document",
+        "decide type",
+        "file in folder"
+      ],
+      "automated_steps": [
+        "TF-IDF + logistic regression document classifier",
+        "low-confidence items to a person"
+      ],
+      "unit": "document",
+      "units_per_month": 400,
+      "risks": [
+        "misrouted confidential document (classification never grants access)"
+      ],
+      "oversight": "Operations reviews a weekly sample and all low-confidence documents.",
+      "controls": [
+        "OPS-002",
+        "ACL independent of classification"
+      ],
+      "manual_minutes_assumed": 2.0,
+      "review_minutes_assumed": 0.3,
+      "automated_runtime_seconds_measured": 0.548,
+      "time_saved_minutes_per_unit": 1.7,
+      "time_saved_pct": 0.845,
+      "hours_saved_per_month": 11.3,
+      "accuracy": {
+        "doc_classification_accuracy": {
+          "value": 0.9478260869565217,
+          "source": "measured in this run"
+        },
+        "doc_classification_macro_f1": {
+          "value": 0.8553427419354838,
+          "source": "measured in this run"
+        }
+      }
+    },
+    {
+      "id": "O3",
+      "function": "operations",
+      "name": "Policy-to-system limit reconciliation (structured extraction)",
+      "manual_steps": [
+        "read policy",
+        "list numeric rules",
+        "compare with limit system configuration"
+      ],
+      "automated_steps": [
+        "extract limits from IPS-001",
+        "compare with limits.csv",
+        "report gaps"
+      ],
+      "unit": "quarterly reconciliation",
+      "units_per_month": 0.33,
+      "risks": [
+        "regex misses reworded rules (silent false negative)"
+      ],
+      "oversight": "Compliance confirms extracted rules against the signed policy.",
+      "controls": [
+        "TL-001 change control",
+        "IPS-001 owner"
+      ],
+      "manual_minutes_assumed": 120.0,
+      "review_minutes_assumed": 15.0,
+      "automated_runtime_seconds_measured": 0.888,
+      "time_saved_minutes_per_unit": 105.0,
+      "time_saved_pct": 0.875,
+      "hours_saved_per_month": 0.6,
+      "accuracy": {
+        "policy_extraction_field_accuracy": {
+          "value": 1.0,
+          "source": "measured in this run"
+        }
+      }
+    },
+    {
+      "id": "O4",
+      "function": "operations",
+      "name": "Settlement exception identification",
+      "manual_steps": [
+        "sample 10% of trades",
+        "compare custodian vs OMS"
+      ],
+      "automated_steps": [
+        "OP-001 v2 rules over 100% of trades",
+        "escalation flags"
+      ],
+      "unit": "monthly population (2,000 trades)",
+      "units_per_month": 1,
+      "risks": [
+        "rule gaps for new failure types"
+      ],
+      "oversight": "Operations works every flagged exception; rules reviewed when OP-001 changes.",
+      "controls": [
+        "OP-001 v2"
+      ],
+      "manual_minutes_assumed": 600.0,
+      "review_minutes_assumed": 366.0,
+      "automated_runtime_seconds_measured": 1.179,
+      "time_saved_minutes_per_unit": 234.0,
+      "time_saved_pct": 0.39,
+      "hours_saved_per_month": 3.9,
+      "accuracy": {
+        "settlement_recall_after": {
+          "value": 1.0,
+          "source": "artifacts/ops/before_after.json"
+        },
+        "settlement_recall_before": {
+          "value": 0.10295081967213114,
+          "source": "artifacts/ops/before_after.json"
+        }
+      }
+    },
+    {
+      "id": "O5",
+      "function": "operations",
+      "name": "Monthly portfolio risk report preparation",
+      "manual_steps": [
+        "collect analytics",
+        "build tables",
+        "write commentary",
+        "check figures"
+      ],
+      "automated_steps": [
+        "report assembled from deterministic analytics; Risk adds commentary"
+      ],
+      "unit": "report",
+      "units_per_month": 1,
+      "risks": [
+        "stale inputs",
+        "commentary contradicts figures"
+      ],
+      "oversight": "Risk reviews and signs before distribution.",
+      "controls": [
+        "PA-001",
+        "TL-001",
+        "TL-002"
+      ],
+      "manual_minutes_assumed": 480.0,
+      "review_minutes_assumed": 60.0,
+      "automated_runtime_seconds_measured": 0.261,
+      "time_saved_minutes_per_unit": 420.0,
+      "time_saved_pct": 0.875,
+      "hours_saved_per_month": 7.0,
+      "accuracy": {
+        "report_figures_from_code": {
+          "value": 1.0,
+          "source": "measured in this run"
+        }
+      }
+    },
+    {
+      "id": "O6",
+      "function": "operations",
+      "name": "Weekly workflow summary",
+      "manual_steps": [
+        "read ticket queues and logs",
+        "count",
+        "write status email"
+      ],
+      "automated_steps": [
+        "deterministic aggregation of the activity log"
+      ],
+      "unit": "weekly summary",
+      "units_per_month": 4,
+      "risks": [
+        "events not logged are invisible"
+      ],
+      "oversight": "Head of Operations edits before sending.",
+      "controls": [
+        "audit log completeness checks"
+      ],
+      "manual_minutes_assumed": 60.0,
+      "review_minutes_assumed": 5.0,
+      "automated_runtime_seconds_measured": 0.005,
+      "time_saved_minutes_per_unit": 55.0,
+      "time_saved_pct": 0.917,
+      "hours_saved_per_month": 3.7,
+      "accuracy": {}
+    }
+  ],
+  "hours_saved_per_month_by_function": {
+    "research": 60.2,
+    "portfolio": 43.3,
+    "operations": 38.4
+  },
+  "hours_saved_per_month_total": 142.0,
+  "accuracy_inputs": {
+    "rag_heldout_correctness": {
+      "value": 0.7955,
+      "source": "artifacts/eval/experiments/heldout_final.json"
+    },
+    "rag_heldout_recall5": {
+      "value": 0.8636,
+      "source": "artifacts/eval/experiments/heldout_final.json"
+    },
+    "rag_unauthorised_citations": {
+      "value": 0,
+      "source": "artifacts/eval/experiments/heldout_final.json"
+    },
+    "extractor_real_f1": {
+      "value": 0.39560439560439564,
+      "source": "artifacts/finetune/v2/results_v2.json"
+    },
+    "extractor_real_hallucination_raw": {
+      "value": 0.20408163265306123,
+      "source": "artifacts/finetune/v2/results_v2.json"
+    },
+    "settlement_recall_after": {
+      "value": 1.0,
+      "source": "artifacts/ops/before_after.json"
+    },
+    "settlement_recall_before": {
+      "value": 0.10295081967213114,
+      "source": "artifacts/ops/before_after.json"
+    },
+    "dm001_oot_auc": {
+      "value": 0.8401584022038566,
+      "source": "artifacts/validation/v2/validation_results.json"
+    },
+    "bond_math_tests": {
+      "value": "pass (tests/test_portfolio.py)",
+      "source": "pytest"
+    },
+    "pretrade_status_accuracy": {
+      "value": 1.0,
+      "source": "measured in this run"
+    },
+    "pretrade_block_recall": {
+      "value": 1.0,
+      "source": "measured in this run"
+    },
+    "doc_classification_accuracy": {
+      "value": 0.9478260869565217,
+      "source": "measured in this run"
+    },
+    "doc_classification_macro_f1": {
+      "value": 0.8553427419354838,
+      "source": "measured in this run"
+    },
+    "policy_extraction_field_accuracy": {
+      "value": 1.0,
+      "source": "measured in this run"
+    },
+    "memo_support_rate": {
+      "value": 1.0,
+      "source": "measured in this run"
+    },
+    "memo_statements_removed": {
+      "value": 1,
+      "source": "measured in this run"
+    },
+    "compare_coverage": {
+      "value": 0.84375,
+      "source": "measured in this run"
+    },
+    "report_figures_from_code": {
+      "value": 1.0,
+      "source": "measured in this run"
+    }
+  },
+  "pretrade_evaluation": {
+    "n": 14,
+    "status_accuracy": 1.0,
+    "rule_accuracy": 1.0,
+    "block_recall": 1.0,
+    "cases": [
+      {
+        "trade_id": "T01",
+        "expected": "PASS",
+        "actual": "PASS",
+        "status_ok": true,
+        "rule_ok": true
+      },
+      {
+        "trade_id": "T02",
+        "expected": "BLOCK restricted_list",
+        "actual": "BLOCK restricted_list",
+        "status_ok": true,
+        "rule_ok": true
+      },
+      {
+        "trade_id": "T03",
+        "expected": "BLOCK enhanced_monitoring",
+        "actual": "BLOCK enhanced_monitoring",
+        "status_ok": true,
+        "rule_ok": true
+      },
+      {
+        "trade_id": "T04",
+        "expected": "BLOCK enhanced_monitoring",
+        "actual": "BLOCK enhanced_monitoring",
+        "status_ok": true,
+        "rule_ok": true
+      },
+      {
+        "trade_id": "T05",
+        "expected": "BLOCK issuer_weight",
+        "actual": "BLOCK issuer_weight,sector_weight",
+        "status_ok": true,
+        "rule_ok": true
+      },
+      {
+        "trade_id": "T06",
+        "expected": "PASS",
+        "actual": "PASS",
+        "status_ok": true,
+        "rule_ok": true
+      },
+      {
+        "trade_id": "T07",
+        "expected": "PASS",
+        "actual": "PASS",
+        "status_ok": true,
+        "rule_ok": true
+      },
+      {
+        "trade_id": "T08",
+        "expected": "BLOCK issuer_weight",
+        "actual": "BLOCK issuer_weight,high_yield_weight,average_rating",
+        "status_ok": true,
+        "rule_ok": true
+      },
+      {
+        "trade_id": "T09",
+        "expected": "BLOCK average_rating",
+        "actual": "BLOCK average_rating",
+        "status_ok": true,
+        "rule_ok": true
+      },
+      {
+        "trade_id": "T10",
+        "expected": "PASS",
+        "actual": "PASS",
+        "status_ok": true,
+        "rule_ok": true
+      },
+      {
+        "trade_id": "T11",
+        "expected": "BLOCK position_oversold",
+        "actual": "BLOCK position_oversold",
+        "status_ok": true,
+        "rule_ok": true
+      },
+      {
+        "trade_id": "T12",
+        "expected": "BLOCK not_in_issuer_universe",
+        "actual": "BLOCK not_in_issuer_universe",
+        "status_ok": true,
+        "rule_ok": true
+      },
+      {
+        "trade_id": "T13",
+        "expected": "REVIEW watch_list",
+        "actual": "REVIEW watch_list",
+        "status_ok": true,
+        "rule_ok": true
+      },
+      {
+        "trade_id": "T14",
+        "expected": "BLOCK high_yield_weight",
+        "actual": "BLOCK high_yield_weight,distress_flag_weight,average_rating",
+        "status_ok": true,
+        "rule_ok": true
+      }
+    ],
+    "note": "14 hand-authored test cases; expected outcomes written by applying IPS-001 by hand. Small n: a regression test, not a statistical estimate."
+  },
+  "doc_classification": {
+    "n_documents": 115,
+    "classes": {
+      "research_report": 45,
+      "sec_filing": 30,
+      "credit_update": 16,
+      "other": 8,
+      "procedure": 6,
+      "ic_memo": 4,
+      "policy": 3,
+      "sector_note": 3
+    },
+    "majority_baseline_accuracy": 0.391304347826087,
+    "tfidf_logreg": {
+      "accuracy": 0.9478260869565217,
+      "macro_f1": 0.8553427419354838,
+      "seconds_total": 63.04
+    },
+    "embedding_centroid_bge_small": {
+      "accuracy": 0.8956521739130435,
+      "macro_f1": 0.7480421956016449,
+      "seconds_total": 10.78
+    }
+  },
+  "caveat": "Manual minutes, review minutes and volumes are hypothetical assumptions (config/am_workflows.yaml). Runtimes are measured on a 4-vCPU CPU container. Accuracy is measured on mostly synthetic evaluation sets; real-world accuracy is expected to be lower. Hours saved are capacity released, not headcount."
+}

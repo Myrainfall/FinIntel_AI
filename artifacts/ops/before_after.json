@@ -1,0 +1,27 @@
+{
+  "population": 2000,
+  "true_exceptions": 122,
+  "before_manual_10pct_sample": {
+    "recall_mean": 0.10295081967213114,
+    "recall_p5_p95": [
+      0.06106557377049181,
+      0.15204918032786882
+    ],
+    "analyst_reviews": 200,
+    "assumed_analyst_minutes": 600.0
+  },
+  "after_rule_engine_full_population": {
+    "recall": 1.0,
+    "precision": 1.0,
+    "items_flagged": 122,
+    "runtime_seconds": 0.022512435913085938,
+    "analyst_reviews": 122,
+    "assumed_analyst_minutes": 366.0
+  },
+  "escalations": {
+    "pm_same_day": 49,
+    "repeat_counterparties_to_risk": 15
+  },
+  "assumption": "3.0 analyst minutes per manual trade check (illustrative, not measured)",
+  "data": "SYNTHETIC settlement file with seeded exceptions (finintel/ops/workflows.py::make_settlements)"
+}

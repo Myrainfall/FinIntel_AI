@@ -1,0 +1,298 @@
+topic: sr26_2
+title: SR 26-2 model risk management guidance (as recorded in the repository)
+questions:
+  - id: sr26_2-01
+    level: 1
+    kind: reasoning
+    question: "In two minutes: what is SR 26-2 and how did it shape the design of FinIntel's governance module?"
+    answer: |
+      SR 26-2 is the 'Revised Guidance on Model Risk Management' issued on April 17, 2026 jointly by the Federal Reserve
+      Board, the OCC and the FDIC. It supersedes SR 11-7 from 2011 and SR 21-8 from 2021. It is supervisory guidance for
+      banking organizations and is expected to be most relevant to those with over $30 billion in total assets. It is
+      explicitly principles-based: it 'does not set forth enforceable standards or prescriptive requirements', although
+      supervisory action can still follow from unsafe or unsound practices.
+
+      For the design that meant three things. First, proportionality: rigor tracks materiality, so I built a tiering
+      function rather than one checklist for every model. Second, the lifecycle concepts - purpose statement, development
+      testing, validation before use, effective challenge, ongoing monitoring, inventory, documentation, third-party models -
+      became concrete objects in the governance store. Third, every number I use (tier cut-offs, PSI bands, the 0.75-1.33
+      calibration tolerance) is labelled as my fictional firm's policy, because the guidance prescribes none of them. I use it
+      as a reference framework for a fictional asset manager, not as a rule that applies to it.
+    rubric:
+      - point: "Identifies issuer and date: Fed/OCC/FDIC, April 17, 2026"
+        keywords: ["april 17, 2026", "2026", "federal reserve", "occ", "fdic"]
+      - point: "Supersedes SR 11-7 and SR 21-8"
+        keywords: ["sr 11-7", "sr 21-8", "supersede", "replace"]
+      - point: "For banking organizations, most relevant above $30bn"
+        keywords: ["banking organization", "$30 billion", "30 billion", "bank"]
+      - point: "Principles-based, not enforceable/prescriptive"
+        keywords: ["principles", "not enforceable", "prescriptive", "not a checklist", "risk-based"]
+      - point: "Design impact: tiering/proportionality and thresholds labelled as firm policy"
+        keywords: ["tier", "proportional", "materiality", "firm policy", "fictional firm"]
+    follow_up: "Footnote 1 says supervisory action can still follow. How would you explain to a business head why 'not enforceable' does not mean optional?"
+    evidence: ["docs/SR_26_2_APPLICABILITY.md", "docs/SR_26_2_MAPPING.md", "docs/reference/guidance.txt"]
+
+  - id: sr26_2-02
+    level: 4
+    kind: challenge
+    question: "What is directly covered by SR 26-2?"
+    answer: |
+      I answer with two boundaries, as in my applicability document.
+
+      Who: banking organizations, mostly those over $30 billion in total assets. An asset manager is not directly subject
+      unless it is part of, or supplies models to, a supervised banking organization. FinIntel's firm is fictional, so I
+      apply the guidance as best practice and never claim it applies directly.
+
+      What: within a covered firm, 'models' - 'a complex quantitative method, system, or approach that applies statistical,
+      economic, or financial theories to process input data into quantitative estimates'. Simple arithmetic and deterministic
+      rule-based processes without such theory are excluded. Footnote 3, as recorded in the repository, says generative AI and
+      agentic AI models 'are not within the scope of this guidance', while the principles 'apply to traditional statistical
+      and quantitative models and non-generative, non-agentic AI models'.
+
+      Applied: in scope are DM-001 (XGBoost, non-generative ML), DM-003 (logistic), OPS-001 and PA-001 bond analytics, which
+      applies financial theory. Not a model: the limit rules TL-001 and pre-trade rules TL-002, governed by change control.
+      Out of scope: the RAG copilot GA-001 and the LoRA extractor GA-004, governed by a separate AI framework. The embeddings
+      and reranker are documented judgement calls; there is no agentic AI in the project.
+    rubric:
+      - point: "Who: banking organizations, most relevant above $30bn; asset manager not directly subject"
+        keywords: ["banking organization", "30 billion", "asset manager", "not directly", "bank"]
+      - point: "What: the model definition (statistical/economic/financial theory to quantitative estimates)"
+        keywords: ["quantitative estimates", "statistical, economic", "financial theor", "model definition"]
+      - point: "Exclusion of simple arithmetic and deterministic rule-based processes"
+        keywords: ["deterministic", "rule-based", "arithmetic", "excluded"]
+      - point: "Footnote 3: generative and agentic AI out of scope; non-generative AI in scope"
+        keywords: ["footnote 3", "generative", "agentic", "non-generative", "not within the scope"]
+      - point: "Maps project examples to categories (DM-001 in, TL-001 not a model, GA-001 out)"
+        keywords: ["dm-001", "tl-001", "ga-001", "pa-001", "ga-004"]
+    follow_up: "If an LLM were used to produce a PD estimate, would it be in SR 26-2 scope? What does your project do about that case?"
+    evidence: ["docs/SR_26_2_APPLICABILITY.md", "docs/SR_26_2_MAPPING.md", "finintel/governance/seed.py", "docs/reference/guidance.txt"]
+
+  - id: sr26_2-03
+    level: 2
+    kind: reasoning
+    question: "Your bond analytics engine has no estimation in it. Why did you record it as a model, while the limit-monitoring rules are not?"
+    answer: |
+      The test is the definition, not whether something is fitted. PA-001 computes price, duration, convexity, DV01 and scenario
+      P&L by discounting cash flows. That applies financial theory - present value and duration - to input data to produce
+      quantitative risk estimates, and the scenario shocks are hypothetical assumptions. So it meets the definition even
+      without statistics, and it was validated numerically: price-yield round trip, duration against finite differences, and
+      a finding when the second-order Taylor P&L erred by up to 0.485% of price at +200bp against a 0.25% tolerance, fixed by
+      switching to full repricing.
+
+      TL-001 compares computed exposures to policy limits - threshold comparisons with no statistical, economic or financial
+      theory underpinning them. SR 26-2 excludes such deterministic rule-based processes, so it is recorded as 'not a model'
+      and governed as an end-user tool with change control, tests and an audit trail.
+
+      Two nuances. TL-001 consumes model outputs (from PA-001 and DM-001), so it inherits their limitations through recorded
+      dependencies. And scope determinations are my judgement; a real firm would need a written model-definition policy with
+      second-line review.
+    rubric:
+      - point: "Applies the definition: financial theory (discounting/duration) producing estimates"
+        keywords: ["financial theory", "discount", "present value", "duration", "definition"]
+      - point: "Mentions PA-001 numerical validation and the Taylor finding (0.485% vs 0.25%)"
+        keywords: ["0.485", "taylor", "full repricing", "numerical"]
+      - point: "TL-001 excluded as deterministic rule-based tool, still change-controlled"
+        keywords: ["deterministic", "rule-based", "not a model", "change control", "threshold"]
+      - point: "Dependencies: rules consume model outputs and inherit limitations"
+        keywords: ["depend", "consume", "inherit", "dm-001"]
+      - point: "Scope determination is judgement; needs written policy / second-line review"
+        keywords: ["judgement", "judgment", "policy", "second-line", "second line"]
+    follow_up: "Where exactly would you draw the line for a spreadsheet that applies a fixed haircut table to collateral?"
+    evidence: ["docs/SR_26_2_APPLICABILITY.md", "docs/SR_26_2_MAPPING.md", "finintel/governance/seed.py", "docs/TECHNICAL_DECISIONS.md", "docs/EVALUATION_RESULTS.md"]
+
+  - id: sr26_2-04
+    level: 3
+    kind: design
+    question: "How does your tiering policy turn SR 26-2's materiality concept into a tier, and what are its weaknesses?"
+    answer: |
+      The guidance says 'Model purpose, together with model exposure, determines model materiality', and overall model risk
+      reflects inherent risk in the context of materiality. It gives no formula. My fictional firm's policy, in
+      assess_materiality: score exposure, purpose and inherent risk from 1 to 5; materiality_score = max(exposure, purpose),
+      so either dimension alone can make a model material; materiality High at 4 or above, Medium at 3, Low otherwise;
+      risk score = materiality_score x inherent risk; Tier 1 at 12 or above, Tier 2 at 6 or above, otherwise Tier 3.
+
+      DM-001 has exposure 3, purpose 3 and inherent risk 4 (non-linear ML, proxy label, regime-dependent calibration):
+      Medium materiality, risk score 12, Tier 1. Tier then drives the depth of validation, for example the full V1-V9 scope.
+
+      Weaknesses I would name: the inputs are qualitative judgements with no quantitative exposure feed such as NAV influenced
+      by the model; DM-001 sits exactly on the Tier 1 boundary, so a one-point change in inherent risk changes its tier; the
+      product treats materiality and inherent risk as substitutes; and the cut-offs are policy, not regulation. I would add
+      documented scoring guidance and second-line review of each score.
+    rubric:
+      - point: "Quotes/paraphrases SR 26-2: purpose and exposure determine materiality; risk is inherent risk in context"
+        keywords: ["purpose", "exposure", "inherent risk", "determines model materiality"]
+      - point: "States the formula: max(exposure, purpose) x inherent, tier cut-offs 12 and 6"
+        keywords: ["max(exposure", "x inherent", "12", "tier 1", "6"]
+      - point: "Applies it to DM-001: 3, 3, 4 gives score 12, Tier 1"
+        keywords: ["dm-001", "tier 1", "score 12", "3, 3", "medium materiality"]
+      - point: "Labels it firm policy, not prescribed by SR 26-2"
+        keywords: ["firm policy", "not prescribed", "no formula", "my choice", "fictional"]
+      - point: "Names weaknesses: qualitative inputs, knife-edge boundary, no exposure feed"
+        keywords: ["qualitative", "boundary", "knife-edge", "exposure feed", "subjective"]
+    follow_up: "Propose a quantitative exposure measure for DM-001 at an asset manager and show how it would feed the tier."
+    evidence: ["finintel/governance/store.py", "finintel/governance/seed.py", "docs/SR_26_2_MAPPING.md", "docs/models/MDD_DM-001_v2.md"]
+
+  - id: sr26_2-05
+    level: 3
+    kind: reasoning
+    question: "SR 26-2 lists three attributes for effective challenge. How does your code implement them, and where does it fall short?"
+    answer: |
+      The guidance says effective challenge is performed by individuals with 'the appropriate expertise to conduct a critical
+      and objective challenge, sufficient independence to maintain objectivity, as well as the organizational standing and
+      influence to effect any change'.
+
+      Implementation: a challenge log stores topic, challenge, developer response and outcome - for DM-001 v2 it includes
+      'why not the unweighted XGBoost?' (deferred to v3, V2-F8) and 'is TTC remediation adequate?' (partially accepted,
+      V2-F1 open with percentile-only display as a compensating control). In the store, start_validation raises an error if
+      the validator is the developer or owner, and record_approval rejects an approver who is the developer or owner. Open
+      High findings block unrestricted approval, which is a small piece of 'influence to effect change'.
+
+      Where it falls short: the checks compare user IDs. dev.quant and val.mrm are different IDs, but one author produced both
+      roles' work, so the control passes while real independence is absent - which is why V2-F7 is open. Expertise and
+      organisational standing cannot be coded at all; they are properties of people and reporting lines. The guidance also
+      notes validation quality depends on rigor rather than organisational structure, so I can demonstrate rigor, not
+      independence.
+    rubric:
+      - point: "Names the three attributes: expertise, independence, organisational standing/influence"
+        keywords: ["expertise", "independence", "standing", "influence"]
+      - point: "Challenge log with response and outcome, with a concrete example"
+        keywords: ["challenge log", "unweighted", "outcome", "response", "ttc"]
+      - point: "Code-level checks: validator/approver cannot be developer or owner"
+        keywords: ["start_validation", "record_approval", "developer or owner", "permissionerror", "approver"]
+      - point: "Limitation: ID-based checks pass while same author did both; V2-F7"
+        keywords: ["same author", "user id", "simulated", "v2-f7", "two ids"]
+      - point: "Expertise and standing cannot be coded; rigor vs independence"
+        keywords: ["cannot be coded", "reporting line", "rigor", "people", "organisational"]
+    follow_up: "What evidence would an examiner look for to judge whether a validation team has organisational standing?"
+    evidence: ["docs/SR_26_2_MAPPING.md", "finintel/governance/store.py", "docs/models/VR_DM-001_v2.md", "docs/reference/guidance.txt"]
+
+  - id: sr26_2-06
+    level: 2
+    kind: scenario
+    question: "The business wants to use DM-001 v3 before its validation finishes. What does SR 26-2 allow, and what does your workflow do?"
+    answer: |
+      The guidance says validation generally occurs prior to a model's first use, but that circumstances such as an urgent
+      business need may require using a model before validation is complete. In that case sound practice is greater attention
+      to the model's limitations, informing relevant stakeholders of those limitations, and appropriate controls such as limits
+      on use or closer monitoring.
+
+      My workflow is stricter by default. The state machine requires pending_validation, then in_validation, then approved,
+      approved_with_restrictions or rejected before a model can move to in_use; illegal transitions raise an error. For v2 the
+      champion was not promoted to the registry until validation and approval were recorded, and the registry refuses to
+      promote a model whose governance status does not permit use.
+
+      The gap, recorded in the mapping, is that there is no explicit time-limited temporary-approval object. To support the
+      urgent-use case properly I would add one: a named approver, an expiry date, a restricted scope, enhanced monitoring, and a
+      written notice of known limitations to users, closing automatically when validation completes.
+    rubric:
+      - point: "SR 26-2: validation generally before first use; urgent need may justify earlier use"
+        keywords: ["prior to", "before first use", "urgent", "before validation"]
+      - point: "Conditions: attention to limitations, inform stakeholders, controls (limits, monitoring)"
+        keywords: ["limitations", "stakeholder", "limits on use", "monitoring", "controls"]
+      - point: "Workflow state machine enforces validation before in_use"
+        keywords: ["state machine", "pending_validation", "in_validation", "in_use", "transition"]
+      - point: "Registry promotion requires governance status"
+        keywords: ["registry", "promot", "governance status"]
+      - point: "Gap: no time-limited temporary approval; proposes one with expiry"
+        keywords: ["temporary", "time-limited", "expiry", "expire"]
+    follow_up: "How is a temporary pre-validation approval different from 'approved with restrictions', and why does the distinction matter?"
+    evidence: ["docs/reference/guidance.txt", "finintel/governance/store.py", "docs/SR_26_2_MAPPING.md", "docs/ARCHITECTURE.md"]
+
+  - id: sr26_2-07
+    level: 3
+    kind: design
+    question: "How does your change-management taxonomy decide whether a change needs revalidation, and how did it behave for DM-001?"
+    answer: |
+      SR 26-2 says that when extending a model's use beyond its original application, sound practice involves additional
+      analysis of the new usage and a review of existing controls. It does not define change classes, so CHANGE_RULES is my
+      firm's taxonomy, mapping change type to materiality and a revalidation flag: methodology, new features and new data
+      sources are High and need revalidation; recalibration, threshold policy and new use are Medium and need revalidation;
+      code refactors with no output change, documentation and infrastructure are Low and do not.
+
+      request_change records the change and, if revalidation is required and the model is approved or in use, moves it to
+      under_review automatically. For DM-001 the v1 recalibration request did exactly that; v2 was filed as a methodology change
+      (random forest to XGBoost with TTC calibration) and triggered full revalidation. The same rule applies to GenAI: two new
+      uses of the copilot were filed as new_use changes.
+
+      A bug I fixed is instructive: approvals used to leave older change requests in 'pending_revalidation' forever. Now an
+      approval marks the change to the approved version 'revalidated' and older pending ones 'superseded'. The weakness is
+      that the classification is self-declared by the requester; a reviewer should confirm it.
+    rubric:
+      - point: "SR 26-2 basis: new use or design change calls for additional analysis and control review"
+        keywords: ["extending", "new usage", "additional analysis", "review of existing controls"]
+      - point: "Describes taxonomy: change type to materiality and revalidation flag, with examples"
+        keywords: ["change_rules", "methodology", "recalibration", "new_use", "revalidation"]
+      - point: "Automatic move to under_review for changes requiring revalidation"
+        keywords: ["under_review", "under review", "automatic"]
+      - point: "DM-001 examples: v1 recalibration, v2 methodology change"
+        keywords: ["v2", "random forest", "xgboost", "recalibration request", "methodology change"]
+      - point: "Bug fix: approvals close or supersede pending changes; classification self-declared"
+        keywords: ["superseded", "revalidated", "bug", "self-declared", "pending_revalidation"]
+    follow_up: "A developer re-trains the same model on one more year of data with no code change. Which change type is it, and would you require full revalidation?"
+    evidence: ["finintel/governance/store.py", "finintel/governance/seed.py", "docs/SR_26_2_MAPPING.md"]
+
+  - id: sr26_2-08
+    level: 2
+    kind: reasoning
+    question: "Which third-party models does FinIntel use, and what does SR 26-2 expect you to do when you cannot see inside them?"
+    answer: |
+      The vendor models are the BAAI bge-small-en-v1.5 embedding model (GA-002, MIT licence), the MiniLM MS MARCO cross-encoder
+      reranker (GA-003, Apache-2.0) and the Qwen2.5-0.5B-Instruct base model under the LoRA extractor (Apache-2.0). Each is in
+      the inventory with vendor, licence and a pinned revision, for example hf:5c38ec7 for the embeddings and hf:233902d for
+      the reranker, so a silent upstream change cannot alter behaviour.
+
+      The guidance, in its third-party section, describes sound practice as understanding the vendor model's conceptual
+      soundness, design, development data and performance, with validation, monitoring and documentation of customisations even
+      without code access. Strictly the embeddings and reranker are components of an out-of-scope GenAI system, so I borrow
+      these principles rather than claim the guidance applies.
+
+      The most useful part is measuring on my own data. The reranker was trained on MS MARCO; on my financial
+      corpus it lowered recall on tables when it replaced the first-stage order, so I selected rank fusion of first-stage and
+      reranker ranks, which raised held-out Recall@5 from 0.784 to 0.864. The gap I record: no vendor due-diligence
+      questionnaire or contract review.
+    rubric:
+      - point: "Names the third-party models and inventory treatment (licence, pinned revision)"
+        keywords: ["bge", "minilm", "qwen", "pinned", "licence"]
+      - point: "SR 26-2 expectation: understand design, data, performance; validate/monitor without code access"
+        keywords: ["development data", "conceptual soundness", "without code", "vendor", "performance"]
+      - point: "Notes these are components of out-of-scope GenAI, principles borrowed"
+        keywords: ["component", "borrow", "out of scope", "judgement call"]
+      - point: "Own-data testing example: reranker hurt tables; fusion 0.784 to 0.864"
+        keywords: ["0.784", "0.864", "own data", "fusion", "tables"]
+      - point: "Gap: no vendor due diligence / contract review"
+        keywords: ["due diligence", "due-diligence", "contract", "questionnaire"]
+    follow_up: "The embedding vendor releases a new revision with better benchmark scores. What is your process before switching?"
+    evidence: ["finintel/governance/seed.py", "docs/SR_26_2_MAPPING.md", "docs/SR_26_2_APPLICABILITY.md", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: sr26_2-09
+    level: 3
+    kind: design
+    question: "How do you handle aggregate model risk - models that feed other models or rules?"
+    answer: |
+      The guidance says sound practice involves assessing model risk both individually and in aggregate, considering
+      interactions, dependencies and shared assumptions, data or methods.
+
+      In FinIntel dependencies are recorded on inventory records. TL-001, the limit rules, depends on PA-001 and DM-001,
+      because limit L6 caps exposure to distress-flagged issuers; TL-002, pre-trade compliance, depends on PA-001, TL-001 and
+      DM-001; the extractor GA-004 depends on the copilot GA-001. retire_model refuses to retire a model that others depend on
+      unless a replacement is named - DM-000, the legacy Altman screen, was retired in favour of DM-001. Research alerts are
+      deterministic rules but inherit DM-001's use restrictions, so a 'not a PD' score cannot be turned into an absolute
+      threshold downstream.
+
+      Shared-data risk is real too: every DM-001 candidate is trained on one dataset with one SHA-256 hash, so benchmarks agree
+      partly because they share the same proxy label and the same censoring. A challenger built on the same data is not
+      independent evidence about the label. The gap: there is no aggregate model-risk report or dependency graph; I would
+      build one that propagates open findings to dependants, so V2-F1 appears on TL-001's record.
+    rubric:
+      - point: "SR 26-2: assess model risk individually and in aggregate"
+        keywords: ["aggregate", "individually", "interaction", "dependenc"]
+      - point: "Concrete recorded dependencies (TL-001 on PA-001 and DM-001; limit L6)"
+        keywords: ["tl-001", "l6", "tl-002", "depends on", "pa-001"]
+      - point: "Retirement blocked while dependants exist; DM-000 example"
+        keywords: ["retire", "dm-000", "replacement", "blocked"]
+      - point: "Shared data / common assumptions across candidates"
+        keywords: ["same data", "dataset hash", "sha-256", "shared", "common"]
+      - point: "Gap: no aggregate report; propose propagating findings"
+        keywords: ["no aggregate", "dependency graph", "propagat", "report"]
+    follow_up: "If DM-001's calibration finding became High, which downstream controls would you change first, and who owns that decision?"
+    evidence: ["docs/SR_26_2_MAPPING.md", "finintel/governance/seed.py", "finintel/governance/store.py", "docs/SR_26_2_APPLICABILITY.md", "docs/models/MDD_DM-001_v2.md"]

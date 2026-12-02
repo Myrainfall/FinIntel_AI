@@ -1,0 +1,744 @@
+{
+  "research_F_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Ford Motor Co",
+    "doc_id": "research-f",
+    "title": "Ford Motor Co credit research report",
+    "ticker": "F",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Stable",
+    "recommendation": "Market weight",
+    "based_on_fiscal_year": 2024
+  },
+  "research_F_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Ford Motor Co",
+    "doc_id": "research-f",
+    "title": "Ford Motor Co credit research report",
+    "ticker": "F",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Negative",
+    "recommendation": "Underweight",
+    "based_on_fiscal_year": 2025
+  },
+  "research_BA_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Boeing Co",
+    "doc_id": "research-ba",
+    "title": "Boeing Co credit research report",
+    "ticker": "BA",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Negative - Watch",
+    "recommendation": "Underweight; enhanced monitoring",
+    "based_on_fiscal_year": 2024
+  },
+  "research_BA_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Boeing Co",
+    "doc_id": "research-ba",
+    "title": "Boeing Co credit research report",
+    "ticker": "BA",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Positive",
+    "recommendation": "Overweight",
+    "based_on_fiscal_year": 2025
+  },
+  "research_CCL_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Carnival Corp",
+    "doc_id": "research-ccl",
+    "title": "Carnival Corp credit research report",
+    "ticker": "CCL",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Positive",
+    "recommendation": "Overweight",
+    "based_on_fiscal_year": 2024
+  },
+  "research_CCL_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Carnival Corp",
+    "doc_id": "research-ccl",
+    "title": "Carnival Corp credit research report",
+    "ticker": "CCL",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Positive",
+    "recommendation": "Overweight",
+    "based_on_fiscal_year": 2025
+  },
+  "research_AMC_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "AMC Entertainment",
+    "doc_id": "research-amc",
+    "title": "AMC Entertainment credit research report",
+    "ticker": "AMC",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Negative - Watch",
+    "recommendation": "Underweight; enhanced monitoring",
+    "based_on_fiscal_year": 2024
+  },
+  "research_AMC_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "AMC Entertainment",
+    "doc_id": "research-amc",
+    "title": "AMC Entertainment credit research report",
+    "ticker": "AMC",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Negative - Watch",
+    "recommendation": "Underweight; enhanced monitoring",
+    "based_on_fiscal_year": 2025
+  },
+  "research_M_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Macy's Inc",
+    "doc_id": "research-m",
+    "title": "Macy's Inc credit research report",
+    "ticker": "M",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Positive",
+    "recommendation": "Overweight",
+    "based_on_fiscal_year": 2024
+  },
+  "research_M_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Macy's Inc",
+    "doc_id": "research-m",
+    "title": "Macy's Inc credit research report",
+    "ticker": "M",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Positive",
+    "recommendation": "Overweight",
+    "based_on_fiscal_year": 2025
+  },
+  "research_KSS_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Kohl's Corp",
+    "doc_id": "research-kss",
+    "title": "Kohl's Corp credit research report",
+    "ticker": "KSS",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Negative",
+    "recommendation": "Underweight",
+    "based_on_fiscal_year": 2024
+  },
+  "research_KSS_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Kohl's Corp",
+    "doc_id": "research-kss",
+    "title": "Kohl's Corp credit research report",
+    "ticker": "KSS",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Positive",
+    "recommendation": "Overweight",
+    "based_on_fiscal_year": 2025
+  },
+  "research_LUMN_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Lumen Technologies",
+    "doc_id": "research-lumn",
+    "title": "Lumen Technologies credit research report",
+    "ticker": "LUMN",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Positive",
+    "recommendation": "Overweight",
+    "based_on_fiscal_year": 2024
+  },
+  "research_LUMN_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Lumen Technologies",
+    "doc_id": "research-lumn",
+    "title": "Lumen Technologies credit research report",
+    "ticker": "LUMN",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Negative - Watch",
+    "recommendation": "Underweight; enhanced monitoring",
+    "based_on_fiscal_year": 2025
+  },
+  "research_XRX_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Xerox Holdings Corp",
+    "doc_id": "research-xrx",
+    "title": "Xerox Holdings Corp credit research report",
+    "ticker": "XRX",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Negative",
+    "recommendation": "Underweight",
+    "based_on_fiscal_year": 2024
+  },
+  "research_XRX_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Xerox Holdings Corp",
+    "doc_id": "research-xrx",
+    "title": "Xerox Holdings Corp credit research report",
+    "ticker": "XRX",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Stable",
+    "recommendation": "Market weight",
+    "based_on_fiscal_year": 2025
+  },
+  "research_NWL_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Newell Brands",
+    "doc_id": "research-nwl",
+    "title": "Newell Brands credit research report",
+    "ticker": "NWL",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Positive",
+    "recommendation": "Overweight",
+    "based_on_fiscal_year": 2024
+  },
+  "research_NWL_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Newell Brands",
+    "doc_id": "research-nwl",
+    "title": "Newell Brands credit research report",
+    "ticker": "NWL",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Negative",
+    "recommendation": "Underweight",
+    "based_on_fiscal_year": 2025
+  },
+  "research_DAL_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Delta Air Lines",
+    "doc_id": "research-dal",
+    "title": "Delta Air Lines credit research report",
+    "ticker": "DAL",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Stable",
+    "recommendation": "Market weight",
+    "based_on_fiscal_year": 2024
+  },
+  "research_DAL_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Delta Air Lines",
+    "doc_id": "research-dal",
+    "title": "Delta Air Lines credit research report",
+    "ticker": "DAL",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Positive",
+    "recommendation": "Overweight",
+    "based_on_fiscal_year": 2025
+  },
+  "research_UAL_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "United Airlines Holdings",
+    "doc_id": "research-ual",
+    "title": "United Airlines Holdings credit research report",
+    "ticker": "UAL",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Positive",
+    "recommendation": "Overweight",
+    "based_on_fiscal_year": 2024
+  },
+  "research_UAL_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "United Airlines Holdings",
+    "doc_id": "research-ual",
+    "title": "United Airlines Holdings credit research report",
+    "ticker": "UAL",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Positive",
+    "recommendation": "Overweight",
+    "based_on_fiscal_year": 2025
+  },
+  "research_AAL_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "American Airlines Group",
+    "doc_id": "research-aal",
+    "title": "American Airlines Group credit research report",
+    "ticker": "AAL",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Negative",
+    "recommendation": "Underweight",
+    "based_on_fiscal_year": 2024
+  },
+  "research_AAL_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "American Airlines Group",
+    "doc_id": "research-aal",
+    "title": "American Airlines Group credit research report",
+    "ticker": "AAL",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Negative - Watch",
+    "recommendation": "Underweight; enhanced monitoring",
+    "based_on_fiscal_year": 2025
+  },
+  "research_NCLH_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Norwegian Cruise Line",
+    "doc_id": "research-nclh",
+    "title": "Norwegian Cruise Line credit research report",
+    "ticker": "NCLH",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Positive",
+    "recommendation": "Overweight",
+    "based_on_fiscal_year": 2024
+  },
+  "research_NCLH_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Norwegian Cruise Line",
+    "doc_id": "research-nclh",
+    "title": "Norwegian Cruise Line credit research report",
+    "ticker": "NCLH",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Stable",
+    "recommendation": "Market weight",
+    "based_on_fiscal_year": 2025
+  },
+  "research_CZR_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Caesars Entertainment",
+    "doc_id": "research-czr",
+    "title": "Caesars Entertainment credit research report",
+    "ticker": "CZR",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Negative",
+    "recommendation": "Underweight",
+    "based_on_fiscal_year": 2024
+  },
+  "research_CZR_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "Caesars Entertainment",
+    "doc_id": "research-czr",
+    "title": "Caesars Entertainment credit research report",
+    "ticker": "CZR",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Stable",
+    "recommendation": "Market weight",
+    "based_on_fiscal_year": 2025
+  },
+  "research_CVS_v1_2025-04-15.pdf": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "CVS Health Corp",
+    "doc_id": "research-cvs",
+    "title": "CVS Health Corp credit research report",
+    "ticker": "CVS",
+    "doc_type": "research_report",
+    "effective_date": "2025-04-15",
+    "outlook": "Negative",
+    "recommendation": "Underweight",
+    "based_on_fiscal_year": 2024
+  },
+  "research_CVS_v2_2026-04-15.pdf": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": "CVS Health Corp",
+    "doc_id": "research-cvs",
+    "title": "CVS Health Corp credit research report",
+    "ticker": "CVS",
+    "doc_type": "research_report",
+    "effective_date": "2026-04-15",
+    "outlook": "Negative",
+    "recommendation": "Underweight",
+    "based_on_fiscal_year": 2025
+  },
+  "OP-001_settlement_exceptions_v1.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "OP-001 Trade Settlement Exception Handling (v1)",
+    "doc_id": "op-001",
+    "doc_type": "procedure",
+    "effective_date": "2024-01-10",
+    "workflow": "trade_settlement"
+  },
+  "OP-001_settlement_exceptions_v2.docx": {
+    "synthetic": true,
+    "version": 2,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "OP-001 Trade Settlement Exception Handling (v2)",
+    "doc_id": "op-001",
+    "doc_type": "procedure",
+    "effective_date": "2026-03-01",
+    "workflow": "trade_settlement"
+  },
+  "OP-002_limit_breach_escalation.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "OP-002 Investment Limit Monitoring and Breach Escalation",
+    "doc_id": "op-002",
+    "doc_type": "procedure",
+    "effective_date": "2025-07-01",
+    "workflow": "limit_monitoring"
+  },
+  "OP-003_research_publication.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "OP-003 Credit Research Report Preparation and Review",
+    "doc_id": "op-003",
+    "doc_type": "procedure",
+    "effective_date": "2025-09-15",
+    "workflow": "research"
+  },
+  "OP-004_model_use_change_management.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "OP-004 Model Use Approval and Change Management",
+    "doc_id": "op-004",
+    "doc_type": "procedure",
+    "effective_date": "2026-05-01",
+    "workflow": "model_governance"
+  },
+  "OP-005_pricing_challenge.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "OP-005 Pricing Challenge Procedure",
+    "doc_id": "op-005",
+    "doc_type": "procedure",
+    "effective_date": "2025-03-01",
+    "workflow": "valuation"
+  },
+  "IC_memo_2025-06-18.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "confidential",
+    "allowed_roles": [
+      "portfolio_manager",
+      "investment_committee",
+      "risk",
+      "compliance"
+    ],
+    "issuer": null,
+    "title": "Investment Committee Memorandum - 18 June 2025",
+    "doc_id": "ic-2025-06",
+    "effective_date": "2025-06-18",
+    "doc_type": "ic_memo"
+  },
+  "IC_memo_2026-02-11.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "confidential",
+    "allowed_roles": [
+      "portfolio_manager",
+      "investment_committee",
+      "risk",
+      "compliance"
+    ],
+    "issuer": null,
+    "title": "Investment Committee Memorandum - 11 February 2026",
+    "doc_id": "ic-2026-02",
+    "effective_date": "2026-02-11",
+    "doc_type": "ic_memo"
+  },
+  "IC_memo_2026-10-07.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "confidential",
+    "allowed_roles": [
+      "portfolio_manager",
+      "investment_committee",
+      "risk",
+      "compliance"
+    ],
+    "issuer": null,
+    "title": "Investment Committee Memorandum - 7 October 2026",
+    "doc_id": "ic-2026-10",
+    "effective_date": "2026-10-07",
+    "doc_type": "ic_memo"
+  },
+  "compliance_restricted_list.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "restricted",
+    "allowed_roles": [
+      "compliance"
+    ],
+    "issuer": null,
+    "title": "Compliance Restricted and Watch List (RESTRICTED)",
+    "doc_id": "compliance-restricted-list",
+    "doc_type": "compliance",
+    "effective_date": "2026-11-02"
+  },
+  "vendor_note_retail_sector.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "doc_id": "vendor-retail-2026",
+    "title": "Third-party vendor note: department store sector",
+    "doc_type": "third_party_research",
+    "effective_date": "2026-09-30",
+    "source": "third_party"
+  },
+  "ops_contact_roster.csv": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "doc_id": "ops-roster",
+    "title": "Operations escalation contact roster",
+    "doc_type": "contact_list",
+    "effective_date": "2026-01-05",
+    "contains_pii": true
+  },
+  "portfolio_risk_report_2026-10.csv": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "confidential",
+    "allowed_roles": [
+      "portfolio_manager",
+      "investment_committee",
+      "risk",
+      "compliance",
+      "analyst"
+    ],
+    "issuer": null,
+    "doc_id": "portfolio-report-2026-10",
+    "title": "Harborview Credit Fund holdings report October 2026",
+    "doc_type": "portfolio_report",
+    "effective_date": "2026-10-31"
+  },
+  "IPS-001_investment_policy_statement.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "IPS-001 Harborview Credit Fund Investment Policy Statement",
+    "doc_id": "ips-001",
+    "doc_type": "policy",
+    "effective_date": "2026-01-15",
+    "workflow": "investment_policy"
+  },
+  "IPS-002_watchlist_distress_review.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "IPS-002 Watch List and Distressed Issuer Review Procedure",
+    "doc_id": "ips-002",
+    "doc_type": "policy",
+    "effective_date": "2026-01-15",
+    "workflow": "distress_review"
+  },
+  "IPS-003_stress_testing_policy.docx": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "IPS-003 Portfolio Stress Testing Policy",
+    "doc_id": "ips-003",
+    "doc_type": "policy",
+    "effective_date": "2026-01-15",
+    "workflow": "stress_testing"
+  }
+}

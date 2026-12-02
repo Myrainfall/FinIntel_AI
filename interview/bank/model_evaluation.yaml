@@ -1,0 +1,267 @@
+topic: model_evaluation
+title: Model evaluation metrics and acceptance criteria (DM-001)
+questions:
+  - id: model_evaluation-01
+    level: 1
+    kind: reasoning
+    question: "DM-001 has the same AUC on test and out of time, yet it under-predicts on one window and over-predicts on the other. Explain discrimination versus calibration using those numbers."
+    answer: |
+      Discrimination is whether the model puts riskier firms above safer ones; calibration is whether the predicted level
+      matches the observed event rate. They are separate properties.
+
+      The champion's AUC is 0.840 on the 2021-2022 test window and 0.840 on the 2023-2024 out-of-time window, so its ranking
+      ability is stable. Its level is not. On test, where the event rate was 6.84%, the mean prediction was only 0.75 of the
+      observed rate; out of time, where the event rate fell to 3.59%, it was 1.46 times the observed rate. The model ranks
+      well in both regimes but its probability level is tied to a long-run anchor (5.08%), so it is too low in stress years and
+      too high in benign years.
+
+      That split drives the business decision. Ranking is what triage needs, so the validator approved the model with
+      restrictions: research triage only, scores shown as percentiles, no absolute-probability thresholds, and no use for
+      sizing, pricing, capital or provisioning, where the level matters.
+    rubric:
+      - point: "Defines discrimination as ranking and calibration as level agreement"
+        keywords: ["ranking", "rank", "order", "level", "match"]
+      - point: "Uses stable AUC 0.840 on both windows as discrimination evidence"
+        keywords: ["0.840", "auc", "stable", "both windows"]
+      - point: "Cites under-prediction on test (0.75) and over-prediction OOT (1.46)"
+        keywords: ["0.75", "1.46", "under-predict", "over-predict"]
+      - point: "Links the pattern to regime / long-run anchor"
+        keywords: ["regime", "long-run", "through-the-cycle", "ttc", "benign"]
+      - point: "Draws the use consequence: ranking only, percentiles, no PD-dependent uses"
+        keywords: ["percentile", "triage", "restriction", "not a pd", "sizing"]
+    follow_up: "Name a business use where you would accept poor calibration and one where you would reject the model outright with the same AUC."
+    evidence: ["docs/models/MDD_DM-001_v2.md", "docs/models/VR_DM-001_v2.md"]
+
+  - id: model_evaluation-02
+    level: 2
+    kind: math
+    question: "Derive the relationship between the KS statistic and the ROC curve, and explain why you did not use the KS point as your operating threshold."
+    answer: |
+      Let F1(t) and F0(t) be the score CDFs for events and non-events. KS = sup_t |F1(t) - F0(t)|. At threshold t the true
+      positive rate is TPR(t) = 1 - F1(t) and the false positive rate is FPR(t) = 1 - F0(t), so F0(t) - F1(t) = TPR(t) - FPR(t).
+      Hence KS = max_t (TPR - FPR): the largest vertical distance between the ROC curve and the diagonal, the same quantity as
+      Youden's J. That is exactly how develop.py computes it, max(tpr - fpr) over roc_curve.
+
+      Champion test KS is 0.547 vs 0.426 for the logistic baseline and 0.237 for the unfitted Altman Z''. Like AUC it is
+      rank-based, so calibration does not change it. Unlike AUC it describes one point of the curve rather than the area.
+
+      The KS point maximises TPR - FPR, implicitly weighting a missed deterioration and a false alarm equally per unit rate.
+      Triage is capacity-constrained, so I set the policy threshold at the top decile of validation-year scores (0.1448),
+      fixed before looking at test. On test that flags TP 132, FP 313 and misses 215 events. The threshold table shows the
+      trade-off from the top 2% to the top 50% so users can see it.
+    rubric:
+      - point: "Defines KS as the max gap between event and non-event score CDFs"
+        keywords: ["cdf", "sup", "max", "distribution", "f1(t)"]
+      - point: "Derives KS = max(TPR - FPR), vertical distance to diagonal / Youden J"
+        keywords: ["tpr - fpr", "tpr-fpr", "youden", "diagonal", "vertical"]
+      - point: "Cites project values (0.547 vs 0.426)"
+        keywords: ["0.547", "0.426", "0.237"]
+      - point: "Rank-based / single point vs area"
+        keywords: ["single point", "one point", "rank-based", "invariant", "area"]
+      - point: "Operating threshold chosen by capacity on validation years, not KS"
+        keywords: ["capacity", "top decile", "validation", "0.1448", "threshold table"]
+    follow_up: "Write the expected-cost threshold rule in terms of the cost of a false negative and a false positive. Why is it hard to apply to a proxy label?"
+    evidence: ["finintel/quant/develop.py", "docs/models/MDD_DM-001_v2.md", "docs/EVALUATION_RESULTS.md"]
+
+  - id: model_evaluation-03
+    level: 3
+    kind: math
+    question: "Prove that AUC equals the Mann-Whitney probability, say how ties are counted, and explain why a pooled AUC across years can mislead."
+    answer: |
+      The ROC curve plots TPR(t) against FPR(t). AUC = integral of TPR d(FPR). Taking a non-event score S0 at random, FPR moves
+      by its density, and TPR at that threshold is P(S1 > S0). Integrating over the non-event distribution gives
+      AUC = P(S1 > S0) + (1/2)P(S1 = S0) for a random event S1 and non-event S0. Empirically,
+      AUC = U / (n1*n0), where U counts event/non-event pairs ordered correctly, ties counted as half; equivalently
+      U = (sum of event ranks) - n1(n1+1)/2.
+
+      The champion's test AUC 0.840 means a random distress-transition firm-year outranks a random non-event with probability 0.840
+      (Gini 0.68). Because it depends only on order, AUC is unchanged by any strictly increasing transform, which is why the
+      PIT and TTC versions share it.
+
+      Ties matter: isotonic calibration created plateaus (several issuers tied at 0.113); tied pairs get only half credit and
+      triage cannot order them. That was a reason to use Platt.
+
+      Pooling: the test window mixes two years with different base rates, so pooled AUC also rewards ranking across years.
+      Year-by-year AUC ranged from 0.765 (2019) to 0.844 (2021); I report both, since triage happens within a year.
+    rubric:
+      - point: "Derives AUC as integral of TPR dFPR leading to P(S1 > S0)"
+        keywords: ["integral", "p(s1 > s0)", "probability", "random pair", "mann-whitney"]
+      - point: "Gives the U-statistic / rank-sum form"
+        keywords: ["u / (n1", "u/(n1", "rank-sum", "rank sum", "pairs"]
+      - point: "Ties counted as half"
+        keywords: ["half", "tie", "1/2"]
+      - point: "Interprets 0.840 / Gini and invariance to monotone transforms"
+        keywords: ["0.840", "gini", "0.68", "monotone", "invariant"]
+      - point: "Links ties to isotonic plateaus and Platt choice"
+        keywords: ["isotonic", "plateau", "0.113", "platt"]
+      - point: "Warns that pooled AUC mixes years; reports yearly AUC"
+        keywords: ["pooled", "by year", "yearly", "0.765", "within a year"]
+    follow_up: "Compute the variance of an empirical AUC (DeLong) conceptually: which pairs drive it, and why does the rare-event class dominate?"
+    evidence: ["docs/models/MDD_DM-001_v2.md", "docs/INTERVIEW_QUANT_MRM.md", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: model_evaluation-04
+    level: 2
+    kind: math
+    question: "Walk me through the Brier score decomposition for the champion on test and say what each term tells you."
+    answer: |
+      Brier = (1/N) sum (p_i - y_i)^2. Grouping forecasts into bins k with n_k cases, mean forecast f_k and observed rate o_k,
+      Murphy's decomposition is Brier = reliability - resolution + uncertainty, with reliability = sum n_k (f_k - o_k)^2 / N,
+      resolution = sum n_k (o_k - y_bar)^2 / N and uncertainty = y_bar(1 - y_bar).
+
+      For the champion on 2021-2022 test: Brier 0.0562, reliability 0.0013, resolution 0.0076, uncertainty 0.0637. Uncertainty
+      depends only on the 6.84% event rate - it is the Brier score of always predicting the base rate. Resolution measures how
+      far bin outcomes move away from the base rate, which is discrimination in probability units. Reliability is
+      calibration error, small here, though the calibration curve shows the top bins under-predicting (0.1984 predicted vs
+      0.2815 observed).
+
+      The Brier skill score is 1 - Brier/uncertainty = 0.118: a modest gain over climatology, typical
+      for a rare event. Two cautions. In my implementation the bins are deciles, so the three terms do not sum exactly to the
+      reported Brier (within-bin variation is dropped). And never compare raw Brier across windows with different event rates;
+      compare skill scores.
+    rubric:
+      - point: "Writes Brier and the reliability - resolution + uncertainty decomposition"
+        keywords: ["reliability", "resolution", "uncertainty", "murphy"]
+      - point: "Quotes champion values 0.0562 / 0.0013 / 0.0076 / 0.0637"
+        keywords: ["0.0562", "0.0013", "0.0076", "0.0637"]
+      - point: "Uncertainty = base-rate (climatology) term; resolution = discrimination; reliability = calibration"
+        keywords: ["base rate", "climatology", "y_bar(1", "discrimination", "calibration error"]
+      - point: "Brier skill score 0.118 interpreted"
+        keywords: ["skill score", "0.118", "bss", "1 - brier"]
+      - point: "Caveat: binned terms not exact / do not compare raw Brier across event rates"
+        keywords: ["not sum exactly", "within-bin", "binning", "across windows", "different event rate"]
+    follow_up: "Two models have the same Brier score but different reliability and resolution. Which would you prefer for triage and which for provisioning?"
+    evidence: ["docs/models/MDD_DM-001_v2.md", "finintel/quant/develop.py"]
+
+  - id: model_evaluation-05
+    level: 3
+    kind: math
+    question: "Derive PSI from the KL divergence, describe your implementation choices, and explain why your lowest PSI coincided with your worst calibration."
+    answer: |
+      With expected bin shares e_b (training) and actual shares a_b (monitoring window),
+      PSI = sum_b (a_b - e_b) ln(a_b / e_b) = sum a_b ln(a_b/e_b) + sum e_b ln(e_b/a_b) = KL(a||e) + KL(e||a),
+      the symmetrised KL divergence. It is zero only when the distributions match on every bin.
+
+      In validate_v2.psi I take 10 bins at training-score quantiles, clip new values into the edge range, and floor bin
+      shares at 1e-4 so an empty bin does not produce ln 0. The bands are WATCH at 0.10 and ALERT at 0.25 - a commonly used
+      rule of thumb that I adopted as project policy.
+
+      Results: champion score PSI from training is 0.028 on test, 0.018 out of time and 0.046 on the FY2025 scoring population;
+      the only feature above 0.10 out of time is ebit_ta at 0.103.
+
+      The lesson: the out-of-time window had the most stable score distribution and the worst calibration (pred/obs 1.46).
+      PSI only sees the distribution of x or of the score; it is blind to a change in P(y | x). The event rate fell to 3.59%
+      while firms looked similar on paper, so PSI is necessary monitoring but never evidence of performance; it must be paired
+      with outcome back-tests once labels mature.
+    rubric:
+      - point: "Writes PSI formula over bins"
+        keywords: ["ln(a", "(a_b - e_b)", "bin", "expected", "actual"]
+      - point: "Shows it equals symmetrised KL divergence"
+        keywords: ["kl", "kullback", "symmetri", "divergence"]
+      - point: "Implementation: training quantile bins, floor to avoid ln 0, bands 0.10/0.25"
+        keywords: ["quantile", "1e-4", "floor", "0.10", "0.25"]
+      - point: "Quotes project values (0.018 OOT, 0.046 FY2025, ebit_ta 0.103)"
+        keywords: ["0.018", "0.046", "0.103", "0.028"]
+      - point: "Explains PSI is blind to concept drift P(y|x); pair with back-testing"
+        keywords: ["concept drift", "p(y", "relationship", "blind", "back-test"]
+    follow_up: "With about 5,000 firm-years per window, how large a PSI would you expect from sampling noise alone, and how would you check?"
+    evidence: ["finintel/validation/validate_v2.py", "docs/models/VR_DM-001_v2.md", "docs/models/MDD_DM-001_v2.md"]
+
+  - id: model_evaluation-06
+    level: 3
+    kind: math
+    question: "Explain your yearly binomial back-test and interpret the pattern of red years rather than just the count."
+    answer: |
+      For fiscal year t with n firm-years, expected events E = sum of predictions, so p_bar = E/n. Under the null that the
+      level is right and events are independent, K ~ Binomial(n, p_bar). The 95% acceptance range is the 0.025 and 0.975
+      binomial quantiles; green inside it, amber inside the 99.9% range, red outside.
+
+      Results for the champion: 2019 observed 179 vs expected 125.5 (range 105-147), red; 2020 180 vs 155.5 (132-180), green
+      at the edge; 2021 210 vs 132.5 (111-155), red; 2022 137 vs 129.2, green; 2023 88 vs 132.4 (111-155), red; 2024 92 vs
+      130.1 (109-152), red.
+
+      The pattern matters more than four reds. Misses go one way in stress years (2019, 2021: too few predicted) and the other
+      way in benign years (2023-24: too many). That is what a through-the-cycle level should do, and it says nothing against
+      ranking - yearly AUC stays between 0.765 and 0.844. Second, the independence assumption is wrong for credit: a common
+      factor moves all firms, so in a Vasicek one-factor model the realised rate is far more dispersed and independence ranges
+      over-reject. I still kept finding V2-F2 open: red years must be explained and reviewed annually, not explained away.
+    rubric:
+      - point: "Sets up K ~ Binomial(n, expected/n) and quantile ranges / traffic lights"
+        keywords: ["binomial", "quantile", "traffic light", "green", "99.9"]
+      - point: "Quotes specific yearly results"
+        keywords: ["179", "210", "132.5", "88", "125.5"]
+      - point: "Reads the sign pattern: under-prediction in stress years, over-prediction in benign years"
+        keywords: ["stress year", "benign", "direction", "under-predict", "sign"]
+      - point: "Links to TTC design and stable yearly AUC"
+        keywords: ["through-the-cycle", "ttc", "0.765", "0.844", "ranking"]
+      - point: "Independence assumption violated; correlation / Vasicek widens ranges"
+        keywords: ["independen", "correlat", "vasicek", "common factor", "over-reject"]
+      - point: "Keeps the finding (V2-F2) open rather than dismissing reds"
+        keywords: ["v2-f2", "finding", "annual review", "investigate"]
+    follow_up: "How would you choose the asset-correlation parameter for a correlation-adjusted back-test without making the test impossible to fail?"
+    evidence: ["docs/models/VR_DM-001_v2.md", "finintel/validation/validate_v2.py", "docs/learning/10_dm001_v2_development_and_validation.md"]
+
+  - id: model_evaluation-07
+    level: 3
+    kind: math
+    question: "How did you build bootstrap confidence intervals for AUC differences, and what is wrong with them?"
+    answer: |
+      In validate_v2.boot_diff I draw 300 resamples of firm-years with replacement (fixed seed), skip any resample containing
+      only one class, compute AUC(champion) - AUC(comparator) on the same resample, and take the 0.025 and 0.975 quantiles - a
+      paired percentile bootstrap. Pairing matters: the two models are scored on identical firms, so their errors are
+      correlated, and the CI of the difference is much tighter than comparing two separate CIs for overlap.
+
+      Results out of time: champion minus logistic baseline [+0.013, +0.055], excludes zero; champion minus random forest
+      [-0.020, +0.005], not distinguishable; champion minus the validator's Altman logit [+0.082, +0.138].
+
+      Weaknesses I would raise myself. First, firm-years are not independent: the window holds two years per firm and every
+      firm shares a year's macro shock, so iid resampling probably understates the width; a cluster bootstrap by firm is the
+      fix. Second, 300 resamples is coarse for 2.5% tails. Third, the interval is conditional on the fitted models; it ignores
+      training variability, so it answers 'are these two fitted models different on this window', not 'is XGBoost the better
+      method'. DeLong's variance is a useful cross-check.
+    rubric:
+      - point: "Describes resampling with replacement and percentile quantiles"
+        keywords: ["with replacement", "resample", "percentile", "0.025", "0.975"]
+      - point: "Paired difference on the same resample; why better than overlapping CIs"
+        keywords: ["paired", "same resample", "difference", "overlap", "correlated"]
+      - point: "Quotes results and interpretation (baseline excludes zero, RF spans zero)"
+        keywords: ["+0.013", "-0.020", "excludes zero", "spans zero", "+0.082"]
+      - point: "Clustering / non-independence of firm-years; cluster bootstrap"
+        keywords: ["cluster", "clustering", "firm", "independen", "block"]
+      - point: "Other limits: 300 resamples coarse; conditional on fitted model; DeLong"
+        keywords: ["300", "coarse", "conditional", "training variability", "delong"]
+    follow_up: "Sketch a bootstrap that would capture training variability as well. What does it cost, and is it worth it for a Tier 1 model?"
+    evidence: ["finintel/validation/validate_v2.py", "docs/models/VR_DM-001_v2.md"]
+
+  - id: model_evaluation-08
+    level: 4
+    kind: challenge
+    question: "How did you establish acceptance thresholds?"
+    answer: |
+      They are my project's choices, written in config/release_gates.yaml, which states they are provisional and not
+      regulatory or industry standards. SR 26-2 prescribes no numeric thresholds.
+
+      For DM-001 the gates are champion test AUC >= 0.75, OOT AUC >= 0.75 and score PSI <= 0.25. The rationale in my technical
+      decisions log: published accounting-ratio distress models typically report AUC 0.75-0.90, so 0.75 is a floor for useful
+      ranking, checked on both windows. PSI uses a common 0.10 watch / 0.25 alert rule of thumb. Calibration uses a pred/obs
+      tolerance of 0.75-1.33, a validator convention for 'level not materially biased', and the validator's written severity
+      rule escalates V2-F1 to High above 1.5 or below 0.67.
+
+      Decision rules were declared before results: the champion rule (+0.01 PR-AUC, OOT non-inferiority within 0.01) and, for
+      the fine-tuned extractor, gates declared before v2 evaluation existed. The release gate exits non-zero on any failure.
+
+      Honest limits: I chose the numbers alone, without a business cost analysis; the quant gate checks AUC and PSI but not
+      calibration, which is handled through findings and use restrictions instead; and OOT pred/obs 1.46 sits close to the 1.5
+      High trigger, so the severity outcome is sensitive to a threshold I set.
+    rubric:
+      - point: "States thresholds are project choices in release_gates.yaml, not regulatory/industry standards"
+        keywords: ["release_gates", "project choice", "not regulatory", "provisional", "my choice"]
+      - point: "Quotes the quant gates (AUC 0.75 both windows, PSI 0.25)"
+        keywords: ["0.75", "0.25", "auc", "psi"]
+      - point: "Gives rationale for each (literature range, rule of thumb, calibration tolerance 0.75-1.33)"
+        keywords: ["0.90", "rule of thumb", "1.33", "convention", "rationale"]
+      - point: "Pre-declared decision rules before results (champion margin, fine-tune gates)"
+        keywords: ["pre-declared", "declared before", "before results", "+0.01", "champion rule"]
+      - point: "Acknowledges limits: no cost analysis, calibration not gated, 1.46 near 1.5 trigger"
+        keywords: ["cost analysis", "not gated", "1.5", "sensitive", "alone"]
+    follow_up: "If a business owner asked you to lower the OOT AUC gate to 0.70 after seeing a failing model, how would you handle it under change control?"
+    evidence: ["config/release_gates.yaml", "docs/TECHNICAL_DECISIONS.md", "finintel/validation/validate_v2.py", "finintel/mlops/monitoring.py", "docs/models/VR_DM-001_v2.md", "docs/models/MDD_DM-001_v2.md"]

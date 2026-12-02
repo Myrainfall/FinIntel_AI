@@ -1,0 +1,63 @@
+{
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lr": 0.0002,
+  "epochs": 2,
+  "grad_accum": 4,
+  "trainable_params": 8798208,
+  "total_params": 502830976,
+  "trainable_pct": 1.7497346861940344,
+  "train_examples": 400,
+  "train_seconds": 3082.0,
+  "log": [
+    {
+      "step": 0,
+      "val_loss": 1.2404854701737227
+    },
+    {
+      "step": 25,
+      "train_loss": 0.16019817580003293
+    },
+    {
+      "step": 50,
+      "train_loss": 0.014116937724757007
+    },
+    {
+      "step": 75,
+      "train_loss": 0.0011211038040346466
+    },
+    {
+      "step": 100,
+      "train_loss": 0.0005297228698327672
+    },
+    {
+      "step": 100,
+      "epoch": 1,
+      "val_loss": 0.07753002975072901
+    },
+    {
+      "step": 125,
+      "train_loss": 0.00031840221621678213
+    },
+    {
+      "step": 150,
+      "train_loss": 0.00026164348862948826
+    },
+    {
+      "step": 175,
+      "train_loss": 0.00022989409102592618
+    },
+    {
+      "step": 200,
+      "train_loss": 0.00022135031162179075
+    },
+    {
+      "step": 200,
+      "epoch": 2,
+      "val_loss": 0.08022674315676125
+    }
+  ],
+  "device": "cpu",
+  "seed": 13
+}

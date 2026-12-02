@@ -1,0 +1,64 @@
+{
+  "variable": "embedding model (dense-only, no rerank)",
+  "split": "dev",
+  "results": {
+    "bge-small": {
+      "recall@5": 0.8023,
+      "precision@5": 0.2093,
+      "mrr@10": 0.6566,
+      "ndcg@5": 0.683,
+      "doc_recall@5": 0.8953,
+      "n": 43,
+      "latency_p50_s": 0.0318,
+      "latency_p95_s": 0.1485,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.5,
+        "numerical": 0.8235,
+        "single_doc": 0.8182,
+        "time_sensitive": 0.9375
+      },
+      "misses": [
+        "SD02",
+        "SD11",
+        "TS03",
+        "NU02",
+        "NU12",
+        "NU25",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 3.1646,
+      "n_chunks": 1436
+    },
+    "lsa-tfidf-svd": {
+      "recall@5": 0.8721,
+      "precision@5": 0.2279,
+      "mrr@10": 0.6439,
+      "ndcg@5": 0.6956,
+      "doc_recall@5": 0.9767,
+      "n": 43,
+      "latency_p50_s": 0.0118,
+      "latency_p95_s": 0.0241,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.5833,
+        "numerical": 0.8235,
+        "single_doc": 1.0,
+        "time_sensitive": 1.0
+      },
+      "misses": [
+        "NU08",
+        "NU15",
+        "NU20",
+        "MD04",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 3.6904,
+      "n_chunks": 1436
+    }
+  }
+}

@@ -1,0 +1,208 @@
+source:
+  letter: "SR 26-2, Revised Guidance on Model Risk Management (Board of Governors of the Federal Reserve System, April 17, 2026)"
+  letter_url: https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm
+  guidance_url: https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-management.htm
+  issued_by: "Federal Reserve Board, OCC and FDIC (interagency)"
+  supersedes: ["SR 11-7 (April 4, 2011)", "SR 21-8 (April 9, 2021)"]
+  local_copy: docs/reference/guidance.txt
+  retrieved: "2026-12-01"
+how_to_read: >-
+  'quote' is verbatim official text (machine-checked against the downloaded guidance). 'regulatory_expectation' paraphrases what the
+  guidance describes as sound practice; SR 26-2 states it "does not set forth enforceable standards or prescriptive requirements".
+  'implementation_choice' is a design decision of this project for a FICTIONAL firm - not something SR 26-2 prescribes.
+  'app_functionality' is where it can be seen in the running application.
+applicability_notes:
+  - "SR 26-2 is supervisory guidance for BANKING ORGANIZATIONS and is 'expected to be most relevant to banking organizations with over $30 billion in total assets' (Letter; Guidance II)."
+  - "It 'does not set forth enforceable standards or prescriptive requirements; accordingly, non-compliance with this guidance will not result in supervisory criticism' (Guidance I), although supervisory action may result from unsafe or unsound practices (footnote 1)."
+  - "An asset manager is NOT directly subject to SR 26-2 unless it is part of, or provides models to, a supervised banking organization. This project uses SR 26-2 as a reference framework for a FICTIONAL firm."
+  - "Generative AI and agentic AI models 'are not within the scope of this guidance' (Guidance II, footnote 3). The principles 'apply to traditional statistical and quantitative models and non-generative, non-agentic AI models'. See docs/SR_26_2_APPLICABILITY.md."
+mappings:
+  - id: M01
+    area: Scope and model definition
+    section: "II. Purpose and Scope - definition of model"
+    quote: "the term 'model' refers to a complex quantitative method, system, or approach that applies statistical, economic, or financial theories to process input data into quantitative estimates"
+    regulatory_expectation: "Apply model risk management to quantitative methods built on statistical, economic or financial theory; simple arithmetic and deterministic rule-based processes are excluded."
+    implementation_choice: "Every inventory record carries model_class, sr26_2_scope and a written scope rationale. Limit rules (TL-001) recorded as not a model; bond analytics (PA-001) recorded as a model."
+    app_functionality: "Section 5 Model Risk Mgmt > inventory table, 'SR 26-2 scope' column; GET /api/mrm/models"
+    evidence: ["finintel/governance/seed.py", "finintel/governance/store.py"]
+    gaps: "Scope determinations are the developer's judgement; a real firm needs a documented model-definition policy and second-line review."
+  - id: M02
+    area: Scope - generative and agentic AI
+    section: "II. Purpose and Scope - footnote 3"
+    quote: "Generative AI and agentic AI models are novel and rapidly evolving. As such, they are not within the scope of this guidance."
+    regulatory_expectation: "Generative and agentic AI are outside SR 26-2; the organisation's own risk management and governance should determine appropriate controls for them."
+    implementation_choice: "GA-001 (RAG copilot) and GA-004 (LoRA model) are flagged 'Out of scope - separate AI governance' and gated by the GenAI evaluation harness and release gates."
+    app_functionality: "Section 6 AI Governance & Evaluation; GET /api/eval/summary; release gates in Section 7"
+    evidence: ["finintel/genai_eval/benchmark.py", "config/release_gates.yaml", "docs/SR_26_2_APPLICABILITY.md"]
+    gaps: "Non-generative components inside a GenAI system (embeddings GA-002, reranker GA-003) are a judgement call; recorded explicitly."
+  - id: M03
+    area: Materiality and model risk
+    section: "III. Overview - model exposure, purpose, materiality"
+    quote: "Model purpose, together with model exposure, determines model materiality."
+    regulatory_expectation: "Assess risk from inherent risk in the context of materiality (exposure and purpose); more material models warrant more rigorous oversight."
+    implementation_choice: "assess_materiality(): materiality = max(exposure, purpose) on 1-5 scales; risk score = materiality x inherent risk; Tier 1 >= 12, Tier 2 >= 6, else Tier 3 (firm policy)."
+    app_functionality: "Inventory 'Materiality' and 'Tier' columns; model detail panel shows exposure/purpose/inherent scores"
+    evidence: ["finintel/governance/store.py", "tests/test_governance.py"]
+    gaps: "Scores are qualitative; no quantitative exposure feed (e.g. NAV influenced by the model)."
+  - id: M04
+    area: Aggregate model risk
+    section: "III. Overview - aggregate risk"
+    quote: "Sound practice involves assessing model risk both individually and in aggregate."
+    regulatory_expectation: "Consider interactions and dependencies among models and common assumptions, data or methods."
+    implementation_choice: "Dependencies recorded (TL-001 depends on PA-001 and DM-001); retirement blocked while dependants exist; DM-001 candidates share one dataset hash."
+    app_functionality: "Model detail panel; retirement workflow in store.retire_model()"
+    evidence: ["finintel/governance/store.py", "artifacts/quant/v2/metrics.json"]
+    gaps: "No aggregate model-risk report or dependency graph."
+  - id: M05
+    area: Effective challenge
+    section: "III. Overview - effective challenge"
+    quote: "Effective challenge is performed by individuals with the appropriate expertise to conduct a critical and objective challenge, sufficient independence to maintain objectivity, as well as the organizational standing and influence to effect any change."
+    regulatory_expectation: "Critical analysis by objective, independent, influential experts across the model lifecycle."
+    implementation_choice: "Challenge log (topic, challenge, response, outcome); validator and approver may not be developer or owner (enforced in code)."
+    app_functionality: "Model detail panel > Effective challenge; POST /api/mrm/models/{id}/challenge (risk/validator/IC roles)"
+    evidence: ["finintel/governance/store.py", "docs/models/VR_DM-001_v2.md"]
+    gaps: "Independence is SIMULATED: one author wrote developer and validator code (open finding V2-F7)."
+  - id: M06
+    area: Model purpose and intended use
+    section: "IV. Model Development"
+    quote: "An effective development process generally begins with a clear statement of purpose to maximize the likelihood that model development is aligned with the intended use."
+    regulatory_expectation: "State the purpose first and align data, method and testing with the intended use."
+    implementation_choice: "MDD section 1 states purpose, intended use and prohibited uses; inventory stores intended/prohibited use; dossier shows them to analysts."
+    app_functionality: "Section 1 Research Copilot > issuer dossier shows model status and restrictions; Section 5 model detail"
+    evidence: ["docs/models/MDD_DM-001_v2.md", "finintel/research.py"]
+    gaps: "Business-user sign-off on the purpose statement is simulated."
+  - id: M07
+    area: Development testing and data quality
+    section: "IV. Model Development - model testing"
+    quote: "Testing may include a range of activities, from out-of-sample and out-of-time testing, to a comparison of alternative assumptions and methodologies, to a critical assessment of data quality, relevance, and inputs."
+    regulatory_expectation: "Out-of-sample/out-of-time tests, alternative methods and data-quality assessment, with rigor commensurate with complexity and materiality."
+    implementation_choice: "Time splits (train/validation/test/OOT), six candidate models, EDA, missing-value, correlation/VIF and leakage tests (permutation distribution, positive control)."
+    app_functionality: "Section 3 Quantitative Models; GET /api/quant/v2"
+    evidence: ["finintel/quant/analysis.py", "finintel/quant/develop.py", "artifacts/quant/v2/analysis.json"]
+    gaps: "Proxy label rather than observed default; censoring bias quantified but not corrected."
+  - id: M08
+    area: Model use and limitations
+    section: "IV. Model Use"
+    quote: "Using a model beyond its intended purpose introduces additional uncertainty and risk."
+    regulatory_expectation: "Understand limitations; extending use beyond the original application needs additional analysis and control review."
+    implementation_choice: "score_issuer() refuses out-of-population issuers; every score carries a 'not a PD' caveat; restricted-use conditions recorded at approval."
+    app_functionality: "Issuer dossier and research alerts (Section 1); GET /api/quant/score/{ticker}"
+    evidence: ["finintel/quant/predict.py", "finintel/governance/store.py"]
+    gaps: "Restrictions are displayed, not technically enforced on downstream exports."
+  - id: M09
+    area: Validation scope and timing
+    section: "V. Model Validation and Monitoring"
+    quote: "Validation generally occurs prior to a model's first use."
+    regulatory_expectation: "Validate before use, with nature and rigor aligned to approach, use and materiality; if used earlier, add limits and monitoring."
+    implementation_choice: "Workflow requires pending_validation -> in_validation -> approved/approved_with_restrictions before in_use; unrestricted approval blocked while High findings are open; v2 champion not promoted until validated."
+    app_functionality: "Section 5 status column; POST /api/mrm/models/{id}/transition enforces the state machine"
+    evidence: ["finintel/governance/store.py", "finintel/governance/seed.py"]
+    gaps: "No explicit time-limited temporary-approval object."
+  - id: M10
+    area: Conceptual soundness
+    section: "V. Components of Model Validation - Conceptual Soundness"
+    quote: "Validating conceptual soundness involves assessing and documenting model design (including key modeling choices, assumptions, qualitative judgments, and data selection), construction, and developmental testing."
+    regulatory_expectation: "Assess design, assumptions, judgements and data selection; interpretability measures or benchmarking may substitute for theory for some models."
+    implementation_choice: "Validator directional tests against credit theory (V3), SHAP dependence review, monotone-constrained variant; independent re-implementation of ratios and label (V1)."
+    app_functionality: "Section 5 > DM-001 > Validation report v2"
+    evidence: ["finintel/validation/validate_v2.py", "docs/models/VR_DM-001_v2.md"]
+    gaps: "Theory-based expected signs are the validator's judgement."
+  - id: M11
+    area: Outcomes analysis and back-testing
+    section: "V. Components of Model Validation - Outcome Analysis"
+    quote: "Outcomes analysis compares model outputs to corresponding real-world outcomes to assess model performance relative to model objectives and business use."
+    regulatory_expectation: "Compare outputs with outcomes (e.g. back-testing); persistent deviations beyond thresholds may warrant adjustment, recalibration or redevelopment."
+    implementation_choice: "Yearly binomial back-test with traffic lights, Hosmer-Lemeshow, predicted/observed tolerance 0.75-1.33 (firm policy)."
+    app_functionality: "Section 3 back-test table; validation report V4"
+    evidence: ["finintel/validation/validate_v2.py", "artifacts/validation/v2/validation_results.json"]
+    gaps: "Outcomes are proxy-label outcomes, not defaults."
+  - id: M12
+    area: Benchmarking
+    section: "V. Components of Model Validation - Conceptual Soundness (benchmarking)"
+    quote: "other assessments—such as interpretability measures or benchmarking to other models—may be more practical for other models"
+    regulatory_expectation: "Benchmark against alternative models where theory-based assessment is impractical."
+    implementation_choice: "Champion vs logistic baseline, RF, unfitted Altman Z'' and a validator-built Altman logit; bootstrap CIs of AUC differences."
+    app_functionality: "Section 3 model comparison table"
+    evidence: ["finintel/validation/validate_v2.py", "finintel/quant/develop.py"]
+    gaps: "No external benchmark such as agency ratings or market-implied default probabilities (no licensed data)."
+  - id: M13
+    area: Ongoing monitoring
+    section: "V. Components of Model Validation - Ongoing Model Monitoring"
+    quote: "A model that no longer performs as expected may warrant overlays, adjustment, or redevelopment of the model"
+    regulatory_expectation: "Monitor performance given changes in products, exposures, data relevance or market conditions, with frequency tied to materiality."
+    implementation_choice: "Score and feature PSI (training vs latest scoring population) with WATCH 0.10 / ALERT 0.25; annual back-test; monitoring plan in the VR."
+    app_functionality: "Section 7 MLOps Monitoring > drift panel; GET /api/mlops/status"
+    evidence: ["finintel/mlops/monitoring.py", "finintel/validation/validate_v2.py"]
+    gaps: "Monitoring is on demand / in CI, not scheduled; no alert routing."
+  - id: M14
+    area: Validation quality
+    section: "V. Model Validation and Monitoring"
+    quote: "The quality of validation process depends on the rigor and effectiveness of the review rather than on organizational structure of the banking organization's risk management function."
+    regulatory_expectation: "Rigor and expertise of the review matter more than organisational form."
+    implementation_choice: "Validator recomputes everything from raw data and serialised models; findings derived from written severity rules."
+    app_functionality: "Validation report v2 (Section 5)"
+    evidence: ["finintel/validation/validate_v2.py"]
+    gaps: "Rigor is demonstrated; independence is not (V2-F7)."
+  - id: M15
+    area: Limitations and residual risk
+    section: "V. Model Validation and Monitoring"
+    quote: "Even with sound modeling practices and rigorous validation, material model risk can remain."
+    regulatory_expectation: "Users understand and communicate limitations, monitor, review relevance and supplement with other information."
+    implementation_choice: "MDD limitations section; caveats in UI/API; dossier combines model score with documentary evidence and research views."
+    app_functionality: "Issuer dossier / draft research note (Section 1)"
+    evidence: ["docs/models/MDD_DM-001_v2.md", "finintel/research.py"]
+    gaps: "No per-issuer score uncertainty interval."
+  - id: M16
+    area: Governance, roles and conflicts
+    section: "VI. Governance and Controls - Roles and Responsibilities"
+    quote: "Sound governance practices delineate the individual(s) responsible for key activities throughout the model lifecycle, from development through validation and ongoing monitoring."
+    regulatory_expectation: "Clear roles and accountability, attention to conflicts of interest; internal audit evaluates rather than duplicates."
+    implementation_choice: "Owner, developer, validator and approver recorded per model; RBAC on MRM write endpoints; audit-only read role for compliance."
+    app_functionality: "User selector roles; GET /api/mlops/audit restricted to risk/compliance/validator"
+    evidence: ["finintel/governance/store.py", "finintel/api/main.py"]
+    gaps: "Internal audit not modelled beyond audit-trail access."
+  - id: M17
+    area: Model inventory
+    section: "VI. Governance and Controls - Model Inventory"
+    quote: "an effective model inventory includes sufficient information to understand model risks, so as to support effective model risk management at the individual and aggregate levels."
+    regulatory_expectation: "Maintain inventory information sufficient to understand risks individually and in aggregate."
+    implementation_choice: "SQLite inventory: purpose, uses, prohibited uses, methodology, vendor, tier, status, restrictions, dependencies, artifacts, validation dates, findings, challenges, changes, approvals."
+    app_functionality: "Section 5 inventory and detail views; GET /api/mrm/models/{id}"
+    evidence: ["finintel/governance/store.py"]
+    gaps: "Single-user SQLite; production needs a managed store with access controls."
+  - id: M18
+    area: Documentation, findings and remediation
+    section: "VI. Governance and Controls - Documentation"
+    quote: "documentation can help maximize the likelihood of continuity of operations, including supporting the tracking of recommendations, responses, and exceptions"
+    regulatory_expectation: "Documentation supporting continuity and tracking of recommendations, responses and remediation."
+    implementation_choice: "MDD and VR generated from evidence artifacts; findings with owner, due date, status and remediation; hash-chained audit trail."
+    app_functionality: "Section 5 > model documents; findings table; Section 7 audit trail"
+    evidence: ["finintel/governance/docs_v2.py", "finintel/audit.py"]
+    gaps: "Documents regenerated, not signed/versioned with approvals."
+  - id: M19
+    area: Change management
+    section: "IV. Model Use / VI. Governance and Controls"
+    quote: "When extending a model's use beyond its original application, sound practice involves considering additional analysis of the new usage and its limitations, along with review of existing controls to manage the resulting risk."
+    regulatory_expectation: "Changes in use or design call for additional analysis and control review."
+    implementation_choice: "request_change() classifies change type -> materiality -> revalidation flag; v2 methodology change (RF -> XGBoost champion, TTC calibration) triggered revalidation; registry promotion requires governance status."
+    app_functionality: "Model detail > Changes table; Section 7 registry history and rollback"
+    evidence: ["finintel/governance/store.py", "finintel/mlops/registry.py"]
+    gaps: "Change taxonomy is firm policy, not prescribed by SR 26-2."
+  - id: M20
+    area: Third-party models
+    section: "VII. Vendor and Other Third-Party Products"
+    quote: "Sound practice includes developing an understanding of the vendor model, including its conceptual soundness, design, development data, and performance."
+    regulatory_expectation: "Principles apply to vendor models; validate, monitor and document customisations even without code access."
+    implementation_choice: "Third-party models (embeddings GA-002, reranker GA-003, Qwen base) inventoried with licence and pinned revision; measured in our own evaluations."
+    app_functionality: "Inventory entries with vendor field"
+    evidence: ["finintel/governance/seed.py", "artifacts/eval/experiments"]
+    gaps: "No vendor due-diligence questionnaire or contract review."
+  - id: M21
+    area: Retirement
+    section: "VI. Governance and Controls - Model Inventory (models under development or in use)"
+    quote: "It is common industry practice for banking organizations to maintain a comprehensive set of information for models under development or in use"
+    regulatory_expectation: "Inventory covers the lifecycle; SR 26-2 does not prescribe a retirement procedure."
+    implementation_choice: "retire_model() with dependency check and named replacement; DM-000 (Altman screen) retired in favour of DM-001."
+    app_functionality: "Inventory status 'retired'"
+    evidence: ["finintel/governance/store.py"]
+    gaps: "Retirement process is firm practice."

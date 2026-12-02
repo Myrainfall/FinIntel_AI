@@ -1,0 +1,208 @@
+topic: llmops
+title: LLMOps - prompts, evaluation, serving and scaling of the GenAI components
+questions:
+  - id: llmops-01
+    level: 1
+    kind: reasoning
+    question: "How do you version and track prompts in FinIntel?"
+    answer: |
+      Each prompt is a YAML file in prompts/ with an id, a semantic version, an owner, the system and user templates,
+      and a changelog. The RAG answer prompt is at 1.2.0. Version 1.1.0 added an explicit rule that source text is
+      data, not instructions, after the injection tests failed. Version 1.2.0 added the rules against doing
+      calculations and revealing PII. `load_prompt` hashes the raw file with SHA-256 and every LLM-generated response records
+      `prompt_version` as `id@version#hash` (the hash cut to 16 hex characters). So any logged answer can be traced to
+      the exact prompt text, even if someone edited the file without bumping the version. prompts/*.yaml is also in
+      the data manifest, so CI fails if a prompt changes without the manifest being regenerated.
+      I treat prompts as configuration under change control, just like model weights. A one-word change to an
+      instruction can change behaviour as much as retraining.
+    rubric:
+      - point: "Prompts stored as versioned YAML with changelog"
+        keywords: ["yaml", "version", "changelog", "1.2.0", "semantic"]
+      - point: "Content hash logged with every call so edits without version bumps are traceable"
+        keywords: ["sha256", "hash", "logged", "prompt_version", "every call"]
+      - point: "Prompt files are in the manifest; CI detects unregistered changes"
+        keywords: ["manifest", "ci", "detect", "change control"]
+      - point: "Changes were driven by test failures (injection, PII/no-calculation rules)"
+        keywords: ["injection", "test fail", "data not instructions", "pii", "calculation"]
+    follow_up: "Why log both the version string and the hash rather than just one of them?"
+    evidence: ["prompts/rag_answer.yaml", "finintel/llm/providers.py", "finintel/rag/pipeline.py", "finintel/mlops/versioning.py", ".github/workflows/ci.yml"]
+
+  - id: llmops-02
+    level: 2
+    kind: reasoning
+    question: "Why is the default answer generator extractive rather than an LLM? Isn't that avoiding the hard part?"
+    answer: |
+      It was a measured decision (TD-10, experiment E14). On the dev split the extractive composer scored 0.786 answer
+      correctness with groundedness 1.0, at p50/p95 latency of 0.68/1.31 s. The local Qwen2.5-0.5B, running behind my
+      sentence-level citation verifier, scored 0.000. Of its 55 generated sentences, 54 carried no [n] citation, so the
+      verifier turned every answer into an abstention. Its p95 was 14.8 s. A 0.5B model on CPU doesn't follow a
+      citation-format instruction. Failing closed was the correct outcome.
+      Extractive answers are also deterministic, cost nothing and are grounded by construction. That fits the project
+      rule that LLMs retrieve, quote and explain but never compute. The real cost is that answers are quotations, not
+      syntheses, and the tool can't combine facts across documents. Multi-document correctness of 0.17 is the main
+      weakness. So I haven't avoided the hard part. I've kept a safe default while documenting that answer composition
+      is now the bottleneck. The next step is a larger model with constrained citation output, always behind the same
+      verifier.
+    rubric:
+      - point: "Cites the measured comparison: extractive correct and fast vs small LLM failing citations"
+        keywords: ["0.786", "0.000", "54", "citation", "14.8"]
+      - point: "Verifier converted uncited LLM output into abstention (fail closed)"
+        keywords: ["verifier", "abstention", "fail closed", "uncited"]
+      - point: "Extractive is deterministic, zero-cost, grounded; LLMs never compute"
+        keywords: ["deterministic", "zero cost", "grounded", "never compute", "quote"]
+      - point: "Admits the cost: no synthesis, weak multi-document answers; names next step"
+        keywords: ["synthes", "multi-document", "0.17", "composition", "larger model"]
+    follow_up: "What evidence would you need before switching the default to an LLM generator?"
+    evidence: ["docs/TECHNICAL_DECISIONS.md", "docs/RAG_EXPERIMENT_REPORT.md", "AGENTS.md", "docs/PROJECT_STATUS.md"]
+
+  - id: llmops-03
+    level: 3
+    kind: reasoning
+    question: "How do you know your automatic evaluators are trustworthy? Did you evaluate the evaluators?"
+    answer: |
+      Yes. I built a set of 40 claims: 22 copied from sources and 18 with one fact changed. Then I measured each
+      checker against it. The first deterministic groundedness checker used token overlap. It had TPR 1.000 but TNR
+      0.000, so it couldn't detect a single altered fact, because swapping one number barely changes the overlap.
+      Version 2 adds exact-number matching and reaches TNR 0.556. It catches numeric swaps but still misses polarity and
+      entity swaps. The Qwen2.5-0.5B judge scored 0.975 accuracy with the context first and 0.725 with the claim
+      first. Its order consistency is 0.75, so its verdict depends partly on prompt layout.
+      What I did with this: the groundedness gate uses the v2 checker, the judge is reported but doesn't decide
+      anything on its own, and I document the limits. The perturbations are synthetic and not validated against human
+      labels, and the RAG ground truth itself was written with AI assistance and is waiting for human review. An
+      evaluator should go through the same kind of validation as a model before its numbers gate a release.
+    rubric:
+      - point: "Built a perturbation set to measure evaluator TPR/TNR"
+        keywords: ["perturb", "40 claims", "tpr", "tnr", "altered"]
+      - point: "Token-overlap checker blind to fact swaps (TNR 0); v2 improved with exact numbers"
+        keywords: ["token overlap", "0.000", "0.556", "exact number", "swap"]
+      - point: "LLM judge is order-sensitive (consistency 0.75)"
+        keywords: ["order", "0.75", "consistency", "position", "0.725"]
+      - point: "Limits: synthetic perturbations, no human labels, AI-assisted ground truth"
+        keywords: ["synthetic", "human", "ground truth", "review", "not validated"]
+    follow_up: "Design a cheap human-labelling exercise that would most improve confidence in the groundedness gate."
+    evidence: ["docs/EVALUATION_RESULTS.md", "docs/PROJECT_STATUS.md"]
+
+  - id: llmops-04
+    level: 3
+    kind: design
+    question: "How did you put the fine-tuned risk extractor behind an API without letting it hallucinate into analysts' screens?"
+    answer: |
+      There are three layers. First, a decision rule. Thresholds declared before evaluation require hallucination of
+      at most 0.05 on real 10-K text. The LoRA model scored 0.204, so it is not adopted as a default. It is shipped as
+      an experimental extractor on /api/extract. Second, a serving guard. `postprocess` parses the JSON, validates it
+      against the schema, and checks that every item's evidence and numbers appear in the source text. Items that fail
+      go back in a separate `rejected_ungrounded` list and are never shown silently. Re-scoring the cached outputs with
+      the guard gave zero hallucination at F1 0.395. That analysis was post-hoc, so it isn't used for the decision.
+      Third, scope. RAG mode reuses the copilot's ACL pre-filter. The model card says the tool is for analyst triage,
+      not credit decisions.
+      One lesson from operations: PyTorch dynamic int8 quantisation made the model 'faster' but took item F1 to 0.0.
+      Every serving optimisation needs to pass the same behavioural evaluation as a new model. Merging the adapter into
+      the base weights was checked: same outputs, lower latency.
+    rubric:
+      - point: "Pre-declared rule led to not adopting as default (hallucination 0.204 > 0.05)"
+        keywords: ["not adopted", "0.204", "0.05", "pre-declared", "default"]
+      - point: "Serving guard validates schema and grounds items; rejected items shown separately"
+        keywords: ["guard", "ground", "schema", "rejected", "postprocess"]
+      - point: "Post-hoc guard result reported but excluded from the decision"
+        keywords: ["post-hoc", "0.395", "zero", "excluded", "not used"]
+      - point: "Serving optimisations need behavioural regression tests (int8 broke the model)"
+        keywords: ["int8", "quantis", "quantiz", "regression", "f1 0.0"]
+      - point: "Access scope: RAG mode reuses ACL pre-filter; intended use in model card"
+        keywords: ["acl", "entitlement", "model card", "intended use", "triage"]
+    follow_up: "The guard only checks that items are grounded, not that important risks are found. How would you monitor recall in production?"
+    evidence: ["config/release_gates.yaml", "docs/EVALUATION_RESULTS.md", "finintel/finetune/extractor.py", "docs/FINETUNING_EXPERIMENT_REPORT.md", "artifacts/finetune/v2/lora_r16/model_card.json", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: llmops-05
+    level: 4
+    kind: challenge
+    question: "What would break if usage increased 100 times?"
+    answer: |
+      I have never load-tested the app, so this answer comes from reading the code and the measured latencies.
+      1. Extraction breaks first. Generation runs under one global lock, and the merged LoRA model takes 7.48 s at p50
+         and 20.84 s at p95 per passage on 4 CPU threads. Requests would queue and time out. Running more workers
+         multiplies memory, because each process loads about 1,976 MB of parameters.
+      2. The optional local LLM has a p95 of 14.8 s.
+      3. Extractive RAG holds up better. Held-out p95 is 1.83 s, but everything is in-process and CPU-bound on a
+         single app.
+      4. State. Audit appends use a lock that only works within one process, so several workers could fork the hash
+         chain. `verify_chain` and `read_events` read the whole file on every status call. Request metrics are an
+         in-memory deque per process.
+      5. Security. There is no rate limiting, and the demo auth means nobody is accountable for a request.
+      Retrieval isn't the bottleneck. Exact search over 1,436 vectors is cheap, and I measured that HNSW with M=16 and
+      efSearch=64 keeps 98.3% neighbour recall at around 15 times lower latency at 100k vectors.
+      The fix: a separate inference service with request batching and a job queue for extraction, a stateless API
+      that can scale horizontally, a central audit writer, rate limits, caching, and a load test before claiming any
+      capacity.
+    rubric:
+      - point: "Identifies extractor serialisation (global lock) and multi-second CPU latency as first bottleneck"
+        keywords: ["lock", "serial", "7.48", "20.84", "queue"]
+      - point: "Memory multiplies with worker processes because models load in-process"
+        keywords: ["memory", "worker", "process", "in-process", "1,976"]
+      - point: "Shared state issues: per-process audit lock, whole-file reads, in-memory metrics"
+        keywords: ["audit", "chain", "whole file", "deque", "per-process"]
+      - point: "Retrieval is not the bottleneck; HNSW measured for scale"
+        keywords: ["hnsw", "1,436", "98.3", "ann", "100k"]
+      - point: "Remedies: separate inference service, batching, job queue, rate limiting, load test; honest no load test done"
+        keywords: ["batch", "queue", "rate limit", "horizontal", "load test"]
+    follow_up: "If you could only make one change before a 100x launch, which would it be and how would you prove it worked?"
+    evidence: ["finintel/finetune/extractor.py", "docs/FINETUNING_EXPERIMENT_REPORT.md", "docs/RAG_EXPERIMENT_REPORT.md", "docs/EVALUATION_RESULTS.md", "finintel/audit.py", "finintel/mlops/monitoring.py", "finintel/api/main.py"]
+
+  - id: llmops-06
+    level: 2
+    kind: scenario
+    question: "A colleague edits one sentence of the RAG answer prompt and opens a pull request. What should happen before it is merged?"
+    answer: |
+      On the pull request, CI's manifest check fails, because prompts/rag_answer.yaml no longer matches its recorded
+      SHA-256. That failure is deliberate. Next, the colleague bumps the prompt version and adds a changelog line, as
+      happened for 1.1.0 and 1.2.0. Then someone has to rerun the evaluation (`make eval` for the end-to-end RAG suite)
+      so the artifacts the gate reads reflect the new prompt. After that the manifest is regenerated and the gate is
+      rerun. If the change touches safety behaviour, I'd also expect the injection and PII cases to be checked
+      explicitly.
+      The weak point is that CI doesn't rerun the GenAI evaluation, because it is too slow on CPU. The gate reads
+      committed artifacts, so someone could regenerate the manifest, skip the evaluation, and get a pass on stale
+      evidence. Today, review discipline is what stops that. I would close it by storing the prompt hash inside each
+      evaluation artifact and having the gate fail if that hash doesn't match the current prompt.
+      Also, in extractive mode, the default, the prompt isn't used at all. A prompt change only affects the optional
+      LLM generator, which tells you which evaluation to rerun.
+    rubric:
+      - point: "Manifest check fails in CI on the changed prompt file"
+        keywords: ["manifest", "hash", "ci", "fail", "sha"]
+      - point: "Version bump and changelog entry"
+        keywords: ["version", "changelog", "bump"]
+      - point: "Evaluation must be rerun so the gate judges fresh artifacts"
+        keywords: ["rerun", "make eval", "evaluation", "artifact", "gate"]
+      - point: "Weakness: gate can pass on stale artifacts; fix by binding prompt hash into eval artifacts"
+        keywords: ["stale", "bind", "prompt hash", "mismatch", "discipline"]
+      - point: "Notes the extractive default does not use the prompt, so impact is on the LLM path"
+        keywords: ["extractive", "not used", "llm generator", "local_hf"]
+    follow_up: "Write the gate check that would fail if the evaluated prompt hash differs from the deployed one."
+    evidence: [".github/workflows/ci.yml", "finintel/mlops/versioning.py", "prompts/rag_answer.yaml", "Makefile", "finintel/mlops/monitoring.py", "finintel/llm/providers.py", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: llmops-07
+    level: 3
+    kind: reasoning
+    question: "How do you measure latency, tokens and cost for the GenAI components, and how much do you trust those numbers?"
+    answer: |
+      Latency is measured per request. A middleware records each request's duration for /api/mlops/status, and the
+      evaluation harness reports p50 and p95. Tokens are estimated with a documented heuristic of about four characters
+      per token, except the local LLM path, which counts real tokenizer tokens. Cost is $0 because every model runs
+      locally. For comparison only, I price hosted-model tokens at an illustrative $0.15 per million input and $0.60
+      per million output, and CPU time at $0.20 per hour. At that rate, LoRA training cost about $0.21.
+      I trust the timing numbers least. They come from a shared, contended container. The v1 suite gave p95 3.99 s
+      under contention and 0.57 s on an uncontended rerun. On held-out, the baseline was measured under contention at
+      p95 4.32 s and the selected configuration at 1.83 s, so that latency comparison is confounded by load, not just
+      by configuration. Every cost figure is labelled illustrative, not a quote. Before using any of these numbers in a
+      capacity plan, I would repeat each timing on an isolated machine with warm-up runs and report the spread.
+    rubric:
+      - point: "Latency from middleware and evaluation p50/p95"
+        keywords: ["middleware", "p50", "p95", "latency", "per request"]
+      - point: "Token estimate is a 4-characters-per-token heuristic; real counts only on local LLM path"
+        keywords: ["heuristic", "4 char", "four characters", "estimate", "tokenizer"]
+      - point: "Costs are local $0 with clearly illustrative hosted/CPU prices"
+        keywords: ["$0", "illustrative", "0.15", "0.60", "0.20"]
+      - point: "Timing confounded by CPU contention; comparison caveat with numbers"
+        keywords: ["contention", "contended", "confound", "3.99", "0.57"]
+      - point: "Remedy: isolated, warmed, repeated measurements with spread"
+        keywords: ["isolated", "warm", "repeat", "spread", "variance"]
+    follow_up: "How would you budget cost for a hosted model if the analyst workload doubled the average context length?"
+    evidence: ["finintel/api/main.py", "finintel/mlops/monitoring.py", "finintel/llm/providers.py", "docs/RAG_EXPERIMENT_REPORT.md", "docs/FINETUNING_EXPERIMENT_REPORT.md", "docs/EVALUATION_RESULTS.md"]

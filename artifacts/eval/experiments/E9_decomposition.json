@@ -1,0 +1,44 @@
+{
+  "variable": "per-issuer query decomposition (multi_doc questions only)",
+  "split": "dev",
+  "results": {
+    "decompose-on (base)": {
+      "recall@5": 0.3333,
+      "precision@5": 0.1667,
+      "mrr@10": 0.375,
+      "ndcg@5": 0.32,
+      "doc_recall@5": 0.8333,
+      "n": 6,
+      "latency_p50_s": 1.2023,
+      "latency_p95_s": 1.3016,
+      "by_category_recall": {
+        "multi_doc": 0.3333
+      },
+      "misses": [
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ]
+    },
+    "decompose-off": {
+      "recall@5": 0.3333,
+      "precision@5": 0.1333,
+      "mrr@10": 0.3976,
+      "ndcg@5": 0.32,
+      "doc_recall@5": 0.75,
+      "n": 6,
+      "latency_p50_s": 0.5752,
+      "latency_p95_s": 0.7204,
+      "by_category_recall": {
+        "multi_doc": 0.3333
+      },
+      "misses": [
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+timestamp,event_type,owner_team,ticker,detail,synthetic
+2026-11-23T08:40,research_note_published,Credit Research,LUMN,Research update on LUMN published after second-analyst review,True
+2026-11-23T09:45,settlement_exception_opened,Operations,CCL,Trade 1059 in CCL failed to settle (counterparty CP-5),True
+2026-11-23T09:50,pricing_challenge_resolved,Valuation,BA,BA price challenge closed; vendor price updated,True
+2026-11-23T10:31,settlement_exception_closed,Operations,CVS,Trade 1031 in CVS settled after follow-up,True
+2026-11-23T10:42,settlement_exception_closed,Operations,F,Trade 1020 in F settled after follow-up,True
+2026-11-23T11:56,settlement_exception_opened,Operations,XRX,Trade 1058 in XRX failed to settle (counterparty CP-2),True
+2026-11-23T13:08,settlement_exception_opened,Operations,CVS,Trade 1004 in CVS failed to settle (counterparty CP-3),True
+2026-11-23T13:14,settlement_exception_closed,Operations,KSS,Trade 1010 in KSS settled after follow-up,True
+2026-11-23T14:37,research_note_published,Credit Research,CCL,Research update on CCL published after second-analyst review,True
+2026-11-23T14:37,settlement_exception_opened,Operations,XRX,Trade 1041 in XRX failed to settle (counterparty CP-5),True
+2026-11-23T15:12,pricing_challenge_raised,Valuation,BA,BA vendor price differs from broker quote by 3.8 points,True
+2026-11-23T15:36,settlement_exception_opened,Operations,CVS,Trade 1053 in CVS failed to settle (counterparty CP-5),True
+2026-11-23T17:36,settlement_exception_closed,Operations,BA,Trade 1025 in BA settled after follow-up,True
+2026-11-24T08:16,settlement_exception_opened,Operations,KSS,Trade 1039 in KSS failed to settle (counterparty CP-4),True
+2026-11-24T08:23,pricing_challenge_raised,Valuation,AMC,AMC vendor price differs from broker quote by 3.6 points,True
+2026-11-24T09:14,model_monitoring_alert,Model Risk,KSS,DM-001 score PSI 0.09 on monthly monitoring run,True
+2026-11-24T09:27,pricing_challenge_raised,Valuation,CCL,CCL vendor price differs from broker quote by 2.7 points,True
+2026-11-24T09:30,settlement_exception_closed,Operations,KSS,Trade 1005 in KSS settled after follow-up,True
+2026-11-24T10:28,pricing_challenge_raised,Valuation,CVS,CVS vendor price differs from broker quote by 3.1 points,True
+2026-11-24T12:11,settlement_exception_closed,Operations,KSS,Trade 1047 in KSS settled after follow-up,True
+2026-11-24T12:33,limit_warning,Risk,XRX,Sector limit utilisation above warning level (Leisure & Travel),True
+2026-11-24T13:11,settlement_exception_opened,Operations,CVS,Trade 1047 in CVS failed to settle (counterparty CP-4),True
+2026-11-24T13:54,settlement_exception_opened,Operations,F,Trade 1032 in F failed to settle (counterparty CP-1),True
+2026-11-24T14:23,pricing_challenge_raised,Valuation,LUMN,LUMN vendor price differs from broker quote by 3.0 points,True
+2026-11-24T17:53,pricing_challenge_resolved,Valuation,KSS,KSS price challenge closed; vendor price updated,True
+2026-11-25T08:02,settlement_exception_closed,Operations,CCL,Trade 1000 in CCL settled after follow-up,True
+2026-11-25T08:12,settlement_exception_opened,Operations,LUMN,Trade 1031 in LUMN failed to settle (counterparty CP-2),True
+2026-11-25T09:07,research_note_published,Credit Research,XRX,Research update on XRX published after second-analyst review,True
+2026-11-25T14:22,pricing_challenge_resolved,Valuation,CCL,CCL price challenge closed; vendor price updated,True
+2026-11-25T15:31,settlement_exception_opened,Operations,XRX,Trade 1019 in XRX failed to settle (counterparty CP-5),True
+2026-11-25T15:58,research_note_published,Credit Research,LUMN,Research update on LUMN published after second-analyst review,True
+2026-11-25T16:12,settlement_exception_opened,Operations,AMC,Trade 1001 in AMC failed to settle (counterparty CP-4),True
+2026-11-25T17:58,limit_warning,Risk,XRX,Sector limit utilisation above warning level (Leisure & Travel),True
+2026-11-26T08:48,settlement_exception_opened,Operations,XRX,Trade 1044 in XRX failed to settle (counterparty CP-5),True
+2026-11-26T10:28,settlement_exception_opened,Operations,AMC,Trade 1042 in AMC failed to settle (counterparty CP-2),True
+2026-11-26T11:43,settlement_exception_opened,Operations,BA,Trade 1016 in BA failed to settle (counterparty CP-1),True
+2026-11-26T11:58,settlement_exception_closed,Operations,XRX,Trade 1024 in XRX settled after follow-up,True
+2026-11-26T12:06,settlement_exception_opened,Operations,F,Trade 1029 in F failed to settle (counterparty CP-4),True
+2026-11-26T15:16,settlement_exception_opened,Operations,F,Trade 1046 in F failed to settle (counterparty CP-4),True
+2026-11-26T16:01,model_monitoring_alert,Model Risk,XRX,DM-001 score PSI 0.06 on monthly monitoring run,True
+2026-11-26T16:02,research_note_published,Credit Research,LUMN,Research update on LUMN published after second-analyst review,True
+2026-11-26T16:03,settlement_exception_opened,Operations,XRX,Trade 1025 in XRX failed to settle (counterparty CP-4),True
+2026-11-26T16:42,pricing_challenge_raised,Valuation,XRX,XRX vendor price differs from broker quote by 1.2 points,True
+2026-11-26T16:57,limit_warning,Risk,CCL,Sector limit utilisation above warning level (Telecom & Media),True
+2026-11-26T16:58,pricing_challenge_resolved,Valuation,CCL,CCL price challenge closed; vendor price updated,True
+2026-11-26T17:13,settlement_exception_closed,Operations,F,Trade 1021 in F settled after follow-up,True
+2026-11-27T08:58,settlement_exception_closed,Operations,KSS,Trade 1002 in KSS settled after follow-up,True
+2026-11-27T09:52,pricing_challenge_resolved,Valuation,F,F price challenge closed; vendor price updated,True
+2026-11-27T10:59,pricing_challenge_raised,Valuation,AMC,AMC vendor price differs from broker quote by 1.4 points,True
+2026-11-27T11:10,settlement_exception_closed,Operations,AMC,Trade 1032 in AMC settled after follow-up,True
+2026-11-27T11:37,settlement_exception_opened,Operations,F,Trade 1021 in F failed to settle (counterparty CP-1),True
+2026-11-27T12:27,settlement_exception_opened,Operations,KSS,Trade 1002 in KSS failed to settle (counterparty CP-3),True
+2026-11-27T12:27,pricing_challenge_raised,Valuation,CVS,CVS vendor price differs from broker quote by 3.7 points,True
+2026-11-27T13:11,settlement_exception_closed,Operations,CCL,Trade 1010 in CCL settled after follow-up,True
+2026-11-27T13:23,model_monitoring_alert,Model Risk,XRX,DM-001 score PSI 0.10 on monthly monitoring run,True
+2026-11-27T14:17,settlement_exception_opened,Operations,KSS,Trade 1020 in KSS failed to settle (counterparty CP-4),True
+2026-11-27T14:24,model_monitoring_alert,Model Risk,CCL,DM-001 score PSI 0.11 on monthly monitoring run,True
+2026-11-27T16:28,pricing_challenge_raised,Valuation,XRX,XRX vendor price differs from broker quote by 1.3 points,True
+2026-11-27T16:45,settlement_exception_opened,Operations,CCL,Trade 1015 in CCL failed to settle (counterparty CP-3),True
+2026-11-27T16:57,pricing_challenge_raised,Valuation,BA,BA vendor price differs from broker quote by 2.3 points,True

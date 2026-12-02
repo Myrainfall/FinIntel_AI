@@ -1,0 +1,427 @@
+{
+  "system": "base_minimal",
+  "split": "real_test",
+  "n": 42,
+  "metrics": {
+    "n_docs": 42,
+    "n_gold_items": 42,
+    "n_pred_items": 0,
+    "json_valid_rate": 1.0,
+    "schema_valid_rate": 0.0,
+    "issuer_accuracy": 0.0,
+    "exact_match": 0.0,
+    "item": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "item_span_only": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "item_all_fields": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "matched_direction_accuracy": 0.0,
+    "matched_severity_accuracy": 0.0,
+    "matched_driver_token_f1": 0.0,
+    "matched_values_precision": 0.0,
+    "matched_values_recall": 0.0,
+    "groundedness": 1.0,
+    "hallucinated_items": 0,
+    "hallucination_rate": 0.0,
+    "negative_docs": 8,
+    "false_risk_rate_on_negative_docs": 0.0,
+    "extraction_accuracy": 0.0
+  },
+  "throughput": {
+    "wall_seconds": 214.2,
+    "seconds_per_doc_batched": 5.1,
+    "mean_input_tokens": 148.5,
+    "mean_output_tokens": 93.8,
+    "p95_seconds_per_doc_batched": 6.04
+  },
+  "outputs": [
+    {
+      "id": "real-000",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"type\": \"Interest Rate Risk\",\n      \"description\": \"Changes in the relevant benchmark rate underlying variable-rate debt financings\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-001",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Lower profitability and net changes in working capital\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-002",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_type\": \"revenue_not_improving\",\n      \"description\": \"If revenues do not increase to at least pre-COVID-19 levels, we would seek to negotiate with creditors changes to our balance sheet liabilities.\"\n    },\n    {\n      \"risk_type\": \"landlord_receivables\",\n      \"description\": \"We would face the risk of a future liquidation or bankruptcy proceeding, in which case holders of the Company's Common Stock would likely suffer a total loss of their investment.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-003",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"type\": \"Debt\",\n      \"description\": \"We have a substantial amount of indebtedness that requires significant interest payments.\"\n    },\n    {\n      \"type\": \"Operating Leases\",\n      \"description\": \"As of December 31, 2025, we had approximately $4.0 billion of discounted rental payments under operating leases with a weighted average remaining lease term of 7.7 years.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-004",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"event\": \"Acquisitions\",\n      \"impact\": \"Significant amount of goodwill\"\n    },\n    {\n      \"event\": \"Market Price Decline\",\n      \"impact\": \"If market price declines\"\n    },\n    {\n      \"event\": \"Debt Fair Value\",\n      \"impact\": \"If debt fair value declines\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-005",
+      "raw": "```json\n{\n  \"pension_fund_2025\": {\n    \"assets\": {\n      \"total\": 430000000,\n      \"underfunded\": 430000000\n    },\n    \"fund_status\": \"more than 90%\"\n  },\n  \"pension_fund_2024\": {\n    \"assets\": {\n      \"total\": 480000000,\n      \"underfunded\": 480000000\n    },\n    \"fund_status\": \"more than 90%\"\n  }\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-006",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"type\": \"Deliveries\",\n      \"risk_level\": \"High\",\n      \"description\": \"We expect to have significant financing commitments for orders and deliveries.\"\n    },\n    {\n      \"type\": \"Refinancing\",\n      \"risk_level\": \"Medium\",\n      \"description\": \"We anticipate that we will not be required to fund a significant portion of our financing commitments.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-007",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"category\": \"Operational\",\n      \"description\": \"Changes in underlying operational assumptions\"\n    },\n    {\n      \"category\": \"Supply Chain\",\n      \"description\": \"Inability to implement planned risk mitigation plans\"\n    },\n    {\n      \"category\": \"Quality Issues\",\n      \"description\": \"Failure to achieve productivity targets\"\n    },\n    {\n      \"category\": \"Pricing Issues\",\n      \"description\": \"Supplier shortages\"\n    },\n    {\n      \"category\": \"Inflationary Trends\",\n      \"description\": \"Other circumstances\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-008",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"entity\": \"BOEING CO.\",\n      \"contract_expiration_date\": \"October 2026\",\n      \"material_impact\": \"Yes\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-009",
+      "raw": "```json\n{\n  \"revenue_decreases\": [\n    {\n      \"company\": \"BOEING\",\n      \"year\": \"2024\",\n      \"category\": \"BCA\",\n      \"decrease_amount\": \"$11,040 million\"\n    },\n    {\n      \"company\": \"BOEING\",\n      \"year\": \"2024\",\n      \"category\": \"BDS\",\n      \"decrease_amount\": \"$1,015 million\"\n    },\n    {\n      \"company\": \"BOEING\",\n      \"year\": \"2024\",\n      \"category\": \"BGS\",\n      \"increase_amount\": \"$827 million\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-010",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Interest Rate Risk\",\n      \"description\": \"Lower average interest rates\"\n    },\n    {\n      \"risk_category\": \"Debt Risk\",\n      \"description\": \"Decrease in total debt\"\n    },\n    {\n      \"risk_category\": \"Capitalized Interest Risk\",\n      \"description\": \"Increased capitalized interest\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-011",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"type\": \"Debt transaction\",\n      \"amount\": \"$409 million\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-012",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Liquidity\",\n      \"description\": \"We have $6.4 billion of liquidity including $1.9 billion of cash and cash equivalents and $4.5 billion available for borrowing under a multicurrency revolving credit facility.\"\n    },\n    {\n      \"risk_category\": \"Undrawn Export Credit Facilities\",\n      \"description\": \"We have $7.8 billion of undrawn export credit facilities to fund future ship deliveries.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-013",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"We may experience delays in processing payments due to system failures or technical issues.\",\n      \"impact\": \"Material Adverse Effect\"\n    },\n    {\n      \"risk_category\": \"Market Risk\",\n      \"description\": \"We may face losses due to changes in market conditions such as inflation or currency fluctuations.\",\n      \"impact\": \"Material Adverse Effect\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-014",
+      "raw": "```json\n{\n  \"reporting_units\": [\n    {\n      \"name\": \"Regional\",\n      \"estimated_value\": \"$22 million\",\n      \"fair_value_difference\": \"-$22 million\"\n    },\n    {\n      \"name\": \"Trademark\",\n      \"estimated_value\": \"$160 million\",\n      \"fair_value_difference\": \"-$160 million\"\n    }\n  ],\n  \"total_impairment\": {\n    \"Trademark\": \"$160 million\",\n    \"Goodwill\": \"$160 million\"\n  }\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-015",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"type\": \"Debt\",\n      \"risk_category\": \"Fixed Rate Debt\",\n      \"amount\": \"$6.1 billion\"\n    },\n    {\n      \"type\": \"Debt\",\n      \"risk_category\": \"Variable Rate Debt\",\n      \"amount\": \"$11.9 billion\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-016",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"type\": \"variable_rate_borrowing\",\n      \"amount\": \"$61 million\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-017",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"category\": \"Casino Revenues\",\n      \"risk\": \"Significant growth in iGaming handle and improved iGaming and sports betting hold in Caesars Digital segment.\"\n    },\n    {\n      \"category\": \"Caesars Virginia's Permanent Facility\",\n      \"risk\": \"Completion of permanent facility and renovation of rebranded Caesars New Orleans.\"\n    },\n    {\n      \"category\": \"Caesars New Orleans\",\n      \"risk\": \"Renovation and expansion of Caesars New Orleans.\"\n    },\n    {\n      \"category\": \"Regional Segment\",\n      \"risk\": \"Lower customer visitation and consistent trend.\"\n    },\n    {\n      \"category\": \"Las Vegas Region\",\n      \"risk\": \"Lower table games hold compared to the same prior year period.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-018",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"category\": \"Revenue\",\n      \"description\": \"Revenue increased by $173 million in 2025 compared to 2024.\"\n    },\n    {\n      \"category\": \"Operating Expenses\",\n      \"description\": \"Operating expenses decreased by $212 million in 2025 compared to 2024.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-019",
+      "raw": "```json\n{\n  \"total_operating_cost\": {\n    \"per_available_seat_mile\": 19.31,\n    \"comparable_to_2024\": true,\n    \"fuel_expense\": false,\n    \"capacity_offset_by_higher_employee_costs\": true,\n    \"employee_costs\": {\n      \"higher\": true,\n      \"investments_in_customer_experience\": true\n    }\n  },\n  \"non_fuel_unit_costs\": {\n    \"increase_2024\": 2.4,\n    \"target_low_single_digit_growth\": true,\n    \"higher_employee_costs\": true,\n    \"investments_in_customer_experience\": true\n  }\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-020",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Strong demand for premium products across domestic network\"\n    },\n    {\n      \"risk_category\": \"Market Risk\",\n      \"description\": \"Weakness in main cabin demand\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-021",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"We experienced an increase in revenue due to strong demand for premium products in the Pacific region, which was partially offset by lower capacity.\"\n    },\n    {\n      \"risk_category\": \"Financial Risk\",\n      \"description\": \"We invested in a joint venture partnership with Korean Air, but this investment may not be fully funded or may result in financial losses if the partnership fails.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-022",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"type\": \"Debt\",\n      \"risk_category\": \"Debt\",\n      \"description\": \"Total equity attributable to Ford increased by $2.1 billion from December 31, 2023 to December 31, 2024.\"\n    },\n    {\n      \"type\": \"Equity\",\n      \"risk_category\": \"Equity\",\n      \"description\": \"Total equity attributable to Ford decreased by $8.9 billion from December 31, 2024 to December 31, 2025.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-023",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_type\": \"Credit Card Expenses\",\n      \"impact\": \"-$84 million\"\n    },\n    {\n      \"risk_type\": \"SG&A\",\n      \"impact\": \"Lower sales to Kohl's credit card customer\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-024",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_type\": \"inventory_management\",\n      \"description\": \"Fewer clearance markdowns, reduced inventory decrease\"\n    },\n    {\n      \"risk_type\": \"merchandise_mix\",\n      \"description\": \"Moderated shrink levels\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-025",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Investment Risk\",\n      \"description\": \"We may invest in the business for strategic reasons but could face losses if the investment does not perform well or if the company's performance declines.\"\n    },\n    {\n      \"risk_category\": \"Debt Repayment Risk\",\n      \"description\": \"We may have to pay dividends or repurchase shares to fund our investments, which could reduce our liquidity and affect our ability to meet other obligations.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 2,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-026",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"type\": \"short-term investments\",\n      \"risk_level\": \"High\",\n      \"description\": \"Our short-term investments include $555 million and $9 million as of January 31, 2026, and February 1, 2025, respectively.\"\n    },\n    {\n      \"type\": \"investment policy\",\n      \"risk_level\": \"Moderate\",\n      \"description\": \"We allow investments in large money market funds or in highly rated direct short-term instruments.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-027",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"type\": \"Credit Loss\",\n      \"description\": \"The company experienced a significant increase in operating cash flow due to a higher net income, which was partly offset by a decrease in inventory.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-028",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"type\": \"financial\",\n      \"description\": \"The company's financial performance is not guaranteed due to various factors.\",\n      \"risk_level\": \"High\"\n    },\n    {\n      \"type\": \"legal\",\n      \"description\": \"The company may face legal challenges if it fails to comply with regulations.\",\n      \"risk_level\": \"Medium\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-029",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_type\": \"network_outage\",\n      \"description\": \"Outages in our network, hosting, cloud, or IT platforms\"\n    },\n    {\n      \"risk_type\": \"hosting_failure\",\n      \"description\": \"Failures of our products and services, including basic and enhanced 911 emergency services\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-030",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Economic Conditions\",\n      \"description\": \"Deterioration in economic conditions could adversely affect the volume of new credit accounts, the amount of credit card program balances, and the ability of credit card holders to pay their balances.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-031",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"company_name\": \"Macy's, Inc.\",\n      \"risk_category\": \"Supplier\",\n      \"risk_description\": \"No individual supplier accounted for more than 4% of the Company\u2019s purchases.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-032",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"The Company faces operational challenges due to the expansion into multiple categories and channels, which may lead to increased costs and potential financial strain.\"\n    },\n    {\n      \"risk_category\": \"Market Risk\",\n      \"description\": \"Shifting consumer preferences and trends could affect sales and revenue, leading to potential losses if not managed effectively.\"\n    },\n    {\n      \"risk_category\": \"Credit Risk\",\n      \"description\": \"The Company may face credit risk due to fluctuations in consumer spending patterns and market conditions, which could impact its ability to meet financial obligations.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-033",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"covenant_name\": \"Free Liquidity\",\n      \"threshold\": \"$250,000,000\"\n    },\n    {\n      \"covenant_name\": \"EBITDA to Consolidated Debt Service Ratio\",\n      \"threshold\": \"1.25 to 1.00\"\n    },\n    {\n      \"covenant_name\": \"Total Net Funded Debt to Total Capitalization Ratio\",\n      \"threshold\": \"1.00\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-034",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk\": \"Market Risk\",\n      \"description\": \"The market for Newell Brands Inc.'s securities is highly volatile, which can lead to significant price fluctuations.\"\n    },\n    {\n      \"risk\": \"Operational Risk\",\n      \"description\": \"Failure to manage the company's assets effectively could result in losses.\"\n    },\n    {\n      \"risk\": \"Legal Risk\",\n      \"description\": \"Regulatory changes or litigation could impact the Company's business operations.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-035",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"entity\": \"United Airlines Holdings, Inc.\",\n      \"risk_category\": \"Fixed-rate debt\",\n      \"description\": \"The company has $8.6 billion in variable rate debt, including increased cost provisions for loans.\"\n    },\n    {\n      \"entity\": \"United Airlines Holdings, Inc.\",\n      \"risk_category\": \"Foreign-related debt\",\n      \"description\": \"The company has $5.4 billion of loans from non-U.S. entities, potentially affected by changes in tax laws.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-036",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"type\": \"Operational\",\n      \"description\": \"The Company routinely enters into purchase contracts with the intent to cover short-term fuel supply and infrastructure disruptions.\"\n    },\n    {\n      \"type\": \"Financial\",\n      \"description\": \"The Company does not typically enter into hedging transactions to mitigate fuel price volatility.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-037",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"currency\": \"U.S. Dollar\",\n      \"risk_type\": \"Currency Risk\",\n      \"impact\": \"-$12 million\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-038",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Debt\",\n      \"description\": \"We are targeting a leverage ratio of less than 3.0x total debt to EBITDA, which could increase the risk of default and potentially expose us to higher interest payments.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-039",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Efficiency\",\n      \"description\": \"We will continue to leverage the Global Business Services (GBS) organization to design and implement continuous operating efficiencies.\"\n    },\n    {\n      \"risk_category\": \"Market Penetration\",\n      \"description\": \"The focus on reinvention may lead to market penetration issues if we fail to adapt quickly to new opportunities or strategies.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-040",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"entity\": \"BOEING CO.\",\n      \"risk_category\": \"Operational\",\n      \"risk_description\": \"Management uses Core operating earnings/(loss), Core operating margins, and Core earnings/(loss) per share for evaluating and forecasting underlying business performance.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    },
+    {
+      "id": "real-041",
+      "raw": "```json\n{\n  \"credit_risks\": [\n    {\n      \"risk_category\": \"Operational Risk\",\n      \"description\": \"Passenger ticket revenue is a key source of revenue for Carnival Corp Ltd., and its growth is expected to be significant.\"\n    },\n    {\n      \"risk_category\": \"Financial Risk\",\n      \"description\": \"The increase in passenger ticket revenues may not be sustainable due to factors such as inflation, competition, and changes in consumer behavior.\"\n    }\n  ]\n}\n",
+      "n_pred": 0,
+      "n_gold": 1,
+      "tp": 0,
+      "exact": false,
+      "schema_valid": false
+    }
+  ]
+}

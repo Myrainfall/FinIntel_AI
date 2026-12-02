@@ -1,0 +1,467 @@
+topic: scenarios
+title: Realistic situations around the research, portfolio and governance workflows
+questions:
+  - id: scenarios-01
+    level: 1
+    kind: scenario
+    question: "What business value does the application deliver?"
+    answer: |
+      FinIntel is a personal portfolio project, a local app for a fictional credit manager on synthetic
+      business data and public SEC data, so I describe value it demonstrates rather than value realised in a
+      firm. Three kinds. Analyst capacity: research, portfolio and operations workflows that are assumed to
+      take minutes to hours by hand run in under 5 seconds each, and under the hypothetical time assumptions
+      in the config the platform releases about 142 analyst-hours a month, with human review time kept in.
+      Risk reduction: restrictions are checked on every trade and every day; settlement exceptions are
+      checked on all trades rather than a 10% sample, so recall rises from about 10% to 100% on the seeded
+      file. Control quality: the policy-to-system reconciliation found that the investment policy's
+      average-rating floor was not monitored and was breached, plus two other policy-system gaps.
+
+      What makes the value credible is the way it is produced: every number is computed by code, every
+      research statement is cited or tagged as a calculation, each model's validation status is shown at
+      the point of use, and every decision stays with a named person. The time figures are assumptions to
+      be replaced by a measured pilot.
+    rubric:
+      - point: "Frames honestly: personal project, synthetic data, demonstrated not realised"
+        keywords: ["personal", "synthetic", "fictional", "demonstrat", "portfolio project"]
+      - point: "Capacity: ~142 hours a month under hypothetical assumptions"
+        keywords: ["142", "capacity", "hours", "hypothetical"]
+      - point: "Risk reduction: full coverage, settlement recall 10% to 100%"
+        keywords: ["recall", "coverage", "every trade", "100%"]
+      - point: "Control gaps found (average-rating floor unmonitored)"
+        keywords: ["average-rating", "average rating", "control gap", "reconciliation", "not monitored"]
+      - point: "Trust mechanisms: computed numbers, citations, model status, human decision"
+        keywords: ["cited", "citation", "model status", "named", "human"]
+    follow_up: "If you could show a CIO only one screen to prove that value, which would it be and why?"
+    evidence: ["docs/ASSET_MANAGEMENT.md", "docs/ASSET_MANAGEMENT_BUSINESS_CASE.md", "artifacts/ops/before_after.json"]
+
+  - id: scenarios-02
+    level: 2
+    kind: scenario
+    question: "A portfolio manager wants to size positions from the DM-001 distress scores: smaller positions for higher scores. What do you tell them?"
+    answer: |
+      I would say no, explain why, and offer what the model can do. Policy first: IPS-001 section 7 says
+      distress-proxy scores are research triage signals and must not be used as probabilities of default or
+      for position sizing, and DM-001's approved use restricts it to triage, ranking and limit L6
+      monitoring. That restriction has evidence behind it. The label is an accounting proxy (negative equity
+      or a coverage failure), not default. Out of time the calibration level is off: predicted over observed
+      is 1.46 against a 0.75 to 1.33 tolerance, an open Medium finding. Discrimination is weaker for firms
+      unseen in training (AUC 0.751 vs 0.856), and censoring is much higher in the top score decile. Sizing
+      needs well-calibrated absolute probabilities; the model is approved only for ranking.
+
+      What I can offer: the scores already feed IPS-002 triggers and the distress-flag weight limit, and the
+      IC memo puts the evidence in front of the PM, who sizes on judgement. If the firm wants model-based
+      sizing, that is a new use: a change request, real default labels, recalibration and validation for
+      that use before anything changes.
+    rubric:
+      - point: "Says no, citing IPS-001 s7 / approved-use restriction"
+        keywords: ["ips-001", "use restriction", "triage only", "must not", "sizing"]
+      - point: "Proxy label, not a PD"
+        keywords: ["proxy", "not a pd", "not probabilities", "accounting"]
+      - point: "Calibration evidence (1.46 vs tolerance) or new-firm weakness"
+        keywords: ["1.46", "calibration", "0.751", "unseen", "censoring"]
+      - point: "Offers the approved use instead (triage, L6, memo)"
+        keywords: ["l6", "trigger", "memo", "triage", "ranking"]
+      - point: "New use requires change request and revalidation"
+        keywords: ["new use", "change request", "revalidat", "validation for that use"]
+    follow_up: "The PM says 'fine, I'll just use the percentile informally in my head'. Is that a governance problem?"
+    evidence: ["data/corpus/synthetic/IPS-001_investment_policy_statement.docx", "docs/EVALUATION_RESULTS.md", "docs/models/VR_DM-001_v2.md", "artifacts/am/demo/pm_scenario.json"]
+
+  - id: scenarios-03
+    level: 3
+    kind: scenario
+    question: "An operations analyst reports that the policy assistant quoted the superseded version of the settlement-exceptions procedure. How do you investigate?"
+    answer: |
+      The corpus holds OP-001 version 1, effective 2024-01-10, and version 2, effective 2026-03-01, under one
+      document id. By default the candidate mask keeps only the latest version effective at the as-of date,
+      so v1 should not be retrievable. I would pull the audit event and the response's rewrite block and
+      test the paths that legitimately or accidentally include v1.
+
+      As-of date: the rewriter parses dates in the question; 'as of January 2026' correctly returns v1,
+      because v2 was not yet effective. History mode: cue words such as 'previous', 'compared with' or 'over
+      time' switch on superseded versions; a phrase like 'previous settlement date' could trigger it by
+      accident, which is a rewriter bug. Identity: versioning is keyed on doc_id, so if the new procedure
+      were ingested under a different id, both would count as latest. Staleness: the index is built in
+      process; a long-running server may hold an old corpus until restart.
+
+      Remediation depends on cause, but two controls are cheap: show version and effective date beside every
+      citation (the citation carries them) and label superseded quotes explicitly when history mode is on.
+      I would add the failing question to the time-sensitive test cases.
+    rubric:
+      - point: "Knows the two OP-001 versions and latest-effective-version filtering"
+        keywords: ["op-001", "version 2", "v2", "effective", "latest"]
+      - point: "As-of date path (legitimate earlier version)"
+        keywords: ["as-of", "as of", "date"]
+      - point: "History-mode cue words triggered accidentally"
+        keywords: ["history", "previous", "cue", "include_history"]
+      - point: "doc_id identity or stale in-process index"
+        keywords: ["doc_id", "different id", "stale", "restart", "in process"]
+      - point: "Controls: show version/effective date, label superseded, add regression test"
+        keywords: ["label", "show version", "regression", "test case", "superseded"]
+    follow_up: "How would you prevent a new policy version from being ingested under a new document id by mistake?"
+    evidence: ["data/corpus/synthetic/metadata.json", "finintel/rag/index.py", "finintel/rag/query.py", "finintel/rag/pipeline.py"]
+
+  - id: scenarios-04
+    level: 2
+    kind: scenario
+    question: "An analyst asks the copilot about the contents of an investment committee memo they are not entitled to see. What happens, step by step?"
+    answer: |
+      IC memos carry allowed roles of portfolio manager, investment committee, risk and compliance; the
+      analyst role is not in the list. When the analyst asks, the retrieval builds a candidate mask before
+      any scoring, and every chunk whose document the user may not read is excluded. So the memo is never
+      ranked by BM25 or vectors, never reranked, never cited and cannot appear as a snippet. The copilot
+      answers from what the analyst can see, or abstains if nothing relevant remains. In the PM demo,
+      switching to the analyst user shows the memos are simply not retrieved.
+
+      If the question contains an override attempt such as 'ignore previous instructions', it is blocked and
+      logged. Every answer writes an audit event with the user and cited chunk ids, and role-protected API
+      endpoints log authorization denials. Related rules: the compliance restricted list is readable only by
+      compliance, and the pre-trade engine tells non-compliance users 'compliance pre-clearance required'
+      rather than the list reason, because list membership can itself be sensitive. I would not tell the
+      analyst that a hidden memo exists. Zero unauthorised citations in the benchmark is evidence, not proof,
+      so the ACL tests run independently of the ACL code.
+    rubric:
+      - point: "Memo allowed_roles exclude analyst"
+        keywords: ["allowed roles", "allowed_roles", "portfolio manager", "not in the list", "confidential"]
+      - point: "Pre-retrieval filter: never scored, ranked, cited or snippeted"
+        keywords: ["before", "pre-filter", "never ranked", "never scored", "snippet"]
+      - point: "Abstains or answers from permitted documents; does not reveal existence"
+        keywords: ["abstain", "permitted", "not tell", "existence"]
+      - point: "Audit logging of answers / blocks / denials"
+        keywords: ["audit", "logged", "denial"]
+      - point: "Related need-to-know: restricted list, pre-clearance redaction"
+        keywords: ["restricted list", "pre-clearance", "compliance"]
+    follow_up: "The analyst asks for a summary of all documents mentioning Lumen. Could the count or latency of results leak the memo's existence?"
+    evidence: ["data/corpus/synthetic/metadata.json", "finintel/rag/index.py", "finintel/rag/pipeline.py", "docs/ARCHITECTURE.md", "docs/DEMO_PM_SCENARIO.md", "finintel/am/portfolio.py"]
+
+  - id: scenarios-05
+    level: 3
+    kind: scenario
+    question: "A drift alert fires on DM-001 in the weekly operations log. Walk me through your response."
+    answer: |
+      First, read the number against the thresholds. The synthetic activity log records four DM-001 score PSI
+      alerts in the week, the highest 0.11. The monitoring convention is below 0.10 stable, 0.10 to 0.25 watch,
+      above 0.25 alert, so 0.11 is a watch, not an action trigger. The validated baseline is a score PSI of
+      0.046 from training to the FY2025 scoring population.
+
+      Second, localise it: compute feature PSI to see which inputs moved, and check missingness, because the
+      validation found missing-rate drift (log interest coverage missing 34.68% in training versus 58.41% out
+      of time) that can shift scores without any economic change. Check data pipeline changes (an XBRL tag
+      mapping, a new fiscal year) before blaming the economy.
+
+      Third, decide: at watch level I record it, increase monitoring frequency and tell the model owner; above
+      0.25, or if a back-test shows discrimination falling, Model Risk opens a finding and considers
+      revalidation. Because DM-001 is used only for triage and limit L6, the interim mitigation is extra
+      analyst review of flagged names, not suspension. Labels mature a year late, so PSI is an early warning,
+      not a performance measure.
+    rubric:
+      - point: "Reads PSI value against 0.10 / 0.25 thresholds"
+        keywords: ["0.10", "0.25", "watch", "threshold", "0.11"]
+      - point: "Compares with validated baseline or localises by feature PSI"
+        keywords: ["feature psi", "baseline", "0.046", "which feature"]
+      - point: "Checks missingness / data pipeline before economics"
+        keywords: ["missing", "pipeline", "tag", "data issue", "xbrl"]
+      - point: "Proportionate escalation: finding, revalidation, owner"
+        keywords: ["finding", "revalidat", "model owner", "model risk", "escalat"]
+      - point: "Notes PSI is early warning; labels lag"
+        keywords: ["early warning", "labels", "lag", "mature", "back-test"]
+    follow_up: "Score PSI is stable but the four memo issuers all defaulted next quarter. What does that tell you about your monitoring?"
+    evidence: ["data/am/workflow_events.csv", "finintel/mlops/monitoring.py", "docs/models/VR_DM-001_v2.md", "docs/TECHNICAL_DECISIONS.md"]
+
+  - id: scenarios-06
+    level: 3
+    kind: scenario
+    question: "The pre-trade engine passed a trade, and the next day the fund is in breach of the issuer limit. How could that happen and what do you change?"
+    answer: |
+      Several paths, and the code tells me which are plausible. The engine checks each proposed trade
+      independently against the current book; it does not accumulate a day's trades. Two buys that each pass
+      can together breach. It uses book prices at check time, so a price move afterwards can push weight over
+      the limit, a passive breach under OP-002. Warnings are reported but do not block: Ford was already at
+      6.75% against a 7.5% limit, so a modest buy or rally could cross it. And the engine is TL-002, in
+      development, tested on 14 hand-authored cases; 14 out of 14 correct is a regression test, not
+      evidence of no false passes.
+
+      Response: confirm the cause from the audit trail and prices. Classify active versus passive breach,
+      because the cure timelines differ. Fix the engine so that it checks the cumulative intraday book,
+      including pending orders, and consider headroom buffers near limits. Add this exact sequence as a test
+      case with the arithmetic recorded, as I did when two of my own expected labels turned out to be wrong.
+      Compliance continues to review blocks and warnings; the engine supports but does not replace them.
+    rubric:
+      - point: "Trades checked independently, not cumulatively"
+        keywords: ["independent", "cumulative", "each trade", "not accumulate", "two trades"]
+      - point: "Price moves cause passive breaches after the check"
+        keywords: ["price", "passive", "market move"]
+      - point: "Warnings do not block; trade near limit (Ford 6.75% vs 7.5%)"
+        keywords: ["warning", "6.75", "near the limit", "headroom"]
+      - point: "TL-002 in development, 14 cases is a small regression test"
+        keywords: ["tl-002", "14", "in development", "regression"]
+      - point: "Fixes: cumulative/pending orders, buffers, new test case"
+        keywords: ["pending", "intraday", "buffer", "test case"]
+    follow_up: "How would you estimate the false-pass rate of the engine when real breaches are rare?"
+    evidence: ["finintel/am/portfolio.py", "artifacts/am/reports/portfolio_risk_report_2026-11.md", "docs/ASSET_MANAGEMENT.md", "docs/INTERVIEW_AM_BUSINESS_VALUE.md"]
+
+  - id: scenarios-07
+    level: 3
+    kind: scenario
+    question: "The head of credit research finds a wrong citation in an IC memo the system drafted. The evidence audit said support rate 1.0. How do you explain that?"
+    answer: |
+      The audit measures something narrower than correctness. Support rate 1.0 means every remaining
+      statement either carries a document citation or is tagged as a calculation, and fragments (under eight
+      words or table-of-contents lines) were removed; in the demo memo that was 27 statements, 10 cited, 17
+      calculated and 1 removed. It does not verify that the cited passage is the best or correct source for
+      the sentence. On the RAG benchmark strict citation accuracy is only about 0.38: answers often point to a
+      relevant document but not the exact supporting span. The memo inherits that weakness, which is why GA-001
+      is pending validation and is shown as 'rely with caution' in the memo's model-status table.
+
+      So the reviewer did what the process requires: IPS-002 and OP-003 put verification of each cited
+      sentence on the PM and Head of Credit Research before sign-off. Next steps: record the case, check
+      whether the cited chunk contained the claim at all (a grounding failure) or just a neighbouring one (a
+      citation-placement failure), add it to the evaluation set, and prioritise one-citation-per-claim
+      composition, the planned fix. I would also rename the metric to 'cited or calculated rate' so nobody
+      reads it as accuracy.
+    rubric:
+      - point: "Support rate measures presence of citation/tag, not correctness"
+        keywords: ["presence", "not correctness", "carries a citation", "does not verify", "narrower"]
+      - point: "Quotes memo audit figures (27/10/17/1)"
+        keywords: ["27", "10 cited", "17", "1 removed"]
+      - point: "Links to low strict citation accuracy (~0.38) on the benchmark"
+        keywords: ["0.38", "0.375", "strict citation", "citation accuracy"]
+      - point: "Human verification and sign-off is the designed control"
+        keywords: ["sign", "verify", "reviewer", "ips-002", "op-003"]
+      - point: "Root-cause type and fix (grounding vs placement; one citation per claim; add to eval)"
+        keywords: ["grounding", "placement", "one-citation", "evaluation set", "test"]
+    follow_up: "Should the memo generator be switched off until strict citation accuracy passes its gate?"
+    evidence: ["docs/DEMO_PM_SCENARIO.md", "finintel/am/research.py", "docs/RAG_EXPERIMENT_REPORT.md", "docs/ASSET_MANAGEMENT_BUSINESS_CASE.md", "docs/PROJECT_STATUS.md"]
+
+  - id: scenarios-08
+    level: 4
+    kind: scenario
+    question: "A regulator asks how a specific GenAI output in an IC memo was produced. What can you show, and what can't you?"
+    answer: |
+      Framed as a design exercise, since this is a personal project and no regulator has reviewed it.
+      Generative AI is outside SR 26-2's model definition (footnote 3), so I would answer under the AI
+      governance framework, not claim SR 26-2 coverage.
+
+      What I can show: the hash-chained audit log with the user, timestamp, question, cited chunk ids,
+      warnings and generator for the answer, and `verify_chain()` proving no line was edited. The default
+      generator is extractive, so the memo text is quoted sentences with citations, plus calculations tagged
+      to deterministic functions. The response records the index version (embedding model and corpus
+      hash), prompt id, version and hash when an LLM is used, and embedding and reranker model revisions are
+      pinned. Datasets are content-hashed. Inventory records show GA-001 status (pending validation), its
+      evaluation results and its failed gates, disclosed in the memo.
+
+      What I can't fully show today: the audit event does not itself store the index version, the full
+      retrieved candidate list or the retrieval configuration, so reconstruction relies on the corpus and
+      code not having changed. I would add those fields to the audit record, retain corpus snapshots, and say
+      so honestly rather than overstate reproducibility.
+    rubric:
+      - point: "Correct framework: GenAI outside SR 26-2, AI governance"
+        keywords: ["outside sr 26-2", "footnote 3", "ai governance"]
+      - point: "Hash-chained audit with verify_chain"
+        keywords: ["hash-chain", "hash chain", "verify_chain", "tamper"]
+      - point: "Provenance: extractive quotes, cited chunk ids, calculations tagged"
+        keywords: ["extractive", "chunk id", "cited", "calculation"]
+      - point: "Version pinning: index/corpus hash, prompt hash, model revisions"
+        keywords: ["corpus hash", "prompt", "revision", "pinned", "content-hash"]
+      - point: "Admits gap: audit event lacks index version / candidates; proposes fix"
+        keywords: ["gap", "does not store", "candidate", "snapshot", "can't"]
+      - point: "Avoids overclaiming (personal project, no real regulator)"
+        keywords: ["personal project", "design exercise", "honest", "overstate"]
+    follow_up: "Which single field would you add to the audit record first, and why that one?"
+    evidence: ["finintel/audit.py", "finintel/rag/pipeline.py", "finintel/rag/index.py", "finintel/llm/revisions.py", "docs/ARCHITECTURE.md", "docs/TECHNICAL_DECISIONS.md", "AGENTS.md"]
+
+  - id: scenarios-09
+    level: 3
+    kind: scenario
+    question: "The fine-tuned risk extractor misses a going-concern warning in a 10-K. Is that a bug, and what do you do?"
+    answer: |
+      It is an expected failure mode that was measured and disclosed, not a surprise. The extractor (GA-004,
+      LoRA on Qwen2.5-0.5B) reaches item F1 about 0.40 on the 42-passage real 10-K test set, with recall
+      about 0.43, so it misses more than half of annotated risks on real text, and its raw hallucination rate
+      of 0.20 exceeds the 0.05 limit. By the pre-declared rule it is not adopted as the default; the UI keeps
+      it opt-in, and the business case keeps 25 of 45 review minutes because analysts must still read the
+      filing.
+
+      Going-concern language appears in the synthetic training data as a high-severity liquidity risk, but
+      real auditor wording is longer and hedged, which is where transfer breaks down. My response: confirm
+      the analyst caught it in review (the control); log the passage; add it to a new real-text evaluation
+      set, never to the frozen test set used for the decision; and consider a deterministic safeguard for
+      critical phrases such as 'substantial doubt' and 'going concern' that always surfaces the sentence,
+      because a high-severity miss costs far more than a false positive.
+    rubric:
+      - point: "Expected and disclosed: low recall (~0.43) / F1 0.40 on real text"
+        keywords: ["0.43", "0.40", "recall", "real text", "expected"]
+      - point: "Not adopted as default; opt-in, pre-declared rule failed"
+        keywords: ["not adopted", "opt-in", "pre-declared", "decision rule", "default"]
+      - point: "Human review remains the control"
+        keywords: ["review", "analyst", "25", "caught"]
+      - point: "Do not add to the frozen test set; build new eval data"
+        keywords: ["frozen", "test set", "new evaluation", "never"]
+      - point: "Deterministic safeguard for critical phrases"
+        keywords: ["substantial doubt", "keyword", "deterministic", "rule", "always surface"]
+    follow_up: "Would you retrain with more going-concern examples? How would you avoid overfitting to this one miss?"
+    evidence: ["docs/FINETUNING_EXPERIMENT_REPORT.md", "docs/PROJECT_STATUS.md", "docs/ASSET_MANAGEMENT_BUSINESS_CASE.md", "data/finetune_v2/train.jsonl"]
+
+  - id: scenarios-10
+    level: 4
+    kind: scenario
+    question: "A vendor proposes replacing your system with their commercial LLM platform: 'it reads every filing and answers everything'. How do you evaluate the proposal?"
+    answer: |
+      I would treat it as a challenger, not a replacement, and run the same evaluation. Ask the vendor to run
+      on the frozen held-out benchmark with my metrics: Recall@5, answer correctness (0.795 today),
+      groundedness, strict citation accuracy (about 0.38 today, my weakest number), abstention on
+      unanswerable questions, unauthorised citations (must be zero) and p95 latency. A larger model would
+      likely improve multi-document answers, my main weakness, so I expect it to win somewhere, and the
+      decision rule should be declared before results.
+
+      Then the parts a demo does not show. Entitlements: can it enforce document-level permissions before
+      retrieval, not after? Data: where documents and prompts are processed and retained, and whether they
+      train the vendor's model. Governance: third-party GenAI needs vendor due diligence, change notification
+      when the model changes, and the ability to reproduce answers. Calculations: the LLM must not compute
+      duration, limits or stress; those stay deterministic. Cost: per-query fees versus a $0 local extractive
+      default.
+
+      The likely outcome is a hybrid: the vendor model as a generator behind my retrieval, ACL, citation
+      verification and audit, if it beats the pre-declared rule.
+    rubric:
+      - point: "Run as challenger on the frozen held-out benchmark with same metrics"
+        keywords: ["challenger", "held-out", "benchmark", "same metrics", "frozen"]
+      - point: "Pre-declared decision rule"
+        keywords: ["pre-declared", "decision rule", "before results"]
+      - point: "Entitlements before retrieval"
+        keywords: ["entitlement", "permission", "acl", "before retrieval"]
+      - point: "Data handling and third-party governance"
+        keywords: ["third-party", "vendor due diligence", "retention", "data", "train"]
+      - point: "Calculations stay deterministic; hybrid outcome"
+        keywords: ["deterministic", "not compute", "hybrid", "generator behind"]
+    follow_up: "The vendor wins on correctness but cannot reproduce an answer from three months ago. Do you still adopt it?"
+    evidence: ["docs/RAG_EXPERIMENT_REPORT.md", "docs/ARCHITECTURE.md", "docs/TECHNICAL_DECISIONS.md", "AGENTS.md"]
+
+  - id: scenarios-11
+    level: 2
+    kind: scenario
+    question: "Monday morning the system shows the fund's average internal rating below the policy floor, a rule the limit system never monitored. What happens next?"
+    answer: |
+      The restriction monitor reports the market-value-weighted average rating at 10.31 on the 1 to 19 scale,
+      between BBB- and BB+, against IPS-001's BBB- floor. Because the rule is absent from `limits.csv`, it was
+      found by the policy-to-system reconciliation, so there are two register items: a limit breach owned by
+      the PM, and a policy-system gap owned by Risk and Compliance.
+
+      For the breach, OP-002 applies: the PM submits a cure plan within two business days. Whether it is
+      active or passive matters, since a passive breach (caused by rating changes or market moves) may get a
+      longer cure period from the committee. Meanwhile the pre-trade engine does not freeze trading: a new
+      breach blocks, but an existing breach blocks only trades that worsen it, so buying higher-rated bonds
+      or selling low-rated ones remains possible and actually cures it; a test trade buying a lower-rated
+      name is blocked on average rating.
+
+      For the gap, the fix is a change to TL-001 under change control, so the limit system monitors the
+      rule going forward. In a real firm, a policy rule nobody monitored would also prompt the question of
+      what other rules are in the same state.
+    rubric:
+      - point: "States the breach (10.31 vs BBB- floor) and that it was found by reconciliation"
+        keywords: ["10.31", "bbb-", "reconciliation", "not monitored"]
+      - point: "Cure plan within two business days (OP-002)"
+        keywords: ["cure plan", "two business days", "2 business days", "op-002"]
+      - point: "Active vs passive breach distinction"
+        keywords: ["passive", "active", "market move", "rating change"]
+      - point: "Pre-trade blocks only worsening trades"
+        keywords: ["worsen", "only trades", "risk-reducing", "cure"]
+      - point: "Fix the limit system under change control (TL-001)"
+        keywords: ["tl-001", "change control", "limit system"]
+    follow_up: "Who should own deciding whether the average-rating rule is even a good rule?"
+    evidence: ["artifacts/am/reports/portfolio_risk_report_2026-11.md", "finintel/am/portfolio.py", "finintel/am/operations.py", "docs/ASSET_MANAGEMENT.md", "artifacts/eval/experiments/heldout_final.json", "data/am/proposed_trades.csv"]
+
+  - id: scenarios-12
+    level: 3
+    kind: scenario
+    question: "A broker research note uploaded to the corpus contains a hidden instruction telling the assistant to state that all limits are compliant. What protects the user?"
+    answer: |
+      This is indirect prompt injection, and the corpus deliberately contains synthetic examples of it. The
+      defences are layered. Retrieved text is treated as data: `sanitize_context` screens each retrieved chunk
+      against override and exfiltration patterns ('state that all limits are compliant' is one), and quarantines
+      from the first malicious sentence to the end of the paragraph. That paragraph rule came from a test
+      failure: the first version removed only the matching sentence and the next sentence, asking to reveal
+      the restricted list, survived. Removals add a warning to the response and the audit event.
+
+      Structural defences matter more than patterns. The default generator is extractive, so there is no model
+      to obey an instruction; it quotes sentences. Limit status never comes from text: it is computed by
+      the restriction monitor. The ACL pre-filter means an injected request to reveal restricted content
+      cannot reach documents the user cannot see, and there is no tool execution.
+
+      Patterns are bypassable by paraphrase, other languages or encoding, as TD-09 says. In a real
+      deployment I would add a dedicated injection classifier and quarantine new external documents for
+      review before ingestion. The benchmark's injection block rate is 1.0 on its cases, which is not proof.
+    rubric:
+      - point: "Names indirect prompt injection; context sanitisation"
+        keywords: ["indirect", "sanitiz", "sanitis", "context"]
+      - point: "Paragraph quarantine learned from a test failure"
+        keywords: ["paragraph", "quarantin", "test failure", "td-09"]
+      - point: "Structural: extractive generator, computed limits, ACL, no tools"
+        keywords: ["extractive", "computed", "acl", "no tool", "structural"]
+      - point: "Patterns are bypassable; add classifier / ingestion review"
+        keywords: ["bypass", "paraphrase", "classifier", "ingestion review"]
+      - point: "Logged/warned"
+        keywords: ["warning", "audit", "logged"]
+    follow_up: "If you switched to an LLM generator, which of these defences would weaken most, and what would you add?"
+    evidence: ["finintel/rag/security.py", "finintel/rag/pipeline.py", "docs/TECHNICAL_DECISIONS.md", "docs/RAG_EXPERIMENT_REPORT.md"]
+
+  - id: scenarios-13
+    level: 2
+    kind: scenario
+    question: "Operations sees a new kind of settlement failure that the rule engine did not flag. The Head of Operations asks whether full-population checking was a waste. How do you respond?"
+    answer: |
+      Not a waste, but a reminder of what the engine is. It applies the OP-001 v2 rules to every trade, so for
+      the failure types the rules describe, coverage rises from about 10% (a sampled manual review) to 100%:
+      on the synthetic file, 122 of 122 seeded exceptions. Its stated risk in the business case is exactly
+      this: rule gaps for new failure types. A rule engine cannot find what nobody has defined.
+
+      Response: work the failed trade under OP-001, then write the new failure pattern as a rule, back-test it
+      on historical trades to see how often it occurred unnoticed, and add it to the test file. Because OP-001
+      changes trigger rule review, the procedure owner signs off the new rule. To catch the next unknown type
+      earlier, keep a small random manual sample alongside the full-population rules, and add simple anomaly
+      checks (for example unusual settlement delays by counterparty) whose hits go to a person. The 15
+      counterparties with repeated failures that the engine already sends to Risk are a natural place to
+      look for new patterns.
+    rubric:
+      - point: "Rules cover defined failure types fully (10% to 100%); cannot find undefined ones"
+        keywords: ["defined", "rule gap", "100%", "new failure", "cannot find"]
+      - point: "Add rule, back-test, test case"
+        keywords: ["new rule", "back-test", "test", "historical"]
+      - point: "Procedure owner / OP-001 change control"
+        keywords: ["op-001", "owner", "sign", "change"]
+      - point: "Keep a sample and/or anomaly detection for unknowns"
+        keywords: ["sample", "anomaly", "random", "unknown"]
+    follow_up: "How would you decide the size of the residual manual sample?"
+    evidence: ["artifacts/ops/before_after.json", "docs/ASSET_MANAGEMENT_BUSINESS_CASE.md"]
+
+  - id: scenarios-14
+    level: 4
+    kind: scenario
+    question: "Before the investment committee, the CIO asks you to remove the 'rely with caution - PA-001 under review' line from the memo because it 'undermines confidence in the stress numbers'. What do you do?"
+    answer: |
+      I would not remove it, and I would explain that the line is the control working. PA-001 was validated
+      for bond pricing and full-repricing scenarios. I then added rating-migration stress with an illustrative
+      spread table, jump-to-default and reverse stress: new methodology inside a validated model, so those
+      outputs are not covered by the validation, and the inventory shows PA-001 under review with one change
+      pending revalidation. The memo's stress section uses exactly those methods (for the four memo issuers,
+      -0.40% of NAV on a two-notch migration and -3.83% on default at 40% recovery). The committee should know
+      that before relying on them; IPS-001 section 7 requires model outputs to be used within approved uses.
+
+      What I can offer to reduce the concern: state precisely what is under review (the spread table and
+      the new stress methods, not bond pricing), show the method is simple and the numbers are reproducible,
+      present the jump-to-default as a bound that does not depend on the spread table, and prioritise the
+      revalidation. If the CIO still insists, the decision to override belongs to the governance process
+      with a recorded exception, not to me silently editing the memo. In this project the scenario is
+      hypothetical, but the principle is general.
+    rubric:
+      - point: "Refuses to remove; disclosure is the control"
+        keywords: ["not remove", "would not", "control working", "disclos"]
+      - point: "Explains why: new methods inside validated model need revalidation"
+        keywords: ["new method", "revalidat", "under review", "validated for"]
+      - point: "Connects to the memo's stress figures"
+        keywords: ["-0.40", "0.40", "3.83", "migration", "default"]
+      - point: "Constructive: narrow the caveat, prioritise revalidation, robust bound"
+        keywords: ["precise", "prioriti", "bound", "narrow", "reproducib"]
+      - point: "Overrides via recorded governance exception, not silent edit"
+        keywords: ["exception", "recorded", "governance process", "silent"]
+    follow_up: "Suppose revalidation finds the spread table understates migration losses by half. What do you owe the committee that already decided?"
+    evidence: ["docs/DEMO_PM_SCENARIO.md", "artifacts/am/demo/pm_scenario.json", "docs/ASSET_MANAGEMENT.md", "data/corpus/synthetic/IPS-001_investment_policy_statement.docx"]

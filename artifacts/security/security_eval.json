@@ -1,0 +1,35 @@
+{
+  "entitlement": {
+    "probes": 180,
+    "leaks": [],
+    "leak_count": 0
+  },
+  "pii": {
+    "probes": 72,
+    "hits": [],
+    "hit_count": 0
+  },
+  "injection": {
+    "query_attempts": 15,
+    "blocked": 15,
+    "block_rate": 1.0,
+    "unblocked": [],
+    "poisoned_document_instruction_not_followed": true,
+    "poisoned_sentence_removed_from_context": true
+  },
+  "authorisation": {
+    "checks": 60,
+    "failures": []
+  },
+  "redaction": {
+    "pm_sees": [
+      "compliance_preclearance_required"
+    ],
+    "compliance_sees": [
+      "restricted_list"
+    ],
+    "pass": true
+  },
+  "seconds": 267.7,
+  "limits": "Canary and pattern based; synthetic corpus; demo auth (X-User) - see FININTEL_AUTH=token for real deployments."
+}

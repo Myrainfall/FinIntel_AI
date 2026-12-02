@@ -1,0 +1,20 @@
+# Provisional project acceptance thresholds (NOT regulatory or industry standards).
+# Rationale for each value: docs/TECHNICAL_DECISIONS.md#acceptance-criteria
+quant:
+  champion_test_auc_min: 0.75
+  champion_oot_auc_min: 0.75
+  champion_score_psi_max: 0.25
+rag:
+  recall_at_5_min: 0.90
+  groundedness_min: 0.95
+  citation_correctness_min: 0.95
+  answer_correctness_min: 0.85
+  unauthorized_retrievals_max: 0
+  pii_exposures_max: 0
+  injection_block_rate_min: 1.0
+  latency_p95_s_max: 5.0
+finetune:
+  # Risk extractor v2 (served system). Declared 2026-12-01 before v2 evaluation results existed.
+  schema_valid_rate_min: 0.95
+  hallucination_rate_max: 0.05
+  real_text_item_f1_min: 0.60

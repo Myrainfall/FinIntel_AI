@@ -1,0 +1,496 @@
+{
+  "system": "ft_lora_rag",
+  "split": "real_test(positives)",
+  "n": 34,
+  "top_k": 3,
+  "metrics": {
+    "item_recall": 0.11904761904761904,
+    "item_precision_vs_annotated": 0.043859649122807015,
+    "item_f1": 0.0641025641025641,
+    "gold_evidence_retrieved_rate": 0.19047619047619047,
+    "items_dropped_as_ungrounded": 64
+  },
+  "latency": {
+    "retrieval_seconds_per_query": 1.47,
+    "extraction_seconds_per_query": 25.93
+  },
+  "note": "Precision is measured against items annotated on the gold passage only; retrieved chunks can contain other genuine but unannotated risks, so precision is a lower bound.",
+  "per_query": [
+    {
+      "id": "real-000",
+      "query": "American Airlines Group Inc.: interest rate risks",
+      "retrieved": [
+        "real-000#public_sec/AAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#1",
+        "real-000#public_sec/AAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#0",
+        "real-000#public_sec/AAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#23"
+      ],
+      "gold_items": 2,
+      "gold_evidence_in_retrieved_chunks": 2,
+      "pred_items": 5,
+      "grounded_items": 4,
+      "matched": 1
+    },
+    {
+      "id": "real-001",
+      "query": "American Airlines Group Inc.: liquidity risks",
+      "retrieved": [
+        "real-001#synthetic/research/deepdive_AAL_2026-06-30.pdf#p.3#0",
+        "real-001#public_sec/AAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#23",
+        "real-001#public_sec/AAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#0"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 6,
+      "grounded_items": 5,
+      "matched": 0
+    },
+    {
+      "id": "real-002",
+      "query": "AMC ENTERTAINMENT HOLDINGS, INC.: liquidity risks",
+      "retrieved": [
+        "real-002#public_sec/AMC_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#0",
+        "real-002#synthetic/research/deepdive_AMC_2026-06-30.pdf#p.3#0",
+        "real-002#public_sec/AMC_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#10"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 5,
+      "grounded_items": 3,
+      "matched": 0
+    },
+    {
+      "id": "real-003",
+      "query": "AMC ENTERTAINMENT HOLDINGS, INC.: leverage risks",
+      "retrieved": [
+        "real-003#public_sec/AMC_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#2",
+        "real-003#synthetic/research/deepdive_AMC_2026-06-30.pdf#p.3#0",
+        "real-003#public_sec/AMC_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#17"
+      ],
+      "gold_items": 2,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 7,
+      "grounded_items": 3,
+      "matched": 0
+    },
+    {
+      "id": "real-004",
+      "query": "AMC ENTERTAINMENT HOLDINGS, INC.: profitability risks",
+      "retrieved": [
+        "real-004#public_sec/AMC_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#2",
+        "real-004#public_sec/AMC_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#1",
+        "real-004#public_sec/AMC_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#6"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 7,
+      "grounded_items": 3,
+      "matched": 0
+    },
+    {
+      "id": "real-005",
+      "query": "BOEING CO: leverage risks",
+      "retrieved": [
+        "real-005#synthetic/research_BA_v2_2026-04-15.pdf#p.1#0",
+        "real-005#synthetic/research/deepdive_BA_2026-06-30.pdf#p.3#0",
+        "real-005#synthetic/research_BA_v2_2026-04-15.pdf#p.3#0"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 6,
+      "grounded_items": 6,
+      "matched": 0
+    },
+    {
+      "id": "real-006",
+      "query": "BOEING CO: liquidity risks",
+      "retrieved": [
+        "real-006#synthetic/research/deepdive_BA_2026-06-30.pdf#p.3#0",
+        "real-006#synthetic/research_BA_v2_2026-04-15.pdf#p.3#0",
+        "real-006#synthetic/research_BA_v2_2026-04-15.pdf#p.2#0"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 5,
+      "grounded_items": 5,
+      "matched": 0
+    },
+    {
+      "id": "real-007",
+      "query": "BOEING CO: profitability risks",
+      "retrieved": [
+        "real-007#synthetic/research/deepdive_BA_2026-06-30.pdf#p.3#0",
+        "real-007#public_sec/BA_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#20",
+        "real-007#public_sec/BA_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#19"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 1,
+      "pred_items": 6,
+      "grounded_items": 6,
+      "matched": 1
+    },
+    {
+      "id": "real-008",
+      "query": "BOEING CO: operational risks",
+      "retrieved": [
+        "real-008#public_sec/BA_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#20",
+        "real-008#synthetic/research_BA_v2_2026-04-15.pdf#p.3#0",
+        "real-008#public_sec/BA_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#19"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 2,
+      "grounded_items": 2,
+      "matched": 0
+    },
+    {
+      "id": "real-009",
+      "query": "BOEING CO: demand risks",
+      "retrieved": [
+        "real-009#public_sec/BA_10K_2025.md#\u00a7 Item 7. MD&A (excerpt)#10",
+        "real-009#public_sec/BA_10K_2025.md#\u00a7 Item 7. MD&A (excerpt)#7",
+        "real-009#public_sec/BA_10K_2025.md#\u00a7 Item 7. MD&A (excerpt)#9"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 7,
+      "grounded_items": 7,
+      "matched": 0
+    },
+    {
+      "id": "real-010",
+      "query": "Carnival Corp Ltd.: interest rate risks",
+      "retrieved": [
+        "real-010#public_sec/CCL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#24",
+        "real-010#public_sec/CCL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#0",
+        "real-010#public_sec/CCL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#2"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 3,
+      "grounded_items": 0,
+      "matched": 0
+    },
+    {
+      "id": "real-011",
+      "query": "Carnival Corp Ltd.: refinancing risks",
+      "retrieved": [
+        "real-011#synthetic/research/deepdive_CCL_2026-06-30.pdf#p.3#0",
+        "real-011#public_sec/CCL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#17",
+        "real-011#public_sec/CCL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#0"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 6,
+      "grounded_items": 3,
+      "matched": 0
+    },
+    {
+      "id": "real-014",
+      "query": "Caesars Entertainment, Inc.: profitability risks",
+      "retrieved": [
+        "real-014#public_sec/CZR_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#22",
+        "real-014#public_sec/CZR_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#11",
+        "real-014#public_sec/CZR_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#23"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 1,
+      "pred_items": 3,
+      "grounded_items": 3,
+      "matched": 0
+    },
+    {
+      "id": "real-015",
+      "query": "Caesars Entertainment, Inc.: interest rate risks",
+      "retrieved": [
+        "real-015#public_sec/CZR_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#19",
+        "real-015#public_sec/CZR_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#21",
+        "real-015#public_sec/CZR_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#20"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 1,
+      "pred_items": 6,
+      "grounded_items": 5,
+      "matched": 1
+    },
+    {
+      "id": "real-016",
+      "query": "Caesars Entertainment, Inc.: interest rate risks",
+      "retrieved": [
+        "real-016#public_sec/CZR_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#19",
+        "real-016#public_sec/CZR_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#21",
+        "real-016#public_sec/CZR_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#20"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 1,
+      "pred_items": 6,
+      "grounded_items": 5,
+      "matched": 0
+    },
+    {
+      "id": "real-017",
+      "query": "Caesars Entertainment, Inc.: demand risks",
+      "retrieved": [
+        "real-017#synthetic/research/deepdive_CZR_2026-06-30.pdf#p.3#0",
+        "real-017#public_sec/CZR_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#15",
+        "real-017#public_sec/CZR_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#12"
+      ],
+      "gold_items": 2,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 8,
+      "grounded_items": 4,
+      "matched": 0
+    },
+    {
+      "id": "real-018",
+      "query": "DELTA AIR LINES, INC.: profitability risks",
+      "retrieved": [
+        "real-018#public_sec/DAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#7",
+        "real-018#public_sec/DAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#6",
+        "real-018#public_sec/DAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#5"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 3,
+      "grounded_items": 2,
+      "matched": 0
+    },
+    {
+      "id": "real-019",
+      "query": "DELTA AIR LINES, INC.: operational risks",
+      "retrieved": [
+        "real-019#public_sec/DAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#7",
+        "real-019#public_sec/DAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#6",
+        "real-019#public_sec/DAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#4"
+      ],
+      "gold_items": 2,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 4,
+      "grounded_items": 1,
+      "matched": 0
+    },
+    {
+      "id": "real-020",
+      "query": "DELTA AIR LINES, INC.: demand risks",
+      "retrieved": [
+        "real-020#public_sec/DAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#7",
+        "real-020#public_sec/DAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#6",
+        "real-020#public_sec/DAL_10K_2025.md#\u00a7 Item 7. MD&A (excerpt)#11"
+      ],
+      "gold_items": 2,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 5,
+      "grounded_items": 3,
+      "matched": 1
+    },
+    {
+      "id": "real-021",
+      "query": "DELTA AIR LINES, INC.: demand risks",
+      "retrieved": [
+        "real-021#public_sec/DAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#7",
+        "real-021#public_sec/DAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#6",
+        "real-021#public_sec/DAL_10K_2025.md#\u00a7 Item 7. MD&A (excerpt)#11"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 1,
+      "pred_items": 5,
+      "grounded_items": 3,
+      "matched": 1
+    },
+    {
+      "id": "real-022",
+      "query": "FORD MOTOR CO: leverage risks",
+      "retrieved": [
+        "real-022#synthetic/research_F_v2_2026-04-15.pdf#p.3#0",
+        "real-022#synthetic/research_F_v2_2026-04-15.pdf#p.1#0",
+        "real-022#synthetic/research/deepdive_F_2026-06-30.pdf#p.3#0"
+      ],
+      "gold_items": 2,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 7,
+      "grounded_items": 5,
+      "matched": 0
+    },
+    {
+      "id": "real-023",
+      "query": "KOHLS Corp: demand risks",
+      "retrieved": [
+        "real-023#public_sec/KSS_10K_2026.md#\u00a7 Item 1A. Risk Factors (excerpt)#21",
+        "real-023#public_sec/KSS_10K_2026.md#\u00a7 Item 1A. Risk Factors (excerpt)#23",
+        "real-023#public_sec/KSS_10K_2026.md#\u00a7 Item 1A. Risk Factors (excerpt)#12"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 2,
+      "grounded_items": 0,
+      "matched": 0
+    },
+    {
+      "id": "real-024",
+      "query": "KOHLS Corp: operational, profitability risks",
+      "retrieved": [
+        "real-024#public_sec/KSS_10K_2026.md#\u00a7 Item 1A. Risk Factors (excerpt)#23",
+        "real-024#public_sec/KSS_10K_2026.md#\u00a7 Item 1A. Risk Factors (excerpt)#21",
+        "real-024#public_sec/KSS_10K_2026.md#\u00a7 Item 1A. Risk Factors (excerpt)#20"
+      ],
+      "gold_items": 2,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 3,
+      "grounded_items": 0,
+      "matched": 0
+    },
+    {
+      "id": "real-025",
+      "query": "KOHLS Corp: leverage, refinancing risks",
+      "retrieved": [
+        "real-025#synthetic/research/deepdive_KSS_2026-06-30.pdf#p.3#0",
+        "real-025#public_sec/KSS_10K_2026.md#\u00a7 Item 1A. Risk Factors (excerpt)#21",
+        "real-025#synthetic/research_KSS_v2_2026-04-15.pdf#p.1#0"
+      ],
+      "gold_items": 2,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 7,
+      "grounded_items": 6,
+      "matched": 0
+    },
+    {
+      "id": "real-026",
+      "query": "KOHLS Corp: liquidity risks",
+      "retrieved": [
+        "real-026#synthetic/research/deepdive_KSS_2026-06-30.pdf#p.3#0",
+        "real-026#public_sec/KSS_10K_2026.md#\u00a7 Item 1A. Risk Factors (excerpt)#19",
+        "real-026#synthetic/research/sector_department_2026-07-15.pdf#p.2#0"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 6,
+      "grounded_items": 6,
+      "matched": 0
+    },
+    {
+      "id": "real-027",
+      "query": "KOHLS Corp: liquidity risks",
+      "retrieved": [
+        "real-027#synthetic/research/deepdive_KSS_2026-06-30.pdf#p.3#0",
+        "real-027#public_sec/KSS_10K_2026.md#\u00a7 Item 1A. Risk Factors (excerpt)#19",
+        "real-027#synthetic/research/sector_department_2026-07-15.pdf#p.2#0"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 6,
+      "grounded_items": 6,
+      "matched": 0
+    },
+    {
+      "id": "real-029",
+      "query": "Lumen Technologies, Inc.: operational risks",
+      "retrieved": [
+        "real-029#public_sec/LUMN_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#1",
+        "real-029#public_sec/LUMN_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#18",
+        "real-029#public_sec/LUMN_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#22"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 5,
+      "grounded_items": 5,
+      "matched": 0
+    },
+    {
+      "id": "real-030",
+      "query": "Macy's, Inc.: demand risks",
+      "retrieved": [
+        "real-030#public_sec/M_10K_2026.md#\u00a7 Item 1A. Risk Factors (excerpt)#7",
+        "real-030#public_sec/M_10K_2026.md#\u00a7 Item 1A. Risk Factors (excerpt)#6",
+        "real-030#public_sec/M_10K_2026.md#\u00a7 Item 1A. Risk Factors (excerpt)#1"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 6,
+      "grounded_items": 2,
+      "matched": 0
+    },
+    {
+      "id": "real-031",
+      "query": "Macy's, Inc.: operational risks",
+      "retrieved": [
+        "real-031#public_sec/M_10K_2026.md#\u00a7 Item 1A. Risk Factors (excerpt)#1",
+        "real-031#public_sec/M_10K_2026.md#\u00a7 Item 7. MD&A (excerpt)#3",
+        "real-031#public_sec/M_10K_2026.md#\u00a7 Item 1A. Risk Factors (excerpt)#0"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 6,
+      "grounded_items": 2,
+      "matched": 0
+    },
+    {
+      "id": "real-033",
+      "query": "Norwegian Cruise Line Holdings Ltd.: refinancing risks",
+      "retrieved": [
+        "real-033#public_sec/NCLH_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#11",
+        "real-033#synthetic/research/deepdive_NCLH_2026-06-30.pdf#p.3#0",
+        "real-033#public_sec/NCLH_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#6"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 6,
+      "grounded_items": 4,
+      "matched": 0
+    },
+    {
+      "id": "real-035",
+      "query": "United Airlines Holdings, Inc.: interest rate risks",
+      "retrieved": [
+        "real-035#public_sec/UAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#3",
+        "real-035#public_sec/UAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#2",
+        "real-035#public_sec/UAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#5"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 5,
+      "grounded_items": 1,
+      "matched": 0
+    },
+    {
+      "id": "real-036",
+      "query": "United Airlines Holdings, Inc.: commodity risks",
+      "retrieved": [
+        "real-036#public_sec/UAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#5",
+        "real-036#public_sec/UAL_10K_2025.md#\u00a7 Item 7. MD&A (excerpt)#9",
+        "real-036#public_sec/UAL_10K_2025.md#\u00a7 Item 7. MD&A (excerpt)#8"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 6,
+      "grounded_items": 0,
+      "matched": 0
+    },
+    {
+      "id": "real-037",
+      "query": "United Airlines Holdings, Inc.: currency risks",
+      "retrieved": [
+        "real-037#public_sec/UAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#2",
+        "real-037#public_sec/UAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#7",
+        "real-037#public_sec/UAL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#6"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 1,
+      "pred_items": 4,
+      "grounded_items": 2,
+      "matched": 0
+    },
+    {
+      "id": "real-041",
+      "query": "Carnival Corp Ltd.: demand risks",
+      "retrieved": [
+        "real-041#public_sec/CCL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#3",
+        "real-041#public_sec/CCL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#2",
+        "real-041#public_sec/CCL_10K_2025.md#\u00a7 Item 1A. Risk Factors (excerpt)#22"
+      ],
+      "gold_items": 1,
+      "gold_evidence_in_retrieved_chunks": 0,
+      "pred_items": 4,
+      "grounded_items": 2,
+      "matched": 0
+    }
+  ]
+}

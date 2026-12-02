@@ -1,0 +1,945 @@
+{
+  "provenance": [
+    {
+      "item": "Balance sheet, income statement and cash-flow values (16 us-gaap concepts, FY2010-2025)",
+      "type": "REAL",
+      "source": "SEC EDGAR XBRL frames API (public filings)",
+      "note": "as reported; tag choice coalesced across alternatives"
+    },
+    {
+      "item": "18 model features (ratios, changes, missing indicators)",
+      "type": "DERIVED from real data",
+      "source": "finintel/quant/features.py::compute_ratios",
+      "note": "deterministic transformations"
+    },
+    {
+      "item": "Target: transition into the distress-proxy state at t+1",
+      "type": "DERIVED PROXY LABEL (not observed default)",
+      "source": "finintel/quant/features.py::distress_state",
+      "note": "equity <= 0, or EBIT/interest < 1 with negative CFO"
+    },
+    {
+      "item": "Portfolio positions, prices, internal ratings, spreads, limits",
+      "type": "SYNTHETIC",
+      "source": "scripts/build_portfolio.py",
+      "note": "issuers are real companies; holdings are hypothetical"
+    },
+    {
+      "item": "Research reports, IC memos, watch-list status",
+      "type": "SYNTHETIC text using REAL figures",
+      "source": "scripts/build_*corpus.py",
+      "note": "opinions fictional"
+    }
+  ],
+  "eda": {
+    "n_firm_years": 37921,
+    "n_firms": 5791,
+    "years": [
+      2010,
+      2024
+    ],
+    "event_rate": 0.05121172964847973,
+    "by_year": [
+      {
+        "fiscal_year": 2010,
+        "n": 2426,
+        "events": 112,
+        "event_rate": 0.0462
+      },
+      {
+        "fiscal_year": 2011,
+        "n": 2706,
+        "events": 99,
+        "event_rate": 0.0366
+      },
+      {
+        "fiscal_year": 2012,
+        "n": 2651,
+        "events": 89,
+        "event_rate": 0.0336
+      },
+      {
+        "fiscal_year": 2013,
+        "n": 2702,
+        "events": 97,
+        "event_rate": 0.0359
+      },
+      {
+        "fiscal_year": 2014,
+        "n": 2701,
+        "events": 166,
+        "event_rate": 0.0615
+      },
+      {
+        "fiscal_year": 2015,
+        "n": 2554,
+        "events": 137,
+        "event_rate": 0.0536
+      },
+      {
+        "fiscal_year": 2016,
+        "n": 2433,
+        "events": 118,
+        "event_rate": 0.0485
+      },
+      {
+        "fiscal_year": 2017,
+        "n": 2414,
+        "events": 120,
+        "event_rate": 0.0497
+      },
+      {
+        "fiscal_year": 2018,
+        "n": 2383,
+        "events": 118,
+        "event_rate": 0.0495
+      },
+      {
+        "fiscal_year": 2019,
+        "n": 2378,
+        "events": 179,
+        "event_rate": 0.0753
+      },
+      {
+        "fiscal_year": 2020,
+        "n": 2481,
+        "events": 180,
+        "event_rate": 0.0726
+      },
+      {
+        "fiscal_year": 2021,
+        "n": 2594,
+        "events": 210,
+        "event_rate": 0.081
+      },
+      {
+        "fiscal_year": 2022,
+        "n": 2478,
+        "events": 137,
+        "event_rate": 0.0553
+      },
+      {
+        "fiscal_year": 2023,
+        "n": 2466,
+        "events": 88,
+        "event_rate": 0.0357
+      },
+      {
+        "fiscal_year": 2024,
+        "n": 2554,
+        "events": 92,
+        "event_rate": 0.036
+      }
+    ],
+    "by_size_quintile": [
+      {
+        "size_quintile": "Q1",
+        "n": 7585,
+        "event_rate": 0.0933
+      },
+      {
+        "size_quintile": "Q2",
+        "n": 7584,
+        "event_rate": 0.0654
+      },
+      {
+        "size_quintile": "Q3",
+        "n": 7584,
+        "event_rate": 0.0463
+      },
+      {
+        "size_quintile": "Q4",
+        "n": 7584,
+        "event_rate": 0.0297
+      },
+      {
+        "size_quintile": "Q5",
+        "n": 7584,
+        "event_rate": 0.0214
+      }
+    ],
+    "features": {
+      "wc_ta": {
+        "median_non_event": 0.17754831588272033,
+        "median_event": 0.1963880191992828,
+        "p01": -0.16814767701483407,
+        "p99": 0.9123100533416038,
+        "univariate_auc": 0.5150546967708506
+      },
+      "re_ta": {
+        "median_non_event": 0.11511559313463861,
+        "median_event": -0.26721595434295115,
+        "p01": -4.700311446723655,
+        "p99": 1.1478000235372208,
+        "univariate_auc": 0.7221696243300875
+      },
+      "ebit_ta": {
+        "median_non_event": 0.05791698494480981,
+        "median_event": -0.027162999472250333,
+        "p01": -0.6760422812958464,
+        "p99": 0.34212417882736257,
+        "univariate_auc": 0.724904221228734
+      },
+      "eq_tl": {
+        "median_non_event": 0.9077476038338658,
+        "median_event": 0.6529251432452353,
+        "p01": 0.0316478283367655,
+        "p99": 20.70482432108059,
+        "univariate_auc": 0.5827785984447587
+      },
+      "sales_ta": {
+        "median_non_event": 0.6725170347213602,
+        "median_event": 0.5687081816574535,
+        "p01": 2.0874524628855682e-05,
+        "p99": 3.596161250773156,
+        "univariate_auc": 0.5532390713109724
+      },
+      "tl_ta": {
+        "median_non_event": 0.5194564010695067,
+        "median_event": 0.5901790915491318,
+        "p01": 0.04070668507171113,
+        "p99": 0.9708866809695077,
+        "univariate_auc": 0.5729395042176021
+      },
+      "ltd_ta": {
+        "median_non_event": 0.2471367275921484,
+        "median_event": 0.25311396317685025,
+        "p01": 0.0,
+        "p99": 0.734438677604934,
+        "univariate_auc": 0.5203561097827311
+      },
+      "cash_ta": {
+        "median_non_event": 0.08467999218699133,
+        "median_event": 0.11676692984267407,
+        "p01": 0.0002875234880305307,
+        "p99": 0.8716086339570404,
+        "univariate_auc": 0.56717560749398
+      },
+      "cfo_tl": {
+        "median_non_event": 0.1476926614461767,
+        "median_event": 0.05340033283299674,
+        "p01": -4.122639411874055,
+        "p99": 1.8911025488196895,
+        "univariate_auc": 0.6794879362283441
+      },
+      "roa": {
+        "median_non_event": 0.03532521264604443,
+        "median_event": -0.04171397776719538,
+        "p01": -0.6671410694696978,
+        "p99": 0.30924440573758183,
+        "univariate_auc": 0.7157514132343928
+      },
+      "current_ratio": {
+        "median_non_event": 1.9236379083303472,
+        "median_event": 1.8750512783309161,
+        "p01": 0.355470962675546,
+        "p99": 20.0,
+        "univariate_auc": 0.5001238169406536
+      },
+      "log_icr": {
+        "median_non_event": 1.8097117130807834,
+        "median_event": -0.08912475218488126,
+        "p01": -4.61512051684126,
+        "p99": 4.61512051684126,
+        "univariate_auc": 0.7316995634053596
+      },
+      "log_assets": {
+        "median_non_event": 21.017650397457864,
+        "median_event": 19.905773303065093,
+        "p01": 17.848902449164516,
+        "p99": 25.486220632247726,
+        "univariate_auc": 0.6537462535718213
+      },
+      "rev_growth": {
+        "median_non_event": 0.06790066913680892,
+        "median_event": 0.03967918953144789,
+        "p01": -0.716013346659629,
+        "p99": 3.3614377294910485,
+        "univariate_auc": 0.5316206287426418
+      },
+      "d_tl_ta": {
+        "median_non_event": 9.201150006732384e-05,
+        "median_event": 0.026145649611429456,
+        "p01": -0.3924159663859317,
+        "p99": 0.3263724396570726,
+        "univariate_auc": 0.6027477074226535
+      },
+      "d_roa": {
+        "median_non_event": -2.4747962674587926e-05,
+        "median_event": -0.009618820627794695,
+        "p01": -0.4443375668406346,
+        "p99": 0.44362565893208666,
+        "univariate_auc": 0.536187227368423
+      }
+    }
+  },
+  "missingness": {
+    "by_field": {
+      "revenue": {
+        "missing_rate": 0.13496479523219324,
+        "event_rate_if_missing": 0.05783509183274717,
+        "event_rate_if_observed": 0.05017833734719385,
+        "informative": false
+      },
+      "operating_income": {
+        "missing_rate": 0.07130613644154954,
+        "event_rate_if_missing": 0.030325443786982247,
+        "event_rate_if_observed": 0.052815401652610956,
+        "informative": true
+      },
+      "interest_expense": {
+        "missing_rate": 0.344505682867013,
+        "event_rate_if_missing": 0.03720146968769136,
+        "event_rate_if_observed": 0.05857504928189242,
+        "informative": true
+      },
+      "cfo": {
+        "missing_rate": 0.11584610110492867,
+        "event_rate_if_missing": 0.05440473480537218,
+        "event_rate_if_observed": 0.05079336673824863,
+        "informative": false
+      },
+      "cash": {
+        "missing_rate": 0.034387278816486906,
+        "event_rate_if_missing": 0.06134969325153374,
+        "event_rate_if_observed": 0.05085069776333397,
+        "informative": true
+      },
+      "long_term_debt": {
+        "missing_rate": 0.39337042799504235,
+        "event_rate_if_missing": 0.052088221492257156,
+        "event_rate_if_observed": 0.0506433663710659,
+        "informative": false
+      },
+      "retained_earnings": {
+        "missing_rate": 0.04522560059070172,
+        "event_rate_if_missing": 0.035568513119533525,
+        "event_rate_if_observed": 0.05195271501961001,
+        "informative": true
+      },
+      "equity": {
+        "missing_rate": 0.020780042720392394,
+        "event_rate_if_missing": 0.02284263959390863,
+        "event_rate_if_observed": 0.05181375057226725,
+        "informative": true
+      },
+      "wc_ta": {
+        "missing_rate": 0.0,
+        "event_rate_if_missing": null,
+        "event_rate_if_observed": 0.05121172964847973,
+        "informative": false
+      },
+      "re_ta": {
+        "missing_rate": 0.04522560059070172,
+        "event_rate_if_missing": 0.035568513119533525,
+        "event_rate_if_observed": 0.05195271501961001,
+        "informative": true
+      },
+      "ebit_ta": {
+        "missing_rate": 0.07130613644154954,
+        "event_rate_if_missing": 0.030325443786982247,
+        "event_rate_if_observed": 0.052815401652610956,
+        "informative": true
+      },
+      "eq_tl": {
+        "missing_rate": 0.020859154558160387,
+        "event_rate_if_missing": 0.02402022756005057,
+        "event_rate_if_observed": 0.051791004578507945,
+        "informative": true
+      },
+      "sales_ta": {
+        "missing_rate": 0.13496479523219324,
+        "event_rate_if_missing": 0.05783509183274717,
+        "event_rate_if_observed": 0.05017833734719385,
+        "informative": false
+      },
+      "tl_ta": {
+        "missing_rate": 0.0,
+        "event_rate_if_missing": null,
+        "event_rate_if_observed": 0.05121172964847973,
+        "informative": false
+      },
+      "ltd_ta": {
+        "missing_rate": 0.39337042799504235,
+        "event_rate_if_missing": 0.052088221492257156,
+        "event_rate_if_observed": 0.0506433663710659,
+        "informative": false
+      },
+      "cash_ta": {
+        "missing_rate": 0.034387278816486906,
+        "event_rate_if_missing": 0.06134969325153374,
+        "event_rate_if_observed": 0.05085069776333397,
+        "informative": true
+      },
+      "cfo_tl": {
+        "missing_rate": 0.11592521294269666,
+        "event_rate_if_missing": 0.0545950864422202,
+        "event_rate_if_observed": 0.05076808351976137,
+        "informative": false
+      },
+      "roa": {
+        "missing_rate": 0.028348408533530232,
+        "event_rate_if_missing": 0.05581395348837209,
+        "event_rate_if_observed": 0.05107745752591869,
+        "informative": false
+      },
+      "current_ratio": {
+        "missing_rate": 2.637061258933045e-05,
+        "event_rate_if_missing": 0.0,
+        "event_rate_if_observed": 0.05121308016877637,
+        "informative": true
+      },
+      "log_icr": {
+        "missing_rate": 0.4020991007621107,
+        "event_rate_if_missing": 0.03967733473242392,
+        "event_rate_if_observed": 0.05896881753627663,
+        "informative": true
+      },
+      "log_assets": {
+        "missing_rate": 0.0,
+        "event_rate_if_missing": null,
+        "event_rate_if_observed": 0.05121172964847973,
+        "informative": false
+      },
+      "rev_growth": {
+        "missing_rate": 0.2636797552807152,
+        "event_rate_if_missing": 0.0639063906390639,
+        "event_rate_if_observed": 0.046665711625241746,
+        "informative": true
+      },
+      "d_tl_ta": {
+        "missing_rate": 0.13058727354236438,
+        "event_rate_if_missing": 0.07249596122778676,
+        "event_rate_if_observed": 0.048014801783493585,
+        "informative": true
+      },
+      "d_roa": {
+        "missing_rate": 0.15922575881437726,
+        "event_rate_if_missing": 0.06790327923153362,
+        "event_rate_if_observed": 0.04805068531819465,
+        "informative": true
+      }
+    },
+    "by_year": [
+      {
+        "fiscal_year": 2010,
+        "interest_expense": 0.266,
+        "long_term_debt": 0.457,
+        "revenue": 0.194
+      },
+      {
+        "fiscal_year": 2011,
+        "interest_expense": 0.262,
+        "long_term_debt": 0.417,
+        "revenue": 0.176
+      },
+      {
+        "fiscal_year": 2012,
+        "interest_expense": 0.259,
+        "long_term_debt": 0.392,
+        "revenue": 0.172
+      },
+      {
+        "fiscal_year": 2013,
+        "interest_expense": 0.271,
+        "long_term_debt": 0.386,
+        "revenue": 0.179
+      },
+      {
+        "fiscal_year": 2014,
+        "interest_expense": 0.276,
+        "long_term_debt": 0.384,
+        "revenue": 0.179
+      },
+      {
+        "fiscal_year": 2015,
+        "interest_expense": 0.294,
+        "long_term_debt": 0.386,
+        "revenue": 0.184
+      },
+      {
+        "fiscal_year": 2016,
+        "interest_expense": 0.321,
+        "long_term_debt": 0.374,
+        "revenue": 0.079
+      },
+      {
+        "fiscal_year": 2017,
+        "interest_expense": 0.326,
+        "long_term_debt": 0.374,
+        "revenue": 0.057
+      },
+      {
+        "fiscal_year": 2018,
+        "interest_expense": 0.328,
+        "long_term_debt": 0.366,
+        "revenue": 0.097
+      },
+      {
+        "fiscal_year": 2019,
+        "interest_expense": 0.341,
+        "long_term_debt": 0.367,
+        "revenue": 0.113
+      },
+      {
+        "fiscal_year": 2020,
+        "interest_expense": 0.367,
+        "long_term_debt": 0.381,
+        "revenue": 0.121
+      },
+      {
+        "fiscal_year": 2021,
+        "interest_expense": 0.397,
+        "long_term_debt": 0.402,
+        "revenue": 0.123
+      },
+      {
+        "fiscal_year": 2022,
+        "interest_expense": 0.393,
+        "long_term_debt": 0.401,
+        "revenue": 0.111
+      },
+      {
+        "fiscal_year": 2023,
+        "interest_expense": 0.401,
+        "long_term_debt": 0.402,
+        "revenue": 0.108
+      },
+      {
+        "fiscal_year": 2024,
+        "interest_expense": 0.676,
+        "long_term_debt": 0.408,
+        "revenue": 0.112
+      }
+    ],
+    "treatment": "Tree models use native missing handling; logistic regression uses train-median imputation plus explicit missing indicators for the two most frequently missing inputs (interest expense, long-term debt)."
+  },
+  "correlation": {
+    "high_correlation_pairs": [
+      {
+        "a": "eq_tl",
+        "b": "tl_ta",
+        "spearman": -0.9833244302090405
+      },
+      {
+        "a": "ebit_ta",
+        "b": "roa",
+        "spearman": 0.8920871567753293
+      },
+      {
+        "a": "wc_ta",
+        "b": "current_ratio",
+        "spearman": 0.8827664166157834
+      },
+      {
+        "a": "roa",
+        "b": "log_icr",
+        "spearman": 0.7667083826815081
+      },
+      {
+        "a": "ebit_ta",
+        "b": "log_icr",
+        "spearman": 0.759050359363101
+      },
+      {
+        "a": "eq_tl",
+        "b": "ltd_ta",
+        "spearman": -0.6434282109264408
+      },
+      {
+        "a": "tl_ta",
+        "b": "ltd_ta",
+        "spearman": 0.6430447251873904
+      },
+      {
+        "a": "wc_ta",
+        "b": "cash_ta",
+        "spearman": 0.6396501475474263
+      },
+      {
+        "a": "eq_tl",
+        "b": "current_ratio",
+        "spearman": 0.624246767210397
+      },
+      {
+        "a": "tl_ta",
+        "b": "current_ratio",
+        "spearman": -0.6120324689852056
+      }
+    ],
+    "vif": {
+      "wc_ta": 3.32986436407562,
+      "re_ta": 1.7569133758237414,
+      "ebit_ta": 5.585803009790946,
+      "eq_tl": 3.594516691620863,
+      "sales_ta": 1.2711934201602717,
+      "tl_ta": 3.343769882808607,
+      "ltd_ta": 1.4273852664999032,
+      "cash_ta": 1.8272353436572892,
+      "cfo_tl": 1.6025535844011667,
+      "roa": 5.255749508414644,
+      "current_ratio": 3.887408820668392,
+      "log_icr": 1.4443473987387347,
+      "log_assets": 1.555278815983914,
+      "rev_growth": 1.0528226669332899,
+      "d_tl_ta": 1.1109480652582746,
+      "d_roa": 1.302438191722828
+    },
+    "vif_above_5": [
+      "ebit_ta",
+      "roa"
+    ],
+    "vif_above_10": [],
+    "matrix": {
+      "wc_ta": {
+        "wc_ta": 1.0,
+        "re_ta": 0.024,
+        "ebit_ta": 0.02,
+        "eq_tl": 0.579,
+        "sales_ta": 0.204,
+        "tl_ta": -0.556,
+        "ltd_ta": -0.34,
+        "cash_ta": 0.64,
+        "cfo_tl": 0.167,
+        "roa": 0.086,
+        "current_ratio": 0.883,
+        "log_icr": 0.264,
+        "log_assets": -0.423,
+        "rev_growth": 0.031,
+        "d_tl_ta": -0.065,
+        "d_roa": -0.012
+      },
+      "re_ta": {
+        "wc_ta": 0.024,
+        "re_ta": 1.0,
+        "ebit_ta": 0.566,
+        "eq_tl": 0.116,
+        "sales_ta": 0.254,
+        "tl_ta": -0.108,
+        "ltd_ta": -0.256,
+        "cash_ta": -0.103,
+        "cfo_tl": 0.401,
+        "roa": 0.565,
+        "current_ratio": 0.027,
+        "log_icr": 0.538,
+        "log_assets": 0.283,
+        "rev_growth": -0.11,
+        "d_tl_ta": -0.048,
+        "d_roa": -0.022
+      },
+      "ebit_ta": {
+        "wc_ta": 0.02,
+        "re_ta": 0.566,
+        "ebit_ta": 1.0,
+        "eq_tl": 0.01,
+        "sales_ta": 0.327,
+        "tl_ta": -0.005,
+        "ltd_ta": -0.073,
+        "cash_ta": -0.018,
+        "cfo_tl": 0.559,
+        "roa": 0.892,
+        "current_ratio": 0.01,
+        "log_icr": 0.759,
+        "log_assets": 0.207,
+        "rev_growth": 0.118,
+        "d_tl_ta": -0.182,
+        "d_roa": 0.206
+      },
+      "eq_tl": {
+        "wc_ta": 0.579,
+        "re_ta": 0.116,
+        "ebit_ta": 0.01,
+        "eq_tl": 1.0,
+        "sales_ta": -0.03,
+        "tl_ta": -0.983,
+        "ltd_ta": -0.643,
+        "cash_ta": 0.416,
+        "cfo_tl": 0.425,
+        "roa": 0.124,
+        "current_ratio": 0.624,
+        "log_icr": 0.36,
+        "log_assets": -0.445,
+        "rev_growth": 0.056,
+        "d_tl_ta": -0.149,
+        "d_roa": -0.018
+      },
+      "sales_ta": {
+        "wc_ta": 0.204,
+        "re_ta": 0.254,
+        "ebit_ta": 0.327,
+        "eq_tl": -0.03,
+        "sales_ta": 1.0,
+        "tl_ta": 0.042,
+        "ltd_ta": -0.268,
+        "cash_ta": 0.089,
+        "cfo_tl": 0.185,
+        "roa": 0.285,
+        "current_ratio": 0.017,
+        "log_icr": 0.288,
+        "log_assets": -0.163,
+        "rev_growth": -0.01,
+        "d_tl_ta": -0.041,
+        "d_roa": 0.039
+      },
+      "tl_ta": {
+        "wc_ta": -0.556,
+        "re_ta": -0.108,
+        "ebit_ta": -0.005,
+        "eq_tl": -0.983,
+        "sales_ta": 0.042,
+        "tl_ta": 1.0,
+        "ltd_ta": 0.643,
+        "cash_ta": -0.402,
+        "cfo_tl": -0.425,
+        "roa": -0.119,
+        "current_ratio": -0.612,
+        "log_icr": -0.35,
+        "log_assets": 0.445,
+        "rev_growth": -0.065,
+        "d_tl_ta": 0.155,
+        "d_roa": 0.015
+      },
+      "ltd_ta": {
+        "wc_ta": -0.34,
+        "re_ta": -0.256,
+        "ebit_ta": -0.073,
+        "eq_tl": -0.643,
+        "sales_ta": -0.268,
+        "tl_ta": 0.643,
+        "ltd_ta": 1.0,
+        "cash_ta": -0.315,
+        "cfo_tl": -0.337,
+        "roa": -0.186,
+        "current_ratio": -0.206,
+        "log_icr": -0.421,
+        "log_assets": 0.255,
+        "rev_growth": -0.006,
+        "d_tl_ta": 0.117,
+        "d_roa": -0.028
+      },
+      "cash_ta": {
+        "wc_ta": 0.64,
+        "re_ta": -0.103,
+        "ebit_ta": -0.018,
+        "eq_tl": 0.416,
+        "sales_ta": 0.089,
+        "tl_ta": -0.402,
+        "ltd_ta": -0.315,
+        "cash_ta": 1.0,
+        "cfo_tl": 0.218,
+        "roa": 0.056,
+        "current_ratio": 0.535,
+        "log_icr": 0.185,
+        "log_assets": -0.336,
+        "rev_growth": 0.072,
+        "d_tl_ta": -0.039,
+        "d_roa": 0.01
+      },
+      "cfo_tl": {
+        "wc_ta": 0.167,
+        "re_ta": 0.401,
+        "ebit_ta": 0.559,
+        "eq_tl": 0.425,
+        "sales_ta": 0.185,
+        "tl_ta": -0.425,
+        "ltd_ta": -0.337,
+        "cash_ta": 0.218,
+        "cfo_tl": 1.0,
+        "roa": 0.582,
+        "current_ratio": 0.2,
+        "log_icr": 0.514,
+        "log_assets": -0.051,
+        "rev_growth": 0.074,
+        "d_tl_ta": -0.135,
+        "d_roa": 0.082
+      },
+      "roa": {
+        "wc_ta": 0.086,
+        "re_ta": 0.565,
+        "ebit_ta": 0.892,
+        "eq_tl": 0.124,
+        "sales_ta": 0.285,
+        "tl_ta": -0.119,
+        "ltd_ta": -0.186,
+        "cash_ta": 0.056,
+        "cfo_tl": 0.582,
+        "roa": 1.0,
+        "current_ratio": 0.067,
+        "log_icr": 0.767,
+        "log_assets": 0.163,
+        "rev_growth": 0.12,
+        "d_tl_ta": -0.224,
+        "d_roa": 0.3
+      },
+      "current_ratio": {
+        "wc_ta": 0.883,
+        "re_ta": 0.027,
+        "ebit_ta": 0.01,
+        "eq_tl": 0.624,
+        "sales_ta": 0.017,
+        "tl_ta": -0.612,
+        "ltd_ta": -0.206,
+        "cash_ta": 0.535,
+        "cfo_tl": 0.2,
+        "roa": 0.067,
+        "current_ratio": 1.0,
+        "log_icr": 0.203,
+        "log_assets": -0.37,
+        "rev_growth": 0.028,
+        "d_tl_ta": -0.083,
+        "d_roa": -0.023
+      },
+      "log_icr": {
+        "wc_ta": 0.264,
+        "re_ta": 0.538,
+        "ebit_ta": 0.759,
+        "eq_tl": 0.36,
+        "sales_ta": 0.288,
+        "tl_ta": -0.35,
+        "ltd_ta": -0.421,
+        "cash_ta": 0.185,
+        "cfo_tl": 0.514,
+        "roa": 0.767,
+        "current_ratio": 0.203,
+        "log_icr": 1.0,
+        "log_assets": -0.001,
+        "rev_growth": 0.105,
+        "d_tl_ta": -0.111,
+        "d_roa": 0.14
+      },
+      "log_assets": {
+        "wc_ta": -0.423,
+        "re_ta": 0.283,
+        "ebit_ta": 0.207,
+        "eq_tl": -0.445,
+        "sales_ta": -0.163,
+        "tl_ta": 0.445,
+        "ltd_ta": 0.255,
+        "cash_ta": -0.336,
+        "cfo_tl": -0.051,
+        "roa": 0.163,
+        "current_ratio": -0.37,
+        "log_icr": -0.001,
+        "log_assets": 1.0,
+        "rev_growth": -0.046,
+        "d_tl_ta": 0.036,
+        "d_roa": 0.017
+      },
+      "rev_growth": {
+        "wc_ta": 0.031,
+        "re_ta": -0.11,
+        "ebit_ta": 0.118,
+        "eq_tl": 0.056,
+        "sales_ta": -0.01,
+        "tl_ta": -0.065,
+        "ltd_ta": -0.006,
+        "cash_ta": 0.072,
+        "cfo_tl": 0.074,
+        "roa": 0.12,
+        "current_ratio": 0.028,
+        "log_icr": 0.105,
+        "log_assets": -0.046,
+        "rev_growth": 1.0,
+        "d_tl_ta": 0.007,
+        "d_roa": 0.218
+      },
+      "d_tl_ta": {
+        "wc_ta": -0.065,
+        "re_ta": -0.048,
+        "ebit_ta": -0.182,
+        "eq_tl": -0.149,
+        "sales_ta": -0.041,
+        "tl_ta": 0.155,
+        "ltd_ta": 0.117,
+        "cash_ta": -0.039,
+        "cfo_tl": -0.135,
+        "roa": -0.224,
+        "current_ratio": -0.083,
+        "log_icr": -0.111,
+        "log_assets": 0.036,
+        "rev_growth": 0.007,
+        "d_tl_ta": 1.0,
+        "d_roa": -0.258
+      },
+      "d_roa": {
+        "wc_ta": -0.012,
+        "re_ta": -0.022,
+        "ebit_ta": 0.206,
+        "eq_tl": -0.018,
+        "sales_ta": 0.039,
+        "tl_ta": 0.015,
+        "ltd_ta": -0.028,
+        "cash_ta": 0.01,
+        "cfo_tl": 0.082,
+        "roa": 0.3,
+        "current_ratio": -0.023,
+        "log_icr": 0.14,
+        "log_assets": 0.017,
+        "rev_growth": 0.218,
+        "d_tl_ta": -0.258,
+        "d_roa": 1.0
+      }
+    }
+  },
+  "imbalance": {
+    "train": {
+      "n": 22970,
+      "events": 1056,
+      "event_rate": 0.045973008271658684,
+      "imbalance_ratio": 20.751893939393938
+    },
+    "validation": {
+      "n": 4859,
+      "events": 359,
+      "event_rate": 0.07388351512656925,
+      "imbalance_ratio": 12.534818941504179
+    },
+    "test": {
+      "n": 5072,
+      "events": 347,
+      "event_rate": 0.06841482649842272,
+      "imbalance_ratio": 13.616714697406339
+    },
+    "oot": {
+      "n": 5020,
+      "events": 180,
+      "event_rate": 0.035856573705179286,
+      "imbalance_ratio": 26.88888888888889
+    },
+    "note": "Events per variable in training = events / 18 features; > 10 is the usual rule of thumb for stable logistic coefficients.",
+    "events_per_variable_train": 58.666666666666664
+  },
+  "leakage": {
+    "baseline_lr_test_auc": 0.7826717289541497,
+    "T1_permutation_distribution": {
+      "n": 20,
+      "mean_auc": 0.46655200280560505,
+      "min": 0.34694478752115643,
+      "max": 0.6518146470884223,
+      "first_single_run": 0.37876461887989266,
+      "pass": true
+    },
+    "T2_positive_control_leaked_feature_auc": {
+      "value": 0.836425903054145,
+      "detects_leakage": true
+    },
+    "T3_temporal_ordering": {
+      "pass": true
+    },
+    "T4_label_horizon_does_not_cross_split": {
+      "pass": true,
+      "note": "label of FY2018 rows uses FY2019 data, which is the first validation year: allowed because the validation split is not used for training, only for calibration/tuning"
+    },
+    "T5_max_univariate_auc": {
+      "feature": "log_icr",
+      "value": 0.7316995634053596,
+      "pass": true
+    },
+    "T6_entity_overlap": {
+      "test_firms_seen_in_train": 1984,
+      "test_firms_new": 864,
+      "auc_seen_firms": 0.8039435034901444,
+      "auc_new_firms": 0.6979995513190742
+    }
+  }
+}

@@ -1,0 +1,236 @@
+# Workflow assumptions for the business case (finintel/am/business_case.py).
+#
+# READ THIS FIRST. Manual minutes, review minutes and monthly volumes are HYPOTHETICAL assumptions for a
+# generic mid-sized credit team, written for this demonstration. They are not measured, not benchmarked and
+# not taken from any firm. Automated runtimes ARE measured by running the code. Accuracy figures ARE measured
+# on this repository's (mostly synthetic) evaluation sets. Change the assumptions here and re-run
+# `python -m finintel.am.business_case` to see how the conclusions move.
+#
+# per workflow: function, name, manual_steps, manual_minutes (per unit), automated_steps, review_minutes
+# (human time that remains per unit), units_per_month, unit, run (callable measured), accuracy (metric keys),
+# risks, oversight, controls (model inventory ids and procedures)
+workflows:
+  R1:
+    function: research
+    name: Cross-company financial comparison (4 issuers)
+    manual_steps: [download four 10-K filings, locate balance sheet / income / cash-flow lines, key into spreadsheet, compute ratios, check units]
+    manual_minutes: 90
+    automated_steps: [ratios computed from SEC XBRL panel, ranks and prior-year change, analyst checks outliers]
+    review_minutes: 10
+    units_per_month: 8
+    unit: comparison
+    run: compare
+    accuracy: [compare_coverage]
+    risks: [XBRL tags missing or mapped differently across filers (interest expense missing for 4 of 24 holdings), stale fiscal year]
+    oversight: Analyst spot-checks two ratios per issuer against the filing.
+    controls: [PA-001 data lineage, DATA_MANIFEST hashes]
+  R2:
+    function: research
+    name: Research document Q&A
+    manual_steps: [search shared drive and filings, open documents, find passage, copy quote]
+    manual_minutes: 20
+    automated_steps: [hybrid retrieval with entitlement pre-filter, cited extractive answer, abstain when unsupported]
+    review_minutes: 4
+    units_per_month: 120
+    unit: question
+    run: qa
+    accuracy: [rag_heldout_correctness, rag_heldout_recall5, rag_unauthorised_citations]
+    risks: [wrong or incomplete answer (held-out correctness 0.80), stale document version, entitlement error]
+    oversight: Analyst opens every cited source before relying on an answer.
+    controls: [GA-001 release gates, ACL pre-filter tests, audit log]
+  R3:
+    function: research
+    name: Analyst outlook change tracking
+    manual_steps: [collect latest notes per issuer, compare with prior view, list downgrades]
+    manual_minutes: 60
+    automated_steps: [latest vs previous view for every issuer, transition matrix]
+    review_minutes: 5
+    units_per_month: 1
+    unit: monthly review
+    run: outlook
+    accuracy: []
+    risks: [mechanical outlook rule (synthetic views), notes not yet published]
+    oversight: Head of Credit Research confirms the downgrade list.
+    controls: [OP-003 research publication]
+  R4:
+    function: research
+    name: Risk factor extraction from a 10-K
+    manual_steps: [read Item 1A and MD&A, tag risks by category, note figures]
+    manual_minutes: 45
+    automated_steps: [retrieve issuer 10-K passages, structured extraction, grounding guard rejects unsupported items]
+    review_minutes: 25
+    units_per_month: 10
+    unit: issuer
+    run: risk_factors
+    accuracy: [extractor_real_f1, extractor_real_hallucination_raw]
+    risks: [misses more than half of annotated risks on real text (recall 0.43), category confusions]
+    oversight: Analyst reviews every extracted and rejected item; extraction pre-fills, never replaces, the review.
+    controls: [GA-004 (experimental, not adopted as default), grounding guard, FINETUNING_EXPERIMENT_REPORT decision rule]
+  R5:
+    function: research
+    name: Distress alert screen (IPS-002 triggers)
+    manual_steps: [pull model scores, prices, ratings and latest outlooks into one sheet, apply triggers]
+    manual_minutes: 120
+    automated_steps: [apply IPS-002 triggers to every holding, rank by trigger count]
+    review_minutes: 10
+    units_per_month: 4
+    unit: weekly screen
+    run: alerts
+    accuracy: []
+    risks: [model score misused as default probability, threshold changes without governance]
+    oversight: PM and Head of Credit Research sign off every review; alerts never trigger trades.
+    controls: [DM-001 use restriction (triage only), IPS-002, TL-001]
+  R6:
+    function: research
+    name: Investment committee distress memorandum
+    manual_steps: [gather alerts, ratios, research history and filing quotes, run stress, write memo, check citations]
+    manual_minutes: 240
+    automated_steps: [assemble triggers, comparison, cited evidence, stress and governance status; drop unsupported or fragmentary statements]
+    review_minutes: 60
+    units_per_month: 2
+    unit: memorandum
+    run: ic_memo
+    accuracy: [memo_support_rate, memo_statements_removed]
+    risks: [persuasive but incomplete narrative, citation to the wrong passage (strict citation accuracy 0.38 on the RAG benchmark)]
+    oversight: PM and Head of Credit Research verify each cited sentence and sign; committee decides.
+    controls: [IPS-002 §3 evidence standard, GA-001, OP-003 §3 AI drafting rule]
+  P1:
+    function: portfolio
+    name: Exposure, weights, concentration and credit quality
+    manual_steps: [export holdings, price, compute weights, pivot by issuer/sector/rating, HHI, compare to benchmark]
+    manual_minutes: 45
+    automated_steps: [deterministic exposures, active weights, HHI, rating distribution]
+    review_minutes: 5
+    units_per_month: 21
+    unit: daily run
+    run: exposures
+    accuracy: [bond_math_tests]
+    risks: [stale prices, wrong rating mapping]
+    oversight: Risk reviews the daily pack.
+    controls: [PA-001 (validated), unit tests]
+  P2:
+    function: portfolio
+    name: Pre-trade restriction check
+    manual_steps: [check restricted and monitoring lists, recompute post-trade weights and ratings by hand]
+    manual_minutes: 10
+    automated_steps: [universe, compliance lists, enhanced monitoring, oversell and post-trade IPS-001 limits]
+    review_minutes: 1
+    units_per_month: 150
+    unit: proposed trade
+    run: pretrade
+    accuracy: [pretrade_status_accuracy, pretrade_block_recall]
+    risks: [rule coded differently from policy, list not refreshed, false pass]
+    oversight: Compliance reviews every BLOCK and REVIEW; overrides are logged.
+    controls: [TL-002, IPS-001, compliance list ACL]
+  P3:
+    function: portfolio
+    name: Scenario, migration, default and reverse stress tests
+    manual_steps: [shock yields per bond in a spreadsheet, reprice, aggregate, write commentary]
+    manual_minutes: 240
+    automated_steps: [six scenarios, rating migration, jump-to-default, reverse stress by root finding]
+    review_minutes: 30
+    units_per_month: 1
+    unit: monthly pack
+    run: stress
+    accuracy: [bond_math_tests]
+    risks: [hypothetical shocks mistaken for forecasts, illustrative spread table]
+    oversight: Risk challenges scenario design quarterly.
+    controls: [PA-001, IPS-003]
+  P4:
+    function: portfolio
+    name: Risk indicators with quantitative model outputs
+    manual_steps: [collect duration, DV01, spreads, VaR inputs and model scores]
+    manual_minutes: 60
+    automated_steps: [duration, DV01, CS01, DTS, VaR, distress-flag weight with model governance status]
+    review_minutes: 10
+    units_per_month: 4
+    unit: weekly run
+    run: risk
+    accuracy: [dm001_oot_auc]
+    risks: [VaR on synthetic history is illustrative, model restriction ignored]
+    oversight: Risk confirms the model status line before distribution.
+    controls: [DM-001 restrictions, PA-001]
+  O1:
+    function: operations
+    name: Policy and procedure questions
+    manual_steps: [find the current policy version, read section, answer colleague]
+    manual_minutes: 15
+    automated_steps: [RAG restricted to IPS/OP documents, quote with citation]
+    review_minutes: 3
+    units_per_month: 60
+    unit: question
+    run: policy
+    accuracy: [rag_heldout_correctness]
+    risks: [superseded version quoted, paraphrase changes meaning]
+    oversight: Answers are quotes; the user opens the cited section for any decision.
+    controls: [GA-001, document versioning / as-of retrieval]
+  O2:
+    function: operations
+    name: Document classification and routing
+    manual_steps: [open document, decide type, file in folder]
+    manual_minutes: 2
+    automated_steps: [TF-IDF + logistic regression document classifier, low-confidence items to a person]
+    review_minutes: 0.3
+    units_per_month: 400
+    unit: document
+    run: classify
+    accuracy: [doc_classification_accuracy, doc_classification_macro_f1]
+    risks: [misrouted confidential document (classification never grants access)]
+    oversight: Operations reviews a weekly sample and all low-confidence documents.
+    controls: [OPS-002, ACL independent of classification]
+  O3:
+    function: operations
+    name: Policy-to-system limit reconciliation (structured extraction)
+    manual_steps: [read policy, list numeric rules, compare with limit system configuration]
+    manual_minutes: 120
+    automated_steps: [extract limits from IPS-001, compare with limits.csv, report gaps]
+    review_minutes: 15
+    units_per_month: 0.33
+    unit: quarterly reconciliation
+    run: reconcile
+    accuracy: [policy_extraction_field_accuracy]
+    risks: [regex misses reworded rules (silent false negative)]
+    oversight: Compliance confirms extracted rules against the signed policy.
+    controls: [TL-001 change control, IPS-001 owner]
+  O4:
+    function: operations
+    name: Settlement exception identification
+    manual_steps: [sample 10% of trades, compare custodian vs OMS]
+    manual_minutes: 600
+    automated_steps: [OP-001 v2 rules over 100% of trades, escalation flags]
+    review_minutes: 147
+    units_per_month: 1
+    unit: monthly population (2,000 trades)
+    run: exceptions
+    accuracy: [settlement_recall_after, settlement_recall_before]
+    risks: [rule gaps for new failure types]
+    oversight: Operations works every flagged exception; rules reviewed when OP-001 changes.
+    controls: [OP-001 v2]
+  O5:
+    function: operations
+    name: Monthly portfolio risk report preparation
+    manual_steps: [collect analytics, build tables, write commentary, check figures]
+    manual_minutes: 480
+    automated_steps: [report assembled from deterministic analytics; Risk adds commentary]
+    review_minutes: 60
+    units_per_month: 1
+    unit: report
+    run: report
+    accuracy: [report_figures_from_code]
+    risks: [stale inputs, commentary contradicts figures]
+    oversight: Risk reviews and signs before distribution.
+    controls: [PA-001, TL-001, TL-002]
+  O6:
+    function: operations
+    name: Weekly workflow summary
+    manual_steps: [read ticket queues and logs, count, write status email]
+    manual_minutes: 60
+    automated_steps: [deterministic aggregation of the activity log]
+    review_minutes: 5
+    units_per_month: 4
+    unit: weekly summary
+    run: workflow
+    accuracy: []
+    risks: [events not logged are invisible]
+    oversight: Head of Operations edits before sending.
+    controls: [audit log completeness checks]

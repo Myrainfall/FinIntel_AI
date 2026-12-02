@@ -1,0 +1,178 @@
+{
+  "market": [
+    {
+      "metro": "NY-New York",
+      "yoy": 0.05777817870190782,
+      "drawdown_gfc": -0.2589212346157752,
+      "recovered": "November 2020",
+      "as_of": "2026-09-01"
+    },
+    {
+      "metro": "CA-Los Angeles",
+      "yoy": 0.010030151572771429,
+      "drawdown_gfc": -0.41470729322675026,
+      "recovered": "December 2017",
+      "as_of": "2026-09-01"
+    },
+    {
+      "metro": "CA-San Francisco",
+      "yoy": 0.03710123849306335,
+      "drawdown_gfc": -0.4534029503636654,
+      "recovered": "November 2015",
+      "as_of": "2026-09-01"
+    },
+    {
+      "metro": "TX-Dallas",
+      "yoy": -0.009072148096687771,
+      "drawdown_gfc": -0.09534154570919273,
+      "recovered": "May 2013",
+      "as_of": "2026-09-01"
+    },
+    {
+      "metro": "FL-Miami",
+      "yoy": 0.0457865136232416,
+      "drawdown_gfc": -0.509739447442725,
+      "recovered": "March 2021",
+      "as_of": "2026-09-01"
+    },
+    {
+      "metro": "GA-Atlanta",
+      "yoy": 0.004096491546698111,
+      "drawdown_gfc": -0.3744481094304415,
+      "recovered": "April 2017",
+      "as_of": "2026-09-01"
+    },
+    {
+      "metro": "WA-Seattle",
+      "yoy": -0.01932980473499757,
+      "drawdown_gfc": -0.3048434842854444,
+      "recovered": "January 2016",
+      "as_of": "2026-09-01"
+    },
+    {
+      "metro": "AZ-Phoenix",
+      "yoy": 0.004373123588814698,
+      "drawdown_gfc": -0.5644304130491976,
+      "recovered": "December 2020",
+      "as_of": "2026-09-01"
+    },
+    {
+      "metro": "IL-Chicago",
+      "yoy": 0.06868366862030717,
+      "drawdown_gfc": -0.37509195576781607,
+      "recovered": "November 2021",
+      "as_of": "2026-09-01"
+    },
+    {
+      "metro": "MI-Detroit",
+      "yoy": 0.029224009919936345,
+      "drawdown_gfc": -0.47707046218815985,
+      "recovered": "October 2019",
+      "as_of": "2026-08-01"
+    }
+  ],
+  "properties": [
+    {
+      "property": "OFF-01 New York",
+      "kind": "office",
+      "noi": 1122549.5027096667,
+      "cap_rate": 0.09896582352929627,
+      "ltv": 0.47646087629623746,
+      "dscr": 2.9318774378756802,
+      "irr": 0.07725536728790663,
+      "office_downturn_breach": [
+        "LTV"
+      ],
+      "office_downturn_dscr": 1.3502899396267587,
+      "office_downturn_ltv": 1.0439791444777902
+    },
+    {
+      "property": "OFF-02 Los Angeles",
+      "kind": "office",
+      "noi": 526257.2433955017,
+      "cap_rate": 0.11680441912830601,
+      "ltv": 0.4107040836320789,
+      "dscr": 3.7674872614437867,
+      "irr": 0.09366712157367392,
+      "office_downturn_breach": [
+        "LTV"
+      ],
+      "office_downturn_dscr": 1.6520104208335555,
+      "office_downturn_ltv": 0.9332791300955682
+    },
+    {
+      "property": "OFF-03 Chicago",
+      "kind": "office",
+      "noi": 2071878.6637167104,
+      "cap_rate": 0.08517460071293058,
+      "ltv": 0.40112027261562283,
+      "dscr": 2.678368743248001,
+      "irr": 0.07034699202603249,
+      "office_downturn_breach": [
+        "LTV"
+      ],
+      "office_downturn_dscr": 1.5147713972429242,
+      "office_downturn_ltv": 0.7560128998544317
+    },
+    {
+      "property": "IND-09 Denver",
+      "kind": "industrial",
+      "noi": 1260014.2392938877,
+      "cap_rate": 0.10283959363310091,
+      "ltv": 0.6727537941971651,
+      "dscr": 1.838267132661228,
+      "irr": 0.13552692937595848,
+      "office_downturn_breach": [],
+      "office_downturn_dscr": 1.838267132661228,
+      "office_downturn_ltv": 0.6727537941971651
+    },
+    {
+      "property": "IND-10 Phoenix",
+      "kind": "industrial",
+      "noi": 3953940.626546644,
+      "cap_rate": 0.06488463054601742,
+      "ltv": 0.6379070974294102,
+      "dscr": 1.320167081638233,
+      "irr": 0.09389784072716449,
+      "office_downturn_breach": [],
+      "office_downturn_dscr": 1.320167081638233,
+      "office_downturn_ltv": 0.6379070974294102
+    },
+    {
+      "property": "MUL-25 Miami",
+      "kind": "multifamily",
+      "noi": 799849.206417395,
+      "cap_rate": 0.07337760270900008,
+      "ltv": 0.6162918375429932,
+      "dscr": 1.374417417843418,
+      "irr": 0.09708302366995253,
+      "office_downturn_breach": [],
+      "office_downturn_dscr": 1.374417417843418,
+      "office_downturn_ltv": 0.6162918375429932
+    },
+    {
+      "property": "MUL-26 Atlanta",
+      "kind": "multifamily",
+      "noi": 997180.6341989727,
+      "cap_rate": 0.06833929157015094,
+      "ltv": 0.6163885640904156,
+      "dscr": 1.2872593928569298,
+      "irr": 0.09154758471640942,
+      "office_downturn_breach": [],
+      "office_downturn_dscr": 1.2872593928569298,
+      "office_downturn_ltv": 0.6163885640904156
+    },
+    {
+      "property": "RET-19 Denver",
+      "kind": "retail",
+      "noi": 2790454.4993789084,
+      "cap_rate": 0.06863062286672618,
+      "ltv": 0.5983574383044847,
+      "dscr": 1.5203916880989985,
+      "irr": 0.07030424113286891,
+      "office_downturn_breach": [],
+      "office_downturn_dscr": 1.5203916880989985,
+      "office_downturn_ltv": 0.5983574383044847
+    }
+  ]
+}

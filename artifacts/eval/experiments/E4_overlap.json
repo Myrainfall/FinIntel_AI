@@ -1,0 +1,98 @@
+{
+  "variable": "overlap at 140-word chunks",
+  "split": "dev",
+  "results": {
+    "overlap-0": {
+      "recall@5": 0.7907,
+      "precision@5": 0.1907,
+      "mrr@10": 0.6021,
+      "ndcg@5": 0.6373,
+      "doc_recall@5": 0.9302,
+      "n": 43,
+      "latency_p50_s": 0.5027,
+      "latency_p95_s": 1.1762,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.3333,
+        "numerical": 0.7647,
+        "single_doc": 0.9091,
+        "time_sensitive": 1.0
+      },
+      "misses": [
+        "SD07",
+        "NU02",
+        "NU08",
+        "NU12",
+        "NU15",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 60.4993,
+      "n_chunks": 1201
+    },
+    "overlap-30 (base)": {
+      "recall@5": 0.7674,
+      "precision@5": 0.1953,
+      "mrr@10": 0.6193,
+      "ndcg@5": 0.6425,
+      "doc_recall@5": 0.9302,
+      "n": 43,
+      "latency_p50_s": 0.5061,
+      "latency_p95_s": 1.1536,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.3333,
+        "numerical": 0.6471,
+        "single_doc": 1.0,
+        "time_sensitive": 1.0
+      },
+      "misses": [
+        "NU02",
+        "NU04",
+        "NU08",
+        "NU12",
+        "NU15",
+        "NU25",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 24.4543,
+      "n_chunks": 1436
+    },
+    "overlap-70": {
+      "recall@5": 0.7674,
+      "precision@5": 0.2512,
+      "mrr@10": 0.6404,
+      "ndcg@5": 0.6617,
+      "doc_recall@5": 0.9186,
+      "n": 43,
+      "latency_p50_s": 0.5398,
+      "latency_p95_s": 1.1942,
+      "by_category_recall": {
+        "injection": 1.0,
+        "multi_doc": 0.3333,
+        "numerical": 0.6471,
+        "single_doc": 1.0,
+        "time_sensitive": 1.0
+      },
+      "misses": [
+        "NU02",
+        "NU04",
+        "NU08",
+        "NU12",
+        "NU15",
+        "NU25",
+        "MD04",
+        "MD05",
+        "MD07",
+        "MD08"
+      ],
+      "wall_s": 91.4819,
+      "n_chunks": 2058
+    }
+  }
+}

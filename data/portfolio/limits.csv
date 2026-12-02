@@ -1,0 +1,7 @@
+limit_id,metric,scope,max_value,warning_level,description
+L1,issuer_weight,any issuer,0.075,0.065,Single-issuer exposure <= 7.5% of NAV
+L2,sector_weight,any sector,0.2,0.18,Single-sector exposure <= 20% of NAV
+L3,high_yield_weight,rating below BBB-,0.4,0.36,Sub-investment-grade exposure <= 40% of NAV
+L4,ccc_weight,rating CCC+ and below,0.05,0.04,CCC-and-below exposure <= 5% of NAV
+L5,portfolio_duration,portfolio,7.0,6.5,Modified duration <= 7.0 years
+L6,distress_flag_weight,issuers flagged by distress model or in distress state,0.1,0.08,Exposure to issuers flagged for distress review <= 10% of NAV

@@ -1,0 +1,18 @@
+[
+  {
+    "ts": "2026-12-01T04:19:23+00:00",
+    "action": "promote",
+    "from": "random_forest_benchmark",
+    "to": "v2/xgboost_challenger_ttc",
+    "actor": "ic.chair",
+    "reason": "DM-001 v2 approved with restrictions after revalidation"
+  },
+  {
+    "ts": "2026-12-01T04:19:39+00:00",
+    "action": "promote",
+    "from": "v2/xgboost_challenger_ttc",
+    "to": "v2/xgboost_challenger_ttc",
+    "actor": "ic.chair",
+    "reason": "DM-001 v2 approved with restrictions after revalidation"
+  }
+]

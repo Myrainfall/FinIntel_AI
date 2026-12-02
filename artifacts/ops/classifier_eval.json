@@ -1,0 +1,58 @@
+{
+  "n_chunks": 464,
+  "n_documents": 30,
+  "cv": "GroupKFold(5) by document",
+  "accuracy": 0.9051724137931034,
+  "macro_f1": 0.28159448818897637,
+  "per_class": {
+    "compliance": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 3.0
+    },
+    "contact_list": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "ic_memo": {
+      "precision": 0.273,
+      "recall": 0.333,
+      "f1-score": 0.3,
+      "support": 9.0
+    },
+    "portfolio_report": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 3.0
+    },
+    "procedure": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 27.0
+    },
+    "research_report": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 54.0
+    },
+    "sec_filing": {
+      "precision": 0.91,
+      "recall": 1.0,
+      "f1-score": 0.953,
+      "support": 363.0
+    },
+    "third_party_research": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 4.0
+    }
+  },
+  "majority_class_baseline": 0.7823275862068966
+}
