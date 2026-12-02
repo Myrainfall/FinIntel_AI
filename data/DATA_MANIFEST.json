@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-01T23:55:06+00:00",
+  "generated_utc": "2026-12-02T00:36:57+00:00",
   "files": {
     "data/processed/fundamentals_panel.csv": {
       "sha256": "4e71529592d70dd031f63f374bcde462664e7d6d740eafa98ac6836a17ce77de",
@@ -188,6 +188,98 @@
     "data/corpus/synthetic/portfolio_risk_report_2026-10.csv": {
       "sha256": "dd1870953a285938d4c797817bb4cde8b0ddd0f0a81e1d09023e213a7ea718f0",
       "bytes": 1314
+    },
+    "data/corpus/synthetic/re/facts.json": {
+      "sha256": "639100e457d4aea229f60e0816f4af136cf37e1401736dbc99d07a1d4aa22428",
+      "bytes": 4988
+    },
+    "data/corpus/synthetic/re/ic_memo_re_2026-11-18.md": {
+      "sha256": "e948af6f58ee625c299dd405179e79bdb7540c87686cac01be632ad8f645ca51",
+      "bytes": 905
+    },
+    "data/corpus/synthetic/re/market_note_atlanta.md": {
+      "sha256": "b0f994110b508c5a9d0d092e423c361ad96c23df1df2bfc9e6808b47c2b430a2",
+      "bytes": 1066
+    },
+    "data/corpus/synthetic/re/market_note_chicago.md": {
+      "sha256": "9f5a3d86ac8561c625d702a3a3c6ec056f06dec910f33569e2434e5e6658a386",
+      "bytes": 1071
+    },
+    "data/corpus/synthetic/re/market_note_dallas.md": {
+      "sha256": "5c7aaed5c0c54d28b3007805158eb4ccfc9b0f172f945652a237e52b6d37d360",
+      "bytes": 1057
+    },
+    "data/corpus/synthetic/re/market_note_detroit.md": {
+      "sha256": "2a7d6f90867b738baa072b3d83094ccc365d7715067fd4ee0a456608902e2480",
+      "bytes": 1066
+    },
+    "data/corpus/synthetic/re/market_note_los_angeles.md": {
+      "sha256": "63346938e82c7c64dccf1a2b67b5b01745f79b9941cb972bfd022ad1f8c8320e",
+      "bytes": 1084
+    },
+    "data/corpus/synthetic/re/market_note_miami.md": {
+      "sha256": "d9c13550e501177c447b7800ae4a71594cd177f884ad2db274352174a3375c3a",
+      "bytes": 1065
+    },
+    "data/corpus/synthetic/re/market_note_new_york.md": {
+      "sha256": "eab50185cded270f8d4448c65d115ef21fd72dd398f5bd6c02389f218de338fa",
+      "bytes": 1073
+    },
+    "data/corpus/synthetic/re/market_note_phoenix.md": {
+      "sha256": "e2b6c75b32cbb1d3e17c670f3dc8b4721b0916433a2a5bb6e9dc06fd4b8da0eb",
+      "bytes": 1068
+    },
+    "data/corpus/synthetic/re/market_note_san_francisco.md": {
+      "sha256": "c06a40ad2562a59a1dd5786fb7e23015a216531cf7386ae4a3e24b50690aaa78",
+      "bytes": 1092
+    },
+    "data/corpus/synthetic/re/market_note_seattle.md": {
+      "sha256": "73f0ce74225a455bb5d7096f7736c8313ff0251d693884213cb35dfdf1a2bc21",
+      "bytes": 1070
+    },
+    "data/corpus/synthetic/re/metadata.json": {
+      "sha256": "6d5b5faa6e3a4da14d1a33fbf5e192414f95144e3327010dd8037b31787dcb47",
+      "bytes": 8613
+    },
+    "data/corpus/synthetic/re/property_report_ind-09_denver.md": {
+      "sha256": "24bc3217a0693a2c5aa93844b522f175ca5e33019bebb0c21d771dca36c2b7be",
+      "bytes": 1168
+    },
+    "data/corpus/synthetic/re/property_report_ind-10_phoenix.md": {
+      "sha256": "348fedc8f57e64045d1813984fdc59e99f49c44da84bc7f07ca3918b1c0461af",
+      "bytes": 1189
+    },
+    "data/corpus/synthetic/re/property_report_mul-25_miami.md": {
+      "sha256": "8c13e27e105da0e6b034380f7d333121e43e5032a6ac87c5bd8be0dda8e6c051",
+      "bytes": 1178
+    },
+    "data/corpus/synthetic/re/property_report_mul-26_atlanta.md": {
+      "sha256": "4fba7d230690187a789bd8b02f851056c929e3ae8c90417a0f2bf0255aeab9df",
+      "bytes": 1183
+    },
+    "data/corpus/synthetic/re/property_report_off-01_new_york.md": {
+      "sha256": "5b94df66c87b5330f30ccb75faa74aca92039a67fd0a8e54f82d1e979f758f43",
+      "bytes": 1171
+    },
+    "data/corpus/synthetic/re/property_report_off-02_los_angeles.md": {
+      "sha256": "6e72220b34f09d2d5bbb8e89a56f344bfac2e4be8d0c37c23de4a68174f59ecf",
+      "bytes": 1176
+    },
+    "data/corpus/synthetic/re/property_report_off-03_chicago.md": {
+      "sha256": "4bdb2fb330a115db3bf7fcbc526b08f5f63bd3c9704b54e4152284496bcae76c",
+      "bytes": 1168
+    },
+    "data/corpus/synthetic/re/property_report_ret-19_denver.md": {
+      "sha256": "e84a9d2803c873a8f5d71a0b5eafd4c6bf056b43a29bece5f218af2bc3a47a52",
+      "bytes": 1151
+    },
+    "data/corpus/synthetic/re/re_portfolio_risk_report_2026-11.md": {
+      "sha256": "9ac2881e4ed36de7c09427c86707dc79c35e4e6f0e30115818d5e4784097396b",
+      "bytes": 711
+    },
+    "data/corpus/synthetic/re/re_valuation_policy.md": {
+      "sha256": "e6d360499d73dd9a96684d5e3ea65615bf2dee496c0ad18f3bcb10846b9a66be",
+      "bytes": 1053
     },
     "data/corpus/synthetic/research/broker_note_airlines_2026-09.pdf": {
       "sha256": "adf4f0021dc0509e14786bdcf77f6536a6e60e9dc96eeb4e9bda8d0ba2a176a2",

@@ -208,7 +208,14 @@ def run(fast: bool = False) -> dict:
     valid_seq = complete.groupby(d.city_name).transform(lambda x: x.rolling(WINDOW).sum()) == WINDOW
     preds = []
     years = list(TEST_YEARS)[-3:] if fast else list(TEST_YEARS)
+    parts_dir = OUT / "forecast_parts"
+    parts_dir.mkdir(parents=True, exist_ok=True)
     for yr in years:
+        cache = parts_dir / f"{yr}{'_fast' if fast else ''}.csv.gz"
+        if cache.exists():  # resume after an interruption: each finished year is saved
+            preds.append(pd.read_csv(cache, parse_dates=["date", "fit_end"]))
+            print(f"  {yr}: loaded from {cache.name}", flush=True)
+            continue
         fit_end = pd.Timestamp(f"{yr - 1}-12-01")
         origins = [o for o in pd.date_range(f"{yr}-01-01", f"{yr}-12-01", freq="MS") if o <= P["dates"][-1]]
         te_all = d[d.date.isin(origins)]
@@ -245,6 +252,7 @@ def run(fast: bool = False) -> dict:
                 col[ok_seq] = ps[:, j]
                 part[f"{kind}_{h}"] = col
         part["fit_end"] = fit_end
+        part.to_csv(cache, index=False, compression="gzip")
         preds.append(part)
         print(f"  {yr}: {len(part)} forecasts, {time.time() - t_start:.0f}s", flush=True)
     F = pd.concat(preds, ignore_index=True)

@@ -150,9 +150,11 @@ def parse_markdown(text: str) -> tuple[dict, list[tuple[str, str]]]:
 def load_corpus() -> list[Document]:
     docs: list[Document] = []
     syn_meta = json.loads((CORPUS / "synthetic" / "metadata.json").read_text())
-    research_meta = CORPUS / "synthetic" / "research" / "metadata.json"  # second-generation research corpus
-    if research_meta.exists():
-        syn_meta.update(json.loads(research_meta.read_text()))
+    # sub-corpora: research/ (second-generation credit research), re/ (real estate, sixth round)
+    for sub in ("research", "re"):
+        sub_meta = CORPUS / "synthetic" / sub / "metadata.json"
+        if sub_meta.exists():
+            syn_meta.update(json.loads(sub_meta.read_text()))
     for fname, m in syn_meta.items():
         path = CORPUS / "synthetic" / fname
         if path.suffix == ".pdf":

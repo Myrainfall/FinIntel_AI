@@ -296,12 +296,12 @@
       ]
     },
     "office_downturn": {
-      "value_change": -0.05949224485006044,
+      "value_change": -0.04407205069931441,
       "shock": {
         "rate_bp": 100,
-        "cap_bp": 175,
-        "vacancy_pp": 15,
-        "rent": -0.15,
+        "cap_bp": 150,
+        "vacancy_pp": 10,
+        "rent": -0.1,
         "kinds": [
           "office"
         ]
@@ -311,29 +311,26 @@
         {
           "property": "OFF-01 New York",
           "breaches": [
-            "LTV",
-            "DSCR"
+            "LTV"
           ],
-          "ltv": 1.809,
-          "dscr": 0.796
+          "ltv": 1.044,
+          "dscr": 1.35
         },
         {
           "property": "OFF-02 Los Angeles",
           "breaches": [
-            "LTV",
-            "DSCR"
+            "LTV"
           ],
-          "ltv": 1.761,
-          "dscr": 0.892
+          "ltv": 0.933,
+          "dscr": 1.652
         },
         {
           "property": "OFF-03 Chicago",
           "breaches": [
-            "LTV",
-            "DSCR"
+            "LTV"
           ],
-          "ltv": 1.07,
-          "dscr": 1.097
+          "ltv": 0.756,
+          "dscr": 1.515
         },
         {
           "property": "OFF-04 Dallas",
@@ -341,8 +338,8 @@
             "LTV",
             "DSCR"
           ],
-          "ltv": 2.363,
-          "dscr": 0.589
+          "ltv": 1.403,
+          "dscr": 0.972
         },
         {
           "property": "OFF-05 Miami",
@@ -350,17 +347,16 @@
             "LTV",
             "DSCR"
           ],
-          "ltv": 2.351,
-          "dscr": 0.603
+          "ltv": 1.323,
+          "dscr": 1.051
         },
         {
           "property": "OFF-06 Atlanta",
           "breaches": [
-            "LTV",
-            "DSCR"
+            "LTV"
           ],
-          "ltv": 1.565,
-          "dscr": 0.789
+          "ltv": 0.936,
+          "dscr": 1.291
         },
         {
           "property": "OFF-07 Seattle",
@@ -368,17 +364,16 @@
             "LTV",
             "DSCR"
           ],
-          "ltv": 1.641,
-          "dscr": 0.749
+          "ltv": 1.046,
+          "dscr": 1.149
         },
         {
           "property": "OFF-08 Boston",
           "breaches": [
-            "LTV",
-            "DSCR"
+            "LTV"
           ],
-          "ltv": 1.405,
-          "dscr": 0.91
+          "ltv": 0.899,
+          "dscr": 1.389
         }
       ]
     },

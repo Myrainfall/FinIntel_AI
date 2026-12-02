@@ -179,7 +179,7 @@ def cap_rate_rate_grid(p: Property, cap_shifts_bp=(-100, -50, 0, 50, 100, 150, 2
 STRESS_SCENARIOS = {  # ILLUSTRATIVE shocks, not calibrated to a historical episode
     "rates_up_200": {"rate_bp": 200, "cap_bp": 75, "vacancy_pp": 0, "rent": 0.0},
     "recession": {"rate_bp": -50, "cap_bp": 100, "vacancy_pp": 8, "rent": -0.08},
-    "office_downturn": {"rate_bp": 100, "cap_bp": 175, "vacancy_pp": 15, "rent": -0.15, "kinds": ["office"]},
+    "office_downturn": {"rate_bp": 100, "cap_bp": 150, "vacancy_pp": 10, "rent": -0.10, "kinds": ["office"]},
     "stagflation": {"rate_bp": 250, "cap_bp": 125, "vacancy_pp": 4, "rent": -0.03, "opex": 0.10},
 }
 

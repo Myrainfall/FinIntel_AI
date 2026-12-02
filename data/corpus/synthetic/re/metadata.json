@@ -1,0 +1,309 @@
+{
+  "re/market_note_new_york.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "Harborview Residential Market Note - New York",
+    "doc_id": "re-market-ny-new york",
+    "doc_type": "re_market_note",
+    "effective_date": "2026-09-01",
+    "source": "public data + synthetic commentary",
+    "metro": "NY-New York"
+  },
+  "re/market_note_los_angeles.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "Harborview Residential Market Note - Los Angeles",
+    "doc_id": "re-market-ca-los angeles",
+    "doc_type": "re_market_note",
+    "effective_date": "2026-09-01",
+    "source": "public data + synthetic commentary",
+    "metro": "CA-Los Angeles"
+  },
+  "re/market_note_san_francisco.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "Harborview Residential Market Note - San Francisco",
+    "doc_id": "re-market-ca-san francisco",
+    "doc_type": "re_market_note",
+    "effective_date": "2026-09-01",
+    "source": "public data + synthetic commentary",
+    "metro": "CA-San Francisco"
+  },
+  "re/market_note_dallas.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "Harborview Residential Market Note - Dallas",
+    "doc_id": "re-market-tx-dallas",
+    "doc_type": "re_market_note",
+    "effective_date": "2026-09-01",
+    "source": "public data + synthetic commentary",
+    "metro": "TX-Dallas"
+  },
+  "re/market_note_miami.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "Harborview Residential Market Note - Miami",
+    "doc_id": "re-market-fl-miami",
+    "doc_type": "re_market_note",
+    "effective_date": "2026-09-01",
+    "source": "public data + synthetic commentary",
+    "metro": "FL-Miami"
+  },
+  "re/market_note_atlanta.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "Harborview Residential Market Note - Atlanta",
+    "doc_id": "re-market-ga-atlanta",
+    "doc_type": "re_market_note",
+    "effective_date": "2026-09-01",
+    "source": "public data + synthetic commentary",
+    "metro": "GA-Atlanta"
+  },
+  "re/market_note_seattle.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "Harborview Residential Market Note - Seattle",
+    "doc_id": "re-market-wa-seattle",
+    "doc_type": "re_market_note",
+    "effective_date": "2026-09-01",
+    "source": "public data + synthetic commentary",
+    "metro": "WA-Seattle"
+  },
+  "re/market_note_phoenix.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "Harborview Residential Market Note - Phoenix",
+    "doc_id": "re-market-az-phoenix",
+    "doc_type": "re_market_note",
+    "effective_date": "2026-09-01",
+    "source": "public data + synthetic commentary",
+    "metro": "AZ-Phoenix"
+  },
+  "re/market_note_chicago.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "Harborview Residential Market Note - Chicago",
+    "doc_id": "re-market-il-chicago",
+    "doc_type": "re_market_note",
+    "effective_date": "2026-09-01",
+    "source": "public data + synthetic commentary",
+    "metro": "IL-Chicago"
+  },
+  "re/market_note_detroit.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "Harborview Residential Market Note - Detroit",
+    "doc_id": "re-market-mi-detroit",
+    "doc_type": "re_market_note",
+    "effective_date": "2026-08-01",
+    "source": "public data + synthetic commentary",
+    "metro": "MI-Detroit"
+  },
+  "re/property_report_off-01_new_york.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "Property Analysis Report - OFF-01 New York",
+    "doc_id": "re-property-off-01_new_york",
+    "doc_type": "property_report",
+    "effective_date": "2026-11-30",
+    "property": "OFF-01 New York"
+  },
+  "re/property_report_off-02_los_angeles.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "Property Analysis Report - OFF-02 Los Angeles",
+    "doc_id": "re-property-off-02_los_angeles",
+    "doc_type": "property_report",
+    "effective_date": "2026-11-30",
+    "property": "OFF-02 Los Angeles"
+  },
+  "re/property_report_off-03_chicago.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "Property Analysis Report - OFF-03 Chicago",
+    "doc_id": "re-property-off-03_chicago",
+    "doc_type": "property_report",
+    "effective_date": "2026-11-30",
+    "property": "OFF-03 Chicago"
+  },
+  "re/property_report_ind-09_denver.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "Property Analysis Report - IND-09 Denver",
+    "doc_id": "re-property-ind-09_denver",
+    "doc_type": "property_report",
+    "effective_date": "2026-11-30",
+    "property": "IND-09 Denver"
+  },
+  "re/property_report_ind-10_phoenix.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "Property Analysis Report - IND-10 Phoenix",
+    "doc_id": "re-property-ind-10_phoenix",
+    "doc_type": "property_report",
+    "effective_date": "2026-11-30",
+    "property": "IND-10 Phoenix"
+  },
+  "re/property_report_mul-25_miami.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "Property Analysis Report - MUL-25 Miami",
+    "doc_id": "re-property-mul-25_miami",
+    "doc_type": "property_report",
+    "effective_date": "2026-11-30",
+    "property": "MUL-25 Miami"
+  },
+  "re/property_report_mul-26_atlanta.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "Property Analysis Report - MUL-26 Atlanta",
+    "doc_id": "re-property-mul-26_atlanta",
+    "doc_type": "property_report",
+    "effective_date": "2026-11-30",
+    "property": "MUL-26 Atlanta"
+  },
+  "re/property_report_ret-19_denver.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "Property Analysis Report - RET-19 Denver",
+    "doc_id": "re-property-ret-19_denver",
+    "doc_type": "property_report",
+    "effective_date": "2026-11-30",
+    "property": "RET-19 Denver"
+  },
+  "re/ic_memo_re_2026-11-18.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "confidential",
+    "allowed_roles": [
+      "portfolio_manager",
+      "investment_committee",
+      "risk",
+      "compliance"
+    ],
+    "issuer": null,
+    "title": "Investment Committee Memorandum - Real Estate - 18 November 2026",
+    "doc_id": "re-ic-2026-11",
+    "doc_type": "re_investment_memo",
+    "effective_date": "2026-11-18"
+  },
+  "re/re_valuation_policy.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "internal",
+    "allowed_roles": [
+      "all"
+    ],
+    "issuer": null,
+    "title": "RE-POL-001 Real Estate Valuation Policy",
+    "doc_id": "re-pol-001",
+    "doc_type": "policy",
+    "effective_date": "2026-06-01"
+  },
+  "re/re_portfolio_risk_report_2026-11.md": {
+    "synthetic": true,
+    "version": 1,
+    "classification": "confidential",
+    "allowed_roles": [
+      "portfolio_manager",
+      "investment_committee",
+      "risk",
+      "compliance"
+    ],
+    "issuer": null,
+    "title": "Real Estate Portfolio Risk Report - November 2026",
+    "doc_id": "re-portfolio-report-2026-11",
+    "doc_type": "re_portfolio_report",
+    "effective_date": "2026-11-30"
+  }
+}
