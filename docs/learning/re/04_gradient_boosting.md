@@ -43,8 +43,8 @@ and validating on 2008-07..2008-12; RMSE of log price, so 0.0955 is about 9.5% t
 | XGBoost (1,338 trees) | 0.09786 | 0.09945 | 0.744 | 12,627 | 1.04 |
 | LightGBM (81 trees) | **0.09748** | 0.09971 | 0.737 | 12,522 | 0.19 |
 | CatBoost (366 trees) | 0.09935 | 0.09779 | **0.765** | **12,115** | 4.32 |
-| from-scratch, squared loss (273 trees) | 0.10562 | 0.10231 | 0.739 | 13,233 | 2.6 |
-| from-scratch, Huber loss (751 trees) | 0.10139 | 0.10084 | 0.732 | 13,034 | 6.7 |
+| from-scratch, squared loss (273 trees) | 0.10561 | 0.10247 | 0.737 | 13,265 | 2.6 |
+| from-scratch, Huber loss (626 trees) | 0.10201 | 0.10105 | 0.733 | 13,027 | 5.6 |
 
 Validation picked **LightGBM** (`champion_by_validation`), but **ridge** has the lowest test RMSE. On the SYNTHETIC
 cap-rate data boosting clearly wins: XGBoost 41.99bp test RMSE versus 53.72bp for linear regression, against a known
@@ -327,7 +327,8 @@ m1 = ScratchGBM(n_estimators=300, learning_rate=0.05, max_depth=3, random_state=
 m2 = GradientBoostingRegressor(n_estimators=300, learning_rate=0.05, max_depth=3, random_state=SEED).fit(od[tr], y[tr])
 out["max_abs_prediction_difference_vs_sklearn_squared_loss"] = float(np.abs(m1.predict(od[te]) - m2.predict(od[te])).max())
 ```
-The stored test-set difference is **0.0581** log points (`0.05808663151091409`): not a rounding error. Re-running the
+The first version's stored test-set difference was **0.0581** log points (`0.05808663151091409`); after the fix below it is
+`3.552713678800501e-15` (the from-scratch rows in the table of section 1 are from the fixed version). Re-running the
 same two fits while writing this module gave a maximum difference on the **training** rows of **1.8e-15**
 (1.7763568394002505e-15), i.e. the two models are numerically identical where there is data. (These diagnostics are
 not stored in the JSON; section 8 shows how to reproduce them.) What happens:

@@ -183,7 +183,7 @@ def residential() -> dict:
     for c in F["cats"]:
         natc[c] = natc[c].astype(str)
     m = CatBoostRegressor(iterations=4000, learning_rate=0.05, depth=6, l2_leaf_reg=3, loss_function="RMSE", random_seed=SEED,
-                          od_type="Iter", od_wait=150, verbose=False, thread_count=4)
+                          od_type="Iter", od_wait=150, verbose=False, thread_count=4, allow_writing_files=False)
     m.fit(natc[tr], y[tr], cat_features=cat_idx, eval_set=(natc[va], y[va]), use_best_model=True)
     record("catboost", m, natc, m.predict(natc[va]), m.predict(natc[te]), time.time() - t0, {"best_n_trees": m.get_best_iteration() + 1, "depth": 6})
 

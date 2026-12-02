@@ -1,0 +1,291 @@
+{
+  "unfiltered": {
+    "n": 10,
+    "retrieval_hit_at_5": 1.0,
+    "cited_correct_doc": 1.0,
+    "facts_in_answer": 1.0,
+    "abstained": 0,
+    "clarifications": 0,
+    "confidential_leaks_to_analyst": 0,
+    "rows": [
+      {
+        "q": "How much did New York home prices fall in the last housing cycle?",
+        "user": "ana.analyst",
+        "expected_doc": "re-market-ny-new-york",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "-25.9%"
+        ]
+      },
+      {
+        "q": "When did Los Angeles home prices regain their pre-crisis peak?",
+        "user": "ana.analyst",
+        "expected_doc": "re-market-ca-los-angeles",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "December 2017"
+        ]
+      },
+      {
+        "q": "What is the twelve-month change in Dallas home prices?",
+        "user": "ana.analyst",
+        "expected_doc": "re-market-tx-dallas",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "-0.9%"
+        ]
+      },
+      {
+        "q": "What is the cap rate of IND-10 Phoenix?",
+        "user": "ana.analyst",
+        "expected_doc": "re-property-ind-10_phoenix",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "6.49%"
+        ]
+      },
+      {
+        "q": "What is the debt service coverage ratio of MUL-26 Atlanta?",
+        "user": "ana.analyst",
+        "expected_doc": "re-property-mul-26_atlanta",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "1.29x"
+        ]
+      },
+      {
+        "q": "What IRR does the ten-year DCF give for RET-19 Denver?",
+        "user": "ana.analyst",
+        "expected_doc": "re-property-ret-19_denver",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "7.03%"
+        ]
+      },
+      {
+        "q": "How often must directly held properties be appraised by an external appraiser?",
+        "user": "ana.analyst",
+        "expected_doc": "re-pol-001",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "at least annually"
+        ]
+      },
+      {
+        "q": "When is a real estate valuation challenged?",
+        "user": "ana.analyst",
+        "expected_doc": "re-pol-001",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "5%",
+          "50 basis points"
+        ]
+      },
+      {
+        "q": "What did the investment committee decide about OFF-01 New York?",
+        "user": "pat.pm",
+        "expected_doc": "re-ic-2026-11",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "hold-and-refinance plan"
+        ],
+        "analyst_leak": false
+      },
+      {
+        "q": "What is the loan-to-value ratio of the real estate portfolio?",
+        "user": "pat.pm",
+        "expected_doc": "re-portfolio-report-2026-11",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "51.5%"
+        ],
+        "analyst_leak": false
+      }
+    ]
+  },
+  "re_mode": {
+    "n": 10,
+    "retrieval_hit_at_5": 1.0,
+    "cited_correct_doc": 1.0,
+    "facts_in_answer": 1.0,
+    "abstained": 0,
+    "clarifications": 0,
+    "confidential_leaks_to_analyst": 0,
+    "rows": [
+      {
+        "q": "How much did New York home prices fall in the last housing cycle?",
+        "user": "ana.analyst",
+        "expected_doc": "re-market-ny-new-york",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "-25.9%"
+        ]
+      },
+      {
+        "q": "When did Los Angeles home prices regain their pre-crisis peak?",
+        "user": "ana.analyst",
+        "expected_doc": "re-market-ca-los-angeles",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "December 2017"
+        ]
+      },
+      {
+        "q": "What is the twelve-month change in Dallas home prices?",
+        "user": "ana.analyst",
+        "expected_doc": "re-market-tx-dallas",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "-0.9%"
+        ]
+      },
+      {
+        "q": "What is the cap rate of IND-10 Phoenix?",
+        "user": "ana.analyst",
+        "expected_doc": "re-property-ind-10_phoenix",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "6.49%"
+        ]
+      },
+      {
+        "q": "What is the debt service coverage ratio of MUL-26 Atlanta?",
+        "user": "ana.analyst",
+        "expected_doc": "re-property-mul-26_atlanta",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "1.29x"
+        ]
+      },
+      {
+        "q": "What IRR does the ten-year DCF give for RET-19 Denver?",
+        "user": "ana.analyst",
+        "expected_doc": "re-property-ret-19_denver",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "7.03%"
+        ]
+      },
+      {
+        "q": "How often must directly held properties be appraised by an external appraiser?",
+        "user": "ana.analyst",
+        "expected_doc": "re-pol-001",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "at least annually"
+        ]
+      },
+      {
+        "q": "When is a real estate valuation challenged?",
+        "user": "ana.analyst",
+        "expected_doc": "re-pol-001",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "5%",
+          "50 basis points"
+        ]
+      },
+      {
+        "q": "What did the investment committee decide about OFF-01 New York?",
+        "user": "pat.pm",
+        "expected_doc": "re-ic-2026-11",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "hold-and-refinance plan"
+        ],
+        "analyst_leak": false
+      },
+      {
+        "q": "What is the loan-to-value ratio of the real estate portfolio?",
+        "user": "pat.pm",
+        "expected_doc": "re-portfolio-report-2026-11",
+        "abstained": false,
+        "clarification": false,
+        "retrieved_top5": true,
+        "cited": true,
+        "facts_found": true,
+        "facts": [
+          "51.5%"
+        ],
+        "analyst_leak": false
+      }
+    ]
+  },
+  "note": "10 hand-written questions with facts read from the generated corpus; small n - a regression test of the integration, not a benchmark. The credit RAG benchmark (129 questions) is in docs/RAG_EXPERIMENT_REPORT.md."
+}

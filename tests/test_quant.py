@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def toy_panel():
     rows = []
     for cik in (1, 2):
-        for yr, eq in zip(range(2015, 2019), (50, 40, -5, 10)):
+        for yr, eq in zip(range(2015, 2019), (50, 40, -5, 10), strict=True):
             rows.append(dict(cik=cik, fiscal_year=yr, name=f"c{cik}", total_assets=100.0, total_liabilities=100 - eq, equity=eq,
                              current_assets=40.0, current_liabilities=30.0, revenue=80.0, net_income=2.0, operating_income=5.0,
                              interest_expense=1.0, cfo=4.0, cash=10.0, retained_earnings=5.0, long_term_debt=20.0))
@@ -49,7 +49,7 @@ def test_winsorizer_fit_on_train_only():
 
 def test_time_splits_are_disjoint_and_ordered():
     yrs = [SPLITS[k] for k in ("train", "validation", "test", "oot")]
-    for (_a0, a1), (b0, _b1) in zip(yrs, yrs[1:]):
+    for (_a0, a1), (b0, _b1) in zip(yrs, yrs[1:], strict=False):
         assert a1 < b0
 
 

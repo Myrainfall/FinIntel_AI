@@ -75,7 +75,8 @@ def render(r: dict, res: dict) -> str:
         a, b = r["overall"]["h1"][m], r["overall"]["h12"][m]
         p = r["vs_random_walk_dm"].get("h12", {}).get(m, {}).get("p_value")
         share = res["share_of_metros_beating_rw"]["h12"].get(m)
-        L.append(f"| {NAMES[m]} | {a['rmse_pct']:.3f} | {a['skill_vs_rw']:+.3f} | {'-' if a['direction_acc'] is None else f'{a['direction_acc']:.3f}'} | "
+        da = "-" if a["direction_acc"] is None else f"{a['direction_acc']:.3f}"
+        L.append(f"| {NAMES[m]} | {a['rmse_pct']:.3f} | {a['skill_vs_rw']:+.3f} | {da} | "
                  f"{b['rmse_pct']:.2f} | {b['skill_vs_rw']:+.3f} | {'-' if p is None else ('<0.001' if p < 1e-3 else f'{p:.3f}')} | "
                  f"{'-' if share is None else f'{share:.0%}'} |")
     L += ["", f"Evaluation counts: {r['overall']['h1']['n']} one-month and {r['overall']['h12']['n']} twelve-month forecasts.", "",

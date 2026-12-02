@@ -34,7 +34,7 @@ def cases() -> list[dict]:
         {"q": "What IRR does the ten-year DCF give for RET-19 Denver?", "doc": "re-property-ret-19_denver", "facts": [f"{pr['RET-19 Denver']['irr']:.2%}"]},
         {"q": "How often must directly held properties be appraised by an external appraiser?", "doc": "re-pol-001", "facts": ["at least annually"]},
         {"q": "When is a real estate valuation challenged?", "doc": "re-pol-001", "facts": ["5%", "50 basis points"]},
-        {"q": "What did the investment committee decide about OFF-01 New York?", "doc": "re-ic-2026-11", "facts": ["refinancing"], "user": "pat.pm",
+        {"q": "What did the investment committee decide about OFF-01 New York?", "doc": "re-ic-2026-11", "facts": ["hold-and-refinance plan"], "user": "pat.pm",  # first run expected "refinancing", a word the memo never uses (label error, corrected 2026-12-02)
          "confidential": True},
         {"q": "What is the loan-to-value ratio of the real estate portfolio?", "doc": "re-portfolio-report-2026-11",
          "facts": [f"{port['portfolio_ltv']:.1%}"], "user": "pat.pm", "confidential": True},

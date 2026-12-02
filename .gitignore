@@ -17,3 +17,4 @@ artifacts/finetune/v2/*/checkpoints/
 artifacts/finetune/v2/*/adapter/
 tokens.json
 artifacts/re/forecast_parts/
+catboost_info/
