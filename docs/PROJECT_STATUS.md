@@ -55,7 +55,7 @@ _Last updated 2026-12-01. Scope: local-only (Azure dropped by owner decision, TD
 | Governance | banking vs asset-management regimes; 3 models in inventory | `docs/RE_MODEL_GOVERNANCE.md` |
 | MLOps | registry, gate, rollback, PSI monitoring; Azure mapping (conceptual) | `finintel/re/mlops.py`, `docs/AZURE_EQUIVALENCE.md` |
 | GenAI | 21 real estate documents in the RAG corpus; 10/10 retrieval, citation and facts, 0 confidential leaks (small templated set) | `artifacts/re/rag_re_eval.json` |
-| Learning | RE-01..04 with exercises; RE-05..07 pending | `docs/learning/re/`, `exercises/` |
+| Learning | RE-01..07 with exercises and automatic checkers; study plan | `docs/learning/re/`, `exercises/` |
 
 ## Targets not met (reported, not hidden)
 - Fine-tuning v2 on real 10-K text: item F1 0.396 (< 0.60 gate), schema validity 0.905 (< 0.95), raw hallucination
