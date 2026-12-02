@@ -18,6 +18,11 @@ One integrated web application for a **fictional** institutional asset manager (
    pre-trade checks, migration/default/reverse stress, policy assistant, exception register, measured business case,
    and one end-to-end PM scenario ([docs/ASSET_MANAGEMENT.md](docs/ASSET_MANAGEMENT.md), [demo](docs/DEMO_PM_SCENARIO.md)).
 
+10. **Real estate analytics** (sixth round) — NOI / cap rate / LTV / DSCR / DCF / IRR engine with stress tests,
+   residential valuation on real Ames sales (linear → trees → XGBoost / LightGBM / CatBoost, out-of-time), commercial
+   cap-rate modelling (synthetic, labelled), Case-Shiller forecasting (baselines vs LSTM vs Transformer), validation,
+   MLOps and learning modules with exercises ([roadmap](docs/ROADMAP_REAL_ESTATE.md), [learning](docs/learning/re/)).
+
 > **Data:** public SEC data and synthetic documents only — no employer information. Distress scores are relative
 > rankings, **not probabilities of default**. Not investment advice. Runs entirely locally; no cloud services.
 
@@ -31,6 +36,7 @@ One integrated web application for a **fictional** institutional asset manager (
 | Ops | exception recall 10% (manual sample) → 100% (rules, synthetic data) |
 | Fine-tuning v2 (LoRA, 0.5B) | item F1 0.73 synthetic / 0.40 real 10-K vs ≤ 0.08 best prompting; real hallucination 0.20 → **not adopted as default** by pre-declared rule ([report](docs/FINETUNING_EXPERIMENT_REPORT.md)) |
 | Asset management | pre-trade engine 14/14 hand-labelled cases; document classifier 94.8% (LOO); every workflow < 5 s; ~142 analyst-hours/month released under labelled assumptions |
+| Real estate valuation (Ames, 2009-10 out-of-time) | ridge RMSE(log) 0.0955 vs XGBoost 0.0995, CatBoost 0.0978; gap not significant (bootstrap CI [-0.0081, +0.0002]); naive $/sqft 0.1759 |
 | LLM judge | order-sensitive (75% consistency); token-overlap checker blind to fact swaps → fixed |
 
 ## Quick start

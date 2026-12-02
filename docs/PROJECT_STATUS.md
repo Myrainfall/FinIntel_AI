@@ -44,6 +44,19 @@ _Last updated 2026-12-01. Scope: local-only (Azure dropped by owner decision, TD
 | Demo + interview | Done: PM scenario (5 steps), 35 business-value questions | `docs/DEMO_PM_SCENARIO.md`, `docs/INTERVIEW_AM_BUSINESS_VALUE.md` |
 | Governance | TL-002 and OPS-002 registered; PA-001 under review (new stress methods); GA-001 new-use change requests; two store bugs fixed | `finintel/governance/seed.py` |
 
+## Sixth development round (2026-12-01/02): real estate analytics for job readiness
+| Area | Status | Evidence |
+|---|---|---|
+| Real estate finance | Done: NOI, cap rate, GRM, mortgage, LTV, DSCR, debt yield, lender sizing, NPV/IRR, DCF, sensitivity, stress; 12 tests | `finintel/re/finance.py`, `tests/test_re_finance.py` |
+| Data | Done: Ames, California 1990, Case-Shiller 20-city, 10y yield, CPI (public); synthetic CRE portfolio and transactions (documented rules) | `data/re/DATA_CARD.md` |
+| Gradient boosting | Done: 7 model families on Ames out-of-time; from-scratch booster equal to sklearn; synthetic cap-rate experiment | `artifacts/re/valuation_results.json` |
+| Forecasting | Running: rolling-origin 2008-2025, 7 models | `finintel/re/forecast.py` |
+| Validation | RE-VAL-001 done (6 findings, approve with restrictions for research/screening); RE-FC-001 pending | `docs/models/VR_RE-VAL-001.md` |
+| Governance | banking vs asset-management regimes; 3 models in inventory | `docs/RE_MODEL_GOVERNANCE.md` |
+| MLOps | registry, gate, rollback, PSI monitoring; Azure mapping (conceptual) | `finintel/re/mlops.py`, `docs/AZURE_EQUIVALENCE.md` |
+| GenAI | 21 real estate documents in the RAG corpus; evaluation pending | `scripts/build_re_corpus.py` |
+| Learning | RE-01..04 with exercises; RE-05..07 pending | `docs/learning/re/`, `exercises/` |
+
 ## Targets not met (reported, not hidden)
 - Fine-tuning v2 on real 10-K text: item F1 0.396 (< 0.60 gate), schema validity 0.905 (< 0.95), raw hallucination
   0.204 (> 0.05) → pre-declared rule says **do not adopt as default**. RAG mode recall 0.12 vs 0.43 with the correct

@@ -70,7 +70,7 @@ def market_notes() -> list[dict]:
                                                f"large as the last cycle's {pct(trough / peak - 1)}; rental demand assumptions should be "
                                                "re-checked against affordability while mortgage rates remain elevated."),
             ("Data note", "All index figures are computed from public Case-Shiller data (datahub.io mirror). The commentary is synthetic."),
-        ], doc_id=f"re-market-{metro.lower()}", doc_type="re_market_note", effective_date=d.strftime("%Y-%m-%d"),
+        ], doc_id=f"re-market-{metro.lower().replace(' ', '-')}", doc_type="re_market_note", effective_date=d.strftime("%Y-%m-%d"),
             source="public data + synthetic commentary", metro=metro)
         facts.append({"metro": metro, "yoy": yoy, "drawdown_gfc": trough / peak - 1, "recovered": recovered, "as_of": d.strftime("%Y-%m-%d")})
     return facts

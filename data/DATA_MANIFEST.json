@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-02T00:36:57+00:00",
+  "generated_utc": "2026-12-02T00:38:21+00:00",
   "files": {
     "data/processed/fundamentals_panel.csv": {
       "sha256": "4e71529592d70dd031f63f374bcde462664e7d6d740eafa98ac6836a17ce77de",
@@ -238,7 +238,7 @@
       "bytes": 1070
     },
     "data/corpus/synthetic/re/metadata.json": {
-      "sha256": "6d5b5faa6e3a4da14d1a33fbf5e192414f95144e3327010dd8037b31787dcb47",
+      "sha256": "f3b9e237dc5a75bf0649591962a5d22e85019c4d2f076fa8b4f2abf816aac138",
       "bytes": 8613
     },
     "data/corpus/synthetic/re/property_report_ind-09_denver.md": {
